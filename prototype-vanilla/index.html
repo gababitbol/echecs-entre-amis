@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Échecs à deux</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/chessboard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/markers/markers.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.15.8/assets/extensions/promotion-dialog/promotion-dialog.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Échecs à deux</h1>
+    <p id="status" class="status">Aux Blancs de jouer</p>
+
+    <div class="board-wrap">
+      <div id="board"></div>
+      <div id="overlay" class="overlay" hidden>
+        <div class="overlay-box">
+          <p id="overlay-title" class="overlay-title"></p>
+          <p id="overlay-text"></p>
+          <button id="overlay-new">Nouvelle partie</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-new">Nouvelle partie</button>
+      <button id="btn-undo">Annuler le coup</button>
+      <button id="btn-flip">Retourner le plateau</button>
+    </div>
+
+    <section class="history">
+      <h2>Coups joués</h2>
+      <ol id="moves"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

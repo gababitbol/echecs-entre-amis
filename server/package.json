@@ -1,0 +1,14 @@
+{
+  "name": "echecs-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  }
+}

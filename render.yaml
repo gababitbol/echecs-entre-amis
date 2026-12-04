@@ -1,0 +1,13 @@
+# Déploiement sur Render (plan gratuit) : un seul service web Node
+# qui sert le site construit ET gère les salles (socket.io).
+services:
+  - type: web
+    name: echecs-entre-amis
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
