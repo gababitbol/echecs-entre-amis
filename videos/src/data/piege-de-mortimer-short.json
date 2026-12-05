@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 929,
+ "durationInFrames": 895,
  "meta": {
   "nom": "Le piège de Mortimer",
   "accroche": "Le faux pion gratuit",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 786
+  "outroStart": 745
  },
  "pieces": [
   {
@@ -445,7 +445,7 @@
    "arrows": [],
    "mark": "??",
    "start": 165,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "c6",
@@ -475,9 +475,9 @@
     ]
    ],
    "mark": "!",
-   "think": 253,
-   "start": 431,
-   "hold": 83
+   "think": 271,
+   "start": 409,
+   "hold": 86
   },
   {
    "san": "Ba4",
@@ -502,7 +502,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 514,
+   "start": 495,
    "hold": 27
   },
   {
@@ -537,7 +537,7 @@
     ]
    ],
    "mark": null,
-   "start": 541,
+   "start": 522,
    "hold": 27
   },
   {
@@ -563,7 +563,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 568,
+   "start": 549,
    "hold": 27
   },
   {
@@ -594,339 +594,339 @@
     ]
    ],
    "mark": null,
-   "start": 595,
-   "hold": 191
+   "start": 576,
+   "hold": 169
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-de-mortimer/hook.mp3",
+   "src": "voices-hugo/piege-de-mortimer/hook.mp3",
    "start": 8,
-   "dur": 136,
+   "dur": 95,
    "text": "Le faux pion gratuit. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 8
     },
     {
      "w": "faux",
-     "s": 9,
+     "s": 8,
      "e": 14
     },
     {
      "w": "pion",
      "s": 14,
-     "e": 20
+     "e": 22
     },
     {
      "w": "gratuit.",
-     "s": 20,
-     "e": 35
+     "s": 22,
+     "e": 36
     },
     {
      "w": "Regarde",
-     "s": 58,
-     "e": 71
+     "s": 47,
+     "e": 56
     },
     {
      "w": "bien,",
-     "s": 71,
-     "e": 79
+     "s": 56,
+     "e": 62
     },
     {
      "w": "ça",
-     "s": 88,
-     "e": 91
+     "s": 62,
+     "e": 71
     },
     {
      "w": "va",
-     "s": 91,
-     "e": 95
+     "s": 71,
+     "e": 74
     },
     {
      "w": "très",
-     "s": 95,
-     "e": 100
+     "s": 74,
+     "e": 80
     },
     {
      "w": "vite.",
-     "s": 101,
-     "e": 112
+     "s": 80,
+     "e": 88
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 192,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 8
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 259,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 277,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-de-mortimer/09.mp3",
-   "start": 462,
-   "dur": 59,
+   "src": "voices-hugo/piege-de-mortimer/09.mp3",
+   "start": 441,
+   "dur": 48,
    "text": "Le pion attaque le fou.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
+     "s": 4,
      "e": 8
     },
     {
      "w": "pion",
-     "s": 9,
+     "s": 8,
      "e": 15
     },
     {
      "w": "attaque",
      "s": 15,
-     "e": 23
+     "e": 28
     },
     {
      "w": "le",
-     "s": 24,
-     "e": 27
+     "s": 28,
+     "e": 33
     },
     {
      "w": "fou.",
-     "s": 27,
-     "e": 35
+     "s": 33,
+     "e": 38
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/piege-de-mortimer/13.mp3",
-   "start": 626,
-   "dur": 130,
+   "src": "voices-hugo/piege-de-mortimer/13.mp3",
+   "start": 608,
+   "dur": 94,
    "text": "La dame prend le cavalier. Les noirs ont une pièce de plus.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "dame",
-     "s": 8,
-     "e": 15
+     "s": 7,
+     "e": 13
     },
     {
      "w": "prend",
-     "s": 15,
-     "e": 21
+     "s": 13,
+     "e": 20
     },
     {
      "w": "le",
-     "s": 21,
-     "e": 23
+     "s": 20,
+     "e": 25
     },
     {
      "w": "cavalier.",
-     "s": 24,
-     "e": 39
+     "s": 25,
+     "e": 37
     },
     {
      "w": "Les",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "noirs",
+     "s": 50,
+     "e": 58
+    },
+    {
+     "w": "ont",
+     "s": 58,
+     "e": 62
+    },
+    {
+     "w": "une",
      "s": 62,
      "e": 67
     },
     {
-     "w": "noirs",
+     "w": "pièce",
      "s": 67,
      "e": 74
     },
     {
-     "w": "ont",
-     "s": 74,
-     "e": 76
-    },
-    {
-     "w": "une",
-     "s": 77,
-     "e": 80
-    },
-    {
-     "w": "pièce",
-     "s": 81,
-     "e": 88
-    },
-    {
      "w": "de",
-     "s": 88,
-     "e": 92
+     "s": 74,
+     "e": 78
     },
     {
      "w": "plus.",
-     "s": 92,
-     "e": 107
+     "s": 78,
+     "e": 85
     }
    ],
    "ply": 13
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 801,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 760,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

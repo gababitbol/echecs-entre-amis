@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1016,
+ "durationInFrames": 986,
  "meta": {
   "nom": "Le piège de Lasker",
   "accroche": "Promouvoir en cavalier !",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 872
+  "outroStart": 835
  },
  "pieces": [
   {
@@ -502,7 +502,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "exf2+",
@@ -527,9 +527,9 @@
    "king": "e1",
    "arrows": [],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 123
+   "think": 292,
+   "start": 430,
+   "hold": 109
   },
   {
    "san": "Ke2",
@@ -554,7 +554,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 574,
+   "start": 540,
    "hold": 27
   },
   {
@@ -588,7 +588,7 @@
     ]
    ],
    "mark": null,
-   "start": 601,
+   "start": 567,
    "hold": 27
   },
   {
@@ -614,7 +614,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 628,
+   "start": 594,
    "hold": 27
   },
   {
@@ -645,369 +645,369 @@
     ]
    ],
    "mark": null,
-   "start": 655,
-   "hold": 217
+   "start": 621,
+   "hold": 215
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-de-lasker/hook.mp3",
+   "src": "voices-hugo/piege-de-lasker/hook.mp3",
    "start": 8,
-   "dur": 139,
+   "dur": 101,
    "text": "Promouvoir en cavalier !. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Promouvoir",
-     "s": 3,
+     "s": 4,
      "e": 19
     },
     {
      "w": "en",
      "s": 19,
-     "e": 21
+     "e": 23
     },
     {
      "w": "cavalier",
-     "s": 21,
-     "e": 38
+     "s": 23,
+     "e": 40
     },
     {
      "w": "!.",
-     "s": 21,
-     "e": 38
+     "s": 23,
+     "e": 40
     },
     {
      "w": "Regarde",
-     "s": 61,
-     "e": 74
+     "s": 49,
+     "e": 58
     },
     {
      "w": "bien,",
-     "s": 74,
-     "e": 82
+     "s": 58,
+     "e": 64
     },
     {
      "w": "ça",
-     "s": 90,
-     "e": 94
+     "s": 73,
+     "e": 75
     },
     {
      "w": "va",
-     "s": 94,
-     "e": 98
+     "s": 75,
+     "e": 78
     },
     {
      "w": "très",
-     "s": 98,
-     "e": 103
+     "s": 78,
+     "e": 86
     },
     {
      "w": "vite.",
-     "s": 103,
-     "e": 115
+     "s": 86,
+     "e": 94
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-de-lasker/11.mp3",
-   "start": 483,
-   "dur": 99,
+   "src": "voices-hugo/piege-de-lasker/11.mp3",
+   "start": 462,
+   "dur": 69,
    "text": "Échec ! Le pion prend f2.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 13
     },
     {
      "w": "!",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 13
     },
     {
      "w": "Le",
-     "s": 44,
-     "e": 49
+     "s": 25,
+     "e": 29
     },
     {
      "w": "pion",
-     "s": 50,
-     "e": 56
+     "s": 29,
+     "e": 35
     },
     {
      "w": "prend",
-     "s": 56,
-     "e": 62
+     "s": 35,
+     "e": 43
     },
     {
      "w": "f2.",
-     "s": 62,
-     "e": 75
+     "s": 43,
+     "e": 61
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/piege-de-lasker/15.mp3",
-   "start": 687,
-   "dur": 157,
+   "src": "voices-hugo/piege-de-lasker/15.mp3",
+   "start": 652,
+   "dur": 141,
    "text": "Échec du fou, et derrière le roi il y a la dame. Les noirs gagnent la dame.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 13
+     "s": 4,
+     "e": 14
     },
     {
      "w": "du",
      "s": 14,
-     "e": 18
+     "e": 19
     },
     {
      "w": "fou,",
-     "s": 18,
-     "e": 25
+     "s": 19,
+     "e": 26
     },
     {
      "w": "et",
      "s": 34,
-     "e": 35
+     "e": 37
     },
     {
      "w": "derrière",
-     "s": 35,
-     "e": 44
+     "s": 37,
+     "e": 43
     },
     {
      "w": "le",
-     "s": 45,
-     "e": 48
+     "s": 43,
+     "e": 50
     },
     {
      "w": "roi",
-     "s": 48,
-     "e": 53
-    },
-    {
-     "w": "il",
-     "s": 53,
-     "e": 56
-    },
-    {
-     "w": "y",
-     "s": 57,
+     "s": 50,
      "e": 59
     },
     {
+     "w": "il",
+     "s": 61,
+     "e": 64
+    },
+    {
+     "w": "y",
+     "s": 64,
+     "e": 67
+    },
+    {
      "w": "a",
-     "s": 59,
-     "e": 60
+     "s": 67,
+     "e": 68
     },
     {
      "w": "la",
-     "s": 60,
-     "e": 63
+     "s": 68,
+     "e": 71
     },
     {
      "w": "dame.",
-     "s": 63,
-     "e": 75
+     "s": 71,
+     "e": 79
     },
     {
      "w": "Les",
-     "s": 99,
-     "e": 103
+     "s": 92,
+     "e": 95
     },
     {
      "w": "noirs",
-     "s": 104,
-     "e": 111
+     "s": 95,
+     "e": 105
     },
     {
      "w": "gagnent",
-     "s": 111,
-     "e": 117
+     "s": 105,
+     "e": 118
     },
     {
      "w": "la",
      "s": 118,
-     "e": 121
+     "e": 122
     },
     {
      "w": "dame.",
-     "s": 121,
-     "e": 133
+     "s": 122,
+     "e": 131
     }
    ],
    "ply": 15
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 887,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 850,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

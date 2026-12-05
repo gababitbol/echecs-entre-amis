@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1019,
+ "durationInFrames": 996,
  "meta": {
   "nom": "Le mat de la hollandaise",
   "accroche": "Mat en 8 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 876
+  "outroStart": 846
  },
  "pieces": [
   {
@@ -533,7 +533,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qxh5+",
@@ -563,9 +563,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 187
+   "think": 292,
+   "start": 431,
+   "hold": 168
   },
   {
    "san": "Rxh5",
@@ -590,7 +590,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 638,
+   "start": 599,
    "hold": 27
   },
   {
@@ -621,404 +621,404 @@
     ]
    ],
    "mark": null,
-   "start": 665,
-   "hold": 210
+   "start": 626,
+   "hold": 220
   }
  ],
  "voices": [
   {
-   "src": "voices/mat-hollandais/hook.mp3",
+   "src": "voices-hugo/mat-hollandais/hook.mp3",
    "start": 8,
-   "dur": 127,
+   "dur": 100,
    "text": "Mat en 8 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
+     "s": 2,
      "e": 11
     },
     {
      "w": "en",
      "s": 11,
-     "e": 13
+     "e": 20
     },
     {
      "w": "8",
-     "s": 13,
-     "e": 25
+     "s": 20,
+     "e": 27
     },
     {
      "w": "coups.",
-     "s": 49,
-     "e": 61
+     "s": 27,
+     "e": 44
     },
     {
      "w": "Regarde",
-     "s": 62,
-     "e": 85
+     "s": 48,
+     "e": 57
     },
     {
      "w": "bien,",
-     "s": 86,
-     "e": 91
+     "s": 57,
+     "e": 62
     },
     {
      "w": "ça",
-     "s": 91,
-     "e": 103
+     "s": 71,
+     "e": 74
     },
     {
      "w": "va",
-     "s": 91,
-     "e": 103
+     "s": 74,
+     "e": 77
     },
     {
      "w": "très",
-     "s": 91,
-     "e": 103
+     "s": 77,
+     "e": 84
     },
     {
      "w": "vite.",
-     "s": 91,
-     "e": 103
+     "s": 84,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/mat-hollandais/12.mp3",
-   "start": 483,
-   "dur": 163,
+   "src": "voices-hugo/mat-hollandais/12.mp3",
+   "start": 462,
+   "dur": 131,
    "text": "Sacrifice de dame ! Si la tour la prend, elle abandonne la case g6.",
    "words": [
     {
      "w": "Sacrifice",
-     "s": 3,
-     "e": 21
+     "s": 4,
+     "e": 19
     },
     {
      "w": "de",
-     "s": 21,
-     "e": 24
+     "s": 19,
+     "e": 25
     },
     {
      "w": "dame",
      "s": 25,
-     "e": 37
+     "e": 32
     },
     {
      "w": "!",
      "s": 25,
-     "e": 37
+     "e": 32
     },
     {
      "w": "Si",
-     "s": 60,
-     "e": 66
+     "s": 43,
+     "e": 46
     },
     {
      "w": "la",
-     "s": 66,
-     "e": 69
+     "s": 46,
+     "e": 50
     },
     {
      "w": "tour",
-     "s": 70,
-     "e": 75
+     "s": 50,
+     "e": 55
     },
     {
      "w": "la",
-     "s": 75,
-     "e": 78
+     "s": 55,
+     "e": 65
     },
     {
      "w": "prend,",
-     "s": 79,
-     "e": 87
+     "s": 59,
+     "e": 65
     },
     {
      "w": "elle",
-     "s": 96,
-     "e": 99
+     "s": 73,
+     "e": 77
     },
     {
      "w": "abandonne",
-     "s": 99,
-     "e": 110
+     "s": 77,
+     "e": 95
     },
     {
      "w": "la",
-     "s": 110,
-     "e": 113
+     "s": 95,
+     "e": 100
     },
     {
      "w": "case",
-     "s": 114,
-     "e": 120
+     "s": 100,
+     "e": 106
     },
     {
      "w": "g6.",
-     "s": 120,
-     "e": 139
+     "s": 106,
+     "e": 120
     }
    ],
    "ply": 12
   },
   {
-   "src": "voices/mat-hollandais/14.mp3",
-   "start": 697,
-   "dur": 150,
+   "src": "voices-hugo/mat-hollandais/14.mp3",
+   "start": 657,
+   "dur": 147,
    "text": "Le fou en g6 : échec et mat ! Tous les pions du roi sont partis.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 7
     },
     {
      "w": "fou",
-     "s": 9,
+     "s": 7,
      "e": 14
     },
     {
      "w": "en",
      "s": 14,
-     "e": 16
+     "e": 23
     },
     {
      "w": "g6",
-     "s": 17,
-     "e": 33
+     "s": 23,
+     "e": 38
     },
     {
      "w": ":",
-     "s": 17,
-     "e": 33
+     "s": 23,
+     "e": 38
     },
     {
      "w": "échec",
-     "s": 37,
-     "e": 48
+     "s": 52,
+     "e": 67
     },
     {
      "w": "et",
-     "s": 48,
-     "e": 49
+     "s": 67,
+     "e": 77
     },
     {
      "w": "mat",
-     "s": 50,
-     "e": 63
+     "s": 77,
+     "e": 82
     },
     {
      "w": "!",
-     "s": 50,
-     "e": 63
+     "s": 77,
+     "e": 82
     },
     {
      "w": "Tous",
-     "s": 86,
-     "e": 90
+     "s": 82,
+     "e": 100
     },
     {
      "w": "les",
-     "s": 90,
-     "e": 93
+     "s": 100,
+     "e": 106
     },
     {
      "w": "pions",
-     "s": 94,
-     "e": 99
-    },
-    {
-     "w": "du",
-     "s": 100,
-     "e": 103
-    },
-    {
-     "w": "roi",
-     "s": 103,
-     "e": 108
-    },
-    {
-     "w": "sont",
-     "s": 108,
+     "s": 106,
      "e": 112
     },
     {
-     "w": "partis.",
+     "w": "du",
      "s": 112,
-     "e": 126
+     "e": 116
+    },
+    {
+     "w": "roi",
+     "s": 116,
+     "e": 123
+    },
+    {
+     "w": "sont",
+     "s": 123,
+     "e": 127
+    },
+    {
+     "w": "partis.",
+     "s": 127,
+     "e": 136
     }
    ],
    "ply": 14
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 891,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 861,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

@@ -20,9 +20,9 @@ const TAGS = {
   "partie-celebre": ["#echecs", "#chess", "#histoire", "#echecsfrancais", "#legende"],
 }
 const OPEN = {
-  piege: (l) => `${l.accroche} : ${l.nom.charAt(0).toLowerCase() + l.nom.slice(1)} ♟️`,
+  piege: (l) => `${l.accroche.replace(/\s*[!.]+$/, "")} : ${l.nom.charAt(0).toLowerCase() + l.nom.slice(1)} ♟️`,
   "mat-rapide": (l) => `${l.accroche}. Le ${l.nom.replace(/^Le /i, "").toLowerCase()} en moins d'une minute ♟️`,
-  "partie-celebre": (l) => `${l.nom} : ${l.accroche.toLowerCase()} 🏆`,
+  "partie-celebre": (l) => (l.accroche.includes(" : ") ? `${l.nom} (${l.accroche.replace(" : ", ") : ")} 🏆` : `${l.nom} : ${l.accroche} 🏆`),
 }
 
 const lessons = fs
@@ -39,7 +39,7 @@ const posts = order.map((l, i) => {
     `Tu joues ${side}. L'adversaire fait une erreur… trouve le coup gagnant avant la réponse 👀`,
     "Écris ton coup en commentaire !",
     "",
-    `La leçon complète, la version lente ×0,5 et l'exercice : lien en bio${SITE ? ` (${SITE}/ecole/${l.id})` : ""}.`,
+    SITE ? `La leçon complète et la version lente ×0,5 : ${SITE}/ecole/${l.id}` : "Abonne-toi : un nouveau piège chaque jour 🔔",
     "",
     TAGS[l.categorie].join(" "),
   ].join("\n")

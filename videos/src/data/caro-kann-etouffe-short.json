@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 896,
+ "durationInFrames": 868,
  "meta": {
   "nom": "Le mat étouffé de la Caro-Kann",
   "accroche": "Mat en 6 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 752
+  "outroStart": 718
  },
  "pieces": [
   {
@@ -476,7 +476,7 @@
    "arrows": [],
    "mark": "??",
    "start": 183,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Nd6#",
@@ -510,396 +510,396 @@
     ]
    ],
    "mark": "!",
-   "think": 271,
-   "start": 449,
-   "hold": 303
+   "think": 289,
+   "start": 428,
+   "hold": 290
   }
  ],
  "voices": [
   {
-   "src": "voices/caro-kann-etouffe/hook.mp3",
+   "src": "voices-hugo/caro-kann-etouffe/hook.mp3",
    "start": 8,
-   "dur": 127,
+   "dur": 87,
    "text": "Mat en 6 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
-     "e": 11
-    },
-    {
-     "w": "en",
-     "s": 11,
+     "s": 4,
      "e": 13
     },
     {
-     "w": "6",
+     "w": "en",
      "s": 13,
+     "e": 20
+    },
+    {
+     "w": "6",
+     "s": 20,
      "e": 26
     },
     {
      "w": "coups.",
-     "s": 49,
-     "e": 62
+     "s": 26,
+     "e": 37
     },
     {
      "w": "Regarde",
-     "s": 62,
-     "e": 86
+     "s": 37,
+     "e": 46
     },
     {
      "w": "bien,",
-     "s": 86,
-     "e": 91
+     "s": 46,
+     "e": 52
     },
     {
      "w": "ça",
-     "s": 92,
-     "e": 104
+     "s": 59,
+     "e": 62
     },
     {
      "w": "va",
-     "s": 92,
-     "e": 104
+     "s": 62,
+     "e": 65
     },
     {
      "w": "très",
-     "s": 92,
-     "e": 104
+     "s": 65,
+     "e": 71
     },
     {
      "w": "vite.",
-     "s": 92,
-     "e": 104
+     "s": 71,
+     "e": 78
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 210,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 277,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 295,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/caro-kann-etouffe/10.mp3",
-   "start": 480,
-   "dur": 279,
+   "src": "voices-hugo/caro-kann-etouffe/10.mp3",
+   "start": 459,
+   "dur": 253,
    "text": "Cavalier en d6 : échec et mat ! Le pion e7 ne peut pas le prendre : il est cloué par notre dame. Le roi est étouffé par ses pièces.",
    "words": [
     {
      "w": "Cavalier",
-     "s": 3,
-     "e": 16
+     "s": 4,
+     "e": 17
     },
     {
      "w": "en",
-     "s": 16,
-     "e": 19
+     "s": 17,
+     "e": 25
     },
     {
      "w": "d6",
-     "s": 19,
-     "e": 34
+     "s": 25,
+     "e": 36
     },
     {
      "w": ":",
-     "s": 19,
-     "e": 34
+     "s": 25,
+     "e": 36
     },
     {
      "w": "échec",
-     "s": 39,
-     "e": 49
+     "s": 46,
+     "e": 61
     },
     {
      "w": "et",
-     "s": 49,
-     "e": 51
+     "s": 61,
+     "e": 68
     },
     {
      "w": "mat",
-     "s": 51,
-     "e": 64
+     "s": 68,
+     "e": 73
     },
     {
      "w": "!",
-     "s": 51,
-     "e": 64
+     "s": 68,
+     "e": 73
     },
     {
      "w": "Le",
-     "s": 88,
-     "e": 93
+     "s": 85,
+     "e": 91
     },
     {
      "w": "pion",
-     "s": 94,
-     "e": 100
+     "s": 91,
+     "e": 97
     },
     {
      "w": "e7",
-     "s": 100,
+     "s": 97,
      "e": 109
     },
     {
      "w": "ne",
      "s": 109,
-     "e": 113
-    },
-    {
-     "w": "peut",
-     "s": 113,
      "e": 117
     },
     {
-     "w": "pas",
+     "w": "peut",
      "s": 117,
      "e": 121
     },
     {
-     "w": "le",
+     "w": "pas",
      "s": 121,
-     "e": 124
+     "e": 127
+    },
+    {
+     "w": "le",
+     "s": 127,
+     "e": 130
     },
     {
      "w": "prendre",
-     "s": 125,
-     "e": 135
+     "s": 130,
+     "e": 136
     },
     {
      "w": ":",
-     "s": 125,
-     "e": 135
+     "s": 130,
+     "e": 136
     },
     {
      "w": "il",
-     "s": 143,
-     "e": 145
+     "s": 146,
+     "e": 149
     },
     {
      "w": "est",
-     "s": 145,
-     "e": 147
+     "s": 149,
+     "e": 152
     },
     {
      "w": "cloué",
-     "s": 147,
-     "e": 154
+     "s": 152,
+     "e": 164
     },
     {
      "w": "par",
-     "s": 155,
-     "e": 160
+     "s": 164,
+     "e": 169
     },
     {
      "w": "notre",
-     "s": 160,
-     "e": 167
+     "s": 169,
+     "e": 173
     },
     {
      "w": "dame.",
-     "s": 168,
-     "e": 180
+     "s": 173,
+     "e": 184
     },
     {
      "w": "Le",
-     "s": 204,
-     "e": 209
+     "s": 195,
+     "e": 198
     },
     {
      "w": "roi",
-     "s": 209,
-     "e": 215
+     "s": 198,
+     "e": 205
     },
     {
      "w": "est",
-     "s": 216,
-     "e": 217
+     "s": 205,
+     "e": 210
     },
     {
      "w": "étouffé",
-     "s": 218,
-     "e": 230
+     "s": 210,
+     "e": 223
     },
     {
      "w": "par",
-     "s": 231,
-     "e": 236
+     "s": 223,
+     "e": 227
     },
     {
      "w": "ses",
-     "s": 236,
-     "e": 239
+     "s": 227,
+     "e": 233
     },
     {
      "w": "pièces.",
-     "s": 240,
-     "e": 255
+     "s": 233,
+     "e": 242
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 767,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 733,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

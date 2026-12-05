@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 931
+  "outroStart": 924
  },
  "pieces": [
   {
@@ -954,7 +954,7 @@
    "arrows": [],
    "mark": "??",
    "start": 199,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bxg7",
@@ -984,9 +984,9 @@
     ]
    ],
    "mark": "!",
-   "think": 287,
-   "start": 465,
-   "hold": 117
+   "think": 305,
+   "start": 444,
+   "hold": 133
   },
   {
    "san": "Rg8",
@@ -1011,7 +1011,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 581,
+   "start": 576,
    "hold": 27
   },
   {
@@ -1042,7 +1042,7 @@
     ]
    ],
    "mark": null,
-   "start": 608,
+   "start": 603,
    "hold": 27
   },
   {
@@ -1068,7 +1068,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 635,
+   "start": 630,
    "hold": 27
   },
   {
@@ -1103,414 +1103,414 @@
     ]
    ],
    "mark": null,
-   "start": 662,
-   "hold": 268
+   "start": 657,
+   "hold": 267
   }
  ],
  "voices": [
   {
-   "src": "voices/fischer-fine/hook.mp3",
+   "src": "voices-hugo/fischer-fine/hook.mp3",
    "start": 8,
-   "dur": 181,
+   "dur": 144,
    "text": "Fischer en 17 coups. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "Fischer",
-     "s": 3,
-     "e": 15
+     "s": 4,
+     "e": 16
     },
     {
      "w": "en",
      "s": 16,
-     "e": 18
+     "e": 25
     },
     {
      "w": "17",
-     "s": 18,
+     "s": 25,
      "e": 37
     },
     {
      "w": "coups.",
-     "s": 60,
-     "e": 71
+     "s": 37,
+     "e": 57
     },
     {
      "w": "Le",
-     "s": 71,
-     "e": 74
+     "s": 57,
+     "e": 61
     },
     {
      "w": "coup",
-     "s": 75,
-     "e": 79
+     "s": 61,
+     "e": 66
     },
     {
      "w": "le",
-     "s": 80,
-     "e": 85
+     "s": 66,
+     "e": 70
     },
     {
      "w": "plus",
-     "s": 85,
-     "e": 90
+     "s": 70,
+     "e": 75
     },
     {
      "w": "fou",
-     "s": 90,
-     "e": 99
+     "s": 75,
+     "e": 80
     },
     {
      "w": "de",
-     "s": 100,
-     "e": 112
+     "s": 80,
+     "e": 84
     },
     {
      "w": "la",
-     "s": 135,
-     "e": 148
+     "s": 84,
+     "e": 87
     },
     {
      "w": "partie",
-     "s": 148,
-     "e": 157
+     "s": 87,
+     "e": 95
     },
     {
      "w": "arrive.",
-     "s": 148,
-     "e": 157
+     "s": 95,
+     "e": 104
     },
     {
      "w": "Regarde",
-     "s": 148,
-     "e": 157
+     "s": 118,
+     "e": 128
     },
     {
      "w": "bien.",
-     "s": 148,
-     "e": 157
+     "s": 128,
+     "e": 134
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 226,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 27
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 293,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 311,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/fischer-fine/28.mp3",
-   "start": 496,
-   "dur": 92,
+   "src": "voices-hugo/fischer-fine/28.mp3",
+   "start": 475,
+   "dur": 95,
    "text": "Le fou prend g7 et attaque la tour h8.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 4
     },
     {
      "w": "fou",
-     "s": 9,
-     "e": 14
+     "s": 4,
+     "e": 10
     },
     {
      "w": "prend",
-     "s": 14,
-     "e": 20
+     "s": 10,
+     "e": 17
     },
     {
      "w": "g7",
-     "s": 20,
+     "s": 17,
      "e": 33
     },
     {
      "w": "et",
      "s": 33,
-     "e": 35
+     "e": 44
     },
     {
      "w": "attaque",
-     "s": 35,
-     "e": 43
+     "s": 44,
+     "e": 56
     },
     {
      "w": "la",
-     "s": 43,
-     "e": 47
+     "s": 56,
+     "e": 61
     },
     {
      "w": "tour",
-     "s": 47,
-     "e": 53
+     "s": 61,
+     "e": 67
     },
     {
      "w": "h8.",
-     "s": 53,
-     "e": 69
+     "s": 67,
+     "e": 85
     }
    ],
    "ply": 28
   },
   {
-   "src": "voices/fischer-fine/32.mp3",
-   "start": 694,
-   "dur": 208,
+   "src": "voices-hugo/fischer-fine/32.mp3",
+   "start": 689,
+   "dur": 193,
    "text": "La dame propose l'échange… mais si les noirs prennent, fou en f6, échec gagne tout. Fine a abandonné.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 9
     },
     {
      "w": "dame",
      "s": 9,
-     "e": 15
+     "e": 14
     },
     {
      "w": "propose",
-     "s": 15,
+     "s": 14,
      "e": 25
     },
     {
      "w": "l'échange…",
-     "s": 26,
-     "e": 42
+     "s": 25,
+     "e": 37
     },
     {
      "w": "mais",
-     "s": 48,
-     "e": 52
+     "s": 51,
+     "e": 55
     },
     {
      "w": "si",
-     "s": 53,
-     "e": 57
-    },
-    {
-     "w": "les",
-     "s": 57,
+     "s": 55,
      "e": 59
     },
     {
-     "w": "noirs",
+     "w": "les",
      "s": 59,
-     "e": 65
+     "e": 62
+    },
+    {
+     "w": "noirs",
+     "s": 62,
+     "e": 68
     },
     {
      "w": "prennent,",
-     "s": 66,
-     "e": 76
+     "s": 68,
+     "e": 80
     },
     {
      "w": "fou",
-     "s": 84,
-     "e": 88
+     "s": 89,
+     "e": 92
     },
     {
      "w": "en",
-     "s": 89,
-     "e": 91
+     "s": 92,
+     "e": 97
     },
     {
      "w": "f6,",
-     "s": 92,
-     "e": 107
+     "s": 97,
+     "e": 110
     },
     {
      "w": "échec",
-     "s": 112,
-     "e": 120
+     "s": 121,
+     "e": 129
     },
     {
      "w": "gagne",
-     "s": 120,
-     "e": 127
+     "s": 129,
+     "e": 137
     },
     {
      "w": "tout.",
-     "s": 127,
-     "e": 134
+     "s": 137,
+     "e": 142
     },
     {
      "w": "Fine",
-     "s": 158,
+     "s": 156,
      "e": 166
     },
     {
      "w": "a",
-     "s": 166,
-     "e": 168
+     "s": 156,
+     "e": 166
     },
     {
      "w": "abandonné.",
-     "s": 168,
-     "e": 184
+     "s": 166,
+     "e": 183
     }
    ],
    "ply": 32
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 946,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 939,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

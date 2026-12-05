@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1052,
+ "durationInFrames": 1064,
  "meta": {
   "nom": "Le piège de la Philidor",
   "accroche": "Gagner une pièce avec Dd5",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 908
+  "outroStart": 914
  },
  "pieces": [
   {
@@ -471,7 +471,7 @@
    "arrows": [],
    "mark": "??",
    "start": 183,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qd5",
@@ -505,9 +505,9 @@
     ]
    ],
    "mark": "!",
-   "think": 271,
-   "start": 449,
-   "hold": 137
+   "think": 289,
+   "start": 428,
+   "hold": 160
   },
   {
    "san": "Nh6",
@@ -532,7 +532,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 585,
+   "start": 588,
    "hold": 27
   },
   {
@@ -563,439 +563,439 @@
     ]
    ],
    "mark": null,
-   "start": 612,
-   "hold": 296
+   "start": 615,
+   "hold": 299
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-philidor/hook.mp3",
+   "src": "voices-hugo/piege-philidor/hook.mp3",
    "start": 8,
-   "dur": 158,
+   "dur": 139,
    "text": "Gagner une pièce avec dame en d5. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Gagner",
-     "s": 3,
-     "e": 13
+     "s": 4,
+     "e": 14
     },
     {
      "w": "une",
-     "s": 13,
-     "e": 17
+     "s": 14,
+     "e": 18
     },
     {
      "w": "pièce",
      "s": 18,
-     "e": 26
+     "e": 28
     },
     {
      "w": "avec",
-     "s": 26,
-     "e": 32
+     "s": 28,
+     "e": 35
     },
     {
      "w": "dame",
-     "s": 33,
-     "e": 39
+     "s": 35,
+     "e": 44
     },
     {
      "w": "en",
-     "s": 39,
-     "e": 40
+     "s": 44,
+     "e": 50
     },
     {
      "w": "d5.",
-     "s": 41,
-     "e": 57
+     "s": 50,
+     "e": 71
     },
     {
      "w": "Regarde",
-     "s": 80,
-     "e": 93
+     "s": 85,
+     "e": 95
     },
     {
      "w": "bien,",
-     "s": 93,
-     "e": 102
+     "s": 95,
+     "e": 101
     },
     {
      "w": "ça",
      "s": 110,
-     "e": 113
+     "e": 112
     },
     {
      "w": "va",
-     "s": 114,
-     "e": 117
+     "s": 112,
+     "e": 115
     },
     {
      "w": "très",
-     "s": 117,
-     "e": 122
+     "s": 115,
+     "e": 121
     },
     {
      "w": "vite.",
-     "s": 123,
-     "e": 135
+     "s": 121,
+     "e": 128
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 210,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 277,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 295,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-philidor/10.mp3",
-   "start": 480,
-   "dur": 113,
+   "src": "voices-hugo/piege-philidor/10.mp3",
+   "start": 459,
+   "dur": 123,
    "text": "La dame arrive en d5 : menace dame prend f7 mat !",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "dame",
-     "s": 9,
+     "s": 7,
      "e": 14
     },
     {
      "w": "arrive",
-     "s": 15,
+     "s": 14,
      "e": 22
     },
     {
      "w": "en",
      "s": 22,
-     "e": 24
+     "e": 30
     },
     {
      "w": "d5",
-     "s": 24,
-     "e": 37
+     "s": 30,
+     "e": 49
     },
     {
      "w": ":",
-     "s": 24,
-     "e": 37
+     "s": 30,
+     "e": 49
     },
     {
      "w": "menace",
-     "s": 44,
-     "e": 52
+     "s": 59,
+     "e": 71
     },
     {
      "w": "dame",
-     "s": 52,
-     "e": 59
+     "s": 71,
+     "e": 77
     },
     {
      "w": "prend",
-     "s": 59,
-     "e": 66
+     "s": 77,
+     "e": 85
     },
     {
      "w": "f7",
-     "s": 66,
-     "e": 75
+     "s": 85,
+     "e": 105
     },
     {
      "w": "mat",
-     "s": 75,
-     "e": 89
+     "s": 105,
+     "e": 112
     },
     {
      "w": "!",
-     "s": 75,
-     "e": 89
+     "s": 105,
+     "e": 112
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/piege-philidor/12.mp3",
-   "start": 644,
-   "dur": 236,
+   "src": "voices-hugo/piege-philidor/12.mp3",
+   "start": 646,
+   "dur": 225,
    "text": "Le fou prend le cavalier. Si pion g prend h6, alors dame prend f7 est mat ! Les blancs gagnent une pièce.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 8
     },
     {
      "w": "fou",
-     "s": 9,
-     "e": 14
+     "s": 8,
+     "e": 15
     },
     {
      "w": "prend",
-     "s": 14,
-     "e": 20
-    },
-    {
-     "w": "le",
-     "s": 20,
+     "s": 15,
      "e": 22
     },
     {
+     "w": "le",
+     "s": 22,
+     "e": 25
+    },
+    {
      "w": "cavalier.",
-     "s": 23,
+     "s": 25,
      "e": 39
     },
     {
      "w": "Si",
-     "s": 62,
-     "e": 69
+     "s": 48,
+     "e": 53
     },
     {
      "w": "pion",
-     "s": 69,
-     "e": 74
+     "s": 53,
+     "e": 61
     },
     {
      "w": "g",
-     "s": 75,
-     "e": 79
+     "s": 61,
+     "e": 67
     },
     {
      "w": "prend",
-     "s": 79,
-     "e": 85
+     "s": 67,
+     "e": 75
     },
     {
      "w": "h6,",
-     "s": 85,
-     "e": 100
+     "s": 75,
+     "e": 95
     },
     {
      "w": "alors",
-     "s": 108,
-     "e": 113
+     "s": 104,
+     "e": 112
     },
     {
      "w": "dame",
-     "s": 114,
-     "e": 120
+     "s": 112,
+     "e": 124
     },
     {
      "w": "prend",
-     "s": 120,
-     "e": 127
+     "s": 124,
+     "e": 130
     },
     {
      "w": "f7",
-     "s": 127,
-     "e": 137
+     "s": 130,
+     "e": 149
     },
     {
      "w": "est",
-     "s": 137,
-     "e": 139
+     "s": 149,
+     "e": 156
     },
     {
      "w": "mat",
-     "s": 139,
-     "e": 151
+     "s": 156,
+     "e": 164
     },
     {
      "w": "!",
-     "s": 139,
-     "e": 151
+     "s": 156,
+     "e": 164
     },
     {
      "w": "Les",
-     "s": 175,
-     "e": 180
+     "s": 180,
+     "e": 183
     },
     {
      "w": "blancs",
-     "s": 181,
-     "e": 186
+     "s": 183,
+     "e": 192
     },
     {
      "w": "gagnent",
-     "s": 187,
-     "e": 193
+     "s": 192,
+     "e": 199
     },
     {
      "w": "une",
-     "s": 194,
-     "e": 197
+     "s": 199,
+     "e": 203
     },
     {
      "w": "pièce.",
-     "s": 197,
-     "e": 212
+     "s": 203,
+     "e": 215
     }
    ],
    "ply": 12
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 923,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 929,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

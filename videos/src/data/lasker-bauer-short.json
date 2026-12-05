@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1318,
+ "durationInFrames": 1326,
  "meta": {
   "nom": "Le double sacrifice des fous",
   "accroche": "Lasker, 1889",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1175
+  "outroStart": 1176
  },
  "pieces": [
   {
@@ -959,7 +959,7 @@
    "arrows": [],
    "mark": "??",
    "start": 199,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bxh7+",
@@ -984,9 +984,9 @@
    "king": "g8",
    "arrows": [],
    "mark": "!",
-   "think": 287,
-   "start": 465,
-   "hold": 133
+   "think": 305,
+   "start": 444,
+   "hold": 154
   },
   {
    "san": "Kxh7",
@@ -1011,7 +1011,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 598,
+   "start": 597,
    "hold": 27
   },
   {
@@ -1037,7 +1037,7 @@
    "king": "h7",
    "arrows": [],
    "mark": null,
-   "start": 625,
+   "start": 624,
    "hold": 27
   },
   {
@@ -1063,7 +1063,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 652,
+   "start": 651,
    "hold": 27
   },
   {
@@ -1094,7 +1094,7 @@
     ]
    ],
    "mark": null,
-   "start": 679,
+   "start": 678,
    "hold": 27
   },
   {
@@ -1120,7 +1120,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 706,
+   "start": 705,
    "hold": 27
   },
   {
@@ -1146,7 +1146,7 @@
    "king": "g7",
    "arrows": [],
    "mark": null,
-   "start": 733,
+   "start": 732,
    "hold": 27
   },
   {
@@ -1172,7 +1172,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 760,
+   "start": 759,
    "hold": 27
   },
   {
@@ -1203,7 +1203,7 @@
     ]
    ],
    "mark": null,
-   "start": 787,
+   "start": 786,
    "hold": 27
   },
   {
@@ -1229,7 +1229,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 814,
+   "start": 813,
    "hold": 27
   },
   {
@@ -1255,7 +1255,7 @@
    "king": "h7",
    "arrows": [],
    "mark": null,
-   "start": 841,
+   "start": 840,
    "hold": 27
   },
   {
@@ -1281,7 +1281,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 868,
+   "start": 867,
    "hold": 27
   },
   {
@@ -1307,7 +1307,7 @@
    "king": "h7",
    "arrows": [],
    "mark": null,
-   "start": 895,
+   "start": 894,
    "hold": 27
   },
   {
@@ -1333,7 +1333,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 922,
+   "start": 921,
    "hold": 27
   },
   {
@@ -1368,414 +1368,414 @@
     ]
    ],
    "mark": null,
-   "start": 949,
-   "hold": 225
+   "start": 948,
+   "hold": 227
   }
  ],
  "voices": [
   {
-   "src": "voices/lasker-bauer/hook.mp3",
+   "src": "voices-hugo/lasker-bauer/hook.mp3",
    "start": 8,
-   "dur": 191,
+   "dur": 141,
    "text": "Le double sacrifice des fous. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 6
     },
     {
      "w": "double",
-     "s": 9,
-     "e": 18
+     "s": 6,
+     "e": 14
     },
     {
      "w": "sacrifice",
-     "s": 19,
-     "e": 34
+     "s": 14,
+     "e": 27
     },
     {
      "w": "des",
-     "s": 34,
-     "e": 38
+     "s": 27,
+     "e": 35
     },
     {
      "w": "fous.",
-     "s": 38,
-     "e": 46
+     "s": 35,
+     "e": 42
     },
     {
      "w": "Le",
-     "s": 70,
-     "e": 76
+     "s": 52,
+     "e": 55
     },
     {
      "w": "coup",
-     "s": 76,
-     "e": 80
+     "s": 55,
+     "e": 59
     },
     {
      "w": "le",
-     "s": 81,
-     "e": 84
+     "s": 59,
+     "e": 63
     },
     {
      "w": "plus",
-     "s": 84,
-     "e": 89
+     "s": 63,
+     "e": 68
     },
     {
      "w": "fou",
-     "s": 89,
-     "e": 94
+     "s": 68,
+     "e": 75
     },
     {
      "w": "de",
-     "s": 94,
-     "e": 97
+     "s": 75,
+     "e": 79
     },
     {
      "w": "la",
-     "s": 97,
-     "e": 99
+     "s": 79,
+     "e": 82
     },
     {
      "w": "partie",
-     "s": 100,
-     "e": 109
+     "s": 82,
+     "e": 91
     },
     {
      "w": "arrive.",
-     "s": 109,
-     "e": 121
+     "s": 91,
+     "e": 101
     },
     {
      "w": "Regarde",
-     "s": 145,
-     "e": 157
+     "s": 116,
+     "e": 125
     },
     {
      "w": "bien.",
-     "s": 158,
-     "e": 167
+     "s": 125,
+     "e": 131
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 226,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 27
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 293,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 311,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/lasker-bauer/28.mp3",
-   "start": 496,
-   "dur": 109,
+   "src": "voices-hugo/lasker-bauer/28.mp3",
+   "start": 475,
+   "dur": 116,
    "text": "Premier sacrifice : le fou prend h7 avec échec.",
    "words": [
     {
      "w": "Premier",
-     "s": 3,
-     "e": 12
+     "s": 4,
+     "e": 11
     },
     {
      "w": "sacrifice",
-     "s": 12,
-     "e": 32
+     "s": 11,
+     "e": 26
     },
     {
      "w": ":",
-     "s": 12,
-     "e": 32
+     "s": 11,
+     "e": 26
     },
     {
      "w": "le",
-     "s": 39,
-     "e": 42
+     "s": 46,
+     "e": 50
     },
     {
      "w": "fou",
-     "s": 42,
-     "e": 47
+     "s": 50,
+     "e": 58
     },
     {
      "w": "prend",
-     "s": 47,
-     "e": 53
+     "s": 58,
+     "e": 66
     },
     {
      "w": "h7",
-     "s": 53,
-     "e": 64
+     "s": 66,
+     "e": 83
     },
     {
      "w": "avec",
-     "s": 65,
-     "e": 70
+     "s": 83,
+     "e": 94
     },
     {
      "w": "échec.",
-     "s": 71,
-     "e": 85
+     "s": 94,
+     "e": 106
     }
    ],
    "ply": 28
   },
   {
-   "src": "voices/lasker-bauer/42.mp3",
-   "start": 981,
-   "dur": 166,
+   "src": "voices-hugo/lasker-bauer/42.mp3",
+   "start": 980,
+   "dur": 153,
    "text": "Fourchette : la dame attaque les deux fous noirs. Les blancs gagnent une pièce et la partie.",
    "words": [
     {
      "w": "Fourchette",
-     "s": 3,
-     "e": 19
+     "s": 4,
+     "e": 18
     },
     {
      "w": ":",
-     "s": 3,
-     "e": 19
+     "s": 4,
+     "e": 18
     },
     {
      "w": "la",
-     "s": 26,
-     "e": 29
+     "s": 29,
+     "e": 33
     },
     {
      "w": "dame",
-     "s": 29,
-     "e": 35
+     "s": 33,
+     "e": 41
     },
     {
      "w": "attaque",
-     "s": 36,
-     "e": 44
+     "s": 41,
+     "e": 53
     },
     {
      "w": "les",
-     "s": 45,
-     "e": 48
+     "s": 53,
+     "e": 58
     },
     {
      "w": "deux",
-     "s": 48,
-     "e": 52
+     "s": 58,
+     "e": 65
     },
     {
      "w": "fous",
-     "s": 52,
-     "e": 56
+     "s": 65,
+     "e": 68
     },
     {
      "w": "noirs.",
-     "s": 56,
-     "e": 69
+     "s": 68,
+     "e": 77
     },
     {
      "w": "Les",
-     "s": 93,
-     "e": 98
+     "s": 89,
+     "e": 92
     },
     {
      "w": "blancs",
-     "s": 99,
-     "e": 105
+     "s": 92,
+     "e": 102
     },
     {
      "w": "gagnent",
-     "s": 105,
-     "e": 111
+     "s": 102,
+     "e": 110
     },
     {
      "w": "une",
-     "s": 111,
-     "e": 115
+     "s": 110,
+     "e": 113
     },
     {
      "w": "pièce",
-     "s": 116,
-     "e": 124
+     "s": 113,
+     "e": 126
     },
     {
      "w": "et",
-     "s": 124,
-     "e": 125
+     "s": 126,
+     "e": 132
     },
     {
      "w": "la",
-     "s": 125,
-     "e": 128
+     "s": 132,
+     "e": 135
     },
     {
      "w": "partie.",
-     "s": 129,
-     "e": 141
+     "s": 135,
+     "e": 143
     }
    ],
    "ply": 42
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1190,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1191,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1140,
+ "durationInFrames": 1071,
  "meta": {
   "nom": "Le mat de Légal",
   "accroche": "Sacrifier sa dame pour mater",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 996
+  "outroStart": 920
  },
  "pieces": [
   {
@@ -485,7 +485,7 @@
    "arrows": [],
    "mark": "??",
    "start": 183,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bxf7+",
@@ -515,9 +515,9 @@
     ]
    ],
    "mark": "!",
-   "think": 271,
-   "start": 449,
-   "hold": 249
+   "think": 289,
+   "start": 428,
+   "hold": 213
   },
   {
    "san": "Ke7",
@@ -542,7 +542,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 697,
+   "start": 641,
    "hold": 27
   },
   {
@@ -577,439 +577,439 @@
     ]
    ],
    "mark": null,
-   "start": 724,
-   "hold": 271
+   "start": 668,
+   "hold": 253
   }
  ],
  "voices": [
   {
-   "src": "voices/mat-de-legal/hook.mp3",
+   "src": "voices-hugo/mat-de-legal/hook.mp3",
    "start": 8,
-   "dur": 149,
+   "dur": 107,
    "text": "Sacrifier sa dame pour mater. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Sacrifier",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 19
     },
     {
      "w": "sa",
-     "s": 20,
+     "s": 19,
      "e": 24
     },
     {
      "w": "dame",
      "s": 24,
-     "e": 31
+     "e": 29
     },
     {
      "w": "pour",
-     "s": 31,
-     "e": 36
+     "s": 29,
+     "e": 35
     },
     {
      "w": "mater.",
-     "s": 36,
-     "e": 48
+     "s": 35,
+     "e": 43
     },
     {
      "w": "Regarde",
-     "s": 71,
-     "e": 84
+     "s": 53,
+     "e": 64
     },
     {
      "w": "bien,",
-     "s": 84,
-     "e": 92
+     "s": 64,
+     "e": 71
     },
     {
      "w": "ça",
-     "s": 101,
-     "e": 104
+     "s": 77,
+     "e": 80
     },
     {
      "w": "va",
-     "s": 104,
-     "e": 108
+     "s": 80,
+     "e": 82
     },
     {
      "w": "très",
-     "s": 108,
-     "e": 113
+     "s": 82,
+     "e": 89
     },
     {
      "w": "vite.",
-     "s": 114,
-     "e": 125
+     "s": 89,
+     "e": 97
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 210,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 277,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 295,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/mat-de-legal/10.mp3",
-   "start": 480,
-   "dur": 225,
+   "src": "voices-hugo/mat-de-legal/10.mp3",
+   "start": 459,
+   "dur": 170,
    "text": "Échec ! Le fou prend f7, protégé par le cavalier. Le roi n'a qu'une seule case : e7.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 17
     },
     {
      "w": "!",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 17
     },
     {
      "w": "Le",
-     "s": 44,
-     "e": 50
+     "s": 25,
+     "e": 28
     },
     {
      "w": "fou",
-     "s": 50,
-     "e": 55
+     "s": 28,
+     "e": 35
     },
     {
      "w": "prend",
-     "s": 55,
-     "e": 61
+     "s": 35,
+     "e": 41
     },
     {
      "w": "f7,",
-     "s": 62,
-     "e": 75
+     "s": 41,
+     "e": 59
     },
     {
      "w": "protégé",
-     "s": 83,
-     "e": 96
+     "s": 67,
+     "e": 77
     },
     {
      "w": "par",
-     "s": 96,
-     "e": 100
+     "s": 77,
+     "e": 82
     },
     {
      "w": "le",
-     "s": 101,
-     "e": 102
+     "s": 82,
+     "e": 85
     },
     {
      "w": "cavalier.",
-     "s": 103,
-     "e": 118
+     "s": 85,
+     "e": 98
     },
     {
      "w": "Le",
-     "s": 141,
-     "e": 147
+     "s": 98,
+     "e": 113
     },
     {
      "w": "roi",
-     "s": 147,
-     "e": 152
+     "s": 113,
+     "e": 121
     },
     {
      "w": "n'a",
-     "s": 152,
-     "e": 155
+     "s": 121,
+     "e": 123
     },
     {
      "w": "qu'une",
-     "s": 155,
-     "e": 161
+     "s": 123,
+     "e": 131
     },
     {
      "w": "seule",
-     "s": 162,
-     "e": 168
+     "s": 131,
+     "e": 137
     },
     {
      "w": "case",
-     "s": 168,
-     "e": 179
+     "s": 137,
+     "e": 145
     },
     {
      "w": ":",
-     "s": 168,
-     "e": 179
+     "s": 137,
+     "e": 145
     },
     {
      "w": "e7.",
-     "s": 185,
-     "e": 201
+     "s": 158,
+     "e": 171
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/mat-de-legal/12.mp3",
-   "start": 756,
-   "dur": 212,
+   "src": "voices-hugo/mat-de-legal/12.mp3",
+   "start": 699,
+   "dur": 179,
    "text": "Et le deuxième cavalier saute en d5. Échec et mat ! Trois petites pièces… et pas de dame.",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 6
+     "s": -1,
+     "e": 10
     },
     {
      "w": "le",
-     "s": 7,
-     "e": 9
+     "s": 10,
+     "e": 14
     },
     {
      "w": "deuxième",
-     "s": 10,
-     "e": 19
+     "s": 14,
+     "e": 23
     },
     {
      "w": "cavalier",
-     "s": 19,
-     "e": 32
+     "s": 23,
+     "e": 38
     },
     {
      "w": "saute",
-     "s": 33,
-     "e": 40
+     "s": 38,
+     "e": 53
     },
     {
      "w": "en",
-     "s": 40,
-     "e": 42
+     "s": 53,
+     "e": 53
     },
     {
      "w": "d5.",
-     "s": 42,
-     "e": 58
+     "s": 53,
+     "e": 61
     },
     {
      "w": "Échec",
-     "s": 82,
-     "e": 93
+     "s": 75,
+     "e": 87
     },
     {
      "w": "et",
-     "s": 94,
-     "e": 95
+     "s": 87,
+     "e": 92
     },
     {
      "w": "mat",
-     "s": 96,
-     "e": 109
+     "s": 92,
+     "e": 99
     },
     {
      "w": "!",
-     "s": 96,
-     "e": 109
+     "s": 92,
+     "e": 99
     },
     {
      "w": "Trois",
-     "s": 132,
-     "e": 139
+     "s": 111,
+     "e": 120
     },
     {
      "w": "petites",
-     "s": 139,
-     "e": 147
+     "s": 120,
+     "e": 126
     },
     {
      "w": "pièces…",
-     "s": 148,
-     "e": 159
+     "s": 126,
+     "e": 140
     },
     {
      "w": "et",
-     "s": 166,
-     "e": 167
+     "s": 149,
+     "e": 154
     },
     {
      "w": "pas",
-     "s": 168,
-     "e": 171
+     "s": 154,
+     "e": 158
     },
     {
      "w": "de",
-     "s": 171,
-     "e": 175
+     "s": 158,
+     "e": 164
     },
     {
      "w": "dame.",
-     "s": 175,
-     "e": 187
+     "s": 164,
+     "e": 169
     }
    ],
    "ply": 12
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1011,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 935,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

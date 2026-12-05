@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 872,
+ "durationInFrames": 835,
  "meta": {
   "nom": "Le piège du gambit dame",
   "accroche": "La grande diagonale",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 728
+  "outroStart": 684
  },
  "pieces": [
   {
@@ -476,7 +476,7 @@
    ],
    "mark": "??",
    "start": 183,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qf3",
@@ -506,356 +506,356 @@
     ]
    ],
    "mark": "!",
-   "think": 271,
-   "start": 449,
-   "hold": 279
+   "think": 289,
+   "start": 428,
+   "hold": 257
   }
  ],
  "voices": [
   {
-   "src": "voices/gambit-dame-tour/hook.mp3",
+   "src": "voices-hugo/gambit-dame-tour/hook.mp3",
    "start": 8,
-   "dur": 136,
+   "dur": 92,
    "text": "La grande diagonale. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 6
     },
     {
      "w": "grande",
-     "s": 9,
-     "e": 16
+     "s": 6,
+     "e": 14
     },
     {
      "w": "diagonale.",
-     "s": 16,
-     "e": 35
+     "s": 14,
+     "e": 31
     },
     {
      "w": "Regarde",
-     "s": 58,
-     "e": 71
+     "s": 41,
+     "e": 50
     },
     {
      "w": "bien,",
-     "s": 71,
-     "e": 79
+     "s": 50,
+     "e": 55
     },
     {
      "w": "ça",
-     "s": 88,
-     "e": 91
+     "s": 64,
+     "e": 66
     },
     {
      "w": "va",
-     "s": 91,
-     "e": 95
+     "s": 66,
+     "e": 69
     },
     {
      "w": "très",
-     "s": 95,
-     "e": 100
+     "s": 69,
+     "e": 74
     },
     {
      "w": "vite.",
-     "s": 101,
-     "e": 112
+     "s": 74,
+     "e": 82
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 210,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 277,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 295,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/gambit-dame-tour/10.mp3",
-   "start": 480,
-   "dur": 255,
+   "src": "voices-hugo/gambit-dame-tour/10.mp3",
+   "start": 459,
+   "dur": 216,
    "text": "La dame attaque la tour a8. Si le cavalier bloque en c6, la dame le prend avec échec. Les noirs perdent du matériel.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "dame",
-     "s": 9,
+     "s": 7,
      "e": 14
     },
     {
      "w": "attaque",
-     "s": 15,
-     "e": 23
+     "s": 14,
+     "e": 22
     },
     {
      "w": "la",
-     "s": 23,
-     "e": 27
+     "s": 22,
+     "e": 26
     },
     {
      "w": "tour",
-     "s": 27,
-     "e": 34
+     "s": 26,
+     "e": 32
     },
     {
      "w": "a8.",
-     "s": 35,
+     "s": 32,
      "e": 49
     },
     {
      "w": "Si",
-     "s": 72,
-     "e": 78
+     "s": 61,
+     "e": 66
     },
     {
      "w": "le",
-     "s": 79,
-     "e": 81
+     "s": 66,
+     "e": 70
     },
     {
      "w": "cavalier",
-     "s": 81,
-     "e": 93
+     "s": 70,
+     "e": 80
     },
     {
      "w": "bloque",
-     "s": 93,
-     "e": 100
+     "s": 80,
+     "e": 86
     },
     {
      "w": "en",
-     "s": 101,
-     "e": 102
+     "s": 86,
+     "e": 93
     },
     {
      "w": "c6,",
-     "s": 103,
-     "e": 118
+     "s": 93,
+     "e": 110
     },
     {
      "w": "la",
-     "s": 125,
-     "e": 127
+     "s": 118,
+     "e": 121
     },
     {
      "w": "dame",
-     "s": 128,
-     "e": 134
+     "s": 121,
+     "e": 126
     },
     {
      "w": "le",
-     "s": 134,
-     "e": 138
+     "s": 126,
+     "e": 130
     },
     {
      "w": "prend",
-     "s": 138,
-     "e": 144
+     "s": 130,
+     "e": 135
     },
     {
      "w": "avec",
-     "s": 144,
-     "e": 150
+     "s": 135,
+     "e": 144
     },
     {
      "w": "échec.",
-     "s": 150,
-     "e": 165
+     "s": 144,
+     "e": 154
     },
     {
      "w": "Les",
-     "s": 188,
-     "e": 193
+     "s": 166,
+     "e": 170
     },
     {
      "w": "noirs",
-     "s": 193,
-     "e": 201
+     "s": 170,
+     "e": 178
     },
     {
      "w": "perdent",
-     "s": 202,
-     "e": 210
+     "s": 178,
+     "e": 190
     },
     {
      "w": "du",
-     "s": 210,
-     "e": 212
+     "s": 190,
+     "e": 193
     },
     {
      "w": "matériel.",
-     "s": 213,
-     "e": 231
+     "s": 193,
+     "e": 209
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 743,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 699,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

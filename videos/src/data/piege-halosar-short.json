@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 828,
+ "durationInFrames": 832,
  "meta": {
   "nom": "Le piège de Halosar",
   "accroche": "Mat en c7",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 684
+  "outroStart": 682
  },
  "pieces": [
   {
@@ -642,7 +642,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Nxc7#",
@@ -676,351 +676,351 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 232
+   "think": 292,
+   "start": 430,
+   "hold": 251
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-halosar/hook.mp3",
+   "src": "voices-hugo/piege-halosar/hook.mp3",
    "start": 8,
-   "dur": 132,
+   "dur": 110,
    "text": "Mat en c7. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
-     "e": 11
+     "s": -1,
+     "e": 6
     },
     {
      "w": "en",
-     "s": 11,
-     "e": 13
+     "s": 6,
+     "e": 15
     },
     {
      "w": "c7.",
-     "s": 13,
-     "e": 31
+     "s": 15,
+     "e": 32
     },
     {
      "w": "Regarde",
-     "s": 54,
-     "e": 67
+     "s": 44,
+     "e": 59
     },
     {
      "w": "bien,",
-     "s": 67,
-     "e": 75
+     "s": 59,
+     "e": 66
     },
     {
      "w": "ça",
-     "s": 84,
-     "e": 87
+     "s": 77,
+     "e": 79
     },
     {
      "w": "va",
-     "s": 87,
-     "e": 91
+     "s": 79,
+     "e": 82
     },
     {
      "w": "très",
-     "s": 91,
-     "e": 96
+     "s": 82,
+     "e": 89
     },
     {
      "w": "vite.",
-     "s": 96,
-     "e": 108
+     "s": 89,
+     "e": 99
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 15
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-halosar/16.mp3",
-   "start": 483,
-   "dur": 208,
+   "src": "voices-hugo/piege-halosar/16.mp3",
+   "start": 462,
+   "dur": 210,
    "text": "Cavalier en c7 : échec et mat ! La tour d1 contrôle toute la colonne d, le roi ne peut pas s'enfuir.",
    "words": [
     {
      "w": "Cavalier",
-     "s": 3,
-     "e": 15
-    },
-    {
-     "w": "en",
-     "s": 16,
+     "s": 4,
      "e": 18
     },
     {
-     "w": "c7",
+     "w": "en",
      "s": 18,
-     "e": 31
+     "e": 22
+    },
+    {
+     "w": "c7",
+     "s": 22,
+     "e": 37
     },
     {
      "w": ":",
-     "s": 18,
-     "e": 31
+     "s": 22,
+     "e": 37
     },
     {
      "w": "échec",
-     "s": 37,
-     "e": 47
+     "s": 49,
+     "e": 65
     },
     {
      "w": "et",
-     "s": 48,
-     "e": 49
+     "s": 65,
+     "e": 78
     },
     {
      "w": "mat",
-     "s": 49,
-     "e": 63
+     "s": 78,
+     "e": 85
     },
     {
      "w": "!",
-     "s": 49,
-     "e": 63
+     "s": 78,
+     "e": 85
     },
     {
      "w": "La",
-     "s": 86,
-     "e": 91
+     "s": 100,
+     "e": 106
     },
     {
      "w": "tour",
-     "s": 91,
-     "e": 98
+     "s": 106,
+     "e": 112
     },
     {
      "w": "d1",
-     "s": 98,
-     "e": 104
+     "s": 112,
+     "e": 115
     },
     {
      "w": "contrôle",
-     "s": 104,
-     "e": 116
+     "s": 117,
+     "e": 128
     },
     {
      "w": "toute",
-     "s": 116,
-     "e": 122
+     "s": 128,
+     "e": 137
     },
     {
      "w": "la",
-     "s": 122,
-     "e": 125
+     "s": 137,
+     "e": 143
     },
     {
      "w": "colonne",
-     "s": 125,
-     "e": 134
-    },
-    {
-     "w": "d,",
-     "s": 135,
-     "e": 140
-    },
-    {
-     "w": "le",
-     "s": 148,
-     "e": 150
-    },
-    {
-     "w": "roi",
-     "s": 150,
+     "s": 143,
      "e": 155
     },
     {
-     "w": "ne",
+     "w": "d,",
      "s": 155,
-     "e": 158
+     "e": 157
+    },
+    {
+     "w": "le",
+     "s": 163,
+     "e": 171
+    },
+    {
+     "w": "roi",
+     "s": 171,
+     "e": 177
+    },
+    {
+     "w": "ne",
+     "s": 177,
+     "e": 180
     },
     {
      "w": "peut",
-     "s": 159,
-     "e": 162
+     "s": 180,
+     "e": 184
     },
     {
      "w": "pas",
-     "s": 162,
-     "e": 166
+     "s": 184,
+     "e": 190
     },
     {
      "w": "s'enfuir.",
-     "s": 166,
-     "e": 184
+     "s": 190,
+     "e": 203
     }
    ],
    "ply": 16
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 699,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 697,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

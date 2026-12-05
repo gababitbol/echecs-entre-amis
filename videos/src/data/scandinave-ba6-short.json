@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1125,
+ "durationInFrames": 1118,
  "meta": {
   "nom": "Le mat du fou en a6",
   "accroche": "Donner trois pièces et mater",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 981
+  "outroStart": 968
  },
  "pieces": [
   {
@@ -736,7 +736,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "axb4",
@@ -761,8 +761,8 @@
    "king": null,
    "arrows": [],
    "mark": "!",
-   "think": 274,
-   "start": 452,
+   "think": 292,
+   "start": 431,
    "hold": 99
   },
   {
@@ -788,7 +788,7 @@
    "king": "e1",
    "arrows": [],
    "mark": null,
-   "start": 551,
+   "start": 530,
    "hold": 27
   },
   {
@@ -814,7 +814,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 578,
+   "start": 557,
    "hold": 27
   },
   {
@@ -840,7 +840,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 605,
+   "start": 584,
    "hold": 27
   },
   {
@@ -871,7 +871,7 @@
     ]
    ],
    "mark": null,
-   "start": 632,
+   "start": 610,
    "hold": 27
   },
   {
@@ -897,7 +897,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 659,
+   "start": 637,
    "hold": 27
   },
   {
@@ -932,424 +932,424 @@
     ]
    ],
    "mark": null,
-   "start": 686,
-   "hold": 295
+   "start": 664,
+   "hold": 304
   }
  ],
  "voices": [
   {
-   "src": "voices/scandinave-ba6/hook.mp3",
+   "src": "voices-hugo/scandinave-ba6/hook.mp3",
    "start": 8,
-   "dur": 142,
+   "dur": 105,
    "text": "Donner trois pièces et mater. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Donner",
-     "s": 3,
-     "e": 12
+     "s": 4,
+     "e": 9
     },
     {
      "w": "trois",
-     "s": 12,
-     "e": 18
+     "s": 9,
+     "e": 17
     },
     {
      "w": "pièces",
-     "s": 19,
-     "e": 26
+     "s": 17,
+     "e": 30
     },
     {
      "w": "et",
-     "s": 27,
-     "e": 28
+     "s": 30,
+     "e": 37
     },
     {
      "w": "mater.",
-     "s": 28,
-     "e": 40
+     "s": 37,
+     "e": 67
     },
     {
      "w": "Regarde",
-     "s": 64,
-     "e": 76
+     "s": 58,
+     "e": 67
     },
     {
      "w": "bien,",
-     "s": 77,
-     "e": 85
+     "s": 67,
+     "e": 72
     },
     {
      "w": "ça",
-     "s": 93,
-     "e": 96
+     "s": 80,
+     "e": 82
     },
     {
      "w": "va",
-     "s": 97,
-     "e": 100
+     "s": 82,
+     "e": 85
     },
     {
      "w": "très",
-     "s": 101,
-     "e": 106
+     "s": 85,
+     "e": 90
     },
     {
      "w": "vite.",
-     "s": 106,
-     "e": 118
+     "s": 90,
+     "e": 97
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 19
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/scandinave-ba6/20.mp3",
-   "start": 483,
-   "dur": 76,
+   "src": "voices-hugo/scandinave-ba6/20.mp3",
+   "start": 462,
+   "dur": 61,
    "text": "On prend le fou et on laisse la tour a1 !",
    "words": [
     {
      "w": "On",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "prend",
      "s": 7,
-     "e": 13
+     "e": 11
     },
     {
      "w": "le",
-     "s": 14,
-     "e": 17
+     "s": 11,
+     "e": 15
     },
     {
      "w": "fou",
-     "s": 18,
-     "e": 23
+     "s": 15,
+     "e": 22
     },
     {
      "w": "et",
-     "s": 23,
-     "e": 25
+     "s": 22,
+     "e": 28
     },
     {
      "w": "on",
-     "s": 26,
-     "e": 27
+     "s": 28,
+     "e": 31
     },
     {
      "w": "laisse",
-     "s": 28,
-     "e": 34
-    },
-    {
-     "w": "la",
-     "s": 34,
+     "s": 31,
      "e": 37
     },
     {
+     "w": "la",
+     "s": 37,
+     "e": 41
+    },
+    {
      "w": "tour",
-     "s": 38,
-     "e": 44
+     "s": 41,
+     "e": 46
     },
     {
      "w": "a1",
-     "s": 45,
+     "s": 46,
      "e": 51
     },
     {
      "w": "!",
-     "s": 45,
+     "s": 46,
      "e": 51
     }
    ],
    "ply": 20
   },
   {
-   "src": "voices/scandinave-ba6/26.mp3",
-   "start": 717,
-   "dur": 235,
+   "src": "voices-hugo/scandinave-ba6/26.mp3",
+   "start": 696,
+   "dur": 230,
    "text": "Le fou en a6 : échec et mat ! Le fou f4 contrôle b8 et c7. Le roi n'a plus de case.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 8
     },
     {
      "w": "fou",
-     "s": 10,
-     "e": 15
+     "s": 8,
+     "e": 14
     },
     {
      "w": "en",
-     "s": 15,
-     "e": 17
+     "s": 14,
+     "e": 20
     },
     {
      "w": "a6",
-     "s": 18,
-     "e": 32
+     "s": 20,
+     "e": 31
     },
     {
      "w": ":",
-     "s": 18,
-     "e": 32
+     "s": 20,
+     "e": 31
     },
     {
      "w": "échec",
-     "s": 37,
-     "e": 47
+     "s": 44,
+     "e": 57
     },
     {
      "w": "et",
-     "s": 48,
-     "e": 49
+     "s": 57,
+     "e": 62
     },
     {
      "w": "mat",
-     "s": 50,
-     "e": 63
+     "s": 62,
+     "e": 67
     },
     {
      "w": "!",
-     "s": 50,
-     "e": 63
+     "s": 62,
+     "e": 67
     },
     {
      "w": "Le",
-     "s": 86,
-     "e": 92
+     "s": 67,
+     "e": 85
     },
     {
      "w": "fou",
-     "s": 92,
-     "e": 97
+     "s": 85,
+     "e": 92
     },
     {
      "w": "f4",
-     "s": 98,
-     "e": 109
+     "s": 92,
+     "e": 114
     },
     {
      "w": "contrôle",
-     "s": 110,
-     "e": 121
+     "s": 114,
+     "e": 128
     },
     {
      "w": "b8",
-     "s": 122,
-     "e": 132
+     "s": 128,
+     "e": 158
     },
     {
      "w": "et",
-     "s": 132,
-     "e": 134
+     "s": 158,
+     "e": 167
     },
     {
      "w": "c7.",
-     "s": 134,
-     "e": 152
+     "s": 167,
+     "e": 182
     },
     {
      "w": "Le",
-     "s": 176,
-     "e": 181
+     "s": 192,
+     "e": 196
     },
     {
      "w": "roi",
-     "s": 181,
-     "e": 186
+     "s": 196,
+     "e": 205
     },
     {
      "w": "n'a",
-     "s": 186,
-     "e": 190
+     "s": 205,
+     "e": 207
     },
     {
      "w": "plus",
-     "s": 190,
-     "e": 194
+     "s": 207,
+     "e": 211
     },
     {
      "w": "de",
-     "s": 194,
-     "e": 198
+     "s": 211,
+     "e": 215
     },
     {
      "w": "case.",
-     "s": 198,
-     "e": 211
+     "s": 215,
+     "e": 220
     }
    ],
    "ply": 26
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 996,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 983,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

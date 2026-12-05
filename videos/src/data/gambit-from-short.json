@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 896,
+ "durationInFrames": 870,
  "meta": {
   "nom": "Le piège du gambit From",
   "accroche": "Mat en 6 coups avec le fou",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 753
+  "outroStart": 720
  },
  "pieces": [
   {
@@ -402,7 +402,7 @@
    "arrows": [],
    "mark": "??",
    "start": 129,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qh4+",
@@ -432,9 +432,9 @@
     ]
    ],
    "mark": "!",
-   "think": 217,
-   "start": 395,
-   "hold": 67
+   "think": 235,
+   "start": 374,
+   "hold": 64
   },
   {
    "san": "g3",
@@ -459,7 +459,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 461,
+   "start": 437,
    "hold": 27
   },
   {
@@ -485,7 +485,7 @@
    "king": "e1",
    "arrows": [],
    "mark": null,
-   "start": 488,
+   "start": 464,
    "hold": 27
   },
   {
@@ -511,7 +511,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 515,
+   "start": 491,
    "hold": 27
   },
   {
@@ -542,344 +542,344 @@
     ]
    ],
    "mark": null,
-   "start": 542,
-   "hold": 210
+   "start": 518,
+   "hold": 202
   }
  ],
  "voices": [
   {
-   "src": "voices/gambit-from/hook.mp3",
+   "src": "voices-hugo/gambit-from/hook.mp3",
    "start": 8,
-   "dur": 141,
+   "dur": 118,
    "text": "Mat en 6 coups avec le fou. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
+     "s": 4,
      "e": 11
     },
     {
      "w": "en",
      "s": 11,
-     "e": 13
+     "e": 20
     },
     {
      "w": "6",
-     "s": 13,
-     "e": 23
+     "s": 20,
+     "e": 29
     },
     {
      "w": "coups",
-     "s": 23,
-     "e": 32
+     "s": 29,
+     "e": 38
     },
     {
      "w": "avec",
-     "s": 32,
-     "e": 76
+     "s": 38,
+     "e": 43
     },
     {
      "w": "le",
-     "s": 76,
-     "e": 84
+     "s": 43,
+     "e": 49
     },
     {
      "w": "fou.",
-     "s": 92,
-     "e": 100
+     "s": 49,
+     "e": 54
     },
     {
      "w": "Regarde",
-     "s": 100,
-     "e": 117
+     "s": 64,
+     "e": 74
     },
     {
      "w": "bien,",
-     "s": 100,
-     "e": 117
+     "s": 74,
+     "e": 81
     },
     {
      "w": "ça",
-     "s": 100,
-     "e": 117
+     "s": 88,
+     "e": 91
     },
     {
      "w": "va",
-     "s": 100,
-     "e": 117
+     "s": 91,
+     "e": 94
     },
     {
      "w": "très",
-     "s": 100,
-     "e": 117
+     "s": 94,
+     "e": 101
     },
     {
      "w": "vite.",
-     "s": 100,
-     "e": 117
+     "s": 101,
+     "e": 108
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 156,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 6
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 223,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 241,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/gambit-from/07.mp3",
-   "start": 426,
-   "dur": 56,
+   "src": "voices-hugo/gambit-from/07.mp3",
+   "start": 405,
+   "dur": 26,
    "text": "Échec.",
    "words": [
     {
      "w": "Échec.",
-     "s": 3,
-     "e": 19
+     "s": 4,
+     "e": 16
     }
    ],
    "ply": 7
   },
   {
-   "src": "voices/gambit-from/11.mp3",
-   "start": 574,
-   "dur": 150,
+   "src": "voices-hugo/gambit-from/11.mp3",
+   "start": 550,
+   "dur": 127,
    "text": "Le fou prend g3 : échec et mat ! Le roi n'a aucune case.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
+     "s": 4,
      "e": 9
     },
     {
      "w": "fou",
      "s": 9,
-     "e": 14
+     "e": 16
     },
     {
      "w": "prend",
-     "s": 15,
-     "e": 21
+     "s": 16,
+     "e": 24
     },
     {
      "w": "g3",
-     "s": 21,
-     "e": 34
+     "s": 24,
+     "e": 32
     },
     {
      "w": ":",
-     "s": 21,
-     "e": 34
+     "s": 24,
+     "e": 32
     },
     {
      "w": "échec",
-     "s": 42,
-     "e": 52
+     "s": 32,
+     "e": 62
     },
     {
      "w": "et",
-     "s": 52,
-     "e": 54
+     "s": 62,
+     "e": 65
     },
     {
      "w": "mat",
-     "s": 54,
-     "e": 67
+     "s": 65,
+     "e": 73
     },
     {
      "w": "!",
-     "s": 54,
-     "e": 67
+     "s": 65,
+     "e": 73
     },
     {
      "w": "Le",
-     "s": 90,
-     "e": 95
+     "s": 85,
+     "e": 91
     },
     {
      "w": "roi",
-     "s": 96,
-     "e": 101
+     "s": 91,
+     "e": 98
     },
     {
      "w": "n'a",
-     "s": 102,
-     "e": 105
+     "s": 98,
+     "e": 101
     },
     {
      "w": "aucune",
-     "s": 105,
-     "e": 113
+     "s": 101,
+     "e": 109
     },
     {
      "w": "case.",
-     "s": 114,
-     "e": 126
+     "s": 109,
+     "e": 118
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 768,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 735,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

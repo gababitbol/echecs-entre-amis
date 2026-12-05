@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 914,
+ "durationInFrames": 908,
  "meta": {
   "nom": "Le piège sibérien",
   "accroche": "Mat en h2 caché",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 770
+  "outroStart": 758
  },
  "pieces": [
   {
@@ -672,7 +672,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Nd4",
@@ -706,9 +706,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 148
+   "think": 292,
+   "start": 431,
+   "hold": 151
   },
   {
    "san": "Nxd4",
@@ -733,7 +733,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 600,
+   "start": 582,
    "hold": 27
   },
   {
@@ -764,359 +764,359 @@
     ]
    ],
    "mark": null,
-   "start": 627,
-   "hold": 143
+   "start": 609,
+   "hold": 149
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-siberien/hook.mp3",
+   "src": "voices-hugo/piege-siberien/hook.mp3",
    "start": 8,
-   "dur": 140,
+   "dur": 110,
    "text": "Mat en h2 caché. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
-     "e": 11
+     "s": 4,
+     "e": 8
     },
     {
      "w": "en",
-     "s": 11,
+     "s": 8,
      "e": 13
     },
     {
      "w": "h2",
      "s": 13,
-     "e": 25
+     "e": 29
     },
     {
      "w": "caché.",
-     "s": 25,
-     "e": 39
+     "s": 29,
+     "e": 42
     },
     {
      "w": "Regarde",
-     "s": 62,
-     "e": 75
+     "s": 42,
+     "e": 61
     },
     {
      "w": "bien,",
-     "s": 75,
-     "e": 83
+     "s": 61,
+     "e": 67
     },
     {
      "w": "ça",
-     "s": 91,
-     "e": 95
+     "s": 73,
+     "e": 79
     },
     {
      "w": "va",
-     "s": 95,
-     "e": 99
+     "s": 79,
+     "e": 83
     },
     {
      "w": "très",
-     "s": 99,
-     "e": 104
+     "s": 83,
+     "e": 90
     },
     {
      "w": "vite.",
-     "s": 104,
-     "e": 116
+     "s": 90,
+     "e": 99
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 16
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-siberien/17.mp3",
-   "start": 483,
-   "dur": 124,
+   "src": "voices-hugo/piege-siberien/17.mp3",
+   "start": 462,
+   "dur": 113,
    "text": "Coup génial : le cavalier saute en d4 et attaque la dame blanche.",
    "words": [
     {
      "w": "Coup",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "génial",
-     "s": 8,
-     "e": 21
+     "s": 7,
+     "e": 19
     },
     {
      "w": ":",
-     "s": 8,
-     "e": 21
+     "s": 7,
+     "e": 19
     },
     {
      "w": "le",
-     "s": 30,
-     "e": 32
+     "s": 29,
+     "e": 31
     },
     {
      "w": "cavalier",
-     "s": 32,
-     "e": 43
+     "s": 31,
+     "e": 42
     },
     {
      "w": "saute",
-     "s": 44,
-     "e": 51
+     "s": 42,
+     "e": 49
     },
     {
      "w": "en",
-     "s": 51,
+     "s": 49,
      "e": 53
     },
     {
      "w": "d4",
      "s": 53,
-     "e": 65
+     "e": 66
     },
     {
      "w": "et",
      "s": 66,
-     "e": 67
+     "e": 74
     },
     {
      "w": "attaque",
-     "s": 67,
-     "e": 76
+     "s": 74,
+     "e": 82
     },
     {
      "w": "la",
-     "s": 77,
-     "e": 79
+     "s": 82,
+     "e": 87
     },
     {
      "w": "dame",
-     "s": 80,
-     "e": 85
+     "s": 87,
+     "e": 91
     },
     {
      "w": "blanche.",
-     "s": 85,
-     "e": 100
+     "s": 91,
+     "e": 103
     }
    ],
    "ply": 17
   },
   {
-   "src": "voices/piege-siberien/19.mp3",
-   "start": 658,
-   "dur": 83,
+   "src": "voices-hugo/piege-siberien/19.mp3",
+   "start": 640,
+   "dur": 71,
    "text": "Dame en h2 : échec et mat !",
    "words": [
     {
      "w": "Dame",
-     "s": 3,
-     "e": 12
+     "s": 4,
+     "e": 10
     },
     {
      "w": "en",
-     "s": 12,
-     "e": 14
+     "s": 10,
+     "e": 16
     },
     {
      "w": "h2",
-     "s": 14,
-     "e": 28
+     "s": 16,
+     "e": 30
     },
     {
      "w": ":",
-     "s": 14,
-     "e": 28
+     "s": 16,
+     "e": 30
     },
     {
      "w": "échec",
-     "s": 34,
-     "e": 44
+     "s": 39,
+     "e": 51
     },
     {
      "w": "et",
-     "s": 44,
-     "e": 46
+     "s": 51,
+     "e": 59
     },
     {
      "w": "mat",
-     "s": 46,
-     "e": 59
+     "s": 59,
+     "e": 65
     },
     {
      "w": "!",
-     "s": 46,
-     "e": 59
+     "s": 59,
+     "e": 65
     }
    ],
    "ply": 19
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 785,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 773,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

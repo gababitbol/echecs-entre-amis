@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 821,
+ "durationInFrames": 823,
  "meta": {
   "nom": "Le piège de la Petrov",
   "accroche": "Gagner la dame en 5 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 677
+  "outroStart": 673
  },
  "pieces": [
   {
@@ -429,7 +429,7 @@
    ],
    "mark": "??",
    "start": 147,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Nc6+",
@@ -463,376 +463,376 @@
     ]
    ],
    "mark": "!",
-   "think": 235,
-   "start": 413,
-   "hold": 264
+   "think": 253,
+   "start": 392,
+   "hold": 281
   }
  ],
  "voices": [
   {
-   "src": "voices/petrov-decouverte/hook.mp3",
+   "src": "voices-hugo/petrov-decouverte/hook.mp3",
    "start": 8,
-   "dur": 141,
+   "dur": 106,
    "text": "Gagner la dame en 5 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Gagner",
-     "s": 3,
-     "e": 13
+     "s": -1,
+     "e": 8
     },
     {
      "w": "la",
-     "s": 13,
-     "e": 16
+     "s": 8,
+     "e": 12
     },
     {
      "w": "dame",
-     "s": 17,
-     "e": 23
+     "s": 12,
+     "e": 18
     },
     {
      "w": "en",
-     "s": 23,
+     "s": 18,
      "e": 25
     },
     {
      "w": "5",
      "s": 25,
-     "e": 40
+     "e": 36
     },
     {
      "w": "coups.",
-     "s": 63,
-     "e": 76
+     "s": 36,
+     "e": 53
     },
     {
      "w": "Regarde",
-     "s": 76,
-     "e": 100
+     "s": 53,
+     "e": 61
     },
     {
      "w": "bien,",
-     "s": 100,
-     "e": 105
+     "s": 61,
+     "e": 67
     },
     {
      "w": "ça",
-     "s": 106,
-     "e": 118
+     "s": 75,
+     "e": 77
     },
     {
      "w": "va",
-     "s": 106,
-     "e": 118
+     "s": 77,
+     "e": 80
     },
     {
      "w": "très",
-     "s": 106,
-     "e": 118
+     "s": 80,
+     "e": 87
     },
     {
      "w": "vite.",
-     "s": 106,
-     "e": 118
+     "s": 87,
+     "e": 95
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 174,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 7
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 241,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 259,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/petrov-decouverte/08.mp3",
-   "start": 444,
-   "dur": 240,
+   "src": "voices-hugo/petrov-decouverte/08.mp3",
+   "start": 423,
+   "dur": 242,
    "text": "Le cavalier saute en c6 : échec à la découverte par notre dame, ET il attaque la dame d8. Les noirs perdent leur dame.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 5
     },
     {
      "w": "cavalier",
-     "s": 8,
-     "e": 20
+     "s": 5,
+     "e": 19
     },
     {
      "w": "saute",
-     "s": 21,
-     "e": 27
+     "s": 19,
+     "e": 26
     },
     {
      "w": "en",
-     "s": 28,
-     "e": 29
+     "s": 26,
+     "e": 32
     },
     {
      "w": "c6",
-     "s": 30,
+     "s": 32,
      "e": 46
     },
     {
      "w": ":",
-     "s": 30,
+     "s": 32,
      "e": 46
     },
     {
      "w": "échec",
-     "s": 53,
-     "e": 63
+     "s": 58,
+     "e": 73
     },
     {
      "w": "à",
-     "s": 63,
-     "e": 64
+     "s": 73,
+     "e": 78
     },
     {
      "w": "la",
-     "s": 64,
-     "e": 66
+     "s": 78,
+     "e": 81
     },
     {
      "w": "découverte",
-     "s": 67,
-     "e": 82
+     "s": 81,
+     "e": 95
     },
     {
      "w": "par",
-     "s": 82,
-     "e": 87
+     "s": 95,
+     "e": 100
     },
     {
      "w": "notre",
-     "s": 87,
-     "e": 94
+     "s": 100,
+     "e": 104
     },
     {
      "w": "dame,",
-     "s": 95,
-     "e": 102
+     "s": 104,
+     "e": 116
     },
     {
      "w": "ET",
-     "s": 111,
-     "e": 117
+     "s": 128,
+     "e": 135
     },
     {
      "w": "il",
-     "s": 118,
-     "e": 121
+     "s": 138,
+     "e": 142
     },
     {
      "w": "attaque",
-     "s": 121,
-     "e": 129
+     "s": 142,
+     "e": 150
     },
     {
      "w": "la",
-     "s": 130,
-     "e": 133
-    },
-    {
-     "w": "dame",
-     "s": 133,
-     "e": 139
-    },
-    {
-     "w": "d8.",
-     "s": 140,
+     "s": 150,
      "e": 155
     },
     {
+     "w": "dame",
+     "s": 155,
+     "e": 163
+    },
+    {
+     "w": "d8.",
+     "s": 163,
+     "e": 178
+    },
+    {
      "w": "Les",
-     "s": 179,
-     "e": 183
-    },
-    {
-     "w": "noirs",
-     "s": 183,
-     "e": 191
-    },
-    {
-     "w": "perdent",
-     "s": 191,
+     "s": 196,
      "e": 199
     },
     {
-     "w": "leur",
+     "w": "noirs",
      "s": 199,
-     "e": 204
+     "e": 207
+    },
+    {
+     "w": "perdent",
+     "s": 207,
+     "e": 219
+    },
+    {
+     "w": "leur",
+     "s": 219,
+     "e": 224
     },
     {
      "w": "dame.",
-     "s": 204,
-     "e": 216
+     "s": 224,
+     "e": 233
     }
    ],
    "ply": 8
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 692,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 688,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

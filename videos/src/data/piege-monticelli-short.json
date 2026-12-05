@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1168,
+ "durationInFrames": 1222,
  "meta": {
   "nom": "Le piège de Monticelli",
   "accroche": "Cg5 : deux menaces",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1024
+  "outroStart": 1072
  },
  "pieces": [
   {
@@ -684,7 +684,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Ng5",
@@ -718,9 +718,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 240
+   "think": 292,
+   "start": 430,
+   "hold": 312
   },
   {
    "san": "Ne4",
@@ -745,7 +745,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 692,
+   "start": 743,
    "hold": 27
   },
   {
@@ -771,7 +771,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 719,
+   "start": 770,
    "hold": 27
   },
   {
@@ -797,7 +797,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 746,
+   "start": 796,
    "hold": 27
   },
   {
@@ -828,7 +828,7 @@
     ]
    ],
    "mark": null,
-   "start": 773,
+   "start": 823,
    "hold": 27
   },
   {
@@ -854,7 +854,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 800,
+   "start": 850,
    "hold": 27
   },
   {
@@ -885,439 +885,439 @@
     ]
    ],
    "mark": null,
-   "start": 827,
-   "hold": 198
+   "start": 877,
+   "hold": 194
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-monticelli/hook.mp3",
+   "src": "voices-hugo/piege-monticelli/hook.mp3",
    "start": 8,
-   "dur": 162,
+   "dur": 142,
    "text": "cavalier en g5 : deux menaces. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "cavalier",
-     "s": 3,
-     "e": 16
+     "s": 4,
+     "e": 19
     },
     {
      "w": "en",
-     "s": 16,
-     "e": 18
+     "s": 19,
+     "e": 26
     },
     {
      "w": "g5",
-     "s": 18,
-     "e": 32
+     "s": 26,
+     "e": 41
     },
     {
      "w": ":",
-     "s": 18,
-     "e": 32
+     "s": 26,
+     "e": 41
     },
     {
      "w": "deux",
-     "s": 40,
-     "e": 44
+     "s": 53,
+     "e": 62
     },
     {
      "w": "menaces.",
-     "s": 44,
-     "e": 60
+     "s": 62,
+     "e": 74
     },
     {
      "w": "Regarde",
-     "s": 84,
-     "e": 97
+     "s": 86,
+     "e": 95
     },
     {
      "w": "bien,",
-     "s": 97,
-     "e": 105
+     "s": 95,
+     "e": 101
     },
     {
      "w": "ça",
+     "s": 111,
+     "e": 114
+    },
+    {
+     "w": "va",
      "s": 114,
      "e": 117
     },
     {
-     "w": "va",
-     "s": 117,
-     "e": 121
-    },
-    {
      "w": "très",
-     "s": 121,
-     "e": 126
+     "s": 117,
+     "e": 124
     },
     {
      "w": "vite.",
-     "s": 126,
-     "e": 138
+     "s": 124,
+     "e": 131
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 17
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-monticelli/18.mp3",
-   "start": 483,
-   "dur": 216,
+   "src": "voices-hugo/piege-monticelli/18.mp3",
+   "start": 462,
+   "dur": 275,
    "text": "Le coup clé : le cavalier en g5 ! Menace dame prend h7 mat ET le fou g2 attaque le fou b7.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 7
     },
     {
      "w": "coup",
-     "s": 9,
+     "s": 7,
      "e": 13
     },
     {
      "w": "clé",
-     "s": 14,
-     "e": 22
+     "s": 13,
+     "e": 20
     },
     {
      "w": ":",
-     "s": 14,
-     "e": 22
+     "s": 13,
+     "e": 20
     },
     {
      "w": "le",
-     "s": 31,
-     "e": 34
+     "s": 32,
+     "e": 35
     },
     {
      "w": "cavalier",
-     "s": 34,
-     "e": 47
+     "s": 35,
+     "e": 52
     },
     {
      "w": "en",
-     "s": 48,
-     "e": 50
+     "s": 52,
+     "e": 61
     },
     {
      "w": "g5",
-     "s": 50,
-     "e": 68
+     "s": 61,
+     "e": 79
     },
     {
      "w": "!",
-     "s": 50,
-     "e": 68
+     "s": 61,
+     "e": 79
     },
     {
      "w": "Menace",
-     "s": 91,
-     "e": 103
+     "s": 87,
+     "e": 100
     },
     {
      "w": "dame",
-     "s": 103,
-     "e": 109
+     "s": 100,
+     "e": 110
     },
     {
      "w": "prend",
-     "s": 109,
-     "e": 115
+     "s": 110,
+     "e": 119
     },
     {
      "w": "h7",
-     "s": 116,
-     "e": 127
+     "s": 119,
+     "e": 137
     },
     {
      "w": "mat",
-     "s": 127,
-     "e": 133
+     "s": 137,
+     "e": 145
     },
     {
      "w": "ET",
-     "s": 133,
-     "e": 139
+     "s": 156,
+     "e": 160
     },
     {
      "w": "le",
-     "s": 140,
-     "e": 144
+     "s": 160,
+     "e": 169
     },
     {
      "w": "fou",
-     "s": 144,
-     "e": 149
+     "s": 169,
+     "e": 178
     },
     {
      "w": "g2",
-     "s": 149,
-     "e": 157
+     "s": 178,
+     "e": 209
     },
     {
      "w": "attaque",
-     "s": 158,
-     "e": 166
+     "s": 209,
+     "e": 223
     },
     {
      "w": "le",
-     "s": 167,
-     "e": 170
+     "s": 223,
+     "e": 232
     },
     {
      "w": "fou",
-     "s": 170,
-     "e": 175
+     "s": 232,
+     "e": 241
     },
     {
      "w": "b7.",
-     "s": 175,
-     "e": 192
+     "s": 241,
+     "e": 264
     }
    ],
    "ply": 18
   },
   {
-   "src": "voices/piege-monticelli/24.mp3",
-   "start": 858,
-   "dur": 138,
+   "src": "voices-hugo/piege-monticelli/24.mp3",
+   "start": 909,
+   "dur": 115,
    "text": "La dame mange la tour a8. Les blancs ont une tour de plus.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 9
     },
     {
      "w": "dame",
      "s": 9,
-     "e": 14
+     "e": 17
     },
     {
      "w": "mange",
-     "s": 15,
-     "e": 21
+     "s": 17,
+     "e": 23
     },
     {
      "w": "la",
-     "s": 22,
-     "e": 25
+     "s": 23,
+     "e": 28
     },
     {
      "w": "tour",
-     "s": 25,
-     "e": 33
+     "s": 28,
+     "e": 37
     },
     {
      "w": "a8.",
-     "s": 33,
-     "e": 47
+     "s": 37,
+     "e": 58
     },
     {
      "w": "Les",
-     "s": 70,
-     "e": 76
+     "s": 73,
+     "e": 77
     },
     {
      "w": "blancs",
-     "s": 76,
-     "e": 82
+     "s": 77,
+     "e": 91
     },
     {
      "w": "ont",
-     "s": 82,
-     "e": 84
+     "s": 91,
+     "e": 94
     },
     {
      "w": "une",
-     "s": 84,
-     "e": 88
+     "s": 94,
+     "e": 100
     },
     {
      "w": "tour",
-     "s": 89,
-     "e": 95
+     "s": 100,
+     "e": 106
     },
     {
      "w": "de",
-     "s": 95,
-     "e": 99
+     "s": 106,
+     "e": 109
     },
     {
      "w": "plus.",
-     "s": 99,
-     "e": 114
+     "s": 109,
+     "e": 116
     }
    ],
    "ply": 24
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1039,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1087,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

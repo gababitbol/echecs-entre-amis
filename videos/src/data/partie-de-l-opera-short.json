@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1459,
+ "durationInFrames": 1433,
  "meta": {
   "nom": "La partie de l'Opéra",
   "accroche": "Morphy, 1858 : le développement gagne",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1315
+  "outroStart": 1282
  },
  "pieces": [
   {
@@ -418,8 +418,8 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 161,
-   "hold": 88
+   "start": 147,
+   "hold": 106
   },
   {
    "san": "Qxf3",
@@ -444,8 +444,8 @@
    "king": null,
    "arrows": [],
    "mark": "!",
-   "think": 249,
-   "start": 427,
+   "think": 253,
+   "start": 392,
    "hold": 48
   },
   {
@@ -471,7 +471,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 475,
+   "start": 440,
    "hold": 27
   },
   {
@@ -497,7 +497,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 502,
+   "start": 467,
    "hold": 27
   },
   {
@@ -523,7 +523,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 529,
+   "start": 494,
    "hold": 27
   },
   {
@@ -558,7 +558,7 @@
     ]
    ],
    "mark": null,
-   "start": 556,
+   "start": 520,
    "hold": 27
   },
   {
@@ -584,7 +584,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 583,
+   "start": 547,
    "hold": 27
   },
   {
@@ -610,7 +610,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 610,
+   "start": 574,
    "hold": 27
   },
   {
@@ -636,7 +636,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 637,
+   "start": 601,
    "hold": 27
   },
   {
@@ -662,7 +662,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 664,
+   "start": 628,
    "hold": 27
   },
   {
@@ -688,7 +688,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 691,
+   "start": 655,
    "hold": 27
   },
   {
@@ -714,7 +714,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 718,
+   "start": 682,
    "hold": 27
   },
   {
@@ -740,7 +740,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 745,
+   "start": 709,
    "hold": 27
   },
   {
@@ -771,7 +771,7 @@
     ]
    ],
    "mark": null,
-   "start": 772,
+   "start": 736,
    "hold": 27
   },
   {
@@ -797,7 +797,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 799,
+   "start": 763,
    "hold": 27
   },
   {
@@ -828,7 +828,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 826,
+   "start": 790,
    "hold": 27
   },
   {
@@ -854,7 +854,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 853,
+   "start": 817,
    "hold": 27
   },
   {
@@ -880,7 +880,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 880,
+   "start": 844,
    "hold": 27
   },
   {
@@ -906,7 +906,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 907,
+   "start": 871,
    "hold": 27
   },
   {
@@ -937,7 +937,7 @@
     ]
    ],
    "mark": null,
-   "start": 934,
+   "start": 898,
    "hold": 27
   },
   {
@@ -963,7 +963,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 961,
+   "start": 925,
    "hold": 27
   },
   {
@@ -989,7 +989,7 @@
    "king": "e8",
    "arrows": [],
    "mark": null,
-   "start": 988,
+   "start": 952,
    "hold": 27
   },
   {
@@ -1015,7 +1015,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1015,
+   "start": 979,
    "hold": 27
   },
   {
@@ -1046,7 +1046,7 @@
     ]
    ],
    "mark": null,
-   "start": 1042,
+   "start": 1006,
    "hold": 27
   },
   {
@@ -1072,7 +1072,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1069,
+   "start": 1033,
    "hold": 27
   },
   {
@@ -1107,345 +1107,345 @@
     ]
    ],
    "mark": null,
-   "start": 1096,
-   "hold": 219
+   "start": 1060,
+   "hold": 222
   }
  ],
  "voices": [
   {
-   "src": "voices/partie-de-l-opera/hook.mp3",
+   "src": "voices-hugo/partie-de-l-opera/hook.mp3",
    "start": 8,
-   "dur": 179,
+   "dur": 135,
    "text": "La partie de l'Opéra. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "La",
-     "s": 3,
+     "s": 4,
      "e": 8
     },
     {
      "w": "partie",
      "s": 8,
-     "e": 18
+     "e": 16
     },
     {
      "w": "de",
-     "s": 18,
-     "e": 20
+     "s": 16,
+     "e": 22
     },
     {
      "w": "l'Opéra.",
-     "s": 21,
-     "e": 35
+     "s": 22,
+     "e": 32
     },
     {
      "w": "Le",
-     "s": 58,
-     "e": 64
+     "s": 46,
+     "e": 50
     },
     {
      "w": "coup",
-     "s": 64,
-     "e": 69
+     "s": 50,
+     "e": 56
     },
     {
      "w": "le",
-     "s": 69,
-     "e": 72
+     "s": 56,
+     "e": 60
     },
     {
      "w": "plus",
-     "s": 72,
-     "e": 77
+     "s": 60,
+     "e": 64
     },
     {
      "w": "fou",
-     "s": 77,
-     "e": 82
+     "s": 64,
+     "e": 71
     },
     {
      "w": "de",
-     "s": 83,
-     "e": 85
+     "s": 71,
+     "e": 75
     },
     {
      "w": "la",
-     "s": 85,
-     "e": 87
+     "s": 75,
+     "e": 78
     },
     {
      "w": "partie",
-     "s": 88,
-     "e": 97
+     "s": 78,
+     "e": 86
     },
     {
      "w": "arrive.",
-     "s": 97,
-     "e": 109
+     "s": 86,
+     "e": 97
     },
     {
      "w": "Regarde",
-     "s": 133,
-     "e": 146
+     "s": 110,
+     "e": 119
     },
     {
      "w": "bien.",
-     "s": 146,
-     "e": 155
+     "s": 119,
+     "e": 125
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
-   "start": 188,
-   "dur": 66,
+   "src": "voices-hugo/_common/erreur.mp3",
+   "start": 174,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 7
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 255,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 259,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/partie-de-l-opera/32.mp3",
-   "start": 1127,
-   "dur": 159,
+   "src": "voices-hugo/partie-de-l-opera/32.mp3",
+   "start": 1092,
+   "dur": 147,
    "text": "La tour en d8 : échec et mat ! Le fou g5 protège la tour.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 10
     },
     {
      "w": "tour",
-     "s": 9,
-     "e": 15
+     "s": 10,
+     "e": 16
     },
     {
      "w": "en",
      "s": 16,
-     "e": 18
+     "e": 20
     },
     {
      "w": "d8",
-     "s": 18,
+     "s": 20,
      "e": 29
     },
     {
      "w": ":",
-     "s": 18,
+     "s": 20,
      "e": 29
     },
     {
      "w": "échec",
-     "s": 36,
-     "e": 45
+     "s": 40,
+     "e": 55
     },
     {
      "w": "et",
-     "s": 46,
-     "e": 47
+     "s": 55,
+     "e": 61
     },
     {
      "w": "mat",
-     "s": 48,
-     "e": 60
+     "s": 61,
+     "e": 67
     },
     {
      "w": "!",
-     "s": 48,
-     "e": 60
+     "s": 61,
+     "e": 67
     },
     {
      "w": "Le",
-     "s": 84,
-     "e": 90
+     "s": 77,
+     "e": 83
     },
     {
      "w": "fou",
-     "s": 90,
-     "e": 95
+     "s": 83,
+     "e": 90
     },
     {
      "w": "g5",
-     "s": 95,
-     "e": 106
+     "s": 90,
+     "e": 107
     },
     {
      "w": "protège",
      "s": 107,
-     "e": 117
+     "e": 127
     },
     {
      "w": "la",
-     "s": 118,
-     "e": 121
+     "s": 127,
+     "e": 131
     },
     {
      "w": "tour.",
-     "s": 121,
-     "e": 135
+     "s": 131,
+     "e": 138
     }
    ],
    "ply": 32
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1330,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1297,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

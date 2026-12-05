@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1087,
+ "durationInFrames": 1056,
  "meta": {
   "nom": "Le sacrifice grec",
   "accroche": "Fxh7+ puis Cg5+",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 943
+  "outroStart": 905
  },
  "pieces": [
   {
@@ -636,8 +636,8 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 186,
-   "hold": 88
+   "start": 188,
+   "hold": 106
   },
   {
    "san": "Bxh7+",
@@ -662,9 +662,9 @@
    "king": "g8",
    "arrows": [],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 148
+   "think": 294,
+   "start": 433,
+   "hold": 133
   },
   {
    "san": "Kxh7",
@@ -689,7 +689,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 600,
+   "start": 566,
    "hold": 27
   },
   {
@@ -720,7 +720,7 @@
     ]
    ],
    "mark": null,
-   "start": 627,
+   "start": 593,
    "hold": 27
   },
   {
@@ -746,7 +746,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 654,
+   "start": 620,
    "hold": 27
   },
   {
@@ -781,414 +781,414 @@
     ]
    ],
    "mark": null,
-   "start": 681,
-   "hold": 262
+   "start": 647,
+   "hold": 259
   }
  ],
  "voices": [
   {
-   "src": "voices/sacrifice-grec/hook.mp3",
+   "src": "voices-hugo/sacrifice-grec/hook.mp3",
    "start": 8,
-   "dur": 203,
+   "dur": 193,
    "text": "fou prend h7, échec puis cavalier en g5, échec. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "fou",
-     "s": 3,
-     "e": 9
-    },
-    {
-     "w": "prend",
-     "s": 9,
+     "s": -1,
      "e": 15
     },
     {
-     "w": "h7,",
+     "w": "prend",
      "s": 15,
-     "e": 29
+     "e": 22
+    },
+    {
+     "w": "h7,",
+     "s": 22,
+     "e": 40
     },
     {
      "w": "échec",
-     "s": 38,
-     "e": 46
+     "s": 46,
+     "e": 60
     },
     {
      "w": "puis",
-     "s": 47,
-     "e": 51
+     "s": 60,
+     "e": 68
     },
     {
      "w": "cavalier",
-     "s": 51,
-     "e": 64
+     "s": 68,
+     "e": 84
     },
     {
      "w": "en",
-     "s": 64,
-     "e": 65
+     "s": 84,
+     "e": 90
     },
     {
      "w": "g5,",
-     "s": 66,
-     "e": 79
+     "s": 90,
+     "e": 106
     },
     {
      "w": "échec.",
-     "s": 87,
-     "e": 102
+     "s": 120,
+     "e": 128
     },
     {
      "w": "Regarde",
-     "s": 125,
-     "e": 138
+     "s": 138,
+     "e": 148
     },
     {
      "w": "bien,",
-     "s": 138,
-     "e": 146
+     "s": 148,
+     "e": 154
     },
     {
      "w": "ça",
-     "s": 154,
-     "e": 158
+     "s": 162,
+     "e": 164
     },
     {
      "w": "va",
-     "s": 158,
-     "e": 162
-    },
-    {
-     "w": "très",
-     "s": 162,
+     "s": 164,
      "e": 167
     },
     {
-     "w": "vite.",
+     "w": "très",
      "s": 167,
-     "e": 179
+     "e": 176
+    },
+    {
+     "w": "vite.",
+     "s": 176,
+     "e": 182
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
-   "start": 213,
-   "dur": 66,
+   "src": "voices-hugo/_common/erreur.mp3",
+   "start": 215,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 15
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 300,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/sacrifice-grec/16.mp3",
-   "start": 483,
-   "dur": 124,
+   "src": "voices-hugo/sacrifice-grec/16.mp3",
+   "start": 464,
+   "dur": 95,
    "text": "Sacrifice ! Le fou prend h7 avec échec.",
    "words": [
     {
      "w": "Sacrifice",
-     "s": 3,
-     "e": 28
+     "s": 4,
+     "e": 18
     },
     {
      "w": "!",
-     "s": 3,
-     "e": 28
+     "s": 4,
+     "e": 18
     },
     {
      "w": "Le",
-     "s": 51,
-     "e": 57
+     "s": 31,
+     "e": 34
     },
     {
      "w": "fou",
-     "s": 58,
-     "e": 62
+     "s": 34,
+     "e": 40
     },
     {
      "w": "prend",
-     "s": 62,
-     "e": 68
+     "s": 40,
+     "e": 48
     },
     {
      "w": "h7",
-     "s": 69,
-     "e": 79
+     "s": 48,
+     "e": 66
     },
     {
      "w": "avec",
-     "s": 80,
-     "e": 86
+     "s": 66,
+     "e": 75
     },
     {
      "w": "échec.",
-     "s": 86,
-     "e": 100
+     "s": 75,
+     "e": 85
     }
    ],
    "ply": 16
   },
   {
-   "src": "voices/sacrifice-grec/20.mp3",
-   "start": 712,
-   "dur": 202,
+   "src": "voices-hugo/sacrifice-grec/20.mp3",
+   "start": 678,
+   "dur": 181,
    "text": "La dame arrive : elle menace dame en h7 mat. Les noirs doivent donner beaucoup de matériel pour survivre.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 7
     },
     {
      "w": "dame",
-     "s": 9,
-     "e": 14
+     "s": 7,
+     "e": 12
     },
     {
      "w": "arrive",
-     "s": 15,
-     "e": 25
+     "s": 12,
+     "e": 20
     },
     {
      "w": ":",
-     "s": 15,
-     "e": 25
+     "s": 12,
+     "e": 20
     },
     {
      "w": "elle",
-     "s": 33,
-     "e": 35
+     "s": 32,
+     "e": 37
     },
     {
      "w": "menace",
-     "s": 35,
-     "e": 45
+     "s": 37,
+     "e": 47
     },
     {
      "w": "dame",
-     "s": 45,
-     "e": 51
+     "s": 47,
+     "e": 55
     },
     {
      "w": "en",
-     "s": 51,
-     "e": 53
+     "s": 55,
+     "e": 61
     },
     {
      "w": "h7",
-     "s": 53,
-     "e": 65
+     "s": 61,
+     "e": 80
     },
     {
      "w": "mat.",
-     "s": 66,
-     "e": 79
+     "s": 80,
+     "e": 87
     },
     {
      "w": "Les",
-     "s": 102,
-     "e": 107
+     "s": 100,
+     "e": 105
     },
     {
      "w": "noirs",
-     "s": 108,
-     "e": 114
+     "s": 105,
+     "e": 112
     },
     {
      "w": "doivent",
-     "s": 115,
-     "e": 121
+     "s": 112,
+     "e": 116
     },
     {
      "w": "donner",
-     "s": 121,
-     "e": 127
+     "s": 116,
+     "e": 125
     },
     {
      "w": "beaucoup",
-     "s": 128,
-     "e": 136
+     "s": 125,
+     "e": 137
     },
     {
      "w": "de",
-     "s": 136,
-     "e": 139
+     "s": 137,
+     "e": 142
     },
     {
      "w": "matériel",
-     "s": 139,
+     "s": 142,
      "e": 154
     },
     {
      "w": "pour",
      "s": 154,
-     "e": 160
+     "e": 159
     },
     {
      "w": "survivre.",
-     "s": 160,
-     "e": 178
+     "s": 159,
+     "e": 175
     }
    ],
    "ply": 20
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 958,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 920,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1270,
+ "durationInFrames": 1258,
  "meta": {
   "nom": "La chasse au roi",
   "accroche": "Le roi traîné jusqu'en g1",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1127
+  "outroStart": 1108
  },
  "pieces": [
   {
@@ -746,7 +746,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qxh7+",
@@ -771,9 +771,9 @@
    "king": "g8",
    "arrows": [],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 140
+   "think": 292,
+   "start": 431,
+   "hold": 122
   },
   {
    "san": "Kxh7",
@@ -798,7 +798,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 591,
+   "start": 552,
    "hold": 27
   },
   {
@@ -833,7 +833,7 @@
     ]
    ],
    "mark": null,
-   "start": 618,
+   "start": 579,
    "hold": 27
   },
   {
@@ -859,7 +859,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 645,
+   "start": 606,
    "hold": 27
   },
   {
@@ -885,7 +885,7 @@
    "king": "h6",
    "arrows": [],
    "mark": null,
-   "start": 672,
+   "start": 633,
    "hold": 27
   },
   {
@@ -911,7 +911,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 699,
+   "start": 660,
    "hold": 27
   },
   {
@@ -937,7 +937,7 @@
    "king": "g5",
    "arrows": [],
    "mark": null,
-   "start": 726,
+   "start": 687,
    "hold": 27
   },
   {
@@ -963,7 +963,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 753,
+   "start": 714,
    "hold": 27
   },
   {
@@ -989,7 +989,7 @@
    "king": "f4",
    "arrows": [],
    "mark": null,
-   "start": 780,
+   "start": 741,
    "hold": 27
   },
   {
@@ -1015,7 +1015,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 807,
+   "start": 768,
    "hold": 27
   },
   {
@@ -1041,7 +1041,7 @@
    "king": "f3",
    "arrows": [],
    "mark": null,
-   "start": 834,
+   "start": 795,
    "hold": 27
   },
   {
@@ -1067,7 +1067,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 861,
+   "start": 822,
    "hold": 27
   },
   {
@@ -1093,7 +1093,7 @@
    "king": "g2",
    "arrows": [],
    "mark": null,
-   "start": 888,
+   "start": 849,
    "hold": 27
   },
   {
@@ -1119,7 +1119,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 915,
+   "start": 876,
    "hold": 27
   },
   {
@@ -1150,394 +1150,394 @@
     ]
    ],
    "mark": null,
-   "start": 942,
-   "hold": 184
+   "start": 903,
+   "hold": 205
   }
  ],
  "voices": [
   {
-   "src": "voices/chasse-au-roi/hook.mp3",
+   "src": "voices-hugo/chasse-au-roi/hook.mp3",
    "start": 8,
-   "dur": 173,
+   "dur": 129,
    "text": "La chasse au roi. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 7
     },
     {
      "w": "chasse",
-     "s": 9,
-     "e": 17
+     "s": 7,
+     "e": 16
     },
     {
      "w": "au",
-     "s": 17,
-     "e": 19
+     "s": 16,
+     "e": 20
     },
     {
      "w": "roi.",
-     "s": 19,
+     "s": 20,
      "e": 28
     },
     {
      "w": "Le",
-     "s": 52,
-     "e": 58
+     "s": 37,
+     "e": 42
     },
     {
      "w": "coup",
-     "s": 58,
-     "e": 62
+     "s": 42,
+     "e": 47
     },
     {
      "w": "le",
-     "s": 63,
-     "e": 66
+     "s": 47,
+     "e": 51
     },
     {
      "w": "plus",
-     "s": 66,
-     "e": 71
+     "s": 51,
+     "e": 55
     },
     {
      "w": "fou",
-     "s": 71,
-     "e": 76
+     "s": 55,
+     "e": 63
     },
     {
      "w": "de",
-     "s": 76,
-     "e": 79
+     "s": 63,
+     "e": 67
     },
     {
      "w": "la",
-     "s": 79,
-     "e": 81
+     "s": 67,
+     "e": 70
     },
     {
      "w": "partie",
-     "s": 81,
-     "e": 91
+     "s": 70,
+     "e": 77
     },
     {
      "w": "arrive.",
-     "s": 91,
-     "e": 103
+     "s": 77,
+     "e": 89
     },
     {
      "w": "Regarde",
-     "s": 127,
-     "e": 139
+     "s": 102,
+     "e": 112
     },
     {
      "w": "bien.",
-     "s": 140,
-     "e": 149
+     "s": 112,
+     "e": 118
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 19
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/chasse-au-roi/20.mp3",
-   "start": 483,
-   "dur": 116,
+   "src": "voices-hugo/chasse-au-roi/20.mp3",
+   "start": 462,
+   "dur": 84,
    "text": "Sacrifice de dame ! Échec en h7.",
    "words": [
     {
      "w": "Sacrifice",
-     "s": 3,
-     "e": 21
+     "s": 4,
+     "e": 16
     },
     {
      "w": "de",
-     "s": 21,
-     "e": 24
+     "s": 16,
+     "e": 22
     },
     {
      "w": "dame",
-     "s": 25,
-     "e": 37
+     "s": 22,
+     "e": 31
     },
     {
      "w": "!",
-     "s": 25,
-     "e": 37
+     "s": 22,
+     "e": 31
     },
     {
      "w": "Échec",
-     "s": 60,
-     "e": 71
+     "s": 41,
+     "e": 52
     },
     {
      "w": "en",
-     "s": 72,
-     "e": 73
+     "s": 52,
+     "e": 56
     },
     {
      "w": "h7.",
-     "s": 74,
-     "e": 92
+     "s": 56,
+     "e": 74
     }
    ],
    "ply": 20
   },
   {
-   "src": "voices/chasse-au-roi/34.mp3",
-   "start": 974,
-   "dur": 124,
+   "src": "voices-hugo/chasse-au-roi/34.mp3",
+   "start": 935,
+   "dur": 131,
    "text": "Le roi blanc bouge et découvre l'échec de la tour a1 : échec et mat !",
    "words": [
     {
      "w": "Le",
-     "s": 3,
+     "s": 4,
      "e": 8
     },
     {
      "w": "roi",
      "s": 8,
-     "e": 13
+     "e": 14
     },
     {
      "w": "blanc",
      "s": 14,
-     "e": 20
+     "e": 19
     },
     {
      "w": "bouge",
-     "s": 20,
-     "e": 27
+     "s": 19,
+     "e": 32
     },
     {
      "w": "et",
-     "s": 27,
-     "e": 29
+     "s": 32,
+     "e": 37
     },
     {
      "w": "découvre",
-     "s": 29,
-     "e": 41
+     "s": 37,
+     "e": 50
     },
     {
      "w": "l'échec",
-     "s": 41,
-     "e": 52
+     "s": 50,
+     "e": 61
     },
     {
      "w": "de",
-     "s": 52,
-     "e": 54
+     "s": 61,
+     "e": 64
     },
     {
      "w": "la",
-     "s": 55,
-     "e": 57
+     "s": 64,
+     "e": 68
     },
     {
      "w": "tour",
-     "s": 58,
-     "e": 65
+     "s": 68,
+     "e": 74
     },
     {
      "w": "a1",
-     "s": 65,
-     "e": 70
+     "s": 74,
+     "e": 83
     },
     {
      "w": ":",
-     "s": 65,
-     "e": 70
+     "s": 74,
+     "e": 83
     },
     {
      "w": "échec",
-     "s": 75,
-     "e": 86
+     "s": 93,
+     "e": 109
     },
     {
      "w": "et",
-     "s": 86,
-     "e": 87
+     "s": 109,
+     "e": 114
     },
     {
      "w": "mat",
-     "s": 88,
-     "e": 100
+     "s": 114,
+     "e": 121
     },
     {
      "w": "!",
-     "s": 88,
-     "e": 100
+     "s": 114,
+     "e": 121
     }
    ],
    "ply": 34
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1142,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1123,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

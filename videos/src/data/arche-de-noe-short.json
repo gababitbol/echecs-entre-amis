@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1117,
+ "durationInFrames": 1132,
  "meta": {
   "nom": "L'arche de Noé",
   "accroche": "Enfermer le fou",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 973
+  "outroStart": 982
  },
  "pieces": [
   {
@@ -601,7 +601,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "c5",
@@ -631,9 +631,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 87
+   "think": 292,
+   "start": 431,
+   "hold": 86
   },
   {
    "san": "Qd5",
@@ -663,7 +663,7 @@
     ]
    ],
    "mark": null,
-   "start": 539,
+   "start": 516,
    "hold": 27
   },
   {
@@ -694,7 +694,7 @@
     ]
    ],
    "mark": null,
-   "start": 566,
+   "start": 543,
    "hold": 27
   },
   {
@@ -720,7 +720,7 @@
    "king": "e8",
    "arrows": [],
    "mark": null,
-   "start": 593,
+   "start": 570,
    "hold": 27
   },
   {
@@ -746,7 +746,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 620,
+   "start": 597,
    "hold": 27
   },
   {
@@ -772,7 +772,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 647,
+   "start": 624,
    "hold": 27
   },
   {
@@ -803,20 +803,20 @@
     ]
    ],
    "mark": null,
-   "start": 674,
-   "hold": 299
+   "start": 651,
+   "hold": 331
   }
  ],
  "voices": [
   {
-   "src": "voices/arche-de-noe/hook.mp3",
+   "src": "voices-hugo/arche-de-noe/hook.mp3",
    "start": 8,
-   "dur": 129,
+   "dur": 92,
    "text": "Enfermer le fou. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Enfermer",
-     "s": 3,
+     "s": 4,
      "e": 15
     },
     {
@@ -827,350 +827,350 @@
     {
      "w": "fou.",
      "s": 19,
-     "e": 27
+     "e": 25
     },
     {
      "w": "Regarde",
-     "s": 50,
-     "e": 63
+     "s": 38,
+     "e": 47
     },
     {
      "w": "bien,",
-     "s": 63,
-     "e": 72
+     "s": 47,
+     "e": 53
     },
     {
      "w": "ça",
-     "s": 80,
-     "e": 83
+     "s": 62,
+     "e": 64
     },
     {
      "w": "va",
-     "s": 84,
-     "e": 87
+     "s": 64,
+     "e": 67
     },
     {
      "w": "très",
-     "s": 87,
-     "e": 92
+     "s": 67,
+     "e": 74
     },
     {
      "w": "vite.",
-     "s": 93,
-     "e": 105
+     "s": 74,
+     "e": 81
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 14
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/arche-de-noe/15.mp3",
-   "start": 483,
-   "dur": 63,
+   "src": "voices-hugo/arche-de-noe/15.mp3",
+   "start": 462,
+   "dur": 48,
    "text": "Le pion attaque la dame.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 6
     },
     {
      "w": "pion",
-     "s": 9,
-     "e": 15
+     "s": 6,
+     "e": 14
     },
     {
      "w": "attaque",
-     "s": 15,
-     "e": 24
-    },
-    {
-     "w": "la",
-     "s": 24,
+     "s": 14,
      "e": 27
     },
     {
+     "w": "la",
+     "s": 27,
+     "e": 32
+    },
+    {
      "w": "dame.",
-     "s": 28,
-     "e": 39
+     "s": 32,
+     "e": 38
     }
    ],
    "ply": 15
   },
   {
-   "src": "voices/arche-de-noe/21.mp3",
-   "start": 705,
-   "dur": 239,
+   "src": "voices-hugo/arche-de-noe/21.mp3",
+   "start": 683,
+   "dur": 257,
    "text": "La cage se ferme : c4 ! Le fou b3 est entouré par a6, b5 et c4. Il est perdu.",
    "words": [
     {
      "w": "La",
-     "s": 3,
+     "s": 4,
      "e": 8
     },
     {
      "w": "cage",
-     "s": 9,
-     "e": 16
+     "s": 8,
+     "e": 14
     },
     {
      "w": "se",
-     "s": 17,
-     "e": 20
+     "s": 14,
+     "e": 21
     },
     {
      "w": "ferme",
      "s": 21,
-     "e": 30
+     "e": 32
     },
     {
      "w": ":",
      "s": 21,
-     "e": 30
+     "e": 32
     },
     {
      "w": "c4",
-     "s": 37,
+     "s": 44,
      "e": 56
     },
     {
      "w": "!",
-     "s": 37,
+     "s": 44,
      "e": 56
     },
     {
      "w": "Le",
-     "s": 80,
-     "e": 86
+     "s": 65,
+     "e": 68
     },
     {
      "w": "fou",
-     "s": 86,
-     "e": 91
+     "s": 68,
+     "e": 76
     },
     {
      "w": "b3",
-     "s": 91,
-     "e": 102
+     "s": 76,
+     "e": 106
     },
     {
      "w": "est",
-     "s": 102,
-     "e": 104
+     "s": 106,
+     "e": 115
     },
     {
      "w": "entouré",
-     "s": 104,
-     "e": 116
+     "s": 115,
+     "e": 127
     },
     {
      "w": "par",
-     "s": 116,
-     "e": 121
+     "s": 127,
+     "e": 134
     },
     {
      "w": "a6,",
-     "s": 122,
-     "e": 135
+     "s": 134,
+     "e": 149
     },
     {
      "w": "b5",
-     "s": 141,
-     "e": 153
+     "s": 163,
+     "e": 188
     },
     {
      "w": "et",
-     "s": 153,
-     "e": 155
-    },
-    {
-     "w": "c4.",
-     "s": 155,
-     "e": 172
-    },
-    {
-     "w": "Il",
-     "s": 196,
-     "e": 201
-    },
-    {
-     "w": "est",
-     "s": 201,
+     "s": 188,
      "e": 202
     },
     {
+     "w": "c4.",
+     "s": 202,
+     "e": 217
+    },
+    {
+     "w": "Il",
+     "s": 231,
+     "e": 235
+    },
+    {
+     "w": "est",
+     "s": 235,
+     "e": 238
+    },
+    {
      "w": "perdu.",
-     "s": 203,
-     "e": 215
+     "s": 238,
+     "e": 247
     }
    ],
    "ply": 21
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 988,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 997,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

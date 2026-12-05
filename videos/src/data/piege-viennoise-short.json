@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 670,
+ "durationInFrames": 658,
  "meta": {
   "nom": "Le piège de la Viennoise",
   "accroche": "Mat en 5 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 526
+  "outroStart": 507
  },
  "pieces": [
   {
@@ -433,7 +433,7 @@
    "arrows": [],
    "mark": "??",
    "start": 147,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qxf7#",
@@ -463,291 +463,291 @@
     ]
    ],
    "mark": "!",
-   "think": 235,
-   "start": 413,
-   "hold": 114
+   "think": 253,
+   "start": 392,
+   "hold": 116
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-viennoise/hook.mp3",
+   "src": "voices-hugo/piege-viennoise/hook.mp3",
    "start": 8,
-   "dur": 130,
+   "dur": 90,
    "text": "Mat en 5 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
-     "e": 11
+     "s": 4,
+     "e": 14
     },
     {
      "w": "en",
-     "s": 11,
-     "e": 13
+     "s": 14,
+     "e": 20
     },
     {
      "w": "5",
-     "s": 13,
-     "e": 28
+     "s": 20,
+     "e": 26
     },
     {
      "w": "coups.",
-     "s": 52,
-     "e": 64
+     "s": 26,
+     "e": 39
     },
     {
      "w": "Regarde",
-     "s": 65,
-     "e": 88
+     "s": 40,
+     "e": 48
     },
     {
      "w": "bien,",
-     "s": 89,
-     "e": 94
+     "s": 48,
+     "e": 55
     },
     {
      "w": "ça",
-     "s": 94,
-     "e": 106
+     "s": 62,
+     "e": 64
     },
     {
      "w": "va",
-     "s": 94,
-     "e": 106
+     "s": 64,
+     "e": 67
     },
     {
      "w": "très",
-     "s": 94,
-     "e": 106
+     "s": 67,
+     "e": 74
     },
     {
      "w": "vite.",
-     "s": 94,
-     "e": 106
+     "s": 74,
+     "e": 82
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 174,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 7
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 241,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 259,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-viennoise/08.mp3",
-   "start": 444,
-   "dur": 89,
+   "src": "voices-hugo/piege-viennoise/08.mp3",
+   "start": 423,
+   "dur": 78,
    "text": "La dame prend f7 : échec et mat !",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "dame",
-     "s": 8,
-     "e": 15
+     "s": 7,
+     "e": 11
     },
     {
      "w": "prend",
-     "s": 15,
-     "e": 22
+     "s": 11,
+     "e": 17
     },
     {
      "w": "f7",
-     "s": 22,
-     "e": 34
+     "s": 17,
+     "e": 33
     },
     {
      "w": ":",
-     "s": 22,
-     "e": 34
+     "s": 17,
+     "e": 33
     },
     {
      "w": "échec",
-     "s": 40,
-     "e": 50
+     "s": 46,
+     "e": 58
     },
     {
      "w": "et",
-     "s": 50,
-     "e": 52
+     "s": 58,
+     "e": 64
     },
     {
      "w": "mat",
-     "s": 52,
-     "e": 66
+     "s": 64,
+     "e": 68
     },
     {
      "w": "!",
-     "s": 52,
-     "e": 66
+     "s": 64,
+     "e": 68
     }
    ],
    "ply": 8
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 541,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 522,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

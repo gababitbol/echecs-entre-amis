@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1084,
+ "durationInFrames": 1064,
  "meta": {
   "nom": "Le mat de Boden",
   "accroche": "Deux fous en croix",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 940
+  "outroStart": 914
  },
  "pieces": [
   {
@@ -876,7 +876,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "d5",
@@ -906,9 +906,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 108
+   "think": 292,
+   "start": 431,
+   "hold": 122
   },
   {
    "san": "Bxd5",
@@ -933,7 +933,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 560,
+   "start": 553,
    "hold": 27
   },
   {
@@ -964,7 +964,7 @@
     ]
    ],
    "mark": null,
-   "start": 587,
+   "start": 580,
    "hold": 27
   },
   {
@@ -990,7 +990,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 614,
+   "start": 607,
    "hold": 27
   },
   {
@@ -1025,21 +1025,21 @@
     ]
    ],
    "mark": null,
-   "start": 641,
-   "hold": 299
+   "start": 634,
+   "hold": 280
   }
  ],
  "voices": [
   {
-   "src": "voices/mat-de-boden/hook.mp3",
+   "src": "voices-hugo/mat-de-boden/hook.mp3",
    "start": 8,
-   "dur": 176,
+   "dur": 116,
    "text": "Le mat de Boden. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "mat",
@@ -1048,436 +1048,436 @@
     },
     {
      "w": "de",
-     "s": 14,
-     "e": 17
+     "s": 13,
+     "e": 19
     },
     {
      "w": "Boden.",
-     "s": 17,
-     "e": 32
+     "s": 19,
+     "e": 25
     },
     {
      "w": "Le",
-     "s": 56,
-     "e": 62
+     "s": 40,
+     "e": 46
     },
     {
      "w": "coup",
-     "s": 62,
-     "e": 66
+     "s": 46,
+     "e": 51
     },
     {
      "w": "le",
-     "s": 66,
-     "e": 70
+     "s": 51,
+     "e": 55
     },
     {
      "w": "plus",
-     "s": 70,
-     "e": 75
+     "s": 55,
+     "e": 59
     },
     {
      "w": "fou",
-     "s": 75,
-     "e": 80
+     "s": 59,
+     "e": 66
     },
     {
      "w": "de",
-     "s": 80,
-     "e": 82
+     "s": 66,
+     "e": 69
     },
     {
      "w": "la",
-     "s": 83,
-     "e": 85
+     "s": 69,
+     "e": 72
     },
     {
      "w": "partie",
-     "s": 85,
-     "e": 94
+     "s": 72,
+     "e": 79
     },
     {
      "w": "arrive.",
-     "s": 95,
-     "e": 107
+     "s": 79,
+     "e": 88
     },
     {
      "w": "Regarde",
-     "s": 131,
-     "e": 143
+     "s": 100,
+     "e": 111
     },
     {
      "w": "bien.",
-     "s": 144,
-     "e": 153
+     "s": 111,
+     "e": 118
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 24
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/mat-de-boden/25.mp3",
-   "start": 483,
+   "src": "voices-hugo/mat-de-boden/25.mp3",
+   "start": 462,
    "dur": 84,
    "text": "Le pion ouvre la ligne pour le fou f8.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": -1,
+     "e": 11
     },
     {
      "w": "pion",
-     "s": 9,
-     "e": 15
+     "s": 11,
+     "e": 20
     },
     {
      "w": "ouvre",
-     "s": 15,
-     "e": 22
+     "s": 20,
+     "e": 30
     },
     {
      "w": "la",
-     "s": 22,
-     "e": 24
+     "s": 30,
+     "e": 35
     },
     {
      "w": "ligne",
-     "s": 25,
-     "e": 32
+     "s": 35,
+     "e": 41
     },
     {
      "w": "pour",
-     "s": 33,
-     "e": 37
+     "s": 41,
+     "e": 48
     },
     {
      "w": "le",
-     "s": 37,
-     "e": 40
+     "s": 48,
+     "e": 52
     },
     {
      "w": "fou",
-     "s": 40,
-     "e": 45
+     "s": 52,
+     "e": 58
     },
     {
      "w": "f8.",
-     "s": 45,
-     "e": 60
+     "s": 58,
+     "e": 74
     }
    ],
    "ply": 25
   },
   {
-   "src": "voices/mat-de-boden/29.mp3",
-   "start": 673,
-   "dur": 238,
+   "src": "voices-hugo/mat-de-boden/29.mp3",
+   "start": 665,
+   "dur": 207,
    "text": "Le fou arrive en a3 : échec et mat ! Les deux fous se croisent et le roi n'a plus de case. C'est le mat de Boden.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 7
     },
     {
      "w": "fou",
-     "s": 9,
+     "s": 7,
      "e": 14
     },
     {
      "w": "arrive",
-     "s": 15,
-     "e": 22
+     "s": 14,
+     "e": 23
     },
     {
      "w": "en",
-     "s": 22,
-     "e": 24
+     "s": 23,
+     "e": 28
     },
     {
      "w": "a3",
-     "s": 24,
-     "e": 36
+     "s": 28,
+     "e": 38
     },
     {
      "w": ":",
-     "s": 24,
-     "e": 36
+     "s": 28,
+     "e": 38
     },
     {
      "w": "échec",
-     "s": 44,
-     "e": 54
+     "s": 48,
+     "e": 61
     },
     {
      "w": "et",
-     "s": 55,
-     "e": 56
+     "s": 61,
+     "e": 69
     },
     {
      "w": "mat",
-     "s": 56,
-     "e": 70
+     "s": 69,
+     "e": 74
     },
     {
      "w": "!",
-     "s": 56,
-     "e": 70
+     "s": 69,
+     "e": 74
     },
     {
      "w": "Les",
-     "s": 94,
-     "e": 100
+     "s": 85,
+     "e": 90
     },
     {
      "w": "deux",
-     "s": 100,
-     "e": 104
+     "s": 90,
+     "e": 95
     },
     {
      "w": "fous",
-     "s": 105,
-     "e": 110
+     "s": 95,
+     "e": 100
     },
     {
      "w": "se",
-     "s": 110,
-     "e": 114
+     "s": 100,
+     "e": 106
     },
     {
      "w": "croisent",
-     "s": 114,
-     "e": 124
+     "s": 106,
+     "e": 118
     },
     {
      "w": "et",
-     "s": 124,
-     "e": 125
+     "s": 118,
+     "e": 128
     },
     {
      "w": "le",
-     "s": 126,
-     "e": 129
+     "s": 128,
+     "e": 133
     },
     {
      "w": "roi",
-     "s": 129,
-     "e": 134
+     "s": 133,
+     "e": 139
     },
     {
      "w": "n'a",
-     "s": 134,
-     "e": 137
-    },
-    {
-     "w": "plus",
-     "s": 137,
+     "s": 139,
      "e": 141
     },
     {
+     "w": "plus",
+     "s": 141,
+     "e": 146
+    },
+    {
      "w": "de",
-     "s": 142,
-     "e": 145
+     "s": 146,
+     "e": 150
     },
     {
      "w": "case.",
-     "s": 146,
-     "e": 159
+     "s": 150,
+     "e": 155
     },
     {
      "w": "C'est",
-     "s": 182,
-     "e": 188
+     "s": 169,
+     "e": 173
     },
     {
      "w": "le",
-     "s": 188,
-     "e": 190
+     "s": 173,
+     "e": 177
     },
     {
      "w": "mat",
-     "s": 191,
-     "e": 196
+     "s": 177,
+     "e": 183
     },
     {
      "w": "de",
-     "s": 197,
-     "e": 200
+     "s": 183,
+     "e": 190
     },
     {
      "w": "Boden.",
-     "s": 200,
-     "e": 215
+     "s": 190,
+     "e": 196
     }
    ],
    "ply": 29
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 955,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 929,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

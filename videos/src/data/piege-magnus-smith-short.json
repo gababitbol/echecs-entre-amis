@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 979,
+ "durationInFrames": 966,
  "meta": {
   "nom": "Le piège de Magnus Smith",
   "accroche": "Fxf7+ et la dame tombe",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 835
+  "outroStart": 816
  },
  "pieces": [
   {
@@ -637,7 +637,7 @@
    ],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bxf7+",
@@ -671,9 +671,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 167
+   "think": 292,
+   "start": 430,
+   "hold": 173
   },
   {
    "san": "Kxf7",
@@ -698,7 +698,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 619,
+   "start": 603,
    "hold": 27
   },
   {
@@ -724,409 +724,409 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 646,
-   "hold": 189
+   "start": 630,
+   "hold": 185
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-magnus-smith/hook.mp3",
+   "src": "voices-hugo/piege-magnus-smith/hook.mp3",
    "start": 8,
-   "dur": 171,
+   "dur": 162,
    "text": "fou prend f7, échec et la dame tombe. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "fou",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 13
     },
     {
      "w": "prend",
-     "s": 9,
-     "e": 15
+     "s": 13,
+     "e": 18
     },
     {
      "w": "f7,",
-     "s": 16,
-     "e": 28
+     "s": 18,
+     "e": 35
     },
     {
      "w": "échec",
-     "s": 36,
-     "e": 47
+     "s": 44,
+     "e": 62
     },
     {
      "w": "et",
-     "s": 47,
-     "e": 48
+     "s": 62,
+     "e": 68
     },
     {
      "w": "la",
-     "s": 48,
-     "e": 51
+     "s": 68,
+     "e": 73
     },
     {
      "w": "dame",
-     "s": 51,
-     "e": 57
+     "s": 73,
+     "e": 79
     },
     {
      "w": "tombe.",
-     "s": 57,
-     "e": 69
+     "s": 79,
+     "e": 91
     },
     {
      "w": "Regarde",
-     "s": 93,
-     "e": 106
+     "s": 99,
+     "e": 112
     },
     {
      "w": "bien,",
-     "s": 106,
-     "e": 114
+     "s": 112,
+     "e": 118
     },
     {
      "w": "ça",
-     "s": 122,
-     "e": 126
+     "s": 125,
+     "e": 128
     },
     {
      "w": "va",
-     "s": 126,
-     "e": 130
+     "s": 128,
+     "e": 132
     },
     {
      "w": "très",
-     "s": 130,
-     "e": 135
+     "s": 132,
+     "e": 141
     },
     {
      "w": "vite.",
-     "s": 135,
-     "e": 147
+     "s": 141,
+     "e": 151
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 15
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-magnus-smith/16.mp3",
-   "start": 483,
-   "dur": 143,
+   "src": "voices-hugo/piege-magnus-smith/16.mp3",
+   "start": 462,
+   "dur": 135,
    "text": "Échec du fou ! Il quitte la diagonale… et la colonne d est libre.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 13
+     "s": 4,
+     "e": 14
     },
     {
      "w": "du",
-     "s": 13,
-     "e": 17
+     "s": 14,
+     "e": 19
     },
     {
      "w": "fou",
-     "s": 17,
-     "e": 25
+     "s": 19,
+     "e": 26
     },
     {
      "w": "!",
-     "s": 17,
-     "e": 25
+     "s": 19,
+     "e": 26
     },
     {
      "w": "Il",
-     "s": 49,
-     "e": 54
+     "s": 38,
+     "e": 42
     },
     {
      "w": "quitte",
-     "s": 55,
-     "e": 61
+     "s": 42,
+     "e": 52
     },
     {
      "w": "la",
-     "s": 61,
-     "e": 64
+     "s": 52,
+     "e": 56
     },
     {
      "w": "diagonale…",
-     "s": 64,
-     "e": 79
+     "s": 56,
+     "e": 73
     },
     {
      "w": "et",
-     "s": 87,
-     "e": 88
+     "s": 77,
+     "e": 85
     },
     {
      "w": "la",
-     "s": 88,
-     "e": 91
+     "s": 85,
+     "e": 88
     },
     {
      "w": "colonne",
-     "s": 91,
-     "e": 101
+     "s": 88,
+     "e": 100
     },
     {
      "w": "d",
-     "s": 101,
-     "e": 105
+     "s": 100,
+     "e": 104
     },
     {
      "w": "est",
-     "s": 105,
-     "e": 107
+     "s": 104,
+     "e": 116
     },
     {
      "w": "libre.",
-     "s": 107,
-     "e": 119
+     "s": 116,
+     "e": 125
     }
    ],
    "ply": 16
   },
   {
-   "src": "voices/piege-magnus-smith/18.mp3",
-   "start": 677,
-   "dur": 129,
+   "src": "voices-hugo/piege-magnus-smith/18.mp3",
+   "start": 662,
+   "dur": 111,
    "text": "La dame prend la dame. Les blancs ont une dame contre un fou.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 6
     },
     {
      "w": "dame",
-     "s": 9,
-     "e": 15
+     "s": 6,
+     "e": 14
     },
     {
      "w": "prend",
-     "s": 15,
+     "s": 14,
      "e": 21
     },
     {
      "w": "la",
      "s": 21,
-     "e": 24
+     "e": 25
     },
     {
      "w": "dame.",
      "s": 25,
-     "e": 37
+     "e": 34
     },
     {
      "w": "Les",
-     "s": 60,
-     "e": 65
+     "s": 46,
+     "e": 50
     },
     {
      "w": "blancs",
-     "s": 66,
-     "e": 72
+     "s": 50,
+     "e": 63
     },
     {
      "w": "ont",
-     "s": 72,
-     "e": 74
+     "s": 63,
+     "e": 67
     },
     {
      "w": "une",
-     "s": 74,
-     "e": 78
+     "s": 67,
+     "e": 74
     },
     {
      "w": "dame",
-     "s": 79,
-     "e": 85
+     "s": 74,
+     "e": 81
     },
     {
      "w": "contre",
-     "s": 85,
-     "e": 93
+     "s": 81,
+     "e": 90
     },
     {
      "w": "un",
-     "s": 94,
+     "s": 90,
      "e": 95
     },
     {
      "w": "fou.",
-     "s": 96,
-     "e": 105
+     "s": 95,
+     "e": 101
     }
    ],
    "ply": 18
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 850,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 831,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

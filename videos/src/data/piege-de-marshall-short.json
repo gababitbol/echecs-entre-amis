@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1221,
+ "durationInFrames": 1195,
  "meta": {
   "nom": "Le piège de Marshall",
   "accroche": "Sacrifice en h2",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1077
+  "outroStart": 1045
  },
  "pieces": [
   {
@@ -715,7 +715,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bxh2+",
@@ -745,9 +745,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 150
+   "think": 292,
+   "start": 430,
+   "hold": 131
   },
   {
    "san": "Kxh2",
@@ -772,7 +772,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 601,
+   "start": 562,
    "hold": 27
   },
   {
@@ -803,7 +803,7 @@
     ]
    ],
    "mark": null,
-   "start": 628,
+   "start": 589,
    "hold": 27
   },
   {
@@ -829,7 +829,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 655,
+   "start": 616,
    "hold": 27
   },
   {
@@ -855,7 +855,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 682,
+   "start": 643,
    "hold": 27
   },
   {
@@ -881,7 +881,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 709,
+   "start": 670,
    "hold": 27
   },
   {
@@ -907,7 +907,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 736,
+   "start": 697,
    "hold": 27
   },
   {
@@ -933,7 +933,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 763,
+   "start": 724,
    "hold": 27
   },
   {
@@ -964,7 +964,7 @@
     ]
    ],
    "mark": null,
-   "start": 790,
+   "start": 751,
    "hold": 27
   },
   {
@@ -990,7 +990,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 817,
+   "start": 778,
    "hold": 27
   },
   {
@@ -1021,219 +1021,219 @@
     ]
    ],
    "mark": null,
-   "start": 844,
-   "hold": 233
+   "start": 805,
+   "hold": 240
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-de-marshall/hook.mp3",
+   "src": "voices-hugo/piege-de-marshall/hook.mp3",
    "start": 8,
-   "dur": 138,
+   "dur": 111,
    "text": "Sacrifice en h2. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Sacrifice",
-     "s": 3,
-     "e": 21
+     "s": 4,
+     "e": 19
     },
     {
      "w": "en",
-     "s": 21,
-     "e": 23
-    },
-    {
-     "w": "h2.",
-     "s": 23,
-     "e": 37
-    },
-    {
-     "w": "Regarde",
-     "s": 60,
-     "e": 73
-    },
-    {
-     "w": "bien,",
-     "s": 73,
-     "e": 81
-    },
-    {
-     "w": "ça",
-     "s": 90,
-     "e": 93
-    },
-    {
-     "w": "va",
-     "s": 93,
-     "e": 97
-    },
-    {
-     "w": "très",
-     "s": 97,
-     "e": 102
-    },
-    {
-     "w": "vite.",
-     "s": 103,
-     "e": 115
-    }
-   ]
-  },
-  {
-   "src": "voices/_common/erreur.mp3",
-   "start": 213,
-   "dur": 66,
-   "text": "Et là… grosse erreur !",
-   "words": [
-    {
-     "w": "Et",
-     "s": 3,
-     "e": 7
-    },
-    {
-     "w": "là…",
-     "s": 7,
-     "e": 13
-    },
-    {
-     "w": "grosse",
      "s": 19,
      "e": 28
     },
     {
-     "w": "erreur",
+     "w": "h2.",
      "s": 28,
+     "e": 49
+    },
+    {
+     "w": "Regarde",
+     "s": 61,
+     "e": 71
+    },
+    {
+     "w": "bien,",
+     "s": 71,
+     "e": 76
+    },
+    {
+     "w": "ça",
+     "s": 83,
+     "e": 85
+    },
+    {
+     "w": "va",
+     "s": 85,
+     "e": 88
+    },
+    {
+     "w": "très",
+     "s": 88,
+     "e": 95
+    },
+    {
+     "w": "vite.",
+     "s": 95,
+     "e": 103
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/_common/erreur.mp3",
+   "start": 213,
+   "dur": 70,
+   "text": "Et là… grosse erreur !",
+   "words": [
+    {
+     "w": "Et",
+     "s": -1,
+     "e": 3
+    },
+    {
+     "w": "là…",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "grosse",
+     "s": 23,
      "e": 42
     },
     {
+     "w": "erreur",
+     "s": 42,
+     "e": 60
+    },
+    {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 18
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-de-marshall/19.mp3",
-   "start": 483,
-   "dur": 125,
+   "src": "voices-hugo/piege-de-marshall/19.mp3",
+   "start": 462,
+   "dur": 94,
    "text": "Sacrifice ! Le fou prend h2 avec échec.",
    "words": [
     {
      "w": "Sacrifice",
-     "s": 3,
-     "e": 28
+     "s": 4,
+     "e": 15
     },
     {
      "w": "!",
-     "s": 3,
-     "e": 28
+     "s": 4,
+     "e": 15
     },
     {
      "w": "Le",
-     "s": 51,
-     "e": 57
+     "s": 30,
+     "e": 32
     },
     {
      "w": "fou",
-     "s": 58,
-     "e": 62
+     "s": 32,
+     "e": 39
     },
     {
      "w": "prend",
-     "s": 63,
-     "e": 69
+     "s": 39,
+     "e": 46
     },
     {
      "w": "h2",
-     "s": 70,
-     "e": 80
+     "s": 46,
+     "e": 64
     },
     {
      "w": "avec",
-     "s": 80,
-     "e": 87
+     "s": 64,
+     "e": 73
     },
     {
      "w": "échec.",
-     "s": 87,
-     "e": 102
+     "s": 73,
+     "e": 83
     }
    ],
    "ply": 19
   },
   {
-   "src": "voices/piege-de-marshall/29.mp3",
-   "start": 876,
-   "dur": 173,
+   "src": "voices-hugo/piege-de-marshall/29.mp3",
+   "start": 836,
+   "dur": 165,
    "text": "La dame prend la tour e1 avec échec. Les noirs ont gagné du matériel et l'attaque continue.",
    "words": [
     {
      "w": "La",
-     "s": 3,
+     "s": 4,
      "e": 8
     },
     {
@@ -1244,151 +1244,151 @@
     {
      "w": "prend",
      "s": 15,
-     "e": 20
+     "e": 22
     },
     {
      "w": "la",
-     "s": 20,
-     "e": 23
+     "s": 22,
+     "e": 25
     },
     {
      "w": "tour",
-     "s": 24,
-     "e": 32
+     "s": 25,
+     "e": 33
     },
     {
      "w": "e1",
-     "s": 32,
-     "e": 38
+     "s": 33,
+     "e": 52
     },
     {
      "w": "avec",
-     "s": 38,
-     "e": 44
+     "s": 52,
+     "e": 62
     },
     {
      "w": "échec.",
-     "s": 45,
-     "e": 59
+     "s": 62,
+     "e": 74
     },
     {
      "w": "Les",
-     "s": 83,
-     "e": 87
+     "s": 84,
+     "e": 88
     },
     {
      "w": "noirs",
      "s": 88,
-     "e": 94
+     "e": 96
     },
     {
      "w": "ont",
-     "s": 95,
-     "e": 97
+     "s": 96,
+     "e": 100
     },
     {
      "w": "gagné",
-     "s": 97,
-     "e": 106
+     "s": 100,
+     "e": 107
     },
     {
      "w": "du",
-     "s": 106,
-     "e": 109
+     "s": 107,
+     "e": 110
     },
     {
      "w": "matériel",
-     "s": 109,
-     "e": 124
+     "s": 110,
+     "e": 126
     },
     {
      "w": "et",
-     "s": 124,
-     "e": 125
+     "s": 126,
+     "e": 134
     },
     {
      "w": "l'attaque",
-     "s": 125,
-     "e": 135
+     "s": 134,
+     "e": 144
     },
     {
      "w": "continue.",
-     "s": 135,
-     "e": 149
+     "s": 144,
+     "e": 156
     }
    ],
    "ply": 29
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1092,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1060,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

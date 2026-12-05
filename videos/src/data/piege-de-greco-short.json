@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1387,
+ "durationInFrames": 1381,
  "meta": {
   "nom": "Le piège de Greco",
   "accroche": "Une partie de 1620",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1243
+  "outroStart": 1230
  },
  "pieces": [
   {
@@ -741,7 +741,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bxf7+",
@@ -771,9 +771,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 126
+   "think": 292,
+   "start": 431,
+   "hold": 113
   },
   {
    "san": "Kf8",
@@ -798,7 +798,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 578,
+   "start": 544,
    "hold": 27
   },
   {
@@ -824,7 +824,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 605,
+   "start": 571,
    "hold": 27
   },
   {
@@ -850,7 +850,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 632,
+   "start": 598,
    "hold": 27
   },
   {
@@ -876,7 +876,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 659,
+   "start": 625,
    "hold": 27
   },
   {
@@ -902,7 +902,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 686,
+   "start": 652,
    "hold": 27
   },
   {
@@ -933,7 +933,7 @@
     ]
    ],
    "mark": null,
-   "start": 713,
+   "start": 679,
    "hold": 27
   },
   {
@@ -959,7 +959,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 740,
+   "start": 706,
    "hold": 27
   },
   {
@@ -990,7 +990,7 @@
     ]
    ],
    "mark": null,
-   "start": 767,
+   "start": 733,
    "hold": 27
   },
   {
@@ -1016,7 +1016,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 794,
+   "start": 760,
    "hold": 27
   },
   {
@@ -1042,7 +1042,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 821,
+   "start": 787,
    "hold": 27
   },
   {
@@ -1068,7 +1068,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 848,
+   "start": 814,
    "hold": 27
   },
   {
@@ -1094,7 +1094,7 @@
    "king": "f8",
    "arrows": [],
    "mark": null,
-   "start": 875,
+   "start": 841,
    "hold": 27
   },
   {
@@ -1120,7 +1120,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 902,
+   "start": 868,
    "hold": 27
   },
   {
@@ -1146,7 +1146,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 929,
+   "start": 895,
    "hold": 27
   },
   {
@@ -1172,7 +1172,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 956,
+   "start": 922,
    "hold": 27
   },
   {
@@ -1198,7 +1198,7 @@
    "king": "f8",
    "arrows": [],
    "mark": null,
-   "start": 983,
+   "start": 949,
    "hold": 27
   },
   {
@@ -1224,7 +1224,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1010,
+   "start": 976,
    "hold": 27
   },
   {
@@ -1255,374 +1255,374 @@
     ]
    ],
    "mark": null,
-   "start": 1037,
-   "hold": 206
+   "start": 1003,
+   "hold": 227
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-de-greco/hook.mp3",
+   "src": "voices-hugo/piege-de-greco/hook.mp3",
    "start": 8,
-   "dur": 178,
+   "dur": 131,
    "text": "Le piège de Greco. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "piège",
-     "s": 9,
-     "e": 17
+     "s": 7,
+     "e": 15
     },
     {
      "w": "de",
-     "s": 17,
-     "e": 20
+     "s": 15,
+     "e": 19
     },
     {
      "w": "Greco.",
-     "s": 21,
-     "e": 34
+     "s": 19,
+     "e": 30
     },
     {
      "w": "Le",
-     "s": 57,
-     "e": 63
+     "s": 41,
+     "e": 46
     },
     {
      "w": "coup",
-     "s": 63,
-     "e": 68
+     "s": 46,
+     "e": 50
     },
     {
      "w": "le",
-     "s": 68,
-     "e": 71
+     "s": 50,
+     "e": 53
     },
     {
      "w": "plus",
-     "s": 71,
-     "e": 76
+     "s": 53,
+     "e": 59
     },
     {
      "w": "fou",
-     "s": 76,
-     "e": 81
+     "s": 59,
+     "e": 66
     },
     {
      "w": "de",
-     "s": 81,
-     "e": 84
+     "s": 66,
+     "e": 70
     },
     {
      "w": "la",
-     "s": 84,
-     "e": 86
+     "s": 70,
+     "e": 73
     },
     {
      "w": "partie",
-     "s": 87,
-     "e": 96
+     "s": 73,
+     "e": 80
     },
     {
      "w": "arrive.",
-     "s": 96,
-     "e": 108
+     "s": 80,
+     "e": 91
     },
     {
      "w": "Regarde",
-     "s": 132,
-     "e": 145
+     "s": 106,
+     "e": 114
     },
     {
      "w": "bien.",
-     "s": 145,
-     "e": 154
+     "s": 114,
+     "e": 120
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 19
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-de-greco/20.mp3",
-   "start": 483,
-   "dur": 102,
+   "src": "voices-hugo/piege-de-greco/20.mp3",
+   "start": 462,
+   "dur": 76,
    "text": "Échec ! Le fou prend f7.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 19
     },
     {
      "w": "!",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 19
     },
     {
      "w": "Le",
-     "s": 44,
-     "e": 50
+     "s": 29,
+     "e": 32
     },
     {
      "w": "fou",
-     "s": 50,
-     "e": 55
+     "s": 32,
+     "e": 39
     },
     {
      "w": "prend",
-     "s": 55,
-     "e": 61
+     "s": 39,
+     "e": 47
     },
     {
      "w": "f7.",
-     "s": 62,
-     "e": 78
+     "s": 47,
+     "e": 65
     }
    ],
    "ply": 20
   },
   {
-   "src": "voices/piege-de-greco/38.mp3",
-   "start": 1069,
-   "dur": 146,
+   "src": "voices-hugo/piege-de-greco/38.mp3",
+   "start": 1034,
+   "dur": 151,
    "text": "Dame en f7 : échec et mat ! Le fou e6 la protège.",
    "words": [
     {
      "w": "Dame",
-     "s": 3,
-     "e": 11
-    },
-    {
-     "w": "en",
-     "s": 12,
+     "s": 4,
      "e": 14
     },
     {
-     "w": "f7",
+     "w": "en",
      "s": 14,
-     "e": 26
+     "e": 22
+    },
+    {
+     "w": "f7",
+     "s": 22,
+     "e": 36
     },
     {
      "w": ":",
-     "s": 14,
-     "e": 26
+     "s": 22,
+     "e": 36
     },
     {
      "w": "échec",
-     "s": 33,
-     "e": 42
+     "s": 46,
+     "e": 60
     },
     {
      "w": "et",
-     "s": 43,
-     "e": 44
+     "s": 60,
+     "e": 68
     },
     {
      "w": "mat",
-     "s": 45,
-     "e": 57
+     "s": 68,
+     "e": 73
     },
     {
      "w": "!",
-     "s": 45,
-     "e": 57
+     "s": 68,
+     "e": 73
     },
     {
      "w": "Le",
-     "s": 81,
-     "e": 87
+     "s": 83,
+     "e": 91
     },
     {
      "w": "fou",
-     "s": 87,
-     "e": 92
+     "s": 91,
+     "e": 100
     },
     {
      "w": "e6",
-     "s": 92,
-     "e": 102
+     "s": 100,
+     "e": 117
     },
     {
      "w": "la",
-     "s": 102,
-     "e": 105
+     "s": 117,
+     "e": 129
     },
     {
      "w": "protège.",
-     "s": 105,
-     "e": 122
+     "s": 129,
+     "e": 143
     }
    ],
    "ply": 38
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1258,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1245,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

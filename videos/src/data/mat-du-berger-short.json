@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 752,
+ "durationInFrames": 751,
  "meta": {
   "nom": "Le mat du berger",
   "accroche": "Mat en 4 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 608
+  "outroStart": 600
  },
  "pieces": [
   {
@@ -380,8 +380,8 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 114,
-   "hold": 88
+   "start": 111,
+   "hold": 106
   },
   {
    "san": "Qxf7#",
@@ -411,361 +411,361 @@
     ]
    ],
    "mark": "!",
-   "think": 202,
-   "start": 380,
-   "hold": 228
+   "think": 217,
+   "start": 356,
+   "hold": 245
   }
  ],
  "voices": [
   {
-   "src": "voices/mat-du-berger/hook.mp3",
+   "src": "voices-hugo/mat-du-berger/hook.mp3",
    "start": 8,
-   "dur": 132,
+   "dur": 99,
    "text": "Mat en 4 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
-     "e": 11
+     "s": 4,
+     "e": 7
     },
     {
      "w": "en",
-     "s": 11,
-     "e": 13
+     "s": 7,
+     "e": 12
     },
     {
      "w": "4",
-     "s": 13,
-     "e": 30
+     "s": 12,
+     "e": 20
     },
     {
      "w": "coups.",
-     "s": 54,
-     "e": 66
+     "s": 20,
+     "e": 42
     },
     {
      "w": "Regarde",
-     "s": 67,
-     "e": 90
+     "s": 42,
+     "e": 50
     },
     {
      "w": "bien,",
-     "s": 91,
-     "e": 96
+     "s": 50,
+     "e": 58
     },
     {
      "w": "ça",
-     "s": 96,
-     "e": 108
+     "s": 68,
+     "e": 71
     },
     {
      "w": "va",
-     "s": 96,
-     "e": 108
+     "s": 71,
+     "e": 74
     },
     {
      "w": "très",
-     "s": 96,
-     "e": 108
+     "s": 74,
+     "e": 82
     },
     {
      "w": "vite.",
-     "s": 96,
-     "e": 108
+     "s": 82,
+     "e": 88
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
-   "start": 141,
-   "dur": 66,
+   "src": "voices-hugo/_common/erreur.mp3",
+   "start": 138,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 5
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 208,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 223,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/mat-du-berger/06.mp3",
-   "start": 411,
-   "dur": 204,
+   "src": "voices-hugo/mat-du-berger/06.mp3",
+   "start": 387,
+   "dur": 201,
    "text": "La dame prend f7, protégée par le fou. Le roi ne peut pas la reprendre : échec et mat en 4 coups !",
    "words": [
     {
      "w": "La",
-     "s": 3,
+     "s": 4,
      "e": 8
     },
     {
      "w": "dame",
-     "s": 9,
-     "e": 15
+     "s": 8,
+     "e": 13
     },
     {
      "w": "prend",
-     "s": 15,
-     "e": 22
+     "s": 13,
+     "e": 21
     },
     {
      "w": "f7,",
-     "s": 22,
-     "e": 35
+     "s": 21,
+     "e": 42
     },
     {
      "w": "protégée",
-     "s": 42,
-     "e": 56
+     "s": 50,
+     "e": 66
     },
     {
      "w": "par",
-     "s": 56,
-     "e": 60
-    },
-    {
-     "w": "le",
-     "s": 60,
-     "e": 63
-    },
-    {
-     "w": "fou.",
-     "s": 63,
+     "s": 66,
      "e": 71
     },
     {
+     "w": "le",
+     "s": 71,
+     "e": 76
+    },
+    {
+     "w": "fou.",
+     "s": 76,
+     "e": 81
+    },
+    {
      "w": "Le",
-     "s": 94,
-     "e": 99
+     "s": 93,
+     "e": 98
     },
     {
      "w": "roi",
-     "s": 99,
+     "s": 98,
      "e": 104
     },
     {
      "w": "ne",
-     "s": 105,
+     "s": 104,
      "e": 107
     },
     {
      "w": "peut",
-     "s": 108,
-     "e": 112
+     "s": 107,
+     "e": 111
     },
     {
      "w": "pas",
-     "s": 112,
+     "s": 111,
      "e": 116
     },
     {
      "w": "la",
      "s": 116,
-     "e": 119
+     "e": 118
     },
     {
      "w": "reprendre",
-     "s": 119,
-     "e": 134
+     "s": 118,
+     "e": 130
     },
     {
      "w": ":",
-     "s": 119,
-     "e": 134
+     "s": 118,
+     "e": 130
     },
     {
      "w": "échec",
      "s": 143,
-     "e": 152
+     "e": 157
     },
     {
      "w": "et",
-     "s": 153,
-     "e": 154
+     "s": 157,
+     "e": 165
     },
     {
      "w": "mat",
-     "s": 154,
-     "e": 161
+     "s": 165,
+     "e": 171
     },
     {
      "w": "en",
-     "s": 161,
-     "e": 163
+     "s": 171,
+     "e": 178
     },
     {
      "w": "4",
-     "s": 163,
-     "e": 180
+     "s": 178,
+     "e": 187
     },
     {
      "w": "coups",
-     "s": 163,
-     "e": 180
+     "s": 187,
+     "e": 200
     },
     {
      "w": "!",
-     "s": 163,
-     "e": 180
+     "s": 187,
+     "e": 200
     }
    ],
    "ply": 6
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 623,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 615,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

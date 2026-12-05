@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1036,
+ "durationInFrames": 1032,
  "meta": {
   "nom": "La canne à pêche",
   "accroche": "L'hameçon en g4",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 893
+  "outroStart": 882
  },
  "pieces": [
   {
@@ -507,7 +507,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "hxg4",
@@ -537,9 +537,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 163
+   "think": 292,
+   "start": 430,
+   "hold": 167
   },
   {
    "san": "Nxe5",
@@ -564,7 +564,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 615,
+   "start": 598,
    "hold": 27
   },
   {
@@ -595,7 +595,7 @@
     ]
    ],
    "mark": null,
-   "start": 642,
+   "start": 625,
    "hold": 27
   },
   {
@@ -621,7 +621,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 669,
+   "start": 652,
    "hold": 27
   },
   {
@@ -656,7 +656,7 @@
     ]
    ],
    "mark": null,
-   "start": 696,
+   "start": 679,
    "hold": 27
   },
   {
@@ -682,7 +682,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 723,
+   "start": 706,
    "hold": 27
   },
   {
@@ -713,339 +713,339 @@
     ]
    ],
    "mark": null,
-   "start": 750,
-   "hold": 143
+   "start": 733,
+   "hold": 149
   }
  ],
  "voices": [
   {
-   "src": "voices/canne-a-peche/hook.mp3",
+   "src": "voices-hugo/canne-a-peche/hook.mp3",
    "start": 8,
-   "dur": 137,
+   "dur": 92,
    "text": "L'hameçon en g4. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "L'hameçon",
-     "s": 3,
-     "e": 16
+     "s": 4,
+     "e": 14
     },
     {
      "w": "en",
-     "s": 16,
-     "e": 18
+     "s": 14,
+     "e": 25
     },
     {
      "w": "g4.",
-     "s": 18,
-     "e": 36
+     "s": 25,
+     "e": 40
     },
     {
      "w": "Regarde",
-     "s": 59,
-     "e": 72
+     "s": 52,
+     "e": 61
     },
     {
      "w": "bien,",
-     "s": 72,
-     "e": 80
+     "s": 61,
+     "e": 67
     },
     {
      "w": "ça",
-     "s": 88,
-     "e": 92
+     "s": 74,
+     "e": 76
     },
     {
      "w": "va",
-     "s": 92,
-     "e": 95
+     "s": 76,
+     "e": 79
     },
     {
      "w": "très",
-     "s": 96,
-     "e": 101
+     "s": 79,
+     "e": 86
     },
     {
      "w": "vite.",
-     "s": 101,
-     "e": 113
+     "s": 86,
+     "e": 94
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/canne-a-peche/11.mp3",
-   "start": 483,
-   "dur": 139,
+   "src": "voices-hugo/canne-a-peche/11.mp3",
+   "start": 462,
+   "dur": 128,
    "text": "Le pion reprend. Notre tour h8 voit maintenant jusqu'en h1.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": -1,
+     "e": 16
     },
     {
      "w": "pion",
-     "s": 9,
-     "e": 14
+     "s": 16,
+     "e": 22
     },
     {
      "w": "reprend.",
-     "s": 15,
-     "e": 27
+     "s": 22,
+     "e": 34
     },
     {
      "w": "Notre",
-     "s": 51,
-     "e": 62
+     "s": 42,
+     "e": 47
     },
     {
      "w": "tour",
-     "s": 62,
-     "e": 68
+     "s": 47,
+     "e": 56
     },
     {
      "w": "h8",
-     "s": 69,
-     "e": 79
+     "s": 56,
+     "e": 72
     },
     {
      "w": "voit",
-     "s": 79,
-     "e": 84
+     "s": 72,
+     "e": 83
     },
     {
      "w": "maintenant",
-     "s": 84,
-     "e": 95
+     "s": 83,
+     "e": 93
     },
     {
      "w": "jusqu'en",
-     "s": 95,
+     "s": 93,
      "e": 106
     },
     {
      "w": "h1.",
      "s": 106,
-     "e": 115
+     "e": 119
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/canne-a-peche/17.mp3",
-   "start": 781,
-   "dur": 83,
+   "src": "voices-hugo/canne-a-peche/17.mp3",
+   "start": 764,
+   "dur": 74,
    "text": "Dame en h2 : échec et mat !",
    "words": [
     {
      "w": "Dame",
-     "s": 3,
-     "e": 12
+     "s": 4,
+     "e": 11
     },
     {
      "w": "en",
-     "s": 12,
-     "e": 14
+     "s": 11,
+     "e": 17
     },
     {
      "w": "h2",
-     "s": 14,
-     "e": 28
+     "s": 17,
+     "e": 33
     },
     {
      "w": ":",
-     "s": 14,
-     "e": 28
+     "s": 17,
+     "e": 33
     },
     {
      "w": "échec",
-     "s": 34,
-     "e": 44
+     "s": 41,
+     "e": 54
     },
     {
      "w": "et",
-     "s": 44,
-     "e": 46
+     "s": 54,
+     "e": 61
     },
     {
      "w": "mat",
-     "s": 46,
-     "e": 59
+     "s": 61,
+     "e": 65
     },
     {
      "w": "!",
-     "s": 46,
-     "e": 59
+     "s": 61,
+     "e": 65
     }
    ],
    "ply": 17
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 908,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 897,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

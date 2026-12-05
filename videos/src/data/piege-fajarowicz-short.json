@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1001,
+ "durationInFrames": 984,
  "meta": {
   "nom": "Le piège de Fajarowicz",
   "accroche": "Échec à la découverte sur la dame",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 858
+  "outroStart": 834
  },
  "pieces": [
   {
@@ -502,7 +502,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Nxf2",
@@ -527,9 +527,9 @@
    "king": null,
    "arrows": [],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 102
+   "think": 292,
+   "start": 430,
+   "hold": 107
   },
   {
    "san": "Kxf2",
@@ -554,7 +554,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 554,
+   "start": 537,
    "hold": 27
   },
   {
@@ -589,404 +589,404 @@
     ]
    ],
    "mark": null,
-   "start": 581,
-   "hold": 277
+   "start": 564,
+   "hold": 269
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-fajarowicz/hook.mp3",
+   "src": "voices-hugo/piege-fajarowicz/hook.mp3",
    "start": 8,
-   "dur": 156,
+   "dur": 119,
    "text": "Échec à la découverte sur la dame. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 15
+     "s": 4,
+     "e": 17
     },
     {
      "w": "à",
-     "s": 15,
-     "e": 16
-    },
-    {
-     "w": "la",
-     "s": 16,
+     "s": 17,
      "e": 19
     },
     {
-     "w": "découverte",
+     "w": "la",
      "s": 19,
-     "e": 35
+     "e": 22
+    },
+    {
+     "w": "découverte",
+     "s": 22,
+     "e": 38
     },
     {
      "w": "sur",
-     "s": 35,
-     "e": 39
+     "s": 38,
+     "e": 43
     },
     {
      "w": "la",
-     "s": 40,
-     "e": 42
+     "s": 43,
+     "e": 47
     },
     {
      "w": "dame.",
-     "s": 43,
-     "e": 55
+     "s": 47,
+     "e": 53
     },
     {
      "w": "Regarde",
-     "s": 78,
-     "e": 91
+     "s": 65,
+     "e": 76
     },
     {
      "w": "bien,",
-     "s": 91,
-     "e": 100
+     "s": 76,
+     "e": 82
     },
     {
      "w": "ça",
-     "s": 108,
-     "e": 111
+     "s": 90,
+     "e": 93
     },
     {
      "w": "va",
-     "s": 111,
-     "e": 115
+     "s": 93,
+     "e": 96
     },
     {
      "w": "très",
-     "s": 115,
-     "e": 120
+     "s": 96,
+     "e": 104
     },
     {
      "w": "vite.",
-     "s": 121,
-     "e": 133
+     "s": 104,
+     "e": 111
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-fajarowicz/11.mp3",
-   "start": 483,
-   "dur": 78,
+   "src": "voices-hugo/piege-fajarowicz/11.mp3",
+   "start": 462,
+   "dur": 66,
    "text": "Le cavalier se sacrifie en f2.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "cavalier",
-     "s": 8,
-     "e": 21
+     "s": 7,
+     "e": 20
     },
     {
      "w": "se",
-     "s": 21,
-     "e": 25
+     "s": 20,
+     "e": 23
     },
     {
      "w": "sacrifie",
-     "s": 25,
-     "e": 39
+     "s": 23,
+     "e": 40
     },
     {
      "w": "en",
      "s": 40,
-     "e": 42
+     "e": 45
     },
     {
      "w": "f2.",
-     "s": 42,
-     "e": 54
+     "s": 45,
+     "e": 59
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/piege-fajarowicz/13.mp3",
-   "start": 612,
-   "dur": 217,
+   "src": "voices-hugo/piege-fajarowicz/13.mp3",
+   "start": 596,
+   "dur": 193,
    "text": "Échec du fou ! Il quitte la colonne d : notre dame attaque la dame blanche. Les noirs gagnent la dame.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 13
+     "s": 4,
+     "e": 16
     },
     {
      "w": "du",
-     "s": 13,
-     "e": 17
+     "s": 16,
+     "e": 20
     },
     {
      "w": "fou",
-     "s": 17,
-     "e": 25
+     "s": 20,
+     "e": 26
     },
     {
      "w": "!",
-     "s": 17,
-     "e": 25
+     "s": 20,
+     "e": 26
     },
     {
      "w": "Il",
-     "s": 49,
-     "e": 54
+     "s": 38,
+     "e": 41
     },
     {
      "w": "quitte",
-     "s": 55,
-     "e": 61
+     "s": 41,
+     "e": 51
     },
     {
      "w": "la",
-     "s": 61,
-     "e": 64
+     "s": 51,
+     "e": 55
     },
     {
      "w": "colonne",
-     "s": 65,
-     "e": 75
+     "s": 55,
+     "e": 67
     },
     {
      "w": "d",
-     "s": 75,
-     "e": 81
+     "s": 67,
+     "e": 70
     },
     {
      "w": ":",
-     "s": 75,
-     "e": 81
+     "s": 67,
+     "e": 70
     },
     {
      "w": "notre",
-     "s": 89,
-     "e": 96
+     "s": 80,
+     "e": 89
     },
     {
      "w": "dame",
-     "s": 96,
+     "s": 89,
      "e": 102
     },
     {
      "w": "attaque",
      "s": 102,
-     "e": 110
+     "e": 116
     },
     {
      "w": "la",
-     "s": 111,
-     "e": 114
+     "s": 116,
+     "e": 121
     },
     {
      "w": "dame",
-     "s": 114,
-     "e": 119
+     "s": 121,
+     "e": 126
     },
     {
      "w": "blanche.",
-     "s": 120,
-     "e": 135
+     "s": 126,
+     "e": 139
     },
     {
      "w": "Les",
-     "s": 158,
-     "e": 163
+     "s": 149,
+     "e": 152
     },
     {
      "w": "noirs",
-     "s": 163,
-     "e": 170
+     "s": 152,
+     "e": 161
     },
     {
      "w": "gagnent",
-     "s": 171,
-     "e": 177
+     "s": 161,
+     "e": 174
     },
     {
      "w": "la",
-     "s": 177,
-     "e": 181
+     "s": 174,
+     "e": 178
     },
     {
      "w": "dame.",
-     "s": 181,
-     "e": 193
+     "s": 178,
+     "e": 185
     }
    ],
    "ply": 13
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 873,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 849,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

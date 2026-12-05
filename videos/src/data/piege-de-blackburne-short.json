@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1065,
+ "durationInFrames": 1061,
  "meta": {
   "nom": "Le piège de Blackburne",
   "accroche": "Mat étouffé en 7 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 921
+  "outroStart": 911
  },
  "pieces": [
   {
@@ -459,7 +459,7 @@
    "arrows": [],
    "mark": "??",
    "start": 165,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Qxg2",
@@ -489,9 +489,9 @@
     ]
    ],
    "mark": "!",
-   "think": 253,
-   "start": 431,
-   "hold": 111
+   "think": 271,
+   "start": 409,
+   "hold": 130
   },
   {
    "san": "Rf1",
@@ -516,7 +516,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 541,
+   "start": 540,
    "hold": 27
   },
   {
@@ -542,7 +542,7 @@
    "king": "e1",
    "arrows": [],
    "mark": null,
-   "start": 568,
+   "start": 567,
    "hold": 27
   },
   {
@@ -573,7 +573,7 @@
     ]
    ],
    "mark": null,
-   "start": 595,
+   "start": 594,
    "hold": 27
   },
   {
@@ -604,414 +604,414 @@
     ]
    ],
    "mark": null,
-   "start": 622,
-   "hold": 299
+   "start": 621,
+   "hold": 290
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-de-blackburne/hook.mp3",
+   "src": "voices-hugo/piege-de-blackburne/hook.mp3",
    "start": 8,
-   "dur": 141,
+   "dur": 111,
    "text": "Mat étouffé en 7 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
-     "e": 11
+     "s": 4,
+     "e": 9
     },
     {
      "w": "étouffé",
-     "s": 11,
-     "e": 22
+     "s": 9,
+     "e": 26
     },
     {
      "w": "en",
-     "s": 22,
-     "e": 24
+     "s": 26,
+     "e": 32
     },
     {
      "w": "7",
-     "s": 24,
-     "e": 39
+     "s": 32,
+     "e": 40
     },
     {
      "w": "coups.",
-     "s": 63,
-     "e": 75
+     "s": 40,
+     "e": 58
     },
     {
      "w": "Regarde",
-     "s": 76,
-     "e": 99
+     "s": 58,
+     "e": 69
     },
     {
      "w": "bien,",
-     "s": 100,
-     "e": 105
+     "s": 69,
+     "e": 74
     },
     {
      "w": "ça",
-     "s": 105,
-     "e": 117
+     "s": 81,
+     "e": 83
     },
     {
      "w": "va",
-     "s": 105,
-     "e": 117
+     "s": 83,
+     "e": 86
     },
     {
      "w": "très",
-     "s": 105,
-     "e": 117
+     "s": 86,
+     "e": 94
     },
     {
      "w": "vite.",
-     "s": 105,
-     "e": 117
+     "s": 94,
+     "e": 101
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 192,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 8
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 259,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 277,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-de-blackburne/09.mp3",
-   "start": 462,
-   "dur": 86,
+   "src": "voices-hugo/piege-de-blackburne/09.mp3",
+   "start": 441,
+   "dur": 92,
    "text": "La dame prend g2 et menace la tour h1.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 9
     },
     {
      "w": "dame",
-     "s": 8,
+     "s": 9,
      "e": 15
     },
     {
      "w": "prend",
      "s": 15,
-     "e": 21
+     "e": 22
     },
     {
      "w": "g2",
      "s": 22,
-     "e": 31
+     "e": 37
     },
     {
      "w": "et",
-     "s": 31,
-     "e": 33
-    },
-    {
-     "w": "menace",
-     "s": 33,
-     "e": 42
-    },
-    {
-     "w": "la",
-     "s": 42,
+     "s": 37,
      "e": 46
     },
     {
+     "w": "menace",
+     "s": 46,
+     "e": 56
+    },
+    {
+     "w": "la",
+     "s": 56,
+     "e": 60
+    },
+    {
      "w": "tour",
-     "s": 47,
-     "e": 53
+     "s": 60,
+     "e": 65
     },
     {
      "w": "h1.",
-     "s": 53,
-     "e": 63
+     "s": 65,
+     "e": 82
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/piege-de-blackburne/13.mp3",
-   "start": 654,
-   "dur": 239,
+   "src": "voices-hugo/piege-de-blackburne/13.mp3",
+   "start": 652,
+   "dur": 217,
    "text": "Le cavalier saute en f3 : échec et mat ! Le roi est enfermé par ses propres pièces. C'est un mat étouffé.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 4
     },
     {
      "w": "cavalier",
-     "s": 9,
-     "e": 21
+     "s": 4,
+     "e": 18
     },
     {
      "w": "saute",
-     "s": 21,
-     "e": 28
+     "s": 18,
+     "e": 26
     },
     {
      "w": "en",
-     "s": 29,
-     "e": 31
+     "s": 26,
+     "e": 32
     },
     {
      "w": "f3",
-     "s": 31,
-     "e": 43
+     "s": 32,
+     "e": 45
     },
     {
      "w": ":",
-     "s": 31,
-     "e": 43
+     "s": 32,
+     "e": 45
     },
     {
      "w": "échec",
-     "s": 52,
-     "e": 61
+     "s": 56,
+     "e": 71
     },
     {
      "w": "et",
-     "s": 62,
-     "e": 63
+     "s": 71,
+     "e": 79
     },
     {
      "w": "mat",
-     "s": 64,
-     "e": 77
+     "s": 79,
+     "e": 85
     },
     {
      "w": "!",
-     "s": 64,
-     "e": 77
+     "s": 79,
+     "e": 85
     },
     {
      "w": "Le",
-     "s": 101,
-     "e": 106
+     "s": 98,
+     "e": 104
     },
     {
      "w": "roi",
-     "s": 106,
+     "s": 104,
      "e": 112
     },
     {
      "w": "est",
      "s": 112,
-     "e": 114
+     "e": 117
     },
     {
      "w": "enfermé",
-     "s": 114,
-     "e": 128
-    },
-    {
-     "w": "par",
-     "s": 129,
+     "s": 117,
      "e": 134
     },
     {
-     "w": "ses",
+     "w": "par",
      "s": 134,
-     "e": 137
+     "e": 139
+    },
+    {
+     "w": "ses",
+     "s": 139,
+     "e": 142
     },
     {
      "w": "propres",
-     "s": 138,
-     "e": 146
+     "s": 142,
+     "e": 151
     },
     {
      "w": "pièces.",
-     "s": 146,
+     "s": 151,
      "e": 162
     },
     {
      "w": "C'est",
-     "s": 185,
-     "e": 190
+     "s": 171,
+     "e": 176
     },
     {
      "w": "un",
-     "s": 191,
-     "e": 194
+     "s": 176,
+     "e": 180
     },
     {
      "w": "mat",
-     "s": 195,
-     "e": 200
+     "s": 180,
+     "e": 188
     },
     {
      "w": "étouffé.",
-     "s": 201,
-     "e": 215
+     "s": 188,
+     "e": 206
     }
    ],
    "ply": 13
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 936,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 926,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

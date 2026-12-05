@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1061,
+ "durationInFrames": 1040,
  "meta": {
   "nom": "Le piège de l'éléphant",
   "accroche": "Le faux clouage",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 918
+  "outroStart": 889
  },
  "pieces": [
   {
@@ -502,7 +502,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Nxd5",
@@ -532,9 +532,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 131
+   "think": 292,
+   "start": 430,
+   "hold": 134
   },
   {
    "san": "Bxd8",
@@ -559,7 +559,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 583,
+   "start": 565,
    "hold": 27
   },
   {
@@ -590,7 +590,7 @@
     ]
    ],
    "mark": null,
-   "start": 610,
+   "start": 592,
    "hold": 27
   },
   {
@@ -616,7 +616,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 637,
+   "start": 619,
    "hold": 27
   },
   {
@@ -642,7 +642,7 @@
    "king": "e1",
    "arrows": [],
    "mark": null,
-   "start": 664,
+   "start": 646,
    "hold": 27
   },
   {
@@ -668,7 +668,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 691,
+   "start": 673,
    "hold": 27
   },
   {
@@ -694,379 +694,379 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 718,
-   "hold": 200
+   "start": 700,
+   "hold": 190
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-de-l-elephant/hook.mp3",
+   "src": "voices-hugo/piege-de-l-elephant/hook.mp3",
    "start": 8,
-   "dur": 130,
+   "dur": 84,
    "text": "Le faux clouage. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 6
     },
     {
      "w": "faux",
-     "s": 9,
+     "s": 6,
      "e": 13
     },
     {
      "w": "clouage.",
-     "s": 14,
-     "e": 29
+     "s": 13,
+     "e": 27
     },
     {
      "w": "Regarde",
-     "s": 53,
-     "e": 65
+     "s": 34,
+     "e": 43
     },
     {
      "w": "bien,",
-     "s": 65,
-     "e": 74
+     "s": 43,
+     "e": 49
     },
     {
      "w": "ça",
-     "s": 82,
-     "e": 85
+     "s": 57,
+     "e": 59
     },
     {
      "w": "va",
-     "s": 86,
-     "e": 89
+     "s": 59,
+     "e": 62
     },
     {
      "w": "très",
-     "s": 89,
-     "e": 94
+     "s": 62,
+     "e": 68
     },
     {
      "w": "vite.",
-     "s": 95,
-     "e": 107
+     "s": 68,
+     "e": 74
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/piege-de-l-elephant/11.mp3",
-   "start": 483,
-   "dur": 107,
+   "src": "voices-hugo/piege-de-l-elephant/11.mp3",
+   "start": 462,
+   "dur": 92,
    "text": "Surprise : on prend quand même, et on donne la dame !",
    "words": [
     {
      "w": "Surprise",
-     "s": 3,
-     "e": 21
+     "s": 4,
+     "e": 13
     },
     {
      "w": ":",
-     "s": 3,
-     "e": 21
+     "s": 4,
+     "e": 13
     },
     {
      "w": "on",
-     "s": 26,
-     "e": 28
+     "s": 30,
+     "e": 34
     },
     {
      "w": "prend",
-     "s": 29,
-     "e": 35
+     "s": 34,
+     "e": 41
     },
     {
      "w": "quand",
-     "s": 35,
-     "e": 40
+     "s": 41,
+     "e": 46
     },
     {
      "w": "même,",
-     "s": 40,
-     "e": 49
+     "s": 46,
+     "e": 54
     },
     {
      "w": "et",
-     "s": 57,
-     "e": 59
+     "s": 61,
+     "e": 64
     },
     {
      "w": "on",
-     "s": 59,
-     "e": 61
+     "s": 64,
+     "e": 67
     },
     {
      "w": "donne",
-     "s": 62,
-     "e": 68
+     "s": 67,
+     "e": 73
     },
     {
      "w": "la",
-     "s": 68,
-     "e": 71
+     "s": 73,
+     "e": 79
     },
     {
      "w": "dame",
-     "s": 71,
-     "e": 83
+     "s": 79,
+     "e": 86
     },
     {
      "w": "!",
-     "s": 71,
-     "e": 83
+     "s": 79,
+     "e": 86
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/piege-de-l-elephant/17.mp3",
-   "start": 749,
-   "dur": 140,
+   "src": "voices-hugo/piege-de-l-elephant/17.mp3",
+   "start": 731,
+   "dur": 116,
    "text": "Et on reprend le fou. Bilan : les noirs ont une pièce de plus.",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "on",
-     "s": 7,
-     "e": 9
+     "s": 8,
+     "e": 11
     },
     {
      "w": "reprend",
-     "s": 10,
-     "e": 19
+     "s": 11,
+     "e": 21
     },
     {
      "w": "le",
-     "s": 20,
-     "e": 23
+     "s": 21,
+     "e": 25
     },
     {
      "w": "fou.",
-     "s": 23,
+     "s": 25,
      "e": 31
     },
     {
      "w": "Bilan",
-     "s": 55,
-     "e": 66
+     "s": 41,
+     "e": 51
     },
     {
      "w": ":",
-     "s": 55,
-     "e": 66
+     "s": 41,
+     "e": 51
     },
     {
      "w": "les",
-     "s": 73,
-     "e": 76
+     "s": 62,
+     "e": 67
     },
     {
      "w": "noirs",
-     "s": 76,
-     "e": 83
+     "s": 67,
+     "e": 76
     },
     {
      "w": "ont",
-     "s": 84,
-     "e": 86
+     "s": 76,
+     "e": 82
     },
     {
      "w": "une",
-     "s": 86,
-     "e": 90
+     "s": 82,
+     "e": 87
     },
     {
      "w": "pièce",
-     "s": 90,
-     "e": 97
+     "s": 87,
+     "e": 95
     },
     {
      "w": "de",
-     "s": 98,
-     "e": 101
+     "s": 95,
+     "e": 98
     },
     {
      "w": "plus.",
-     "s": 101,
-     "e": 116
+     "s": 98,
+     "e": 106
     }
    ],
    "ply": 17
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 933,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 904,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

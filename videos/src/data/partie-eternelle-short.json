@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1146,
+ "durationInFrames": 1169,
  "meta": {
   "nom": "La partie toujours jeune",
   "accroche": "Anderssen, 1852",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1002
+  "outroStart": 1019
  },
  "pieces": [
   {
@@ -1214,7 +1214,7 @@
    "arrows": [],
    "mark": "??",
    "start": 265,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Rxe7+",
@@ -1239,9 +1239,9 @@
    "king": "e8",
    "arrows": [],
    "mark": "!",
-   "think": 353,
-   "start": 531,
-   "hold": 136
+   "think": 371,
+   "start": 510,
+   "hold": 155
   },
   {
    "san": "Nxe7",
@@ -1266,7 +1266,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 667,
+   "start": 665,
    "hold": 27
   },
   {
@@ -1297,7 +1297,7 @@
     ]
    ],
    "mark": null,
-   "start": 694,
+   "start": 692,
    "hold": 27
   },
   {
@@ -1323,7 +1323,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 721,
+   "start": 719,
    "hold": 27
   },
   {
@@ -1358,7 +1358,7 @@
     ]
    ],
    "mark": null,
-   "start": 748,
+   "start": 746,
    "hold": 27
   },
   {
@@ -1384,7 +1384,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 775,
+   "start": 773,
    "hold": 27
   },
   {
@@ -1410,7 +1410,7 @@
    "king": "e8",
    "arrows": [],
    "mark": null,
-   "start": 802,
+   "start": 800,
    "hold": 27
   },
   {
@@ -1436,7 +1436,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 829,
+   "start": 827,
    "hold": 27
   },
   {
@@ -1467,389 +1467,389 @@
     ]
    ],
    "mark": null,
-   "start": 856,
-   "hold": 147
+   "start": 854,
+   "hold": 165
   }
  ],
  "voices": [
   {
-   "src": "voices/partie-eternelle/hook.mp3",
+   "src": "voices-hugo/partie-eternelle/hook.mp3",
    "start": 8,
-   "dur": 184,
+   "dur": 131,
    "text": "La partie toujours jeune. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 7
     },
     {
      "w": "partie",
-     "s": 9,
-     "e": 18
+     "s": 7,
+     "e": 16
     },
     {
      "w": "toujours",
-     "s": 18,
-     "e": 27
+     "s": 16,
+     "e": 24
     },
     {
      "w": "jeune.",
-     "s": 28,
-     "e": 39
+     "s": 24,
+     "e": 33
     },
     {
      "w": "Le",
-     "s": 62,
-     "e": 69
+     "s": 45,
+     "e": 48
     },
     {
      "w": "coup",
-     "s": 69,
-     "e": 73
+     "s": 48,
+     "e": 53
     },
     {
      "w": "le",
-     "s": 73,
-     "e": 76
+     "s": 53,
+     "e": 56
     },
     {
      "w": "plus",
-     "s": 77,
-     "e": 81
+     "s": 56,
+     "e": 61
     },
     {
      "w": "fou",
-     "s": 82,
-     "e": 87
+     "s": 61,
+     "e": 67
     },
     {
      "w": "de",
-     "s": 87,
-     "e": 89
+     "s": 67,
+     "e": 70
     },
     {
      "w": "la",
-     "s": 90,
-     "e": 92
+     "s": 70,
+     "e": 74
     },
     {
      "w": "partie",
-     "s": 92,
-     "e": 101
+     "s": 74,
+     "e": 82
     },
     {
      "w": "arrive.",
-     "s": 102,
-     "e": 114
+     "s": 82,
+     "e": 92
     },
     {
      "w": "Regarde",
-     "s": 137,
-     "e": 150
+     "s": 105,
+     "e": 116
     },
     {
      "w": "bien.",
-     "s": 150,
-     "e": 160
+     "s": 116,
+     "e": 122
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 292,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 37
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 359,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 377,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/partie-eternelle/38.mp3",
-   "start": 562,
-   "dur": 112,
+   "src": "voices-hugo/partie-eternelle/38.mp3",
+   "start": 541,
+   "dur": 118,
    "text": "…mais les blancs vont plus vite : la tour prend e7 avec échec.",
    "words": [
     {
      "w": "…mais",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 9
     },
     {
      "w": "les",
      "s": 9,
-     "e": 12
+     "e": 13
     },
     {
      "w": "blancs",
-     "s": 12,
-     "e": 18
+     "s": 13,
+     "e": 20
     },
     {
      "w": "vont",
-     "s": 18,
-     "e": 22
+     "s": 20,
+     "e": 23
     },
     {
      "w": "plus",
-     "s": 22,
-     "e": 27
+     "s": 23,
+     "e": 29
     },
     {
      "w": "vite",
-     "s": 27,
-     "e": 35
+     "s": 29,
+     "e": 37
     },
     {
      "w": ":",
-     "s": 27,
-     "e": 35
+     "s": 29,
+     "e": 37
     },
     {
      "w": "la",
-     "s": 42,
-     "e": 45
+     "s": 51,
+     "e": 56
     },
     {
      "w": "tour",
-     "s": 45,
-     "e": 53
+     "s": 56,
+     "e": 63
     },
     {
      "w": "prend",
-     "s": 53,
-     "e": 59
+     "s": 63,
+     "e": 71
     },
     {
      "w": "e7",
-     "s": 59,
-     "e": 67
+     "s": 71,
+     "e": 89
     },
     {
      "w": "avec",
-     "s": 68,
-     "e": 73
+     "s": 89,
+     "e": 98
     },
     {
      "w": "échec.",
-     "s": 73,
-     "e": 88
+     "s": 98,
+     "e": 107
     }
    ],
    "ply": 38
   },
   {
-   "src": "voices/partie-eternelle/46.mp3",
-   "start": 887,
-   "dur": 86,
+   "src": "voices-hugo/partie-eternelle/46.mp3",
+   "start": 886,
+   "dur": 90,
    "text": "Le fou prend e7 : échec et mat !",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 8
     },
     {
      "w": "fou",
-     "s": 9,
-     "e": 14
+     "s": 8,
+     "e": 16
     },
     {
      "w": "prend",
-     "s": 15,
-     "e": 21
+     "s": 16,
+     "e": 25
     },
     {
      "w": "e7",
-     "s": 21,
-     "e": 31
+     "s": 25,
+     "e": 40
     },
     {
      "w": ":",
-     "s": 21,
-     "e": 31
+     "s": 25,
+     "e": 40
     },
     {
      "w": "échec",
-     "s": 38,
-     "e": 48
+     "s": 54,
+     "e": 67
     },
     {
      "w": "et",
-     "s": 48,
-     "e": 49
+     "s": 67,
+     "e": 75
     },
     {
      "w": "mat",
-     "s": 50,
-     "e": 63
+     "s": 75,
+     "e": 81
     },
     {
      "w": "!",
-     "s": 50,
-     "e": 63
+     "s": 75,
+     "e": 81
     }
    ],
    "ply": 46
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1017,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1034,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

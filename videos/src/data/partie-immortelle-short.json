@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1168,
+ "durationInFrames": 1221,
  "meta": {
   "nom": "La partie immortelle",
   "accroche": "Anderssen, 1851 : tout donner pour mater",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 1025
+  "outroStart": 1071
  },
  "pieces": [
   {
@@ -1156,7 +1156,7 @@
    "arrows": [],
    "mark": "??",
    "start": 252,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "e5",
@@ -1186,9 +1186,9 @@
     ]
    ],
    "mark": "!",
-   "think": 340,
-   "start": 518,
-   "hold": 141
+   "think": 358,
+   "start": 496,
+   "hold": 166
   },
   {
    "san": "Qxa1+",
@@ -1213,7 +1213,7 @@
    "king": "f1",
    "arrows": [],
    "mark": null,
-   "start": 658,
+   "start": 662,
    "hold": 27
   },
   {
@@ -1239,7 +1239,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 685,
+   "start": 689,
    "hold": 27
   },
   {
@@ -1265,7 +1265,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 712,
+   "start": 716,
    "hold": 27
   },
   {
@@ -1291,7 +1291,7 @@
    "king": "e8",
    "arrows": [],
    "mark": null,
-   "start": 739,
+   "start": 743,
    "hold": 27
   },
   {
@@ -1317,7 +1317,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 766,
+   "start": 770,
    "hold": 27
   },
   {
@@ -1348,7 +1348,7 @@
     ]
    ],
    "mark": null,
-   "start": 793,
+   "start": 797,
    "hold": 27
   },
   {
@@ -1374,7 +1374,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 820,
+   "start": 824,
    "hold": 27
   },
   {
@@ -1405,409 +1405,409 @@
     ]
    ],
    "mark": null,
-   "start": 847,
-   "hold": 177
+   "start": 851,
+   "hold": 220
   }
  ],
  "voices": [
   {
-   "src": "voices/partie-immortelle/hook.mp3",
+   "src": "voices-hugo/partie-immortelle/hook.mp3",
    "start": 8,
-   "dur": 181,
+   "dur": 122,
    "text": "La partie immortelle. Le coup le plus fou de la partie arrive. Regarde bien.",
    "words": [
     {
      "w": "La",
-     "s": 3,
-     "e": 8
+     "s": 4,
+     "e": 9
     },
     {
      "w": "partie",
      "s": 9,
-     "e": 19
+     "e": 18
     },
     {
      "w": "immortelle.",
-     "s": 19,
+     "s": 18,
      "e": 37
     },
     {
      "w": "Le",
-     "s": 60,
-     "e": 66
+     "s": 45,
+     "e": 49
     },
     {
      "w": "coup",
-     "s": 66,
-     "e": 71
+     "s": 49,
+     "e": 54
     },
     {
      "w": "le",
-     "s": 71,
-     "e": 74
+     "s": 54,
+     "e": 58
     },
     {
      "w": "plus",
-     "s": 74,
-     "e": 79
+     "s": 58,
+     "e": 62
     },
     {
      "w": "fou",
-     "s": 79,
-     "e": 84
+     "s": 62,
+     "e": 70
     },
     {
      "w": "de",
-     "s": 85,
-     "e": 87
+     "s": 70,
+     "e": 73
     },
     {
      "w": "la",
-     "s": 87,
-     "e": 89
+     "s": 73,
+     "e": 76
     },
     {
      "w": "partie",
-     "s": 90,
-     "e": 99
+     "s": 76,
+     "e": 83
     },
     {
      "w": "arrive.",
-     "s": 99,
-     "e": 111
+     "s": 83,
+     "e": 96
     },
     {
      "w": "Regarde",
-     "s": 135,
-     "e": 148
+     "s": 106,
+     "e": 117
     },
     {
      "w": "bien.",
-     "s": 148,
-     "e": 157
+     "s": 117,
+     "e": 124
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 279,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 35
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 346,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 364,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/partie-immortelle/36.mp3",
-   "start": 549,
-   "dur": 117,
+   "src": "voices-hugo/partie-immortelle/36.mp3",
+   "start": 528,
+   "dur": 128,
    "text": "Le pion e5 ferme la diagonale de la dame noire vers g7.",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 8
+     "s": -1,
+     "e": 13
     },
     {
      "w": "pion",
-     "s": 9,
-     "e": 15
+     "s": 13,
+     "e": 21
     },
     {
      "w": "e5",
-     "s": 15,
-     "e": 25
+     "s": 21,
+     "e": 39
     },
     {
      "w": "ferme",
-     "s": 26,
-     "e": 33
+     "s": 39,
+     "e": 55
     },
     {
      "w": "la",
-     "s": 33,
-     "e": 36
+     "s": 55,
+     "e": 57
     },
     {
      "w": "diagonale",
-     "s": 36,
-     "e": 50
+     "s": 57,
+     "e": 72
     },
     {
      "w": "de",
-     "s": 50,
-     "e": 53
-    },
-    {
-     "w": "la",
-     "s": 53,
-     "e": 56
-    },
-    {
-     "w": "dame",
-     "s": 56,
-     "e": 62
-    },
-    {
-     "w": "noire",
-     "s": 62,
-     "e": 69
-    },
-    {
-     "w": "vers",
-     "s": 69,
+     "s": 72,
      "e": 74
     },
     {
+     "w": "la",
+     "s": 74,
+     "e": 78
+    },
+    {
+     "w": "dame",
+     "s": 78,
+     "e": 84
+    },
+    {
+     "w": "noire",
+     "s": 84,
+     "e": 95
+    },
+    {
+     "w": "vers",
+     "s": 95,
+     "e": 103
+    },
+    {
      "w": "g7.",
-     "s": 75,
-     "e": 93
+     "s": 103,
+     "e": 118
     }
    ],
    "ply": 36
   },
   {
-   "src": "voices/partie-immortelle/44.mp3",
-   "start": 879,
-   "dur": 117,
+   "src": "voices-hugo/partie-immortelle/44.mp3",
+   "start": 883,
+   "dur": 142,
    "text": "Le fou en e7 : échec et mat avec un fou et deux cavaliers !",
    "words": [
     {
      "w": "Le",
-     "s": 3,
-     "e": 9
+     "s": 4,
+     "e": 7
     },
     {
      "w": "fou",
-     "s": 9,
-     "e": 14
-    },
-    {
-     "w": "en",
-     "s": 14,
+     "s": 7,
      "e": 17
     },
     {
-     "w": "e7",
+     "w": "en",
      "s": 17,
-     "e": 28
+     "e": 23
+    },
+    {
+     "w": "e7",
+     "s": 23,
+     "e": 35
     },
     {
      "w": ":",
-     "s": 17,
-     "e": 28
+     "s": 23,
+     "e": 35
     },
     {
      "w": "échec",
-     "s": 37,
-     "e": 46
+     "s": 48,
+     "e": 65
     },
     {
      "w": "et",
-     "s": 47,
-     "e": 48
-    },
-    {
-     "w": "mat",
-     "s": 49,
-     "e": 55
-    },
-    {
-     "w": "avec",
-     "s": 55,
-     "e": 61
-    },
-    {
-     "w": "un",
-     "s": 62,
-     "e": 64
-    },
-    {
-     "w": "fou",
-     "s": 64,
+     "s": 65,
      "e": 71
     },
     {
-     "w": "et",
+     "w": "mat",
      "s": 71,
-     "e": 73
+     "e": 78
+    },
+    {
+     "w": "avec",
+     "s": 86,
+     "e": 91
+    },
+    {
+     "w": "un",
+     "s": 91,
+     "e": 97
+    },
+    {
+     "w": "fou",
+     "s": 97,
+     "e": 105
+    },
+    {
+     "w": "et",
+     "s": 105,
+     "e": 113
     },
     {
      "w": "deux",
-     "s": 73,
-     "e": 77
+     "s": 113,
+     "e": 121
     },
     {
      "w": "cavaliers",
-     "s": 78,
-     "e": 93
+     "s": 121,
+     "e": 136
     },
     {
      "w": "!",
-     "s": 78,
-     "e": 93
+     "s": 121,
+     "e": 136
     }
    ],
    "ply": 44
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 1040,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 1086,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }

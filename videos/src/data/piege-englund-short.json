@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 951,
+ "durationInFrames": 984,
  "meta": {
   "nom": "Le piège du gambit Englund",
   "accroche": "Mat en c1 en 8 coups",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 12,
-  "outroStart": 807
+  "outroStart": 833
  },
  "pieces": [
   {
@@ -511,7 +511,7 @@
    "arrows": [],
    "mark": "??",
    "start": 186,
-   "hold": 88
+   "hold": 106
   },
   {
    "san": "Bb4",
@@ -541,9 +541,9 @@
     ]
    ],
    "mark": "!",
-   "think": 274,
-   "start": 452,
-   "hold": 137
+   "think": 292,
+   "start": 430,
+   "hold": 161
   },
   {
    "san": "Qd2",
@@ -568,7 +568,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 588,
+   "start": 592,
    "hold": 27
   },
   {
@@ -594,7 +594,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 615,
+   "start": 619,
    "hold": 27
   },
   {
@@ -620,7 +620,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 642,
+   "start": 646,
    "hold": 27
   },
   {
@@ -651,359 +651,359 @@
     ]
    ],
    "mark": null,
-   "start": 669,
-   "hold": 137
+   "start": 673,
+   "hold": 161
   }
  ],
  "voices": [
   {
-   "src": "voices/piege-englund/hook.mp3",
+   "src": "voices-hugo/piege-englund/hook.mp3",
    "start": 8,
-   "dur": 138,
+   "dur": 108,
    "text": "Mat en c1 en 8 coups. Regarde bien, ça va très vite.",
    "words": [
     {
      "w": "Mat",
-     "s": 3,
+     "s": 4,
+     "e": 6
+    },
+    {
+     "w": "en",
+     "s": 6,
      "e": 11
     },
     {
-     "w": "en",
-     "s": 11,
-     "e": 13
-    },
-    {
      "w": "c1",
-     "s": 13,
-     "e": 22
+     "s": 11,
+     "e": 25
     },
     {
      "w": "en",
-     "s": 22,
-     "e": 24
+     "s": 25,
+     "e": 32
     },
     {
      "w": "8",
-     "s": 24,
-     "e": 37
+     "s": 32,
+     "e": 41
     },
     {
      "w": "coups.",
-     "s": 60,
-     "e": 73
+     "s": 41,
+     "e": 53
     },
     {
      "w": "Regarde",
-     "s": 73,
-     "e": 96
+     "s": 53,
+     "e": 62
     },
     {
      "w": "bien,",
-     "s": 97,
-     "e": 102
+     "s": 62,
+     "e": 70
     },
     {
      "w": "ça",
-     "s": 102,
-     "e": 114
+     "s": 79,
+     "e": 82
     },
     {
      "w": "va",
-     "s": 102,
-     "e": 114
+     "s": 82,
+     "e": 85
     },
     {
      "w": "très",
-     "s": 102,
-     "e": 114
+     "s": 85,
+     "e": 92
     },
     {
      "w": "vite.",
-     "s": 102,
-     "e": 114
+     "s": 92,
+     "e": 101
     }
    ]
   },
   {
-   "src": "voices/_common/erreur.mp3",
+   "src": "voices-hugo/_common/erreur.mp3",
    "start": 213,
-   "dur": 66,
+   "dur": 70,
    "text": "Et là… grosse erreur !",
    "words": [
     {
      "w": "Et",
-     "s": 3,
-     "e": 7
+     "s": -1,
+     "e": 3
     },
     {
      "w": "là…",
-     "s": 7,
-     "e": 13
+     "s": 3,
+     "e": 8
     },
     {
      "w": "grosse",
-     "s": 19,
-     "e": 28
+     "s": 23,
+     "e": 42
     },
     {
      "w": "erreur",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     },
     {
      "w": "!",
-     "s": 28,
-     "e": 42
+     "s": 42,
+     "e": 60
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 280,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 298,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
-    },
-    {
-     "w": "gagnant.",
-     "s": 57,
-     "e": 70
-    },
-    {
-     "w": "Écris-le",
-     "s": 93,
-     "e": 107
-    },
-    {
-     "w": "en",
-     "s": 107,
-     "e": 110
-    },
-    {
-     "w": "commentaire",
-     "s": 110,
-     "e": 131
-    },
-    {
-     "w": "!",
-     "s": 110,
-     "e": 131
-    }
-   ]
-  },
-  {
-   "src": "voices/piege-englund/11.mp3",
-   "start": 483,
-   "dur": 112,
-   "text": "Contre-attaque : notre fou cloue le fou c3 contre le roi.",
-   "words": [
-    {
-     "w": "Contre-attaque",
-     "s": 3,
-     "e": 23
-    },
-    {
-     "w": ":",
-     "s": 3,
-     "e": 23
-    },
-    {
-     "w": "notre",
-     "s": 29,
-     "e": 38
-    },
-    {
-     "w": "fou",
      "s": 39,
      "e": 43
     },
     {
-     "w": "cloue",
+     "w": "gagnant.",
      "s": 43,
-     "e": 48
+     "e": 53
     },
     {
-     "w": "le",
-     "s": 48,
-     "e": 52
+     "w": "Écris-le",
+     "s": 62,
+     "e": 74
     },
     {
-     "w": "fou",
-     "s": 52,
-     "e": 57
-    },
-    {
-     "w": "c3",
-     "s": 57,
-     "e": 67
-    },
-    {
-     "w": "contre",
-     "s": 68,
-     "e": 75
-    },
-    {
-     "w": "le",
-     "s": 76,
+     "w": "en",
+     "s": 74,
      "e": 78
     },
     {
+     "w": "commentaire",
+     "s": 78,
+     "e": 92
+    },
+    {
+     "w": "!",
+     "s": 78,
+     "e": 92
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/piege-englund/11.mp3",
+   "start": 462,
+   "dur": 118,
+   "text": "Contre-attaque : notre fou cloue le fou c3 contre le roi.",
+   "words": [
+    {
+     "w": "Contre-attaque",
+     "s": 4,
+     "e": 20
+    },
+    {
+     "w": ":",
+     "s": 4,
+     "e": 20
+    },
+    {
+     "w": "notre",
+     "s": 31,
+     "e": 35
+    },
+    {
+     "w": "fou",
+     "s": 35,
+     "e": 46
+    },
+    {
+     "w": "cloue",
+     "s": 46,
+     "e": 56
+    },
+    {
+     "w": "le",
+     "s": 56,
+     "e": 61
+    },
+    {
+     "w": "fou",
+     "s": 61,
+     "e": 69
+    },
+    {
+     "w": "c3",
+     "s": 69,
+     "e": 95
+    },
+    {
+     "w": "contre",
+     "s": 95,
+     "e": 106
+    },
+    {
+     "w": "le",
+     "s": 106,
+     "e": 112
+    },
+    {
      "w": "roi.",
-     "s": 79,
-     "e": 89
+     "s": 112,
+     "e": 119
     }
    ],
    "ply": 11
   },
   {
-   "src": "voices/piege-englund/15.mp3",
-   "start": 701,
-   "dur": 77,
+   "src": "voices-hugo/piege-englund/15.mp3",
+   "start": 704,
+   "dur": 85,
    "text": "Dame en c1 : échec et mat !",
    "words": [
     {
      "w": "Dame",
-     "s": 3,
-     "e": 11
+     "s": -1,
+     "e": 17
     },
     {
      "w": "en",
-     "s": 11,
-     "e": 13
+     "s": 17,
+     "e": 24
     },
     {
      "w": "c1",
-     "s": 13,
-     "e": 23
+     "s": 24,
+     "e": 38
     },
     {
      "w": ":",
-     "s": 13,
-     "e": 23
+     "s": 24,
+     "e": 38
     },
     {
      "w": "échec",
-     "s": 28,
-     "e": 39
+     "s": 50,
+     "e": 61
     },
     {
      "w": "et",
-     "s": 39,
-     "e": 41
+     "s": 61,
+     "e": 66
     },
     {
      "w": "mat",
-     "s": 41,
-     "e": 53
+     "s": 66,
+     "e": 77
     },
     {
      "w": "!",
-     "s": 41,
-     "e": 53
+     "s": 66,
+     "e": 77
     }
    ],
    "ply": 15
   },
   {
-   "src": "voices/_common/outro.mp3",
-   "start": 822,
-   "dur": 106,
+   "src": "voices-hugo/_common/outro.mp3",
+   "start": 848,
+   "dur": 98,
    "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "coup",
-     "s": 8,
-     "e": 12
+     "s": 7,
+     "e": 13
     },
     {
      "w": "de",
-     "s": 12,
-     "e": 16
+     "s": 13,
+     "e": 17
     },
     {
      "w": "génie",
-     "s": 16,
-     "e": 24
+     "s": 17,
+     "e": 25
     },
     {
      "w": "par",
      "s": 25,
-     "e": 29
+     "e": 30
     },
     {
      "w": "jour",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": ":",
      "s": 30,
-     "e": 39
+     "e": 37
     },
     {
      "w": "abonne-toi",
      "s": 47,
-     "e": 61
+     "e": 64
     },
     {
      "w": "à",
-     "s": 61,
-     "e": 63
+     "s": 64,
+     "e": 70
     },
     {
      "w": "Fou",
-     "s": 64,
-     "e": 69
+     "s": 70,
+     "e": 77
     },
     {
      "w": "du",
-     "s": 69,
-     "e": 72
+     "s": 77,
+     "e": 81
     },
     {
      "w": "Roi",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     },
     {
      "w": "!",
-     "s": 72,
-     "e": 82
+     "s": 81,
+     "e": 89
     }
    ]
   }
