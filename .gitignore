@@ -8,3 +8,5 @@ client/public/videos/*.part.mp4
 videos/out/
 videos/node_modules
 videos/public/voices/
+videos/hugo-raw/
+videos/public/voices-hugo/

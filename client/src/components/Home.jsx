@@ -8,7 +8,7 @@ import videos from "../videos.json"
 import posters from "../posters.json"
 import { t } from "../i18n/index.js"
 import { videoUrl } from "../media.js"
-import { SOCIALS, REPO } from "../brand.js"
+import { SOCIALS, REPO, HANDLE } from "../brand.js"
 
 const LEVELS = [1, 2, 3]
 const ROWS = ["piege", "mat-rapide", "partie-celebre"]
@@ -202,6 +202,21 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* ---------- Réseaux : un piège par jour ---------- */}
+      {SOCIALS.length > 0 && (
+        <section className="follow">
+          <div>
+            <h2>📲 {t("home.follow")}</h2>
+            <p className="muted">{t("home.follow.sub", { handle: HANDLE })}</p>
+          </div>
+          <div className="follow-btns">
+            {SOCIALS.map((s) => (
+              <a key={s.name} className="btn" href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------- Questions ---------- */}
       <section className="faq">

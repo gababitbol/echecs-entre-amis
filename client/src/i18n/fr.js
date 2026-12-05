@@ -75,6 +75,8 @@ export default {
   "home.faq.a5": "Oui, le site est fait d'abord pour le téléphone. Tu peux même l'ajouter à ton écran d'accueil.",
   "home.faq.q6": "Qui fait les leçons ?",
   "home.faq.a6": "Chaque leçon est vérifiée coup par coup : tous les coups sont légaux et chaque mat est un vrai mat.",
+  "home.follow": "Un nouveau piège chaque jour",
+  "home.follow.sub": "Suis {handle} sur TikTok et Instagram : une vidéo d'une minute par jour, et un défi en commentaire.",
   "home.final": "Ton premier piège t'attend.",
   "home.final.sub": "Une vidéo, puis tu le rejoues. Ça prend une minute.",
   "home.code": "Code source",

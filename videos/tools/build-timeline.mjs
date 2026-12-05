@@ -129,7 +129,10 @@ let t = 0
 const scenes = {}
 const voiceTrack = []
 // voix isolée (accroche, phrases communes) → même forme que les voix de la leçon
+// En vidéo courte, la voix ElevenLabs (Hugo) dans public/voices-hugo/ si elle existe
 function line(rel) {
+  const hugo = rel.replace(/^voices\//, "voices-hugo/")
+  if (SHORT && fs.existsSync(path.join(ROOT, "public", `${hugo}.mp3`))) rel = hugo
   const file = path.join(ROOT, "public", `${rel}.mp3`)
   const text = fs.readFileSync(path.join(ROOT, "public", `${rel}.txt`), "utf8")
   const words = align(text, JSON.parse(fs.readFileSync(path.join(ROOT, "public", `${rel}.words.json`), "utf8")))
@@ -138,6 +141,12 @@ function line(rel) {
 const say = (v, at, extra = {}) => voiceTrack.push({ src: v.src, start: at, dur: v.dur, text: v.text, words: v.words, ...extra })
 
 if (SHORT) {
+  const lv = (i) => {
+    const v = voices[String(i)]
+    if (!v) return null
+    const h = path.join(ROOT, "public/voices-hugo", id, `${v.id}.mp3`)
+    return fs.existsSync(h) ? line(`voices/${id}/${v.id}`) : v
+  }
   const E = lesson.erreur
   const hook = line(`voices/${id}/hook`)
   say(hook, 0.25)
@@ -161,13 +170,13 @@ if (SHORT) {
       say(think, t + 0.2)
       t += 0.2 + speech(think) + 1.2
       p.start = t
-      const v = voices[String(i)]
+      const v = lv(i)
       if (v) say(v, t + VOICE_AT, { ply: i })
       p.hold = v ? VOICE_AT + speech(v) + 0.4 : 1.6
     } else {
       p.start = t
       const last = i === plies.length - 1
-      const v = last ? voices[String(i)] : null
+      const v = last ? lv(i) : null
       if (v) say(v, t + VOICE_AT, { ply: i })
       p.hold = v ? VOICE_AT + speech(v) + 0.4 : 0.9
       if (p.mate || last) p.hold = Math.max(p.hold, VOICE_AT + (v ? speech(v) : 0) + 1.6)

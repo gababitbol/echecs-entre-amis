@@ -13,8 +13,8 @@ export const T = (data: { tempo?: number }, ply?: { hold: number }) => {
   // coup très court (avance rapide des vidéos courtes) : l'animation se resserre pour tenir dedans
   if (ply) {
     const k = Math.min(1, ply.hold / (ANTIC + MOVE_FRAMES + 12));
-    ANTIC = Math.max(2, Math.round(ANTIC * k));
-    MOVE_FRAMES = Math.max(4, Math.round(MOVE_FRAMES * k));
+    ANTIC = Math.max(3, Math.round(ANTIC * k));
+    MOVE_FRAMES = Math.max(8, Math.round(MOVE_FRAMES * k));
   }
   return { ANTIC, MOVE_FRAMES, ARRIVE: ANTIC + MOVE_FRAMES };
 };

@@ -5,7 +5,9 @@ import JoinRoom from "./components/JoinRoom.jsx"
 import RoomGame from "./components/RoomGame.jsx"
 import School from "./components/School.jsx"
 import Lesson from "./components/Lesson.jsx"
+import { useEffect } from "react"
 import { Link, usePath } from "./router.jsx"
+import { lessons } from "./lessons/index.js"
 import { t } from "./i18n/index.js"
 
 export default function App() {
@@ -21,6 +23,19 @@ export default function App() {
   else if (path === "/creer") page = <CreateRoom />
   else if (path === "/rejoindre") page = <JoinRoom />
   else page = <Home />
+
+  // Titre de l'onglet (et de la page pour Google) selon la page
+  useEffect(() => {
+    const base = "Fou du Roi"
+    const l = lessonMatch && lessons.find((x) => x.id === lessonMatch[1])
+    document.title = l
+      ? `${l.nom} · ${l.accroche} | ${base}`
+      : path.startsWith("/ecole")
+        ? `Les 42 leçons en vidéo | ${base}`
+        : path === "/creer" || path === "/rejoindre" || roomMatch
+          ? `Jouer avec un ami | ${base}`
+          : `${base} · L'école d'échecs en vidéo`
+  }, [path])
 
   return (
     <div className="app">

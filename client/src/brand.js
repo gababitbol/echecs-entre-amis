@@ -3,7 +3,7 @@
 export const BRAND = "Fou du Roi"
 export const HANDLE = "@fouduroi.echecs"
 export const SOCIALS = [
-  // { name: "TikTok", url: "https://www.tiktok.com/@fouduroi.echecs" },
-  // { name: "Instagram", url: "https://www.instagram.com/fouduroi.echecs" },
+  { name: "TikTok", url: "https://www.tiktok.com/@fouduroi.echecs" },
+  { name: "Instagram", url: "https://www.instagram.com/fouduroi.echecs" },
 ]
 export const REPO = "https://github.com/gababitbol/echecs-entre-amis"
