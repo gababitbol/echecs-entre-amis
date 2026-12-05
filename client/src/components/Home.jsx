@@ -263,6 +263,7 @@ export default function Home() {
 function HeroPhone() {
   const [slow, setSlow] = useState(false)
   const lent = videos[HERO_VIDEO]?.l
+  const boardStart = (s) => (s ? lent : videos[HERO_VIDEO]?.n)?.[1] ?? 0
   return (
     <div className="hero-demo">
       <div className="hero-phone">
@@ -272,10 +273,15 @@ function HeroPhone() {
           poster={posters[HERO_VIDEO]}
           autoPlay
           muted
-          loop
           playsInline
           preload="metadata"
           aria-label={t("home.demo.label")}
+          // on saute le titre : la boucle commence directement sur l'échiquier
+          onLoadedMetadata={(e) => (e.currentTarget.currentTime = boardStart(slow))}
+          onEnded={(e) => {
+            e.currentTarget.currentTime = boardStart(slow)
+            e.currentTarget.play().catch(() => {})
+          }}
         />
       </div>
       {lent && (

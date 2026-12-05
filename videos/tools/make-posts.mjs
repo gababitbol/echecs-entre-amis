@@ -21,7 +21,7 @@ const TAGS = {
 }
 const OPEN = {
   piege: (l) => `${l.accroche.replace(/\s*[!.]+$/, "")} : ${l.nom.charAt(0).toLowerCase() + l.nom.slice(1)} ♟️`,
-  "mat-rapide": (l) => `${l.accroche}. Le ${l.nom.replace(/^Le /i, "").toLowerCase()} en moins d'une minute ♟️`,
+  "mat-rapide": (l) => `${l.accroche}. ${l.nom} en moins d'une minute ♟️`,
   "partie-celebre": (l) => (l.accroche.includes(" : ") ? `${l.nom} (${l.accroche.replace(" : ", ") : ")} 🏆` : `${l.nom} : ${l.accroche} 🏆`),
 }
 

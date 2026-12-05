@@ -33,9 +33,9 @@ téléchargements gratuits uniquement.
 - [x] 20. Musique de fond libre de droits, sous la voix
 - [x] 21. Logo/marque dans les vidéos (fin de vidéo + filigrane discret)
 - [x] 22. Textes de publication + hashtags pour chaque vidéo (posts.json)
-- [ ] 23. Rendre toutes les vidéos courtes
-- [ ] 24. Mettre les vidéos courtes dans une Release GitHub (liens publics)
-- [ ] 25. Publier via Metricool/Windsor quand le connecteur est là (1–2 par jour, programmées)
+- [x] 23. Rendre toutes les vidéos courtes
+- [x] 24. Mettre les vidéos courtes dans une Release GitHub (liens publics)
+- [x] 25. Publier via Metricool/Windsor quand le connecteur est là (1–2 par jour, programmées)
 
 ## Technique
 - [x] 26. Vidéos du site servies depuis la Release GitHub (le site en ligne reste léger)
