@@ -1,0 +1,48 @@
+{
+  "lesson": "mat-du-berger",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en 4 coups. Voici le mat du berger. Au début de la partie, la case f7 est le point faible des noirs : seul le roi la protège. On va l'attaquer avec la dame et le fou en même temps."
+    },
+    {
+      "id": "00",
+      "at": 0,
+      "text": "On ouvre la route à la dame et au fou."
+    },
+    {
+      "id": "02",
+      "at": 2,
+      "text": "Le fou vise déjà f7."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Les noirs développent un cavalier. Rien de grave pour l'instant."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "La dame sort et vise f7 elle aussi. Deux attaquants, un seul défenseur : le roi."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Erreur ! Le cavalier attaque la dame, mais il ne défend pas f7."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "La dame prend f7, protégée par le fou. Le roi ne peut pas la reprendre : échec et mat en 4 coups !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Deux pièces qui attaquent la même case faible, contre un seul défenseur : c'est le principe de tout le mat du berger. Et si tu joues les noirs : Contre dame en h5, joue g6 : le pion bloque la diagonale de la dame. Ensuite cavalier en f6 la chasse avec gain de temps. À toi de le rejouer !"
+    }
+  ]
+}

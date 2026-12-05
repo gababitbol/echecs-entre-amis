@@ -1,0 +1,50 @@
+{
+  "id": "defense-damiano",
+  "ordre": 16,
+  "nom": "La punition de la Damiano",
+  "accroche": "Gagner une tour en 6 coups",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Défense Damiano",
+  "idee": "Défendre e5 avec le pion f est une grosse faute : ça affaiblit le roi noir. On sacrifie le cavalier pour le prouver.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "f6",
+    "Nxe5",
+    "fxe5",
+    "Qh5+",
+    "g6",
+    "Qxe5+",
+    "Qe7",
+    "Qxh8"
+  ],
+  "erreur": 5,
+  "fin": "gain-piece",
+  "explications": {
+    "3": "La défense Damiano : f6 protège e5, mais ouvre la diagonale vers le roi noir.",
+    "4": "On sacrifie le cavalier !",
+    "5": "Les noirs le prennent. Erreur.",
+    "6": "Échec de la dame.",
+    "7": "Les noirs bloquent avec g6. Si le roi bouge, c'est encore pire.",
+    "8": "La dame prend e5 avec échec ET attaque la tour h8. Double attaque !",
+    "9": "Les noirs parent l'échec.",
+    "10": "On ramasse la tour. Les blancs ont une tour et deux pions pour un cavalier."
+  },
+  "fleches": {
+    "4": [
+      "d1h5"
+    ],
+    "6": [
+      "h5e8"
+    ],
+    "8": [
+      "e5e8",
+      "e5h8"
+    ]
+  },
+  "conclusion": "Le pion f protège ton roi. Ne l'utilise pas pour défendre le centre.",
+  "defense": "Pour défendre e5, utilise le cavalier (...Cc6), jamais le pion f."
+}

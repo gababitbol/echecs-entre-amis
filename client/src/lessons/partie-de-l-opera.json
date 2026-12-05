@@ -1,0 +1,86 @@
+{
+  "id": "partie-de-l-opera",
+  "ordre": 23,
+  "nom": "La partie de l'Opéra",
+  "accroche": "Morphy, 1858 : le développement gagne",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense Philidor",
+  "idee": "Paul Morphy joue à l'Opéra de Paris contre deux nobles. Il sort toutes ses pièces pendant qu'eux perdent du temps, puis il finit par un sacrifice de dame et un mat avec une tour.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Bg4",
+    "dxe5",
+    "Bxf3",
+    "Qxf3",
+    "dxe5",
+    "Bc4",
+    "Nf6",
+    "Qb3",
+    "Qe7",
+    "Nc3",
+    "c6",
+    "Bg5",
+    "b5",
+    "Nxb5",
+    "cxb5",
+    "Bxb5+",
+    "Nbd7",
+    "O-O-O",
+    "Rd8",
+    "Rxd7",
+    "Rxd7",
+    "Rd1",
+    "Qe6",
+    "Bxd7+",
+    "Nxd7",
+    "Qb8+",
+    "Nxb8",
+    "Rd8#"
+  ],
+  "erreur": 7,
+  "fin": "mat",
+  "explications": {
+    "5": "Le fou noir cloue notre cavalier.",
+    "7": "Les noirs donnent leur fou contre un cavalier. Résultat : nos pièces sortent avec gain de temps.",
+    "10": "Le fou vise f7.",
+    "12": "Double attaque : la dame vise f7 ET le pion b7.",
+    "13": "Les noirs défendent f7, mais leur dame bloque le fou f8. Leurs pièces sont coincées.",
+    "16": "Encore une pièce qui sort, avec un clouage sur le cavalier f6.",
+    "18": "Morphy donne un cavalier pour ouvrir les lignes vers le roi.",
+    "20": "Échec, et le cavalier d7 est cloué.",
+    "22": "Grand roque : la tour arrive sur la colonne d.",
+    "24": "La tour prend en d7 : encore un sacrifice pour garder l'attaque.",
+    "26": "Une deuxième tour arrive sur la colonne d.",
+    "28": "Le fou prend d7 avec échec.",
+    "30": "Sacrifice de dame ! Échec en b8.",
+    "31": "Le cavalier est obligé de prendre.",
+    "32": "La tour en d8 : échec et mat ! Le fou g5 protège la tour."
+  },
+  "fleches": {
+    "12": [
+      "b3f7",
+      "b3b7"
+    ],
+    "20": [
+      "b5e8"
+    ],
+    "26": [
+      "d1d8"
+    ],
+    "30": [
+      "b8c8"
+    ],
+    "32": [
+      "d8e8",
+      "g5d8"
+    ]
+  },
+  "conclusion": "Toutes les pièces de Morphy ont joué. Celles des noirs (le fou f8 et la tour h8) n'ont jamais bougé. Celui qui développe le plus vite gagne.",
+  "defense": "Sors tes pièces avant d'attaquer, ne perds pas de temps avec la dame et roque vite."
+}

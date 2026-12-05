@@ -1,0 +1,45 @@
+{
+  "id": "gambit-dame-tour",
+  "ordre": 18,
+  "nom": "Le piège du gambit dame",
+  "accroche": "La grande diagonale",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Gambit dame accepté",
+  "idee": "Dans le gambit dame accepté, garder le pion avec ...b5 est une erreur : la grande diagonale s'ouvre vers la tour a8.",
+  "coups": [
+    "d4",
+    "d5",
+    "c4",
+    "dxc4",
+    "e3",
+    "b5",
+    "a4",
+    "c6",
+    "axb5",
+    "cxb5",
+    "Qf3"
+  ],
+  "erreur": 9,
+  "fin": "gain-piece",
+  "explications": {
+    "3": "Les noirs prennent le pion.",
+    "5": "Ils veulent le garder avec b5.",
+    "6": "On attaque la chaîne de pions.",
+    "7": "Les noirs soutiennent b5.",
+    "8": "On prend b5.",
+    "9": "Erreur : en reprenant, les noirs ouvrent la grande diagonale vers a8.",
+    "10": "La dame attaque la tour a8. Si le cavalier bloque en c6, la dame le prend avec échec. Les noirs perdent du matériel."
+  },
+  "fleches": {
+    "9": [
+      "f1a6"
+    ],
+    "10": [
+      "f3a8"
+    ]
+  },
+  "conclusion": "Une longue diagonale ouverte vers une tour, c'est une cible pour la dame ou le fou.",
+  "defense": "Dans le gambit dame accepté, ne t'accroche pas au pion c4 : développe avec ...Cf6 et ...e6."
+}

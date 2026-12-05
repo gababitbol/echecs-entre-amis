@@ -1,0 +1,83 @@
+{
+  "lesson": "piege-de-greco",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Une partie de 1620. Voici le piège de Greco. Gioachino Greco l'a publié il y a 400 ans ! Les noirs mangent une tour, mais leur roi se retrouve seul face à toutes nos pièces."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "On prend le centre."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "On roque et on laisse des pions : l'attaque compte plus."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "La dame vise f7, et elle attaque le fou c3."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Erreur gourmande : le fou mange la tour a1."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "Échec ! Le fou prend f7."
+    },
+    {
+      "id": "22",
+      "at": 22,
+      "text": "Le fou g5 attaque la dame d8. Toutes nos pièces arrivent près du roi."
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "Le cavalier vise f7 et g6."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Le fou se place en g6 : il protège la case f7 pour la dame."
+    },
+    {
+      "id": "28",
+      "at": 28,
+      "text": "Échec de la dame sur la colonne f."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "Le fou revient en e6 avec échec."
+    },
+    {
+      "id": "34",
+      "at": 34,
+      "text": "On prend le fou qui défendait."
+    },
+    {
+      "id": "36",
+      "at": 36,
+      "text": "Échec."
+    },
+    {
+      "id": "38",
+      "at": 38,
+      "text": "Dame en f7 : échec et mat ! Le fou e6 la protège."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une tour de plus ne sert à rien si elle est dans un coin pendant que le roi se fait attaquer. Et si tu joues les noirs : Ne prends pas la tour a1 : roque ou joue d5 pour fermer la diagonale vers f7. À toi de le rejouer !"
+    }
+  ]
+}

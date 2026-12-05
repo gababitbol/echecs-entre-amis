@@ -1,0 +1,1090 @@
+{
+ "id": "mat-de-l-idiot",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 1619,
+ "meta": {
+  "nom": "Le mat de l'idiot",
+  "accroche": "Mat en 2 coups",
+  "categorie": "mat-rapide",
+  "couleur": "noirs",
+  "ouverture": "Ouverture Barnes",
+  "fin": "mat",
+  "conclusion": "Les pions f et g sont le bouclier du roi. Si tu les avances tous les deux, une seule pièce peut suffire à te mater.",
+  "defense": "Au début, ne bouge jamais les pions f et g en même temps."
+ },
+ "scenes": {
+  "boardStart": 338,
+  "outroStart": 1141
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "f3",
+   "label": "1. f3",
+   "desc": "Le pion va en f3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f2",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 338,
+   "hold": 158
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d8",
+     "h4"
+    ]
+   ],
+   "mark": null,
+   "start": 495,
+   "hold": 88
+  },
+  {
+   "san": "g4",
+   "label": "2. g4",
+   "desc": "Le pion va en g4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-g2",
+     "from": "g2",
+     "to": "g4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d8",
+     "h4"
+    ]
+   ],
+   "mark": "??",
+   "start": 583,
+   "hold": 167
+  },
+  {
+   "san": "Qh4#",
+   "label": "2… Dh4#",
+   "desc": "La dame va en h4",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "h4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e1",
+   "arrows": [
+    [
+     "h4",
+     "e1"
+    ]
+   ],
+   "mark": "!",
+   "think": 750,
+   "start": 852,
+   "hold": 289
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/mat-de-l-idiot/00-intro.mp3",
+   "start": 27,
+   "dur": 312,
+   "text": "Mat en 2 coups. Voici le mat de l'idiot. Le mat le plus rapide possible aux échecs. Il arrive quand les blancs avancent n'importe comment les pions qui protègent leur roi.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "2",
+     "s": 14,
+     "e": 26
+    },
+    {
+     "w": "coups.",
+     "s": 50,
+     "e": 61
+    },
+    {
+     "w": "Voici",
+     "s": 62,
+     "e": 70
+    },
+    {
+     "w": "le",
+     "s": 70,
+     "e": 73
+    },
+    {
+     "w": "mat",
+     "s": 73,
+     "e": 86
+    },
+    {
+     "w": "de",
+     "s": 109,
+     "e": 114
+    },
+    {
+     "w": "l'idiot.",
+     "s": 114,
+     "e": 128
+    },
+    {
+     "w": "Le",
+     "s": 129,
+     "e": 138
+    },
+    {
+     "w": "mat",
+     "s": 138,
+     "e": 151
+    },
+    {
+     "w": "le",
+     "s": 151,
+     "e": 152
+    },
+    {
+     "w": "plus",
+     "s": 153,
+     "e": 169
+    },
+    {
+     "w": "rapide",
+     "s": 193,
+     "e": 205
+    },
+    {
+     "w": "possible",
+     "s": 206,
+     "e": 212
+    },
+    {
+     "w": "aux",
+     "s": 213,
+     "e": 219
+    },
+    {
+     "w": "échecs.",
+     "s": 219,
+     "e": 228
+    },
+    {
+     "w": "Il",
+     "s": 228,
+     "e": 239
+    },
+    {
+     "w": "arrive",
+     "s": 240,
+     "e": 246
+    },
+    {
+     "w": "quand",
+     "s": 246,
+     "e": 256
+    },
+    {
+     "w": "les",
+     "s": 256,
+     "e": 260
+    },
+    {
+     "w": "blancs",
+     "s": 261,
+     "e": 272
+    },
+    {
+     "w": "avancent",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "n'importe",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "comment",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "les",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "pions",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "qui",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "protègent",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "leur",
+     "s": 272,
+     "e": 288
+    },
+    {
+     "w": "roi.",
+     "s": 272,
+     "e": 288
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-de-l-idiot/00.mp3",
+   "start": 369,
+   "dur": 130,
+   "text": "Les blancs avancent le pion f : ils ouvrent une diagonale vers leur propre roi.",
+   "ply": 0,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "avancent",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "pion",
+     "s": 26,
+     "e": 33
+    },
+    {
+     "w": "f",
+     "s": 33,
+     "e": 41
+    },
+    {
+     "w": ":",
+     "s": 33,
+     "e": 41
+    },
+    {
+     "w": "ils",
+     "s": 49,
+     "e": 52
+    },
+    {
+     "w": "ouvrent",
+     "s": 52,
+     "e": 58
+    },
+    {
+     "w": "une",
+     "s": 58,
+     "e": 61
+    },
+    {
+     "w": "diagonale",
+     "s": 61,
+     "e": 75
+    },
+    {
+     "w": "vers",
+     "s": 75,
+     "e": 81
+    },
+    {
+     "w": "leur",
+     "s": 81,
+     "e": 85
+    },
+    {
+     "w": "propre",
+     "s": 85,
+     "e": 94
+    },
+    {
+     "w": "roi.",
+     "s": 94,
+     "e": 105
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-de-l-idiot/01.mp3",
+   "start": 527,
+   "dur": 59,
+   "text": "On libère notre dame.",
+   "ply": 1,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "libère",
+     "s": 6,
+     "e": 15
+    },
+    {
+     "w": "notre",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "dame.",
+     "s": 24,
+     "e": 36
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-de-l-idiot/02.mp3",
+   "start": 615,
+   "dur": 138,
+   "text": "Énorme erreur : la diagonale qui va de h4 au roi blanc est grande ouverte.",
+   "ply": 2,
+   "words": [
+    {
+     "w": "Énorme",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "erreur",
+     "s": 13,
+     "e": 24
+    },
+    {
+     "w": ":",
+     "s": 13,
+     "e": 24
+    },
+    {
+     "w": "la",
+     "s": 33,
+     "e": 36
+    },
+    {
+     "w": "diagonale",
+     "s": 36,
+     "e": 50
+    },
+    {
+     "w": "qui",
+     "s": 50,
+     "e": 55
+    },
+    {
+     "w": "va",
+     "s": 55,
+     "e": 58
+    },
+    {
+     "w": "de",
+     "s": 59,
+     "e": 62
+    },
+    {
+     "w": "h4",
+     "s": 63,
+     "e": 75
+    },
+    {
+     "w": "au",
+     "s": 75,
+     "e": 77
+    },
+    {
+     "w": "roi",
+     "s": 77,
+     "e": 82
+    },
+    {
+     "w": "blanc",
+     "s": 83,
+     "e": 89
+    },
+    {
+     "w": "est",
+     "s": 89,
+     "e": 91
+    },
+    {
+     "w": "grande",
+     "s": 92,
+     "e": 99
+    },
+    {
+     "w": "ouverte.",
+     "s": 99,
+     "e": 114
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-de-l-idiot/03.mp3",
+   "start": 883,
+   "dur": 223,
+   "text": "La dame arrive en h4 : échec. Le roi ne peut ni fuir, ni être protégé. Mat en 2 coups !",
+   "ply": 3,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "arrive",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "en",
+     "s": 22,
+     "e": 24
+    },
+    {
+     "w": "h4",
+     "s": 24,
+     "e": 40
+    },
+    {
+     "w": ":",
+     "s": 24,
+     "e": 40
+    },
+    {
+     "w": "échec.",
+     "s": 48,
+     "e": 63
+    },
+    {
+     "w": "Le",
+     "s": 87,
+     "e": 92
+    },
+    {
+     "w": "roi",
+     "s": 92,
+     "e": 97
+    },
+    {
+     "w": "ne",
+     "s": 98,
+     "e": 100
+    },
+    {
+     "w": "peut",
+     "s": 101,
+     "e": 104
+    },
+    {
+     "w": "ni",
+     "s": 104,
+     "e": 108
+    },
+    {
+     "w": "fuir,",
+     "s": 108,
+     "e": 119
+    },
+    {
+     "w": "ni",
+     "s": 124,
+     "e": 128
+    },
+    {
+     "w": "être",
+     "s": 129,
+     "e": 134
+    },
+    {
+     "w": "protégé.",
+     "s": 135,
+     "e": 151
+    },
+    {
+     "w": "Mat",
+     "s": 174,
+     "e": 183
+    },
+    {
+     "w": "en",
+     "s": 183,
+     "e": 185
+    },
+    {
+     "w": "2",
+     "s": 186,
+     "e": 199
+    },
+    {
+     "w": "coups",
+     "s": 186,
+     "e": 199
+    },
+    {
+     "w": "!",
+     "s": 186,
+     "e": 199
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-de-l-idiot/99-outro.mp3",
+   "start": 1159,
+   "dur": 419,
+   "text": "À retenir : Les pions f et g sont le bouclier du roi. Si tu les avances tous les deux, une seule pièce peut suffire à te mater. Et si tu joues les blancs : Au début, ne bouge jamais les pions f et g en même temps. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Les",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "pions",
+     "s": 34,
+     "e": 40
+    },
+    {
+     "w": "f",
+     "s": 41,
+     "e": 45
+    },
+    {
+     "w": "et",
+     "s": 46,
+     "e": 48
+    },
+    {
+     "w": "g",
+     "s": 48,
+     "e": 54
+    },
+    {
+     "w": "sont",
+     "s": 54,
+     "e": 57
+    },
+    {
+     "w": "le",
+     "s": 58,
+     "e": 61
+    },
+    {
+     "w": "bouclier",
+     "s": 61,
+     "e": 72
+    },
+    {
+     "w": "du",
+     "s": 72,
+     "e": 76
+    },
+    {
+     "w": "roi.",
+     "s": 76,
+     "e": 88
+    },
+    {
+     "w": "Si",
+     "s": 112,
+     "e": 118
+    },
+    {
+     "w": "tu",
+     "s": 118,
+     "e": 122
+    },
+    {
+     "w": "les",
+     "s": 122,
+     "e": 125
+    },
+    {
+     "w": "avances",
+     "s": 125,
+     "e": 136
+    },
+    {
+     "w": "tous",
+     "s": 136,
+     "e": 140
+    },
+    {
+     "w": "les",
+     "s": 140,
+     "e": 144
+    },
+    {
+     "w": "deux,",
+     "s": 144,
+     "e": 150
+    },
+    {
+     "w": "une",
+     "s": 159,
+     "e": 162
+    },
+    {
+     "w": "seule",
+     "s": 162,
+     "e": 167
+    },
+    {
+     "w": "pièce",
+     "s": 168,
+     "e": 176
+    },
+    {
+     "w": "peut",
+     "s": 176,
+     "e": 180
+    },
+    {
+     "w": "suffire",
+     "s": 181,
+     "e": 191
+    },
+    {
+     "w": "à",
+     "s": 191,
+     "e": 193
+    },
+    {
+     "w": "te",
+     "s": 193,
+     "e": 196
+    },
+    {
+     "w": "mater.",
+     "s": 196,
+     "e": 208
+    },
+    {
+     "w": "Et",
+     "s": 231,
+     "e": 235
+    },
+    {
+     "w": "si",
+     "s": 235,
+     "e": 239
+    },
+    {
+     "w": "tu",
+     "s": 240,
+     "e": 244
+    },
+    {
+     "w": "joues",
+     "s": 244,
+     "e": 248
+    },
+    {
+     "w": "les",
+     "s": 248,
+     "e": 251
+    },
+    {
+     "w": "blancs",
+     "s": 251,
+     "e": 259
+    },
+    {
+     "w": ":",
+     "s": 251,
+     "e": 259
+    },
+    {
+     "w": "Au",
+     "s": 266,
+     "e": 268
+    },
+    {
+     "w": "début,",
+     "s": 268,
+     "e": 277
+    },
+    {
+     "w": "ne",
+     "s": 286,
+     "e": 289
+    },
+    {
+     "w": "bouge",
+     "s": 289,
+     "e": 296
+    },
+    {
+     "w": "jamais",
+     "s": 296,
+     "e": 303
+    },
+    {
+     "w": "les",
+     "s": 303,
+     "e": 306
+    },
+    {
+     "w": "pions",
+     "s": 307,
+     "e": 314
+    },
+    {
+     "w": "f",
+     "s": 314,
+     "e": 319
+    },
+    {
+     "w": "et",
+     "s": 320,
+     "e": 321
+    },
+    {
+     "w": "g",
+     "s": 322,
+     "e": 326
+    },
+    {
+     "w": "en",
+     "s": 327,
+     "e": 329
+    },
+    {
+     "w": "même",
+     "s": 329,
+     "e": 334
+    },
+    {
+     "w": "temps.",
+     "s": 335,
+     "e": 342
+    },
+    {
+     "w": "À",
+     "s": 366,
+     "e": 370
+    },
+    {
+     "w": "toi",
+     "s": 371,
+     "e": 377
+    },
+    {
+     "w": "de",
+     "s": 377,
+     "e": 379
+    },
+    {
+     "w": "le",
+     "s": 379,
+     "e": 382
+    },
+    {
+     "w": "rejouer",
+     "s": 382,
+     "e": 395
+    },
+    {
+     "w": "!",
+     "s": 382,
+     "e": 395
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "lesson": "piege-de-l-elephant",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Le faux clouage. Voici le piège de l'éléphant. On a l'air de laisser un pion gratuit parce que notre cavalier est cloué. Mais en donnant la dame, on gagne une pièce."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le fou cloue notre cavalier f6 contre la dame."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Le cavalier va en d7. On dirait que d5 va tomber…"
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Les blancs croient gagner un pion, puisque notre cavalier est cloué."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Surprise : on prend quand même, et on donne la dame !"
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Le fou prend la dame."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Échec du fou ! La dame blanche doit s'interposer."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Seule défense raisonnable."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "On prend la dame avec échec."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Le roi reprend."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Et on reprend le fou. Bilan : les noirs ont une pièce de plus."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Avant de prendre une pièce clouée, regarde ce que l'adversaire peut faire s'il ignore le clouage. Et si tu joues les blancs : N'avale pas le pion d5 : continue avec e3 et cavalier en f3. À toi de le rejouer !"
+    }
+  ]
+}

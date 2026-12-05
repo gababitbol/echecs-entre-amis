@@ -1,0 +1,88 @@
+{
+  "lesson": "partie-immortelle",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Anderssen, 1851 : tout donner pour mater. Voici la partie immortelle. Anderssen contre Kieseritzky, Londres 1851. Les blancs donnent un fou, deux tours et la dame… et font mat avec les trois petites pièces qui restent."
+    },
+    {
+      "id": "02",
+      "at": 2,
+      "text": "Le gambit du roi : on donne un pion pour attaquer."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Les noirs rendent un pion pour sortir leurs pièces."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Le cavalier s'installe en f5, très près du roi noir."
+    },
+    {
+      "id": "21",
+      "at": 21,
+      "text": "Les noirs prennent le fou."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "La dame vient aider l'attaque."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "Le cavalier d5 attaque c7 et e7."
+    },
+    {
+      "id": "34",
+      "at": 34,
+      "text": "Le fou d6 ! On laisse prendre la tour g1."
+    },
+    {
+      "id": "35",
+      "at": 35,
+      "text": "Les noirs prennent la tour. Il fallait plutôt défendre."
+    },
+    {
+      "id": "36",
+      "at": 36,
+      "text": "Le pion e5 ferme la diagonale de la dame noire vers g7."
+    },
+    {
+      "id": "37",
+      "at": 37,
+      "text": "La dame noire prend la deuxième tour avec échec."
+    },
+    {
+      "id": "40",
+      "at": 40,
+      "text": "Échec du cavalier."
+    },
+    {
+      "id": "42",
+      "at": 42,
+      "text": "Sacrifice de dame ! Échec en f6."
+    },
+    {
+      "id": "43",
+      "at": 43,
+      "text": "Le cavalier prend la dame."
+    },
+    {
+      "id": "44",
+      "at": 44,
+      "text": "Le fou en e7 : échec et mat avec un fou et deux cavaliers !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Anderssen avait moins de matériel, mais toutes ses pièces étaient autour du roi noir. C'est ça qui compte. Et si tu joues les noirs : Au lieu de manger toutes les tours, sors tes pièces et protège ton roi. À toi de le rejouer !"
+    }
+  ]
+}

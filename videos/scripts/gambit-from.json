@@ -1,0 +1,68 @@
+{
+  "lesson": "gambit-from",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en 6 coups avec le fou. Voici le piège du gambit From. Contre f4, on sacrifie deux pions, puis la dame, pour un mat avec le fou."
+    },
+    {
+      "id": "00",
+      "at": 0,
+      "text": "L'ouverture Bird : le pion f quitte le roi."
+    },
+    {
+      "id": "01",
+      "at": 1,
+      "text": "Le gambit From : on offre un pion."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Et encore un !"
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le fou vise g3, près du roi blanc."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Erreur : il fallait cavalier en f3 pour couvrir la case h4."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Échec."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Seule défense."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "On sacrifie la dame !"
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Le pion la prend."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Le fou prend g3 : échec et mat ! Le roi n'a aucune case."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand le pion f est parti, la diagonale e1-h4 devient une autoroute vers le roi. Et si tu joues les blancs : Contre le gambit From, joue vite cavalier en f3 : il couvre h4. À toi de le rejouer !"
+    }
+  ]
+}

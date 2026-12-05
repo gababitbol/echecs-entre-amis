@@ -1,0 +1,93 @@
+{
+  "id": "partie-immortelle",
+  "ordre": 32,
+  "nom": "La partie immortelle",
+  "accroche": "Anderssen, 1851 : tout donner pour mater",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Gambit du roi",
+  "idee": "Anderssen contre Kieseritzky, Londres 1851. Les blancs donnent un fou, deux tours et la dame… et font mat avec les trois petites pièces qui restent.",
+  "coups": [
+    "e4",
+    "e5",
+    "f4",
+    "exf4",
+    "Bc4",
+    "Qh4+",
+    "Kf1",
+    "b5",
+    "Bxb5",
+    "Nf6",
+    "Nf3",
+    "Qh6",
+    "d3",
+    "Nh5",
+    "Nh4",
+    "Qg5",
+    "Nf5",
+    "c6",
+    "g4",
+    "Nf6",
+    "Rg1",
+    "cxb5",
+    "h4",
+    "Qg6",
+    "h5",
+    "Qg5",
+    "Qf3",
+    "Ng8",
+    "Bxf4",
+    "Qf6",
+    "Nc3",
+    "Bc5",
+    "Nd5",
+    "Qxb2",
+    "Bd6",
+    "Bxg1",
+    "e5",
+    "Qxa1+",
+    "Ke2",
+    "Na6",
+    "Nxg7+",
+    "Kd8",
+    "Qf6+",
+    "Nxf6",
+    "Be7#"
+  ],
+  "erreur": 35,
+  "fin": "mat",
+  "explications": {
+    "2": "Le gambit du roi : on donne un pion pour attaquer.",
+    "7": "Les noirs rendent un pion pour sortir leurs pièces.",
+    "16": "Le cavalier s'installe en f5, très près du roi noir.",
+    "21": "Les noirs prennent le fou.",
+    "26": "La dame vient aider l'attaque.",
+    "32": "Le cavalier d5 attaque c7 et e7.",
+    "34": "Le fou d6 ! On laisse prendre la tour g1.",
+    "35": "Les noirs prennent la tour. Il fallait plutôt défendre.",
+    "36": "Le pion e5 ferme la diagonale de la dame noire vers g7.",
+    "37": "La dame noire prend la deuxième tour avec échec.",
+    "40": "Échec du cavalier.",
+    "42": "Sacrifice de dame ! Échec en f6.",
+    "43": "Le cavalier prend la dame.",
+    "44": "Le fou en e7 : échec et mat avec un fou et deux cavaliers !"
+  },
+  "fleches": {
+    "32": [
+      "d5c7",
+      "d5e7"
+    ],
+    "36": [
+      "e5f6"
+    ],
+    "42": [
+      "f6d8"
+    ],
+    "44": [
+      "e7d8"
+    ]
+  },
+  "conclusion": "Anderssen avait moins de matériel, mais toutes ses pièces étaient autour du roi noir. C'est ça qui compte.",
+  "defense": "Au lieu de manger toutes les tours, sors tes pièces et protège ton roi."
+}

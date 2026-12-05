@@ -1,0 +1,88 @@
+{
+  "id": "piege-de-greco",
+  "ordre": 27,
+  "nom": "Le piège de Greco",
+  "accroche": "Une partie de 1620",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Partie italienne",
+  "idee": "Gioachino Greco l'a publié il y a 400 ans ! Les noirs mangent une tour, mais leur roi se retrouve seul face à toutes nos pièces.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5",
+    "c3",
+    "Nf6",
+    "d4",
+    "exd4",
+    "cxd4",
+    "Bb4+",
+    "Nc3",
+    "Nxe4",
+    "O-O",
+    "Nxc3",
+    "bxc3",
+    "Bxc3",
+    "Qb3",
+    "Bxa1",
+    "Bxf7+",
+    "Kf8",
+    "Bg5",
+    "Ne7",
+    "Ne5",
+    "Bxd4",
+    "Bg6",
+    "d5",
+    "Qf3+",
+    "Bf5",
+    "Bxf5",
+    "Bxe5",
+    "Be6+",
+    "Bf6",
+    "Bxf6",
+    "gxf6",
+    "Qxf6+",
+    "Ke8",
+    "Qf7#"
+  ],
+  "erreur": 19,
+  "fin": "mat",
+  "explications": {
+    "8": "On prend le centre.",
+    "14": "On roque et on laisse des pions : l'attaque compte plus.",
+    "18": "La dame vise f7, et elle attaque le fou c3.",
+    "19": "Erreur gourmande : le fou mange la tour a1.",
+    "20": "Échec ! Le fou prend f7.",
+    "22": "Le fou g5 attaque la dame d8. Toutes nos pièces arrivent près du roi.",
+    "24": "Le cavalier vise f7 et g6.",
+    "26": "Le fou se place en g6 : il protège la case f7 pour la dame.",
+    "28": "Échec de la dame sur la colonne f.",
+    "32": "Le fou revient en e6 avec échec.",
+    "34": "On prend le fou qui défendait.",
+    "36": "Échec.",
+    "38": "Dame en f7 : échec et mat ! Le fou e6 la protège."
+  },
+  "fleches": {
+    "18": [
+      "b3f7"
+    ],
+    "20": [
+      "f7e8"
+    ],
+    "26": [
+      "g6f7"
+    ],
+    "28": [
+      "f3f8"
+    ],
+    "38": [
+      "e6f7"
+    ]
+  },
+  "conclusion": "Une tour de plus ne sert à rien si elle est dans un coin pendant que le roi se fait attaquer.",
+  "defense": "Ne prends pas la tour a1 : roque ou joue ...d5 pour fermer la diagonale vers f7."
+}

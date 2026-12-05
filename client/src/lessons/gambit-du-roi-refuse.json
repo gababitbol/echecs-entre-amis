@@ -1,0 +1,48 @@
+{
+  "id": "gambit-du-roi-refuse",
+  "ordre": 39,
+  "nom": "Le piège du gambit du roi refusé",
+  "accroche": "La tour h1 tombe en 5 coups",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 1,
+  "ouverture": "Gambit du roi refusé",
+  "idee": "Notre fou en c5 empêche le roi blanc de roquer. Si les blancs prennent e5 trop vite, la dame fait un échec qui gagne la tour.",
+  "coups": [
+    "e4",
+    "e5",
+    "f4",
+    "Bc5",
+    "fxe5",
+    "Qh4+",
+    "g3",
+    "Qxe4+",
+    "Qe2",
+    "Qxh1"
+  ],
+  "erreur": 4,
+  "fin": "gain-materiel",
+  "explications": {
+    "3": "On refuse le gambit : le fou c5 vise la case g1.",
+    "4": "Erreur : les blancs prennent le pion et la diagonale e1-h4 reste ouverte.",
+    "5": "Échec de la dame !",
+    "6": "Le pion bloque.",
+    "7": "La dame prend e4 avec échec, et attaque la tour h1.",
+    "8": "Les blancs parent l'échec.",
+    "9": "La dame mange la tour. Les noirs ont une tour de plus."
+  },
+  "fleches": {
+    "3": [
+      "c5g1"
+    ],
+    "5": [
+      "h4e1"
+    ],
+    "7": [
+      "e4h1",
+      "e4e1"
+    ]
+  },
+  "conclusion": "Une dame qui donne échec et attaque autre chose en même temps, c'est la fourchette la plus forte.",
+  "defense": "Contre …Fc5, joue d'abord Cf3 : il couvre h4 et prépare le roque."
+}

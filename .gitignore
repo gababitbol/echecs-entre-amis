@@ -1,3 +1,10 @@
 node_modules
 dist
 .DS_Store
+
+# Vidéos : trop lourdes pour git (elles vont dans une Release GitHub)
+client/public/videos/*.mp4
+client/public/videos/*.part.mp4
+videos/out/
+videos/node_modules
+videos/public/voices/

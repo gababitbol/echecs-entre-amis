@@ -1,0 +1,48 @@
+{
+  "id": "piege-philidor",
+  "ordre": 42,
+  "nom": "Le piège de la Philidor",
+  "accroche": "Gagner une pièce avec Dd5",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense Philidor",
+  "idee": "Si les noirs ouvrent la colonne d au mauvais moment, notre dame arrive en d5 et menace mat en f7.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Nd7",
+    "Bc4",
+    "Be7",
+    "dxe5",
+    "dxe5",
+    "Qd5",
+    "Nh6",
+    "Bxh6"
+  ],
+  "erreur": 9,
+  "fin": "gain-piece",
+  "explications": {
+    "5": "La défense Philidor, variante Hanham.",
+    "7": "Imprécis : le fou ne protège pas f7.",
+    "8": "On échange au centre.",
+    "9": "Erreur : la colonne d s'ouvre pour notre dame.",
+    "10": "La dame arrive en d5 : menace Dxf7 mat !",
+    "11": "Le seul moyen de défendre f7 : le cavalier en h6.",
+    "12": "Le fou prend le cavalier. Si …gxh6, alors Dxf7 est mat ! Les blancs gagnent une pièce."
+  },
+  "fleches": {
+    "10": [
+      "d5f7",
+      "c4f7"
+    ],
+    "12": [
+      "d5f7"
+    ]
+  },
+  "conclusion": "Quand un défenseur est le seul à empêcher un mat, il suffit de le prendre.",
+  "defense": "Après dxe5, reprends avec le cavalier (…Cxe5), pas avec le pion."
+}

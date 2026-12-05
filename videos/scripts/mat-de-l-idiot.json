@@ -1,0 +1,38 @@
+{
+  "lesson": "mat-de-l-idiot",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en 2 coups. Voici le mat de l'idiot. Le mat le plus rapide possible aux échecs. Il arrive quand les blancs avancent n'importe comment les pions qui protègent leur roi."
+    },
+    {
+      "id": "00",
+      "at": 0,
+      "text": "Les blancs avancent le pion f : ils ouvrent une diagonale vers leur propre roi."
+    },
+    {
+      "id": "01",
+      "at": 1,
+      "text": "On libère notre dame."
+    },
+    {
+      "id": "02",
+      "at": 2,
+      "text": "Énorme erreur : la diagonale qui va de h4 au roi blanc est grande ouverte."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "La dame arrive en h4 : échec. Le roi ne peut ni fuir, ni être protégé. Mat en 2 coups !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Les pions f et g sont le bouclier du roi. Si tu les avances tous les deux, une seule pièce peut suffire à te mater. Et si tu joues les blancs : Au début, ne bouge jamais les pions f et g en même temps. À toi de le rejouer !"
+    }
+  ]
+}

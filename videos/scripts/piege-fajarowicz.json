@@ -1,0 +1,53 @@
+{
+  "lesson": "piege-fajarowicz",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Échec à la découverte sur la dame. Voici le piège de Fajarowicz. La dame noire et la dame blanche se font face sur la colonne d. Un fou qui prend avec échec libère cette colonne."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "On donne le pion e5."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le cavalier saute en e4."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Le fou reprend : la colonne d est ouverte entre les dames."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Erreur : les blancs ne voient pas que leur roi va être exposé."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Le cavalier se sacrifie en f2."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Le roi prend."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Échec du fou ! Il quitte la colonne d : notre dame attaque la dame blanche. Les noirs gagnent la dame."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand ta dame est en face de la dame adverse, cherche un échec qui libère la colonne. Et si tu joues les blancs : Sur fou prend d6, joue e3 ou cavalier b en d2 : la colonne d doit rester bouchée. À toi de le rejouer !"
+    }
+  ]
+}

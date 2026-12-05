@@ -7,7 +7,8 @@
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install",
     "start": "npm --prefix server start",
-    "dev": "npm --prefix client run dev"
+    "dev": "npm --prefix client run dev",
+    "verifier": "node scripts/verifier-lecons.js"
   },
   "engines": {
     "node": ">=20"

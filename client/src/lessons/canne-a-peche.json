@@ -1,0 +1,66 @@
+{
+  "id": "canne-a-peche",
+  "ordre": 17,
+  "nom": "La canne à pêche",
+  "accroche": "L'hameçon en g4",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Partie espagnole",
+  "idee": "On offre un cavalier en g4. Si les blancs mordent à l'hameçon, la colonne h s'ouvre et notre dame fonce vers leur roi.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "Nf6",
+    "O-O",
+    "Ng4",
+    "h3",
+    "h5",
+    "hxg4",
+    "hxg4",
+    "Nxe5",
+    "Qh4",
+    "f3",
+    "g3",
+    "d4",
+    "Qh2#"
+  ],
+  "erreur": 10,
+  "fin": "mat",
+  "explications": {
+    "7": "L'appât : le cavalier va en g4.",
+    "8": "Les blancs attaquent le cavalier.",
+    "9": "On ne recule pas ! On le défend avec le pion h.",
+    "10": "Les blancs prennent le cavalier : ils mordent à l'hameçon.",
+    "11": "Le pion reprend. Notre tour h8 voit maintenant jusqu'en h1.",
+    "12": "Le cavalier est attaqué, les blancs prennent un pion.",
+    "13": "La dame arrive sur la colonne h.",
+    "14": "Les blancs essaient d'ouvrir une case pour leur roi.",
+    "15": "Le pion g3 ferme la porte. Plus rien n'arrête le mat.",
+    "16": "Peu importe ce que jouent les blancs…",
+    "17": "Dame en h2 : échec et mat !"
+  },
+  "fleches": {
+    "7": [
+      "g4h2"
+    ],
+    "11": [
+      "h8h1"
+    ],
+    "13": [
+      "h4h1"
+    ],
+    "15": [
+      "h4h2",
+      "g3h2"
+    ],
+    "17": [
+      "h2g1"
+    ]
+  },
+  "conclusion": "Une colonne ouverte devant le roi adverse, avec une tour et une dame dessus, c'est souvent mortel.",
+  "defense": "Ne prends pas en g4 : joue d4 ou Cc3. Le cavalier en g4 ne fait aucun mal."
+}

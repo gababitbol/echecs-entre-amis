@@ -1,0 +1,1308 @@
+{
+ "id": "petrov-decouverte",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2026,
+ "meta": {
+  "nom": "Le piège de la Petrov",
+  "accroche": "Gagner la dame en 5 coups",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "ouverture": "Défense Petrov",
+  "fin": "gain-dame",
+  "conclusion": "Un échec à la découverte, c'est deux attaques en un seul coup : la pièce qui bouge, et celle qui était derrière.",
+  "defense": "Après Cxe5, joue d'abord ...d6, puis ...Cxe4."
+ },
+ "scenes": {
+  "boardStart": 316,
+  "outroStart": 1532
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 316,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 361,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 406,
+   "hold": 45
+  },
+  {
+   "san": "Nf6",
+   "label": "2… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 451,
+   "hold": 135
+  },
+  {
+   "san": "Nxe5",
+   "label": "3. Cxe5",
+   "desc": "Le cavalier prend le pion en e5",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 586,
+   "hold": 45
+  },
+  {
+   "san": "Nxe4",
+   "label": "3… Cxe4",
+   "desc": "Le cavalier prend le pion en e4",
+   "color": "b",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "e4"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 631,
+   "hold": 223
+  },
+  {
+   "san": "Qe2",
+   "label": "4. De2",
+   "desc": "La dame va en e2",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "e2",
+     "e4"
+    ]
+   ],
+   "mark": null,
+   "start": 854,
+   "hold": 154
+  },
+  {
+   "san": "Nf6",
+   "label": "4… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "e4",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "e2",
+     "e8"
+    ]
+   ],
+   "mark": "??",
+   "start": 1008,
+   "hold": 154
+  },
+  {
+   "san": "Nc6+",
+   "label": "5. Cc6+",
+   "desc": "Le cavalier va en c6",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "e5",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "c6",
+     "d8"
+    ],
+    [
+     "e2",
+     "e8"
+    ]
+   ],
+   "mark": "!",
+   "think": 1162,
+   "start": 1264,
+   "hold": 269
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/petrov-decouverte/00-intro.mp3",
+   "start": 27,
+   "dur": 291,
+   "text": "Gagner la dame en 5 coups. Voici le piège de la Petrov. Dans la Petrov, copier l'adversaire est dangereux : un échec à la découverte gagne la dame.",
+   "words": [
+    {
+     "w": "Gagner",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "la",
+     "s": 13,
+     "e": 16
+    },
+    {
+     "w": "dame",
+     "s": 17,
+     "e": 23
+    },
+    {
+     "w": "en",
+     "s": 23,
+     "e": 25
+    },
+    {
+     "w": "5",
+     "s": 25,
+     "e": 40
+    },
+    {
+     "w": "coups.",
+     "s": 63,
+     "e": 75
+    },
+    {
+     "w": "Voici",
+     "s": 76,
+     "e": 87
+    },
+    {
+     "w": "le",
+     "s": 87,
+     "e": 90
+    },
+    {
+     "w": "piège",
+     "s": 90,
+     "e": 111
+    },
+    {
+     "w": "de",
+     "s": 134,
+     "e": 140
+    },
+    {
+     "w": "la",
+     "s": 140,
+     "e": 142
+    },
+    {
+     "w": "Petrov.",
+     "s": 143,
+     "e": 158
+    },
+    {
+     "w": "Dans",
+     "s": 165,
+     "e": 174
+    },
+    {
+     "w": "la",
+     "s": 174,
+     "e": 190
+    },
+    {
+     "w": "Petrov,",
+     "s": 190,
+     "e": 204
+    },
+    {
+     "w": "copier",
+     "s": 212,
+     "e": 225
+    },
+    {
+     "w": "l'adversaire",
+     "s": 226,
+     "e": 245
+    },
+    {
+     "w": "est",
+     "s": 245,
+     "e": 252
+    },
+    {
+     "w": "dangereux",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": ":",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "un",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "échec",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "à",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "la",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "découverte",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "gagne",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "la",
+     "s": 252,
+     "e": 267
+    },
+    {
+     "w": "dame.",
+     "s": 252,
+     "e": 267
+    }
+   ]
+  },
+  {
+   "src": "voices/petrov-decouverte/03.mp3",
+   "start": 483,
+   "dur": 106,
+   "text": "La défense Petrov : les noirs attaquent aussi notre pion.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "défense",
+     "s": 9,
+     "e": 20
+    },
+    {
+     "w": "Petrov",
+     "s": 20,
+     "e": 35
+    },
+    {
+     "w": ":",
+     "s": 20,
+     "e": 35
+    },
+    {
+     "w": "les",
+     "s": 41,
+     "e": 44
+    },
+    {
+     "w": "noirs",
+     "s": 44,
+     "e": 51
+    },
+    {
+     "w": "attaquent",
+     "s": 51,
+     "e": 59
+    },
+    {
+     "w": "aussi",
+     "s": 59,
+     "e": 66
+    },
+    {
+     "w": "notre",
+     "s": 66,
+     "e": 74
+    },
+    {
+     "w": "pion.",
+     "s": 74,
+     "e": 82
+    }
+   ]
+  },
+  {
+   "src": "voices/petrov-decouverte/05.mp3",
+   "start": 663,
+   "dur": 194,
+   "text": "Les noirs copient et prennent e4. Imprécis : il fallait d'abord chasser notre cavalier avec d6.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "copient",
+     "s": 15,
+     "e": 25
+    },
+    {
+     "w": "et",
+     "s": 25,
+     "e": 27
+    },
+    {
+     "w": "prennent",
+     "s": 27,
+     "e": 34
+    },
+    {
+     "w": "e4.",
+     "s": 34,
+     "e": 49
+    },
+    {
+     "w": "Imprécis",
+     "s": 73,
+     "e": 90
+    },
+    {
+     "w": ":",
+     "s": 73,
+     "e": 90
+    },
+    {
+     "w": "il",
+     "s": 99,
+     "e": 101
+    },
+    {
+     "w": "fallait",
+     "s": 102,
+     "e": 108
+    },
+    {
+     "w": "d'abord",
+     "s": 108,
+     "e": 118
+    },
+    {
+     "w": "chasser",
+     "s": 118,
+     "e": 127
+    },
+    {
+     "w": "notre",
+     "s": 128,
+     "e": 135
+    },
+    {
+     "w": "cavalier",
+     "s": 135,
+     "e": 147
+    },
+    {
+     "w": "avec",
+     "s": 148,
+     "e": 153
+    },
+    {
+     "w": "d6.",
+     "s": 153,
+     "e": 170
+    }
+   ]
+  },
+  {
+   "src": "voices/petrov-decouverte/06.mp3",
+   "start": 886,
+   "dur": 125,
+   "text": "La dame attaque le cavalier e4 et se place sur la colonne du roi noir.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "attaque",
+     "s": 14,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "cavalier",
+     "s": 26,
+     "e": 38
+    },
+    {
+     "w": "e4",
+     "s": 38,
+     "e": 49
+    },
+    {
+     "w": "et",
+     "s": 49,
+     "e": 50
+    },
+    {
+     "w": "se",
+     "s": 51,
+     "e": 55
+    },
+    {
+     "w": "place",
+     "s": 55,
+     "e": 64
+    },
+    {
+     "w": "sur",
+     "s": 64,
+     "e": 68
+    },
+    {
+     "w": "la",
+     "s": 68,
+     "e": 70
+    },
+    {
+     "w": "colonne",
+     "s": 70,
+     "e": 80
+    },
+    {
+     "w": "du",
+     "s": 80,
+     "e": 83
+    },
+    {
+     "w": "roi",
+     "s": 83,
+     "e": 87
+    },
+    {
+     "w": "noir.",
+     "s": 88,
+     "e": 101
+    }
+   ]
+  },
+  {
+   "src": "voices/petrov-decouverte/07.mp3",
+   "start": 1039,
+   "dur": 125,
+   "text": "Erreur : le cavalier recule, et la colonne e s'ouvre vers le roi.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 25
+    },
+    {
+     "w": "cavalier",
+     "s": 25,
+     "e": 36
+    },
+    {
+     "w": "recule,",
+     "s": 37,
+     "e": 49
+    },
+    {
+     "w": "et",
+     "s": 58,
+     "e": 59
+    },
+    {
+     "w": "la",
+     "s": 59,
+     "e": 62
+    },
+    {
+     "w": "colonne",
+     "s": 62,
+     "e": 71
+    },
+    {
+     "w": "e",
+     "s": 72,
+     "e": 73
+    },
+    {
+     "w": "s'ouvre",
+     "s": 74,
+     "e": 83
+    },
+    {
+     "w": "vers",
+     "s": 84,
+     "e": 88
+    },
+    {
+     "w": "le",
+     "s": 88,
+     "e": 91
+    },
+    {
+     "w": "roi.",
+     "s": 91,
+     "e": 101
+    }
+   ]
+  },
+  {
+   "src": "voices/petrov-decouverte/08.mp3",
+   "start": 1295,
+   "dur": 240,
+   "text": "Le cavalier saute en c6 : échec à la découverte par notre dame, ET il attaque la dame d8. Les noirs perdent leur dame.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 8,
+     "e": 20
+    },
+    {
+     "w": "saute",
+     "s": 21,
+     "e": 27
+    },
+    {
+     "w": "en",
+     "s": 28,
+     "e": 29
+    },
+    {
+     "w": "c6",
+     "s": 30,
+     "e": 46
+    },
+    {
+     "w": ":",
+     "s": 30,
+     "e": 46
+    },
+    {
+     "w": "échec",
+     "s": 53,
+     "e": 63
+    },
+    {
+     "w": "à",
+     "s": 63,
+     "e": 64
+    },
+    {
+     "w": "la",
+     "s": 64,
+     "e": 66
+    },
+    {
+     "w": "découverte",
+     "s": 67,
+     "e": 82
+    },
+    {
+     "w": "par",
+     "s": 82,
+     "e": 87
+    },
+    {
+     "w": "notre",
+     "s": 87,
+     "e": 94
+    },
+    {
+     "w": "dame,",
+     "s": 95,
+     "e": 102
+    },
+    {
+     "w": "ET",
+     "s": 111,
+     "e": 117
+    },
+    {
+     "w": "il",
+     "s": 118,
+     "e": 121
+    },
+    {
+     "w": "attaque",
+     "s": 121,
+     "e": 129
+    },
+    {
+     "w": "la",
+     "s": 130,
+     "e": 133
+    },
+    {
+     "w": "dame",
+     "s": 133,
+     "e": 139
+    },
+    {
+     "w": "d8.",
+     "s": 140,
+     "e": 155
+    },
+    {
+     "w": "Les",
+     "s": 179,
+     "e": 183
+    },
+    {
+     "w": "noirs",
+     "s": 183,
+     "e": 191
+    },
+    {
+     "w": "perdent",
+     "s": 191,
+     "e": 199
+    },
+    {
+     "w": "leur",
+     "s": 199,
+     "e": 204
+    },
+    {
+     "w": "dame.",
+     "s": 204,
+     "e": 216
+    }
+   ]
+  },
+  {
+   "src": "voices/petrov-decouverte/99-outro.mp3",
+   "start": 1550,
+   "dur": 436,
+   "text": "À retenir : Un échec à la découverte, c'est deux attaques en un seul coup : la pièce qui bouge, et celle qui était derrière. Et si tu joues les noirs : Après cavalier prend e5, joue d'abord d6, puis cavalier prend e4. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Un",
+     "s": 28,
+     "e": 30
+    },
+    {
+     "w": "échec",
+     "s": 30,
+     "e": 41
+    },
+    {
+     "w": "à",
+     "s": 41,
+     "e": 42
+    },
+    {
+     "w": "la",
+     "s": 42,
+     "e": 44
+    },
+    {
+     "w": "découverte,",
+     "s": 45,
+     "e": 61
+    },
+    {
+     "w": "c'est",
+     "s": 68,
+     "e": 73
+    },
+    {
+     "w": "deux",
+     "s": 73,
+     "e": 77
+    },
+    {
+     "w": "attaques",
+     "s": 78,
+     "e": 87
+    },
+    {
+     "w": "en",
+     "s": 88,
+     "e": 89
+    },
+    {
+     "w": "un",
+     "s": 90,
+     "e": 93
+    },
+    {
+     "w": "seul",
+     "s": 94,
+     "e": 99
+    },
+    {
+     "w": "coup",
+     "s": 100,
+     "e": 106
+    },
+    {
+     "w": ":",
+     "s": 100,
+     "e": 106
+    },
+    {
+     "w": "la",
+     "s": 113,
+     "e": 118
+    },
+    {
+     "w": "pièce",
+     "s": 118,
+     "e": 125
+    },
+    {
+     "w": "qui",
+     "s": 126,
+     "e": 130
+    },
+    {
+     "w": "bouge,",
+     "s": 130,
+     "e": 140
+    },
+    {
+     "w": "et",
+     "s": 147,
+     "e": 149
+    },
+    {
+     "w": "celle",
+     "s": 149,
+     "e": 155
+    },
+    {
+     "w": "qui",
+     "s": 156,
+     "e": 160
+    },
+    {
+     "w": "était",
+     "s": 160,
+     "e": 165
+    },
+    {
+     "w": "derrière.",
+     "s": 166,
+     "e": 182
+    },
+    {
+     "w": "Et",
+     "s": 205,
+     "e": 209
+    },
+    {
+     "w": "si",
+     "s": 210,
+     "e": 214
+    },
+    {
+     "w": "tu",
+     "s": 214,
+     "e": 219
+    },
+    {
+     "w": "joues",
+     "s": 219,
+     "e": 222
+    },
+    {
+     "w": "les",
+     "s": 223,
+     "e": 225
+    },
+    {
+     "w": "noirs",
+     "s": 225,
+     "e": 236
+    },
+    {
+     "w": ":",
+     "s": 225,
+     "e": 236
+    },
+    {
+     "w": "Après",
+     "s": 242,
+     "e": 249
+    },
+    {
+     "w": "cavalier",
+     "s": 250,
+     "e": 261
+    },
+    {
+     "w": "prend",
+     "s": 262,
+     "e": 268
+    },
+    {
+     "w": "e5,",
+     "s": 268,
+     "e": 281
+    },
+    {
+     "w": "joue",
+     "s": 289,
+     "e": 292
+    },
+    {
+     "w": "d'abord",
+     "s": 292,
+     "e": 301
+    },
+    {
+     "w": "d6,",
+     "s": 301,
+     "e": 315
+    },
+    {
+     "w": "puis",
+     "s": 321,
+     "e": 325
+    },
+    {
+     "w": "cavalier",
+     "s": 326,
+     "e": 337
+    },
+    {
+     "w": "prend",
+     "s": 338,
+     "e": 343
+    },
+    {
+     "w": "e4.",
+     "s": 344,
+     "e": 358
+    },
+    {
+     "w": "À",
+     "s": 382,
+     "e": 386
+    },
+    {
+     "w": "toi",
+     "s": 387,
+     "e": 393
+    },
+    {
+     "w": "de",
+     "s": 393,
+     "e": 395
+    },
+    {
+     "w": "le",
+     "s": 395,
+     "e": 398
+    },
+    {
+     "w": "rejouer",
+     "s": 398,
+     "e": 411
+    },
+    {
+     "w": "!",
+     "s": 398,
+     "e": 411
+    }
+   ]
+  }
+ ]
+}

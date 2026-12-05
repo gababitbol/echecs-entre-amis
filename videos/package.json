@@ -1,0 +1,9 @@
+{
+  "name": "echecs-videos",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "timeline": "node tools/build-timeline.mjs",
+    "render": "node tools/render.mjs"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "lesson": "piege-halosar",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en c7. Voici le piège de Halosar. Les blancs donnent un pion pour ouvrir les lignes. Si les noirs attaquent notre dame au mauvais moment, un cavalier fait mat en c7."
+    },
+    {
+      "id": "02",
+      "at": 2,
+      "text": "Le gambit Blackmar-Diemer : on donne le pion e4."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Et encore un pion pour ouvrir la colonne f."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Les noirs ramassent un deuxième pion."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Grand roque : notre tour arrive sur la colonne d, en face de la dame et du roi."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Le fou attaque notre dame."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "On laisse la dame ! Le cavalier vise c7."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Erreur : les noirs prennent la dame."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Cavalier en c7 : échec et mat ! La tour d1 contrôle toute la colonne d, le roi ne peut pas s'enfuir."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une tour sur une colonne ouverte, plus un cavalier qui fait échec : c'est souvent mat. Et si tu joues les noirs : Ne joue pas fou en g4 : la case c7 n'est défendue que par la dame. Développe plutôt avec e6 ou cavalier en c6. À toi de le rejouer !"
+    }
+  ]
+}

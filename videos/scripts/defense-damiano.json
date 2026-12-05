@@ -1,0 +1,58 @@
+{
+  "lesson": "defense-damiano",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Gagner une tour en 6 coups. Voici la punition de la Damiano. Défendre e5 avec le pion f est une grosse faute : ça affaiblit le roi noir. On sacrifie le cavalier pour le prouver."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "La défense Damiano : f6 protège e5, mais ouvre la diagonale vers le roi noir."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "On sacrifie le cavalier !"
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Les noirs le prennent. Erreur."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Échec de la dame."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Les noirs bloquent avec g6. Si le roi bouge, c'est encore pire."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "La dame prend e5 avec échec ET attaque la tour h8. Double attaque !"
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Les noirs parent l'échec."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "On ramasse la tour. Les blancs ont une tour et deux pions pour un cavalier."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Le pion f protège ton roi. Ne l'utilise pas pour défendre le centre. Et si tu joues les noirs : Pour défendre e5, utilise le cavalier (cavalier en c6), jamais le pion f. À toi de le rejouer !"
+    }
+  ]
+}

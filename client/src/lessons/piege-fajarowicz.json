@@ -1,0 +1,49 @@
+{
+  "id": "piege-fajarowicz",
+  "ordre": 36,
+  "nom": "Le piège de Fajarowicz",
+  "accroche": "Échec à la découverte sur la dame",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Gambit Fajarowicz",
+  "idee": "La dame noire et la dame blanche se font face sur la colonne d. Un fou qui prend avec échec libère cette colonne.",
+  "coups": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e5",
+    "dxe5",
+    "Ne4",
+    "Nf3",
+    "d6",
+    "exd6",
+    "Bxd6",
+    "g3",
+    "Nxf2",
+    "Kxf2",
+    "Bxg3+"
+  ],
+  "erreur": 10,
+  "fin": "gain-dame",
+  "explications": {
+    "3": "On donne le pion e5.",
+    "5": "Le cavalier saute en e4.",
+    "9": "Le fou reprend : la colonne d est ouverte entre les dames.",
+    "10": "Erreur : les blancs ne voient pas que leur roi va être exposé.",
+    "11": "Le cavalier se sacrifie en f2.",
+    "12": "Le roi prend.",
+    "13": "Échec du fou ! Il quitte la colonne d : notre dame attaque la dame blanche. Les noirs gagnent la dame."
+  },
+  "fleches": {
+    "9": [
+      "d8d1"
+    ],
+    "13": [
+      "g3f2",
+      "d8d1"
+    ]
+  },
+  "conclusion": "Quand ta dame est en face de la dame adverse, cherche un échec qui libère la colonne.",
+  "defense": "Sur …Fxd6, joue e3 ou Cbd2 : la colonne d doit rester bouchée."
+}

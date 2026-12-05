@@ -1,0 +1,68 @@
+{
+  "lesson": "piege-cambridge-springs",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Clouage et double attaque. Voici le piège de Cambridge Springs. Notre dame en a5 cloue le cavalier c3. Avec un cavalier en e4, on attaque deux pièces à la fois."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le fou cloue notre cavalier."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "La variante Cambridge Springs : la dame cloue le cavalier c3 contre le roi."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Imprécis : le fou sort, mais il va devoir reprendre en c4."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "On prend le pion c4."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le fou reprend."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le cavalier attaque le fou g5 ET le cavalier c3, qui est cloué. Double attaque !"
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Les blancs protègent c3."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "On prend le fou."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Le cavalier reprend."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "La dame reprend aussi. Les noirs ont une pièce de plus."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une pièce clouée ne compte pas comme défenseur. Attaque-la une deuxième fois. Et si tu joues les blancs : Pour éviter ce piège, les blancs jouent pion c prend d5 ou cavalier en d2 avant de sortir le fou f1. À toi de le rejouer !"
+    }
+  ]
+}

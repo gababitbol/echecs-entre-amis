@@ -1,0 +1,53 @@
+{
+  "lesson": "gambit-du-roi-refuse",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "La tour h1 tombe en 5 coups. Voici le piège du gambit du roi refusé. Notre fou en c5 empêche le roi blanc de roquer. Si les blancs prennent e5 trop vite, la dame fait un échec qui gagne la tour."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "On refuse le gambit : le fou c5 vise la case g1."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "Erreur : les blancs prennent le pion et la diagonale e1-h4 reste ouverte."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Échec de la dame !"
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le pion bloque."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "La dame prend e4 avec échec, et attaque la tour h1."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Les blancs parent l'échec."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "La dame mange la tour. Les noirs ont une tour de plus."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une dame qui donne échec et attaque autre chose en même temps, c'est la fourchette la plus forte. Et si tu joues les blancs : Contre fou en c5, joue d'abord cavalier en f3 : il couvre h4 et prépare le roque. À toi de le rejouer !"
+    }
+  ]
+}

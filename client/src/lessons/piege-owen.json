@@ -1,0 +1,59 @@
+{
+  "id": "piege-owen",
+  "ordre": 30,
+  "nom": "Le piège de la défense Owen",
+  "accroche": "Mat avec un fou en g6",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense Owen",
+  "idee": "Les noirs avancent le pion f et laissent leur roi tout nu. Le pion g6 avance avec des échecs et un fou termine le travail.",
+  "coups": [
+    "e4",
+    "b6",
+    "d4",
+    "Bb7",
+    "Bd3",
+    "f5",
+    "exf5",
+    "Bxg2",
+    "Qh5+",
+    "g6",
+    "fxg6",
+    "Nf6",
+    "gxh7+",
+    "Nxh5",
+    "Bg6#"
+  ],
+  "erreur": 11,
+  "fin": "mat",
+  "explications": {
+    "4": "Le fou vise la case g6.",
+    "5": "Les noirs attaquent e4 avec le pion f : leur roi s'affaiblit.",
+    "7": "Le fou noir mange g2 et vise notre tour h1.",
+    "8": "Échec de la dame en h5.",
+    "9": "Les noirs bloquent avec g6, et ce pion attaque notre dame.",
+    "10": "On prend g6 ! On menace gxh7 avec échec à la découverte.",
+    "11": "Erreur : le cavalier attaque la dame.",
+    "12": "Échec à la découverte du pion ! Il prend h7.",
+    "13": "Le cavalier prend la dame.",
+    "14": "Le fou en g6 : échec et mat !"
+  },
+  "fleches": {
+    "7": [
+      "g2h1"
+    ],
+    "8": [
+      "h5e8"
+    ],
+    "12": [
+      "h7g8",
+      "h5e8"
+    ],
+    "14": [
+      "g6e8"
+    ]
+  },
+  "conclusion": "Un pion qui avance vers la promotion, avec échec, peut être plus fort qu'une dame.",
+  "defense": "Ne joue pas …f5 si tôt. Et après Dh5+ g6 fxg6, joue …Fg7 pour défendre."
+}

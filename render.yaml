@@ -11,3 +11,6 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # Les vidéos sont servies depuis la Release GitHub (trop lourdes pour le dépôt)
+      - key: VITE_VIDEO_BASE
+        value: https://github.com/gababitbol/echecs-entre-amis/releases/download/videos-v1

@@ -1,0 +1,44 @@
+{
+  "id": "caro-kann-etouffe",
+  "ordre": 13,
+  "nom": "Le mat étouffé de la Caro-Kann",
+  "accroche": "Mat en 6 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Défense Caro-Kann",
+  "idee": "Un piège d'à peine 6 coups. Notre dame se place en face du roi noir, et un cavalier fait mat étouffé.",
+  "coups": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Nd7",
+    "Qe2",
+    "Ngf6",
+    "Nd6#"
+  ],
+  "erreur": 9,
+  "fin": "mat",
+  "explications": {
+    "1": "La défense Caro-Kann.",
+    "6": "Notre cavalier est bien placé au centre.",
+    "8": "La dame se met sur la colonne e, en face du roi. Elle tend un piège.",
+    "9": "Erreur naturelle : le cavalier se développe… mais la case d6 n'est plus surveillée.",
+    "10": "Cavalier en d6 : échec et mat ! Le pion e7 ne peut pas le prendre : il est cloué par notre dame. Le roi est étouffé par ses pièces."
+  },
+  "fleches": {
+    "8": [
+      "e2e8"
+    ],
+    "10": [
+      "d6e8",
+      "e2e8"
+    ]
+  },
+  "conclusion": "Un pion cloué devant son roi ne défend plus rien.",
+  "defense": "Après De2, joue ...Cdf6 : le cavalier d7 chasse notre cavalier et libère la case."
+}

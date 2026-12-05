@@ -1,0 +1,68 @@
+{
+  "lesson": "mat-hollandais",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en 8 coups. Voici le mat de la hollandaise. Les noirs avancent tous les pions devant leur roi. La diagonale h5-e8 s'ouvre et un simple fou fait mat."
+    },
+    {
+      "id": "01",
+      "at": 1,
+      "text": "La défense hollandaise : le pion f s'avance tout de suite."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Les noirs chassent le fou."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Encore un pion devant le roi."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Le pion attaque notre fou."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "On ouvre la route à la dame."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Le fou vise g6."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Erreur : la tour défend h5 et la case g6 en même temps. Elle ne pourra pas faire les deux."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Sacrifice de dame ! Si la tour la prend, elle abandonne la case g6."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "La tour prend la dame."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le fou en g6 : échec et mat ! Tous les pions du roi sont partis."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Chaque pion qui avance devant ton roi ouvre une nouvelle porte vers lui. Et si tu joues les noirs : Ne pousse pas les pions f, g et h en même temps. Sors tes pièces d'abord. À toi de le rejouer !"
+    }
+  ]
+}

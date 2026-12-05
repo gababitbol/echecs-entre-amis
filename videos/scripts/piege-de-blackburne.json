@@ -1,0 +1,63 @@
+{
+  "lesson": "piege-de-blackburne",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat étouffé en 7 coups. Voici le piège de Blackburne. On laisse le pion e5 comme appât. Si les blancs le prennent avec le cavalier, notre dame attaque deux choses à la fois, et le roi blanc finit étouffé."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Coup piège : le cavalier saute en d4 et laisse le pion e5 sans défense."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Les blancs prennent l'appât."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "La dame attaque à la fois le cavalier e5 et le pion g2."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Erreur fatale : le cavalier attaque la dame et la tour, mais oublie son roi."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "La dame prend g2 et menace la tour h1."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "La tour se sauve."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Échec ! La dame prend e4."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Le fou bloque l'échec. Mais regarde la case f3…"
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Le cavalier saute en f3 : échec et mat ! Le roi est enfermé par ses propres pièces. C'est un mat étouffé."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un pion qui a l'air gratuit au début de la partie cache souvent un piège. Demande-toi toujours : pourquoi il me le laisse ? Et si tu joues les blancs : Contre cavalier en d4, ne prends pas e5 : échange en d4 (cavalier prend d4) ou roque tranquillement. À toi de le rejouer !"
+    }
+  ]
+}

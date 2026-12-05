@@ -1,0 +1,1722 @@
+{
+ "id": "sacrifice-grec-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 3802,
+ "meta": {
+  "nom": "Le sacrifice grec",
+  "accroche": "Fxh7+ puis Cg5+",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "ouverture": "Défense française",
+  "fin": "attaque",
+  "conclusion": "Les trois ingrédients du sacrifice grec : un fou qui vise h7, un cavalier qui peut aller en g5, une dame qui peut venir en h5. Et pas de cavalier noir en f6.",
+  "defense": "Garde un cavalier en f6 pour défendre h7, ou ne roque pas tant que le fou blanc vise h7."
+ },
+ "scenes": {
+  "boardStart": 435,
+  "outroStart": 3165
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 435,
+   "hold": 90
+  },
+  {
+   "san": "e6",
+   "label": "1… e6",
+   "desc": "Le pion va en e6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 525,
+   "hold": 90
+  },
+  {
+   "san": "d4",
+   "label": "2. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 615,
+   "hold": 90
+  },
+  {
+   "san": "d5",
+   "label": "2… d5",
+   "desc": "Le pion va en d5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 705,
+   "hold": 90
+  },
+  {
+   "san": "Nc3",
+   "label": "3. Cc3",
+   "desc": "Le cavalier va en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 795,
+   "hold": 90
+  },
+  {
+   "san": "Nf6",
+   "label": "3… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 885,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "4. e5",
+   "desc": "Le pion va en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e4",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 975,
+   "hold": 217
+  },
+  {
+   "san": "Nfd7",
+   "label": "4… Cfd7",
+   "desc": "Le cavalier va en d7",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "d7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1192,
+   "hold": 90
+  },
+  {
+   "san": "f4",
+   "label": "5. f4",
+   "desc": "Le pion va en f4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f2",
+     "to": "f4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1282,
+   "hold": 90
+  },
+  {
+   "san": "c5",
+   "label": "5… c5",
+   "desc": "Le pion va en c5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "c7",
+     "to": "c5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1372,
+   "hold": 90
+  },
+  {
+   "san": "Nf3",
+   "label": "6. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1462,
+   "hold": 90
+  },
+  {
+   "san": "Nc6",
+   "label": "6… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1552,
+   "hold": 90
+  },
+  {
+   "san": "Be3",
+   "label": "7. Fe3",
+   "desc": "Le fou va en e3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "e3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1642,
+   "hold": 90
+  },
+  {
+   "san": "Be7",
+   "label": "7… Fe7",
+   "desc": "Le fou va en e7",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "e7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1732,
+   "hold": 90
+  },
+  {
+   "san": "Bd3",
+   "label": "8. Fd3",
+   "desc": "Le fou va en d3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "d3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d3",
+     "h7"
+    ]
+   ],
+   "mark": null,
+   "start": 1822,
+   "hold": 138
+  },
+  {
+   "san": "O-O",
+   "label": "8… O-O",
+   "desc": "Petit roque",
+   "color": "b",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "e8",
+     "to": "g8"
+    },
+    {
+     "id": "br-h8",
+     "from": "h8",
+     "to": "f8"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1961,
+   "hold": 193
+  },
+  {
+   "san": "Bxh7+",
+   "label": "9. Fxh7+",
+   "desc": "Le fou prend le pion en h7",
+   "color": "w",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "d3",
+     "to": "h7"
+    }
+   ],
+   "removed": "bp-h7",
+   "removedSquare": "h7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "g8",
+   "arrows": [],
+   "mark": "!",
+   "think": 2153,
+   "start": 2300,
+   "hold": 201
+  },
+  {
+   "san": "Kxh7",
+   "label": "9… Rxh7",
+   "desc": "Le roi prend le fou en h7",
+   "color": "b",
+   "piece": "k",
+   "captured": "b",
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "g8",
+     "to": "h7"
+    }
+   ],
+   "removed": "wb-f1",
+   "removedSquare": "h7",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2501,
+   "hold": 123
+  },
+  {
+   "san": "Ng5+",
+   "label": "10. Cg5+",
+   "desc": "Le cavalier va en g5",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "g5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "h7",
+   "arrows": [
+    [
+     "g5",
+     "h7"
+    ]
+   ],
+   "mark": null,
+   "start": 2624,
+   "hold": 133
+  },
+  {
+   "san": "Kg8",
+   "label": "10… Rg8",
+   "desc": "Le roi va en g8",
+   "color": "b",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "h7",
+     "to": "g8"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2758,
+   "hold": 129
+  },
+  {
+   "san": "Qh5",
+   "label": "11. Dh5",
+   "desc": "La dame va en h5",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "h5",
+     "h7"
+    ],
+    [
+     "g5",
+     "h7"
+    ]
+   ],
+   "mark": null,
+   "start": 2887,
+   "hold": 278
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/sacrifice-grec/00-intro.mp3",
+   "start": 27,
+   "dur": 410,
+   "text": "fou prend h7, échec puis cavalier en g5, échec. Voici le sacrifice grec. Le sacrifice le plus classique contre le petit roque : le fou prend h7, le cavalier saute en g5, la dame arrive en h5.",
+   "words": [
+    {
+     "w": "fou",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "prend",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "h7,",
+     "s": 15,
+     "e": 29
+    },
+    {
+     "w": "échec",
+     "s": 38,
+     "e": 46
+    },
+    {
+     "w": "puis",
+     "s": 47,
+     "e": 51
+    },
+    {
+     "w": "cavalier",
+     "s": 51,
+     "e": 64
+    },
+    {
+     "w": "en",
+     "s": 64,
+     "e": 65
+    },
+    {
+     "w": "g5,",
+     "s": 66,
+     "e": 79
+    },
+    {
+     "w": "échec.",
+     "s": 87,
+     "e": 102
+    },
+    {
+     "w": "Voici",
+     "s": 125,
+     "e": 137
+    },
+    {
+     "w": "le",
+     "s": 137,
+     "e": 140
+    },
+    {
+     "w": "sacrifice",
+     "s": 141,
+     "e": 156
+    },
+    {
+     "w": "grec.",
+     "s": 156,
+     "e": 170
+    },
+    {
+     "w": "Le",
+     "s": 193,
+     "e": 199
+    },
+    {
+     "w": "sacrifice",
+     "s": 199,
+     "e": 215
+    },
+    {
+     "w": "le",
+     "s": 215,
+     "e": 219
+    },
+    {
+     "w": "plus",
+     "s": 219,
+     "e": 223
+    },
+    {
+     "w": "classique",
+     "s": 224,
+     "e": 235
+    },
+    {
+     "w": "contre",
+     "s": 235,
+     "e": 243
+    },
+    {
+     "w": "le",
+     "s": 243,
+     "e": 245
+    },
+    {
+     "w": "petit",
+     "s": 246,
+     "e": 254
+    },
+    {
+     "w": "roque",
+     "s": 254,
+     "e": 262
+    },
+    {
+     "w": ":",
+     "s": 254,
+     "e": 262
+    },
+    {
+     "w": "le",
+     "s": 270,
+     "e": 273
+    },
+    {
+     "w": "fou",
+     "s": 273,
+     "e": 277
+    },
+    {
+     "w": "prend",
+     "s": 278,
+     "e": 283
+    },
+    {
+     "w": "h7,",
+     "s": 284,
+     "e": 297
+    },
+    {
+     "w": "le",
+     "s": 304,
+     "e": 306
+    },
+    {
+     "w": "cavalier",
+     "s": 306,
+     "e": 318
+    },
+    {
+     "w": "saute",
+     "s": 318,
+     "e": 325
+    },
+    {
+     "w": "en",
+     "s": 326,
+     "e": 327
+    },
+    {
+     "w": "g5,",
+     "s": 328,
+     "e": 342
+    },
+    {
+     "w": "la",
+     "s": 350,
+     "e": 354
+    },
+    {
+     "w": "dame",
+     "s": 354,
+     "e": 360
+    },
+    {
+     "w": "arrive",
+     "s": 360,
+     "e": 366
+    },
+    {
+     "w": "en",
+     "s": 367,
+     "e": 369
+    },
+    {
+     "w": "h5.",
+     "s": 369,
+     "e": 386
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/06.mp3",
+   "start": 1038,
+   "dur": 140,
+   "text": "Le pion e5 chasse le cavalier f6, le meilleur défenseur de h7.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "e5",
+     "s": 15,
+     "e": 24
+    },
+    {
+     "w": "chasse",
+     "s": 24,
+     "e": 32
+    },
+    {
+     "w": "le",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "cavalier",
+     "s": 35,
+     "e": 47
+    },
+    {
+     "w": "f6,",
+     "s": 47,
+     "e": 63
+    },
+    {
+     "w": "le",
+     "s": 70,
+     "e": 72
+    },
+    {
+     "w": "meilleur",
+     "s": 72,
+     "e": 81
+    },
+    {
+     "w": "défenseur",
+     "s": 81,
+     "e": 95
+    },
+    {
+     "w": "de",
+     "s": 95,
+     "e": 99
+    },
+    {
+     "w": "h7.",
+     "s": 99,
+     "e": 117
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/14.mp3",
+   "start": 1885,
+   "dur": 62,
+   "text": "Le fou vise h7.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 14,
+     "e": 20
+    },
+    {
+     "w": "h7.",
+     "s": 21,
+     "e": 38
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/15.mp3",
+   "start": 2024,
+   "dur": 116,
+   "text": "Imprudent : le roi va se cacher… là où notre fou vise.",
+   "ply": 15,
+   "words": [
+    {
+     "w": "Imprudent",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "le",
+     "s": 28,
+     "e": 30
+    },
+    {
+     "w": "roi",
+     "s": 30,
+     "e": 35
+    },
+    {
+     "w": "va",
+     "s": 35,
+     "e": 39
+    },
+    {
+     "w": "se",
+     "s": 39,
+     "e": 43
+    },
+    {
+     "w": "cacher…",
+     "s": 43,
+     "e": 55
+    },
+    {
+     "w": "là",
+     "s": 61,
+     "e": 66
+    },
+    {
+     "w": "où",
+     "s": 66,
+     "e": 68
+    },
+    {
+     "w": "notre",
+     "s": 68,
+     "e": 76
+    },
+    {
+     "w": "fou",
+     "s": 77,
+     "e": 81
+    },
+    {
+     "w": "vise.",
+     "s": 81,
+     "e": 92
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/16.mp3",
+   "start": 2363,
+   "dur": 124,
+   "text": "Sacrifice ! Le fou prend h7 avec échec.",
+   "ply": 16,
+   "words": [
+    {
+     "w": "Sacrifice",
+     "s": 3,
+     "e": 28
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 28
+    },
+    {
+     "w": "Le",
+     "s": 51,
+     "e": 57
+    },
+    {
+     "w": "fou",
+     "s": 58,
+     "e": 62
+    },
+    {
+     "w": "prend",
+     "s": 62,
+     "e": 68
+    },
+    {
+     "w": "h7",
+     "s": 69,
+     "e": 79
+    },
+    {
+     "w": "avec",
+     "s": 80,
+     "e": 86
+    },
+    {
+     "w": "échec.",
+     "s": 86,
+     "e": 100
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/17.mp3",
+   "start": 2564,
+   "dur": 56,
+   "text": "Le roi prend.",
+   "ply": 17,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "prend.",
+     "s": 13,
+     "e": 23
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/18.mp3",
+   "start": 2687,
+   "dur": 57,
+   "text": "Échec du cavalier.",
+   "ply": 18,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "du",
+     "s": 13,
+     "e": 16
+    },
+    {
+     "w": "cavalier.",
+     "s": 17,
+     "e": 33
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/19.mp3",
+   "start": 2821,
+   "dur": 56,
+   "text": "Le roi recule.",
+   "ply": 19,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "recule.",
+     "s": 14,
+     "e": 29
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/20.mp3",
+   "start": 2950,
+   "dur": 202,
+   "text": "La dame arrive : elle menace dame en h7 mat. Les noirs doivent donner beaucoup de matériel pour survivre.",
+   "ply": 20,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "arrive",
+     "s": 15,
+     "e": 25
+    },
+    {
+     "w": ":",
+     "s": 15,
+     "e": 25
+    },
+    {
+     "w": "elle",
+     "s": 33,
+     "e": 35
+    },
+    {
+     "w": "menace",
+     "s": 35,
+     "e": 45
+    },
+    {
+     "w": "dame",
+     "s": 45,
+     "e": 51
+    },
+    {
+     "w": "en",
+     "s": 51,
+     "e": 53
+    },
+    {
+     "w": "h7",
+     "s": 53,
+     "e": 65
+    },
+    {
+     "w": "mat.",
+     "s": 66,
+     "e": 79
+    },
+    {
+     "w": "Les",
+     "s": 102,
+     "e": 107
+    },
+    {
+     "w": "noirs",
+     "s": 108,
+     "e": 114
+    },
+    {
+     "w": "doivent",
+     "s": 115,
+     "e": 121
+    },
+    {
+     "w": "donner",
+     "s": 121,
+     "e": 127
+    },
+    {
+     "w": "beaucoup",
+     "s": 128,
+     "e": 136
+    },
+    {
+     "w": "de",
+     "s": 136,
+     "e": 139
+    },
+    {
+     "w": "matériel",
+     "s": 139,
+     "e": 154
+    },
+    {
+     "w": "pour",
+     "s": 154,
+     "e": 160
+    },
+    {
+     "w": "survivre.",
+     "s": 160,
+     "e": 178
+    }
+   ]
+  },
+  {
+   "src": "voices/sacrifice-grec/99-outro.mp3",
+   "start": 3183,
+   "dur": 578,
+   "text": "À retenir : Les trois ingrédients du sacrifice grec : un fou qui vise h7, un cavalier qui peut aller en g5, une dame qui peut venir en h5. Et pas de cavalier noir en f6. Et si tu joues les noirs : Garde un cavalier en f6 pour défendre h7, ou ne roque pas tant que le fou blanc vise h7. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Les",
+     "s": 31,
+     "e": 34
+    },
+    {
+     "w": "trois",
+     "s": 34,
+     "e": 40
+    },
+    {
+     "w": "ingrédients",
+     "s": 40,
+     "e": 54
+    },
+    {
+     "w": "du",
+     "s": 54,
+     "e": 58
+    },
+    {
+     "w": "sacrifice",
+     "s": 58,
+     "e": 73
+    },
+    {
+     "w": "grec",
+     "s": 73,
+     "e": 83
+    },
+    {
+     "w": ":",
+     "s": 73,
+     "e": 83
+    },
+    {
+     "w": "un",
+     "s": 89,
+     "e": 91
+    },
+    {
+     "w": "fou",
+     "s": 92,
+     "e": 96
+    },
+    {
+     "w": "qui",
+     "s": 97,
+     "e": 101
+    },
+    {
+     "w": "vise",
+     "s": 101,
+     "e": 107
+    },
+    {
+     "w": "h7,",
+     "s": 107,
+     "e": 120
+    },
+    {
+     "w": "un",
+     "s": 129,
+     "e": 131
+    },
+    {
+     "w": "cavalier",
+     "s": 131,
+     "e": 143
+    },
+    {
+     "w": "qui",
+     "s": 144,
+     "e": 148
+    },
+    {
+     "w": "peut",
+     "s": 148,
+     "e": 152
+    },
+    {
+     "w": "aller",
+     "s": 153,
+     "e": 160
+    },
+    {
+     "w": "en",
+     "s": 160,
+     "e": 162
+    },
+    {
+     "w": "g5,",
+     "s": 162,
+     "e": 177
+    },
+    {
+     "w": "une",
+     "s": 184,
+     "e": 188
+    },
+    {
+     "w": "dame",
+     "s": 188,
+     "e": 194
+    },
+    {
+     "w": "qui",
+     "s": 194,
+     "e": 199
+    },
+    {
+     "w": "peut",
+     "s": 199,
+     "e": 203
+    },
+    {
+     "w": "venir",
+     "s": 204,
+     "e": 212
+    },
+    {
+     "w": "en",
+     "s": 212,
+     "e": 213
+    },
+    {
+     "w": "h5.",
+     "s": 214,
+     "e": 231
+    },
+    {
+     "w": "Et",
+     "s": 255,
+     "e": 259
+    },
+    {
+     "w": "pas",
+     "s": 259,
+     "e": 263
+    },
+    {
+     "w": "de",
+     "s": 264,
+     "e": 267
+    },
+    {
+     "w": "cavalier",
+     "s": 267,
+     "e": 278
+    },
+    {
+     "w": "noir",
+     "s": 279,
+     "e": 285
+    },
+    {
+     "w": "en",
+     "s": 285,
+     "e": 287
+    },
+    {
+     "w": "f6.",
+     "s": 288,
+     "e": 305
+    },
+    {
+     "w": "Et",
+     "s": 329,
+     "e": 333
+    },
+    {
+     "w": "si",
+     "s": 333,
+     "e": 337
+    },
+    {
+     "w": "tu",
+     "s": 338,
+     "e": 342
+    },
+    {
+     "w": "joues",
+     "s": 342,
+     "e": 346
+    },
+    {
+     "w": "les",
+     "s": 346,
+     "e": 348
+    },
+    {
+     "w": "noirs",
+     "s": 349,
+     "e": 359
+    },
+    {
+     "w": ":",
+     "s": 349,
+     "e": 359
+    },
+    {
+     "w": "Garde",
+     "s": 367,
+     "e": 374
+    },
+    {
+     "w": "un",
+     "s": 375,
+     "e": 376
+    },
+    {
+     "w": "cavalier",
+     "s": 377,
+     "e": 389
+    },
+    {
+     "w": "en",
+     "s": 389,
+     "e": 392
+    },
+    {
+     "w": "f6",
+     "s": 392,
+     "e": 402
+    },
+    {
+     "w": "pour",
+     "s": 402,
+     "e": 407
+    },
+    {
+     "w": "défendre",
+     "s": 407,
+     "e": 419
+    },
+    {
+     "w": "h7,",
+     "s": 420,
+     "e": 433
+    },
+    {
+     "w": "ou",
+     "s": 441,
+     "e": 442
+    },
+    {
+     "w": "ne",
+     "s": 443,
+     "e": 445
+    },
+    {
+     "w": "roque",
+     "s": 446,
+     "e": 451
+    },
+    {
+     "w": "pas",
+     "s": 451,
+     "e": 455
+    },
+    {
+     "w": "tant",
+     "s": 455,
+     "e": 460
+    },
+    {
+     "w": "que",
+     "s": 460,
+     "e": 463
+    },
+    {
+     "w": "le",
+     "s": 464,
+     "e": 467
+    },
+    {
+     "w": "fou",
+     "s": 467,
+     "e": 472
+    },
+    {
+     "w": "blanc",
+     "s": 473,
+     "e": 478
+    },
+    {
+     "w": "vise",
+     "s": 478,
+     "e": 484
+    },
+    {
+     "w": "h7.",
+     "s": 484,
+     "e": 501
+    },
+    {
+     "w": "À",
+     "s": 525,
+     "e": 529
+    },
+    {
+     "w": "toi",
+     "s": 529,
+     "e": 536
+    },
+    {
+     "w": "de",
+     "s": 536,
+     "e": 538
+    },
+    {
+     "w": "le",
+     "s": 538,
+     "e": 541
+    },
+    {
+     "w": "rejouer",
+     "s": 541,
+     "e": 554
+    },
+    {
+     "w": "!",
+     "s": 541,
+     "e": 554
+    }
+   ]
+  }
+ ]
+}

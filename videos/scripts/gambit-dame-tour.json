@@ -1,0 +1,53 @@
+{
+  "lesson": "gambit-dame-tour",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "La grande diagonale. Voici le piège du gambit dame. Dans le gambit dame accepté, garder le pion avec b5 est une erreur : la grande diagonale s'ouvre vers la tour a8."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Les noirs prennent le pion."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Ils veulent le garder avec b5."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "On attaque la chaîne de pions."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Les noirs soutiennent b5."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "On prend b5."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Erreur : en reprenant, les noirs ouvrent la grande diagonale vers a8."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "La dame attaque la tour a8. Si le cavalier bloque en c6, la dame le prend avec échec. Les noirs perdent du matériel."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une longue diagonale ouverte vers une tour, c'est une cible pour la dame ou le fou. Et si tu joues les noirs : Dans le gambit dame accepté, ne t'accroche pas au pion c4 : développe avec cavalier en f6 et e6. À toi de le rejouer !"
+    }
+  ]
+}

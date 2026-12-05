@@ -1,0 +1,1630 @@
+{
+ "id": "piege-englund-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 3313,
+ "meta": {
+  "nom": "Le piège du gambit Englund",
+  "accroche": "Mat en c1 en 8 coups",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Gambit Englund",
+  "fin": "mat",
+  "conclusion": "Quand ta dame est dans le camp adverse, cherche les cases que plus personne ne défend.",
+  "defense": "Après ...Dxb2, joue Cc3 : la tour est protégée et tout va bien."
+ },
+ "scenes": {
+  "boardStart": 376,
+  "outroStart": 2862
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "d4",
+   "label": "1. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 376,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 466,
+   "hold": 173
+  },
+  {
+   "san": "dxe5",
+   "label": "2. dxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d4",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 639,
+   "hold": 90
+  },
+  {
+   "san": "Nc6",
+   "label": "2… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 729,
+   "hold": 90
+  },
+  {
+   "san": "Nf3",
+   "label": "3. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 819,
+   "hold": 90
+  },
+  {
+   "san": "Qe7",
+   "label": "3… De7",
+   "desc": "La dame va en e7",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "e7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 909,
+   "hold": 163
+  },
+  {
+   "san": "Bf4",
+   "label": "4. Ff4",
+   "desc": "Le fou va en f4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "f4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1072,
+   "hold": 90
+  },
+  {
+   "san": "Qb4+",
+   "label": "4… Db4+",
+   "desc": "La dame va en b4",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "e7",
+     "to": "b4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [
+    [
+     "b4",
+     "e1"
+    ],
+    [
+     "b4",
+     "b2"
+    ]
+   ],
+   "mark": null,
+   "start": 1162,
+   "hold": 210
+  },
+  {
+   "san": "Bd2",
+   "label": "5. Fd2",
+   "desc": "Le fou va en d2",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "f4",
+     "to": "d2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1372,
+   "hold": 90
+  },
+  {
+   "san": "Qxb2",
+   "label": "5… Dxb2",
+   "desc": "La dame prend le pion en b2",
+   "color": "b",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "b4",
+     "to": "b2"
+    }
+   ],
+   "removed": "wp-b2",
+   "removedSquare": "b2",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "b2",
+     "a1"
+    ]
+   ],
+   "mark": null,
+   "start": 1462,
+   "hold": 160
+  },
+  {
+   "san": "Bc3",
+   "label": "6. Fc3",
+   "desc": "Le fou va en c3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "d2",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1621,
+   "hold": 231
+  },
+  {
+   "san": "Bb4",
+   "label": "6… Fb4",
+   "desc": "Le fou va en b4",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "b4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "b4",
+     "e1"
+    ]
+   ],
+   "mark": "!",
+   "think": 1852,
+   "start": 1999,
+   "hold": 189
+  },
+  {
+   "san": "Qd2",
+   "label": "7. Dd2",
+   "desc": "La dame va en d2",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "d2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2188,
+   "hold": 148
+  },
+  {
+   "san": "Bxc3",
+   "label": "7… Fxc3",
+   "desc": "Le fou prend le fou en c3",
+   "color": "b",
+   "piece": "b",
+   "captured": "b",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "b4",
+     "to": "c3"
+    }
+   ],
+   "removed": "wb-c1",
+   "removedSquare": "c3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2337,
+   "hold": 125
+  },
+  {
+   "san": "Qxc3",
+   "label": "8. Dxc3",
+   "desc": "La dame prend le fou en c3",
+   "color": "w",
+   "piece": "q",
+   "captured": "b",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d2",
+     "to": "c3"
+    }
+   ],
+   "removed": "bb-f8",
+   "removedSquare": "c3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2462,
+   "hold": 172
+  },
+  {
+   "san": "Qc1#",
+   "label": "8… Dc1#",
+   "desc": "La dame va en c1",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "b2",
+     "to": "c1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e1",
+   "arrows": [
+    [
+     "c1",
+     "e1"
+    ]
+   ],
+   "mark": null,
+   "start": 2634,
+   "hold": 229
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-englund/00-intro.mp3",
+   "start": 27,
+   "dur": 350,
+   "text": "Mat en c1 en 8 coups. Voici le piège du gambit Englund. On donne le pion e5 contre d4. Notre dame va manger le pion b2, et le coin de l'échiquier devient un piège mortel.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "c1",
+     "s": 13,
+     "e": 22
+    },
+    {
+     "w": "en",
+     "s": 22,
+     "e": 24
+    },
+    {
+     "w": "8",
+     "s": 24,
+     "e": 37
+    },
+    {
+     "w": "coups.",
+     "s": 60,
+     "e": 72
+    },
+    {
+     "w": "Voici",
+     "s": 73,
+     "e": 84
+    },
+    {
+     "w": "le",
+     "s": 84,
+     "e": 87
+    },
+    {
+     "w": "piège",
+     "s": 87,
+     "e": 96
+    },
+    {
+     "w": "du",
+     "s": 96,
+     "e": 107
+    },
+    {
+     "w": "gambit",
+     "s": 130,
+     "e": 140
+    },
+    {
+     "w": "Englund.",
+     "s": 141,
+     "e": 160
+    },
+    {
+     "w": "On",
+     "s": 161,
+     "e": 168
+    },
+    {
+     "w": "donne",
+     "s": 169,
+     "e": 220
+    },
+    {
+     "w": "le",
+     "s": 220,
+     "e": 226
+    },
+    {
+     "w": "pion",
+     "s": 226,
+     "e": 238
+    },
+    {
+     "w": "e5",
+     "s": 238,
+     "e": 241
+    },
+    {
+     "w": "contre",
+     "s": 241,
+     "e": 257
+    },
+    {
+     "w": "d4.",
+     "s": 266,
+     "e": 267
+    },
+    {
+     "w": "Notre",
+     "s": 267,
+     "e": 276
+    },
+    {
+     "w": "dame",
+     "s": 276,
+     "e": 291
+    },
+    {
+     "w": "va",
+     "s": 291,
+     "e": 300
+    },
+    {
+     "w": "manger",
+     "s": 301,
+     "e": 310
+    },
+    {
+     "w": "le",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "pion",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "b2,",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "et",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "le",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "coin",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "de",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "l'échiquier",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "devient",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "un",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "piège",
+     "s": 311,
+     "e": 326
+    },
+    {
+     "w": "mortel.",
+     "s": 311,
+     "e": 326
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/01.mp3",
+   "start": 529,
+   "dur": 96,
+   "text": "Le gambit Englund : on offre un pion tout de suite.",
+   "ply": 1,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "gambit",
+     "s": 9,
+     "e": 18
+    },
+    {
+     "w": "Englund",
+     "s": 18,
+     "e": 28
+    },
+    {
+     "w": ":",
+     "s": 18,
+     "e": 28
+    },
+    {
+     "w": "on",
+     "s": 34,
+     "e": 36
+    },
+    {
+     "w": "offre",
+     "s": 36,
+     "e": 43
+    },
+    {
+     "w": "un",
+     "s": 43,
+     "e": 45
+    },
+    {
+     "w": "pion",
+     "s": 45,
+     "e": 52
+    },
+    {
+     "w": "tout",
+     "s": 52,
+     "e": 56
+    },
+    {
+     "w": "de",
+     "s": 57,
+     "e": 59
+    },
+    {
+     "w": "suite.",
+     "s": 59,
+     "e": 73
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/05.mp3",
+   "start": 972,
+   "dur": 86,
+   "text": "La dame attaque e5 et prépare sa sortie.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "attaque",
+     "s": 14,
+     "e": 22
+    },
+    {
+     "w": "e5",
+     "s": 23,
+     "e": 33
+    },
+    {
+     "w": "et",
+     "s": 33,
+     "e": 35
+    },
+    {
+     "w": "prépare",
+     "s": 35,
+     "e": 45
+    },
+    {
+     "w": "sa",
+     "s": 45,
+     "e": 48
+    },
+    {
+     "w": "sortie.",
+     "s": 49,
+     "e": 62
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/07.mp3",
+   "start": 1225,
+   "dur": 133,
+   "text": "Échec, et la dame attaque aussi b2. Double attaque !",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Échec,",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "et",
+     "s": 25,
+     "e": 26
+    },
+    {
+     "w": "la",
+     "s": 26,
+     "e": 29
+    },
+    {
+     "w": "dame",
+     "s": 29,
+     "e": 35
+    },
+    {
+     "w": "attaque",
+     "s": 35,
+     "e": 43
+    },
+    {
+     "w": "aussi",
+     "s": 44,
+     "e": 50
+    },
+    {
+     "w": "b2.",
+     "s": 51,
+     "e": 61
+    },
+    {
+     "w": "Double",
+     "s": 85,
+     "e": 94
+    },
+    {
+     "w": "attaque",
+     "s": 94,
+     "e": 109
+    },
+    {
+     "w": "!",
+     "s": 94,
+     "e": 109
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/09.mp3",
+   "start": 1525,
+   "dur": 84,
+   "text": "La dame mange b2 et menace la tour a1.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "mange",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "b2",
+     "s": 22,
+     "e": 30
+    },
+    {
+     "w": "et",
+     "s": 31,
+     "e": 33
+    },
+    {
+     "w": "menace",
+     "s": 33,
+     "e": 41
+    },
+    {
+     "w": "la",
+     "s": 42,
+     "e": 45
+    },
+    {
+     "w": "tour",
+     "s": 46,
+     "e": 53
+    },
+    {
+     "w": "a1.",
+     "s": 53,
+     "e": 59
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/10.mp3",
+   "start": 1684,
+   "dur": 154,
+   "text": "Erreur : le fou attaque la dame. Il fallait jouer cavalier en c3.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "le",
+     "s": 24,
+     "e": 29
+    },
+    {
+     "w": "fou",
+     "s": 29,
+     "e": 34
+    },
+    {
+     "w": "attaque",
+     "s": 35,
+     "e": 42
+    },
+    {
+     "w": "la",
+     "s": 43,
+     "e": 46
+    },
+    {
+     "w": "dame.",
+     "s": 46,
+     "e": 58
+    },
+    {
+     "w": "Il",
+     "s": 81,
+     "e": 87
+    },
+    {
+     "w": "fallait",
+     "s": 87,
+     "e": 94
+    },
+    {
+     "w": "jouer",
+     "s": 94,
+     "e": 99
+    },
+    {
+     "w": "cavalier",
+     "s": 100,
+     "e": 112
+    },
+    {
+     "w": "en",
+     "s": 113,
+     "e": 115
+    },
+    {
+     "w": "c3.",
+     "s": 115,
+     "e": 130
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/11.mp3",
+   "start": 2062,
+   "dur": 112,
+   "text": "Contre-attaque : notre fou cloue le fou c3 contre le roi.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Contre-attaque",
+     "s": 3,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 23
+    },
+    {
+     "w": "notre",
+     "s": 29,
+     "e": 38
+    },
+    {
+     "w": "fou",
+     "s": 39,
+     "e": 43
+    },
+    {
+     "w": "cloue",
+     "s": 43,
+     "e": 48
+    },
+    {
+     "w": "le",
+     "s": 48,
+     "e": 52
+    },
+    {
+     "w": "fou",
+     "s": 52,
+     "e": 57
+    },
+    {
+     "w": "c3",
+     "s": 57,
+     "e": 67
+    },
+    {
+     "w": "contre",
+     "s": 68,
+     "e": 75
+    },
+    {
+     "w": "le",
+     "s": 76,
+     "e": 78
+    },
+    {
+     "w": "roi.",
+     "s": 79,
+     "e": 89
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/12.mp3",
+   "start": 2251,
+   "dur": 72,
+   "text": "Les blancs défendent avec la dame.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "défendent",
+     "s": 14,
+     "e": 25
+    },
+    {
+     "w": "avec",
+     "s": 26,
+     "e": 32
+    },
+    {
+     "w": "la",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "dame.",
+     "s": 36,
+     "e": 48
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/13.mp3",
+   "start": 2400,
+   "dur": 56,
+   "text": "On prend le fou.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "prend",
+     "s": 7,
+     "e": 13
+    },
+    {
+     "w": "le",
+     "s": 13,
+     "e": 16
+    },
+    {
+     "w": "fou.",
+     "s": 17,
+     "e": 25
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/14.mp3",
+   "start": 2525,
+   "dur": 95,
+   "text": "La dame reprend… mais elle abandonne la case c1.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "reprend…",
+     "s": 14,
+     "e": 28
+    },
+    {
+     "w": "mais",
+     "s": 34,
+     "e": 37
+    },
+    {
+     "w": "elle",
+     "s": 37,
+     "e": 40
+    },
+    {
+     "w": "abandonne",
+     "s": 41,
+     "e": 51
+    },
+    {
+     "w": "la",
+     "s": 52,
+     "e": 55
+    },
+    {
+     "w": "case",
+     "s": 55,
+     "e": 61
+    },
+    {
+     "w": "c1.",
+     "s": 62,
+     "e": 71
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/15.mp3",
+   "start": 2697,
+   "dur": 77,
+   "text": "Dame en c1 : échec et mat !",
+   "ply": 15,
+   "words": [
+    {
+     "w": "Dame",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "c1",
+     "s": 13,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 13,
+     "e": 23
+    },
+    {
+     "w": "échec",
+     "s": 28,
+     "e": 39
+    },
+    {
+     "w": "et",
+     "s": 39,
+     "e": 41
+    },
+    {
+     "w": "mat",
+     "s": 41,
+     "e": 53
+    },
+    {
+     "w": "!",
+     "s": 41,
+     "e": 53
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-englund/99-outro.mp3",
+   "start": 2880,
+   "dur": 392,
+   "text": "À retenir : Quand ta dame est dans le camp adverse, cherche les cases que plus personne ne défend. Et si tu joues les blancs : Après dame prend b2, joue cavalier en c3 : la tour est protégée et tout va bien. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Quand",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "ta",
+     "s": 34,
+     "e": 38
+    },
+    {
+     "w": "dame",
+     "s": 38,
+     "e": 43
+    },
+    {
+     "w": "est",
+     "s": 44,
+     "e": 45
+    },
+    {
+     "w": "dans",
+     "s": 45,
+     "e": 48
+    },
+    {
+     "w": "le",
+     "s": 49,
+     "e": 51
+    },
+    {
+     "w": "camp",
+     "s": 52,
+     "e": 56
+    },
+    {
+     "w": "adverse,",
+     "s": 56,
+     "e": 72
+    },
+    {
+     "w": "cherche",
+     "s": 79,
+     "e": 88
+    },
+    {
+     "w": "les",
+     "s": 88,
+     "e": 91
+    },
+    {
+     "w": "cases",
+     "s": 92,
+     "e": 99
+    },
+    {
+     "w": "que",
+     "s": 99,
+     "e": 103
+    },
+    {
+     "w": "plus",
+     "s": 103,
+     "e": 108
+    },
+    {
+     "w": "personne",
+     "s": 108,
+     "e": 119
+    },
+    {
+     "w": "ne",
+     "s": 119,
+     "e": 122
+    },
+    {
+     "w": "défend.",
+     "s": 122,
+     "e": 133
+    },
+    {
+     "w": "Et",
+     "s": 157,
+     "e": 161
+    },
+    {
+     "w": "si",
+     "s": 161,
+     "e": 166
+    },
+    {
+     "w": "tu",
+     "s": 166,
+     "e": 170
+    },
+    {
+     "w": "joues",
+     "s": 170,
+     "e": 174
+    },
+    {
+     "w": "les",
+     "s": 174,
+     "e": 177
+    },
+    {
+     "w": "blancs",
+     "s": 178,
+     "e": 185
+    },
+    {
+     "w": ":",
+     "s": 178,
+     "e": 185
+    },
+    {
+     "w": "Après",
+     "s": 191,
+     "e": 198
+    },
+    {
+     "w": "dame",
+     "s": 198,
+     "e": 205
+    },
+    {
+     "w": "prend",
+     "s": 205,
+     "e": 211
+    },
+    {
+     "w": "b2,",
+     "s": 211,
+     "e": 223
+    },
+    {
+     "w": "joue",
+     "s": 230,
+     "e": 233
+    },
+    {
+     "w": "cavalier",
+     "s": 234,
+     "e": 245
+    },
+    {
+     "w": "en",
+     "s": 246,
+     "e": 248
+    },
+    {
+     "w": "c3",
+     "s": 248,
+     "e": 262
+    },
+    {
+     "w": ":",
+     "s": 248,
+     "e": 262
+    },
+    {
+     "w": "la",
+     "s": 270,
+     "e": 273
+    },
+    {
+     "w": "tour",
+     "s": 273,
+     "e": 280
+    },
+    {
+     "w": "est",
+     "s": 280,
+     "e": 282
+    },
+    {
+     "w": "protégée",
+     "s": 282,
+     "e": 296
+    },
+    {
+     "w": "et",
+     "s": 296,
+     "e": 298
+    },
+    {
+     "w": "tout",
+     "s": 299,
+     "e": 303
+    },
+    {
+     "w": "va",
+     "s": 303,
+     "e": 306
+    },
+    {
+     "w": "bien.",
+     "s": 307,
+     "e": 315
+    },
+    {
+     "w": "À",
+     "s": 339,
+     "e": 343
+    },
+    {
+     "w": "toi",
+     "s": 344,
+     "e": 350
+    },
+    {
+     "w": "de",
+     "s": 350,
+     "e": 352
+    },
+    {
+     "w": "le",
+     "s": 353,
+     "e": 355
+    },
+    {
+     "w": "rejouer",
+     "s": 355,
+     "e": 369
+    },
+    {
+     "w": "!",
+     "s": 355,
+     "e": 369
+    }
+   ]
+  }
+ ]
+}

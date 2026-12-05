@@ -1,0 +1,55 @@
+{
+  "id": "piege-kieninger",
+  "ordre": 12,
+  "nom": "Le piège de Kieninger",
+  "accroche": "Mat étouffé en d3",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 3,
+  "ouverture": "Gambit de Budapest",
+  "idee": "On donne un pion, on le reprend… et si les blancs sont gourmands, un cavalier fait mat étouffé en d3.",
+  "coups": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e5",
+    "dxe5",
+    "Ng4",
+    "Bf4",
+    "Nc6",
+    "Nf3",
+    "Bb4+",
+    "Nbd2",
+    "Qe7",
+    "a3",
+    "Ngxe5",
+    "axb4",
+    "Nd3#"
+  ],
+  "erreur": 14,
+  "fin": "mat",
+  "explications": {
+    "3": "Le gambit de Budapest : on offre le pion e5.",
+    "5": "Le cavalier attaque e5.",
+    "9": "Échec du fou.",
+    "11": "La dame vise e5 et se place sur la colonne du roi blanc.",
+    "12": "Les blancs attaquent le fou.",
+    "13": "On ignore la menace et on reprend le pion.",
+    "14": "Erreur : les blancs prennent le fou.",
+    "15": "Cavalier en d3 : échec et mat étouffé ! La dame contrôle e2, et le roi est muré par ses propres pièces."
+  },
+  "fleches": {
+    "11": [
+      "e7e5"
+    ],
+    "13": [
+      "e5d3"
+    ],
+    "15": [
+      "d3e1",
+      "e7e2"
+    ]
+  },
+  "conclusion": "Quand le roi adverse est entouré de ses pièces, un échec de cavalier peut suffire.",
+  "defense": "Après ...Cgxe5, joue Cxe5 au lieu de prendre le fou."
+}

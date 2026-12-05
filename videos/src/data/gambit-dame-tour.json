@@ -1,0 +1,1299 @@
+{
+ "id": "gambit-dame-tour",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2016,
+ "meta": {
+  "nom": "Le piège du gambit dame",
+  "accroche": "La grande diagonale",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "ouverture": "Gambit dame accepté",
+  "fin": "gain-piece",
+  "conclusion": "Une longue diagonale ouverte vers une tour, c'est une cible pour la dame ou le fou.",
+  "defense": "Dans le gambit dame accepté, ne t'accroche pas au pion c4 : développe avec ...Cf6 et ...e6."
+ },
+ "scenes": {
+  "boardStart": 351,
+  "outroStart": 1535
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "d4",
+   "label": "1. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 351,
+   "hold": 45
+  },
+  {
+   "san": "d5",
+   "label": "1… d5",
+   "desc": "Le pion va en d5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 396,
+   "hold": 45
+  },
+  {
+   "san": "c4",
+   "label": "2. c4",
+   "desc": "Le pion va en c4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-c2",
+     "from": "c2",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 441,
+   "hold": 45
+  },
+  {
+   "san": "dxc4",
+   "label": "2… dxc4",
+   "desc": "Le pion prend le pion en c4",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d5",
+     "to": "c4"
+    }
+   ],
+   "removed": "wp-c2",
+   "removedSquare": "c4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 486,
+   "hold": 87
+  },
+  {
+   "san": "e3",
+   "label": "3. e3",
+   "desc": "Le pion va en e3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 573,
+   "hold": 45
+  },
+  {
+   "san": "b5",
+   "label": "3… b5",
+   "desc": "Le pion va en b5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-b7",
+     "from": "b7",
+     "to": "b5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 618,
+   "hold": 102
+  },
+  {
+   "san": "a4",
+   "label": "4. a4",
+   "desc": "Le pion va en a4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-a2",
+     "from": "a2",
+     "to": "a4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 720,
+   "hold": 93
+  },
+  {
+   "san": "c6",
+   "label": "4… c6",
+   "desc": "Le pion va en c6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "c7",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 813,
+   "hold": 96
+  },
+  {
+   "san": "axb5",
+   "label": "5. axb5",
+   "desc": "Le pion prend le pion en b5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-a2",
+     "from": "a4",
+     "to": "b5"
+    }
+   ],
+   "removed": "bp-b7",
+   "removedSquare": "b5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 908,
+   "hold": 82
+  },
+  {
+   "san": "cxb5",
+   "label": "5… cxb5",
+   "desc": "Le pion prend le pion en b5",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "c6",
+     "to": "b5"
+    }
+   ],
+   "removed": "wp-a2",
+   "removedSquare": "b5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "f1",
+     "a6"
+    ]
+   ],
+   "mark": "??",
+   "start": 990,
+   "hold": 159
+  },
+  {
+   "san": "Qf3",
+   "label": "6. Df3",
+   "desc": "La dame va en f3",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "f3",
+     "a8"
+    ]
+   ],
+   "mark": "!",
+   "think": 1149,
+   "start": 1251,
+   "hold": 284
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/gambit-dame-tour/00-intro.mp3",
+   "start": 27,
+   "dur": 325,
+   "text": "La grande diagonale. Voici le piège du gambit dame. Dans le gambit dame accepté, garder le pion avec b5 est une erreur : la grande diagonale s'ouvre vers la tour a8.",
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "grande",
+     "s": 9,
+     "e": 16
+    },
+    {
+     "w": "diagonale.",
+     "s": 16,
+     "e": 35
+    },
+    {
+     "w": "Voici",
+     "s": 58,
+     "e": 70
+    },
+    {
+     "w": "le",
+     "s": 70,
+     "e": 74
+    },
+    {
+     "w": "piège",
+     "s": 74,
+     "e": 81
+    },
+    {
+     "w": "du",
+     "s": 81,
+     "e": 85
+    },
+    {
+     "w": "gambit",
+     "s": 85,
+     "e": 93
+    },
+    {
+     "w": "dame.",
+     "s": 93,
+     "e": 105
+    },
+    {
+     "w": "Dans",
+     "s": 129,
+     "e": 134
+    },
+    {
+     "w": "le",
+     "s": 134,
+     "e": 137
+    },
+    {
+     "w": "gambit",
+     "s": 137,
+     "e": 145
+    },
+    {
+     "w": "dame",
+     "s": 145,
+     "e": 150
+    },
+    {
+     "w": "accepté,",
+     "s": 151,
+     "e": 167
+    },
+    {
+     "w": "garder",
+     "s": 176,
+     "e": 184
+    },
+    {
+     "w": "le",
+     "s": 184,
+     "e": 188
+    },
+    {
+     "w": "pion",
+     "s": 188,
+     "e": 195
+    },
+    {
+     "w": "avec",
+     "s": 195,
+     "e": 201
+    },
+    {
+     "w": "b5",
+     "s": 202,
+     "e": 213
+    },
+    {
+     "w": "est",
+     "s": 213,
+     "e": 214
+    },
+    {
+     "w": "une",
+     "s": 215,
+     "e": 220
+    },
+    {
+     "w": "erreur",
+     "s": 221,
+     "e": 231
+    },
+    {
+     "w": ":",
+     "s": 221,
+     "e": 231
+    },
+    {
+     "w": "la",
+     "s": 239,
+     "e": 242
+    },
+    {
+     "w": "grande",
+     "s": 243,
+     "e": 249
+    },
+    {
+     "w": "diagonale",
+     "s": 250,
+     "e": 262
+    },
+    {
+     "w": "s'ouvre",
+     "s": 263,
+     "e": 272
+    },
+    {
+     "w": "vers",
+     "s": 273,
+     "e": 277
+    },
+    {
+     "w": "la",
+     "s": 278,
+     "e": 280
+    },
+    {
+     "w": "tour",
+     "s": 281,
+     "e": 287
+    },
+    {
+     "w": "a8.",
+     "s": 287,
+     "e": 301
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/03.mp3",
+   "start": 517,
+   "dur": 58,
+   "text": "Les noirs prennent le pion.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "prennent",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "pion.",
+     "s": 26,
+     "e": 35
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/05.mp3",
+   "start": 649,
+   "dur": 73,
+   "text": "Ils veulent le garder avec b5.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Ils",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "veulent",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "le",
+     "s": 14,
+     "e": 17
+    },
+    {
+     "w": "garder",
+     "s": 17,
+     "e": 26
+    },
+    {
+     "w": "avec",
+     "s": 26,
+     "e": 33
+    },
+    {
+     "w": "b5.",
+     "s": 33,
+     "e": 50
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/06.mp3",
+   "start": 751,
+   "dur": 64,
+   "text": "On attaque la chaîne de pions.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "attaque",
+     "s": 7,
+     "e": 17
+    },
+    {
+     "w": "la",
+     "s": 17,
+     "e": 21
+    },
+    {
+     "w": "chaîne",
+     "s": 21,
+     "e": 27
+    },
+    {
+     "w": "de",
+     "s": 28,
+     "e": 31
+    },
+    {
+     "w": "pions.",
+     "s": 32,
+     "e": 40
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/07.mp3",
+   "start": 844,
+   "dur": 67,
+   "text": "Les noirs soutiennent b5.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "soutiennent",
+     "s": 15,
+     "e": 26
+    },
+    {
+     "w": "b5.",
+     "s": 27,
+     "e": 43
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/08.mp3",
+   "start": 940,
+   "dur": 56,
+   "text": "On prend b5.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "prend",
+     "s": 7,
+     "e": 13
+    },
+    {
+     "w": "b5.",
+     "s": 13,
+     "e": 29
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/09.mp3",
+   "start": 1022,
+   "dur": 130,
+   "text": "Erreur : en reprenant, les noirs ouvrent la grande diagonale vers a8.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "en",
+     "s": 23,
+     "e": 24
+    },
+    {
+     "w": "reprenant,",
+     "s": 25,
+     "e": 40
+    },
+    {
+     "w": "les",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "noirs",
+     "s": 50,
+     "e": 57
+    },
+    {
+     "w": "ouvrent",
+     "s": 57,
+     "e": 63
+    },
+    {
+     "w": "la",
+     "s": 63,
+     "e": 66
+    },
+    {
+     "w": "grande",
+     "s": 67,
+     "e": 73
+    },
+    {
+     "w": "diagonale",
+     "s": 73,
+     "e": 87
+    },
+    {
+     "w": "vers",
+     "s": 87,
+     "e": 93
+    },
+    {
+     "w": "a8.",
+     "s": 93,
+     "e": 107
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/10.mp3",
+   "start": 1283,
+   "dur": 255,
+   "text": "La dame attaque la tour a8. Si le cavalier bloque en c6, la dame le prend avec échec. Les noirs perdent du matériel.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "attaque",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "la",
+     "s": 23,
+     "e": 27
+    },
+    {
+     "w": "tour",
+     "s": 27,
+     "e": 34
+    },
+    {
+     "w": "a8.",
+     "s": 35,
+     "e": 49
+    },
+    {
+     "w": "Si",
+     "s": 72,
+     "e": 78
+    },
+    {
+     "w": "le",
+     "s": 79,
+     "e": 81
+    },
+    {
+     "w": "cavalier",
+     "s": 81,
+     "e": 93
+    },
+    {
+     "w": "bloque",
+     "s": 93,
+     "e": 100
+    },
+    {
+     "w": "en",
+     "s": 101,
+     "e": 102
+    },
+    {
+     "w": "c6,",
+     "s": 103,
+     "e": 118
+    },
+    {
+     "w": "la",
+     "s": 125,
+     "e": 127
+    },
+    {
+     "w": "dame",
+     "s": 128,
+     "e": 134
+    },
+    {
+     "w": "le",
+     "s": 134,
+     "e": 138
+    },
+    {
+     "w": "prend",
+     "s": 138,
+     "e": 144
+    },
+    {
+     "w": "avec",
+     "s": 144,
+     "e": 150
+    },
+    {
+     "w": "échec.",
+     "s": 150,
+     "e": 165
+    },
+    {
+     "w": "Les",
+     "s": 188,
+     "e": 193
+    },
+    {
+     "w": "noirs",
+     "s": 193,
+     "e": 201
+    },
+    {
+     "w": "perdent",
+     "s": 202,
+     "e": 210
+    },
+    {
+     "w": "du",
+     "s": 210,
+     "e": 212
+    },
+    {
+     "w": "matériel.",
+     "s": 213,
+     "e": 231
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-dame-tour/99-outro.mp3",
+   "start": 1553,
+   "dur": 422,
+   "text": "À retenir : Une longue diagonale ouverte vers une tour, c'est une cible pour la dame ou le fou. Et si tu joues les noirs : Dans le gambit dame accepté, ne t'accroche pas au pion c4 : développe avec cavalier en f6 et e6. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Une",
+     "s": 29,
+     "e": 31
+    },
+    {
+     "w": "longue",
+     "s": 32,
+     "e": 36
+    },
+    {
+     "w": "diagonale",
+     "s": 37,
+     "e": 50
+    },
+    {
+     "w": "ouverte",
+     "s": 50,
+     "e": 60
+    },
+    {
+     "w": "vers",
+     "s": 60,
+     "e": 65
+    },
+    {
+     "w": "une",
+     "s": 66,
+     "e": 69
+    },
+    {
+     "w": "tour,",
+     "s": 69,
+     "e": 79
+    },
+    {
+     "w": "c'est",
+     "s": 87,
+     "e": 89
+    },
+    {
+     "w": "une",
+     "s": 89,
+     "e": 95
+    },
+    {
+     "w": "cible",
+     "s": 95,
+     "e": 104
+    },
+    {
+     "w": "pour",
+     "s": 104,
+     "e": 108
+    },
+    {
+     "w": "la",
+     "s": 109,
+     "e": 111
+    },
+    {
+     "w": "dame",
+     "s": 112,
+     "e": 118
+    },
+    {
+     "w": "ou",
+     "s": 118,
+     "e": 119
+    },
+    {
+     "w": "le",
+     "s": 120,
+     "e": 123
+    },
+    {
+     "w": "fou.",
+     "s": 124,
+     "e": 131
+    },
+    {
+     "w": "Et",
+     "s": 155,
+     "e": 159
+    },
+    {
+     "w": "si",
+     "s": 159,
+     "e": 163
+    },
+    {
+     "w": "tu",
+     "s": 164,
+     "e": 168
+    },
+    {
+     "w": "joues",
+     "s": 168,
+     "e": 171
+    },
+    {
+     "w": "les",
+     "s": 172,
+     "e": 174
+    },
+    {
+     "w": "noirs",
+     "s": 175,
+     "e": 185
+    },
+    {
+     "w": ":",
+     "s": 175,
+     "e": 185
+    },
+    {
+     "w": "Dans",
+     "s": 190,
+     "e": 193
+    },
+    {
+     "w": "le",
+     "s": 193,
+     "e": 196
+    },
+    {
+     "w": "gambit",
+     "s": 196,
+     "e": 204
+    },
+    {
+     "w": "dame",
+     "s": 205,
+     "e": 210
+    },
+    {
+     "w": "accepté,",
+     "s": 210,
+     "e": 225
+    },
+    {
+     "w": "ne",
+     "s": 234,
+     "e": 236
+    },
+    {
+     "w": "t'accroche",
+     "s": 237,
+     "e": 248
+    },
+    {
+     "w": "pas",
+     "s": 248,
+     "e": 252
+    },
+    {
+     "w": "au",
+     "s": 252,
+     "e": 255
+    },
+    {
+     "w": "pion",
+     "s": 255,
+     "e": 261
+    },
+    {
+     "w": "c4",
+     "s": 261,
+     "e": 275
+    },
+    {
+     "w": ":",
+     "s": 261,
+     "e": 275
+    },
+    {
+     "w": "développe",
+     "s": 283,
+     "e": 294
+    },
+    {
+     "w": "avec",
+     "s": 294,
+     "e": 299
+    },
+    {
+     "w": "cavalier",
+     "s": 300,
+     "e": 312
+    },
+    {
+     "w": "en",
+     "s": 312,
+     "e": 314
+    },
+    {
+     "w": "f6",
+     "s": 315,
+     "e": 327
+    },
+    {
+     "w": "et",
+     "s": 327,
+     "e": 328
+    },
+    {
+     "w": "e6.",
+     "s": 329,
+     "e": 345
+    },
+    {
+     "w": "À",
+     "s": 369,
+     "e": 373
+    },
+    {
+     "w": "toi",
+     "s": 373,
+     "e": 379
+    },
+    {
+     "w": "de",
+     "s": 380,
+     "e": 382
+    },
+    {
+     "w": "le",
+     "s": 382,
+     "e": 385
+    },
+    {
+     "w": "rejouer",
+     "s": 385,
+     "e": 398
+    },
+    {
+     "w": "!",
+     "s": 385,
+     "e": 398
+    }
+   ]
+  }
+ ]
+}

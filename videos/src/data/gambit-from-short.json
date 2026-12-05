@@ -1,0 +1,887 @@
+{
+ "id": "gambit-from-short",
+ "tempo": 1,
+ "short": true,
+ "fps": 30,
+ "durationInFrames": 896,
+ "meta": {
+  "nom": "Le piège du gambit From",
+  "accroche": "Mat en 6 coups avec le fou",
+  "categorie": "mat-rapide",
+  "couleur": "noirs",
+  "ouverture": "Ouverture Bird",
+  "fin": "mat",
+  "conclusion": "Quand le pion f est parti, la diagonale e1-h4 devient une autoroute vers le roi.",
+  "defense": "Contre le gambit From, joue vite Cf3 : il couvre h4."
+ },
+ "scenes": {
+  "boardStart": 12,
+  "outroStart": 753
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "f4",
+   "label": "1. f4",
+   "desc": "Le pion va en f4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f2",
+     "to": "f4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 21,
+   "hold": 18
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 39,
+   "hold": 18
+  },
+  {
+   "san": "fxe5",
+   "label": "2. fxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f4",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 57,
+   "hold": 18
+  },
+  {
+   "san": "d6",
+   "label": "2… d6",
+   "desc": "Le pion va en d6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 75,
+   "hold": 18
+  },
+  {
+   "san": "exd6",
+   "label": "3. exd6",
+   "desc": "Le pion prend le pion en d6",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "e5",
+     "to": "d6"
+    }
+   ],
+   "removed": "bp-d7",
+   "removedSquare": "d6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 93,
+   "hold": 18
+  },
+  {
+   "san": "Bxd6",
+   "label": "3… Fxd6",
+   "desc": "Le fou prend le pion en d6",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "d6"
+    }
+   ],
+   "removed": "wp-f2",
+   "removedSquare": "d6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d6",
+     "g3"
+    ],
+    [
+     "d8",
+     "h4"
+    ]
+   ],
+   "mark": null,
+   "start": 111,
+   "hold": 18
+  },
+  {
+   "san": "Nc3",
+   "label": "4. Cc3",
+   "desc": "Le cavalier va en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 129,
+   "hold": 88
+  },
+  {
+   "san": "Qh4+",
+   "label": "4… Dh4+",
+   "desc": "La dame va en h4",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "h4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [
+    [
+     "h4",
+     "e1"
+    ]
+   ],
+   "mark": "!",
+   "think": 217,
+   "start": 395,
+   "hold": 67
+  },
+  {
+   "san": "g3",
+   "label": "5. g3",
+   "desc": "Le pion va en g3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-g2",
+     "from": "g2",
+     "to": "g3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 461,
+   "hold": 27
+  },
+  {
+   "san": "Qxg3+",
+   "label": "5… Dxg3+",
+   "desc": "La dame prend le pion en g3",
+   "color": "b",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "h4",
+     "to": "g3"
+    }
+   ],
+   "removed": "wp-g2",
+   "removedSquare": "g3",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [],
+   "mark": null,
+   "start": 488,
+   "hold": 27
+  },
+  {
+   "san": "hxg3",
+   "label": "6. hxg3",
+   "desc": "Le pion prend la dame en g3",
+   "color": "w",
+   "piece": "p",
+   "captured": "q",
+   "moves": [
+    {
+     "id": "wp-h2",
+     "from": "h2",
+     "to": "g3"
+    }
+   ],
+   "removed": "bq-d8",
+   "removedSquare": "g3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 515,
+   "hold": 27
+  },
+  {
+   "san": "Bxg3#",
+   "label": "6… Fxg3#",
+   "desc": "Le fou prend le pion en g3",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "d6",
+     "to": "g3"
+    }
+   ],
+   "removed": "wp-h2",
+   "removedSquare": "g3",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": true,
+   "king": "e1",
+   "arrows": [
+    [
+     "g3",
+     "e1"
+    ]
+   ],
+   "mark": null,
+   "start": 542,
+   "hold": 210
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/gambit-from/hook.mp3",
+   "start": 8,
+   "dur": 141,
+   "text": "Mat en 6 coups avec le fou. Regarde bien, ça va très vite.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "6",
+     "s": 13,
+     "e": 23
+    },
+    {
+     "w": "coups",
+     "s": 23,
+     "e": 32
+    },
+    {
+     "w": "avec",
+     "s": 32,
+     "e": 76
+    },
+    {
+     "w": "le",
+     "s": 76,
+     "e": 84
+    },
+    {
+     "w": "fou.",
+     "s": 92,
+     "e": 100
+    },
+    {
+     "w": "Regarde",
+     "s": 100,
+     "e": 117
+    },
+    {
+     "w": "bien,",
+     "s": 100,
+     "e": 117
+    },
+    {
+     "w": "ça",
+     "s": 100,
+     "e": 117
+    },
+    {
+     "w": "va",
+     "s": 100,
+     "e": 117
+    },
+    {
+     "w": "très",
+     "s": 100,
+     "e": 117
+    },
+    {
+     "w": "vite.",
+     "s": 100,
+     "e": 117
+    }
+   ]
+  },
+  {
+   "src": "voices/_common/erreur.mp3",
+   "start": 156,
+   "dur": 66,
+   "text": "Et là… grosse erreur !",
+   "words": [
+    {
+     "w": "Et",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "là…",
+     "s": 7,
+     "e": 13
+    },
+    {
+     "w": "grosse",
+     "s": 19,
+     "e": 28
+    },
+    {
+     "w": "erreur",
+     "s": 28,
+     "e": 42
+    },
+    {
+     "w": "!",
+     "s": 28,
+     "e": 42
+    }
+   ],
+   "ply": 6
+  },
+  {
+   "src": "voices/_common/think.mp3",
+   "start": 223,
+   "dur": 155,
+   "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "toi",
+     "s": 7,
+     "e": 17
+    },
+    {
+     "w": "!",
+     "s": 7,
+     "e": 17
+    },
+    {
+     "w": "Trouve",
+     "s": 41,
+     "e": 49
+    },
+    {
+     "w": "le",
+     "s": 49,
+     "e": 52
+    },
+    {
+     "w": "coup",
+     "s": 53,
+     "e": 57
+    },
+    {
+     "w": "gagnant.",
+     "s": 57,
+     "e": 70
+    },
+    {
+     "w": "Écris-le",
+     "s": 93,
+     "e": 107
+    },
+    {
+     "w": "en",
+     "s": 107,
+     "e": 110
+    },
+    {
+     "w": "commentaire",
+     "s": 110,
+     "e": 131
+    },
+    {
+     "w": "!",
+     "s": 110,
+     "e": 131
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/07.mp3",
+   "start": 426,
+   "dur": 56,
+   "text": "Échec.",
+   "words": [
+    {
+     "w": "Échec.",
+     "s": 3,
+     "e": 19
+    }
+   ],
+   "ply": 7
+  },
+  {
+   "src": "voices/gambit-from/11.mp3",
+   "start": 574,
+   "dur": 150,
+   "text": "Le fou prend g3 : échec et mat ! Le roi n'a aucune case.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "prend",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "g3",
+     "s": 21,
+     "e": 34
+    },
+    {
+     "w": ":",
+     "s": 21,
+     "e": 34
+    },
+    {
+     "w": "échec",
+     "s": 42,
+     "e": 52
+    },
+    {
+     "w": "et",
+     "s": 52,
+     "e": 54
+    },
+    {
+     "w": "mat",
+     "s": 54,
+     "e": 67
+    },
+    {
+     "w": "!",
+     "s": 54,
+     "e": 67
+    },
+    {
+     "w": "Le",
+     "s": 90,
+     "e": 95
+    },
+    {
+     "w": "roi",
+     "s": 96,
+     "e": 101
+    },
+    {
+     "w": "n'a",
+     "s": 102,
+     "e": 105
+    },
+    {
+     "w": "aucune",
+     "s": 105,
+     "e": 113
+    },
+    {
+     "w": "case.",
+     "s": 114,
+     "e": 126
+    }
+   ],
+   "ply": 11
+  },
+  {
+   "src": "voices/_common/outro.mp3",
+   "start": 768,
+   "dur": 106,
+   "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
+   "words": [
+    {
+     "w": "Un",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "coup",
+     "s": 8,
+     "e": 12
+    },
+    {
+     "w": "de",
+     "s": 12,
+     "e": 16
+    },
+    {
+     "w": "génie",
+     "s": 16,
+     "e": 24
+    },
+    {
+     "w": "par",
+     "s": 25,
+     "e": 29
+    },
+    {
+     "w": "jour",
+     "s": 30,
+     "e": 39
+    },
+    {
+     "w": ":",
+     "s": 30,
+     "e": 39
+    },
+    {
+     "w": "abonne-toi",
+     "s": 47,
+     "e": 61
+    },
+    {
+     "w": "à",
+     "s": 61,
+     "e": 63
+    },
+    {
+     "w": "Fou",
+     "s": 64,
+     "e": 69
+    },
+    {
+     "w": "du",
+     "s": 69,
+     "e": 72
+    },
+    {
+     "w": "Roi",
+     "s": 72,
+     "e": 82
+    },
+    {
+     "w": "!",
+     "s": 72,
+     "e": 82
+    }
+   ]
+  }
+ ]
+}

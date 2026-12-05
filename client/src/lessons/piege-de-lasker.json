@@ -1,0 +1,57 @@
+{
+  "id": "piege-de-lasker",
+  "ordre": 8,
+  "nom": "Le piège de Lasker",
+  "accroche": "Promouvoir en cavalier !",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 3,
+  "ouverture": "Contre-gambit Albin",
+  "idee": "Un des pièges les plus beaux : un pion traverse le plateau et devient… un cavalier, avec échec. Puis la dame blanche tombe.",
+  "coups": [
+    "d4",
+    "d5",
+    "c4",
+    "e5",
+    "dxe5",
+    "d4",
+    "e3",
+    "Bb4+",
+    "Bd2",
+    "dxe3",
+    "Bxb4",
+    "exf2+",
+    "Ke2",
+    "fxg1=N+",
+    "Rxg1",
+    "Bg4+"
+  ],
+  "erreur": 10,
+  "fin": "gain-dame",
+  "explications": {
+    "3": "Le contre-gambit Albin : on donne un pion pour avoir un pion gênant en d4.",
+    "5": "Le pion d4 coupe le camp blanc en deux.",
+    "6": "Imprécis : les blancs attaquent notre pion, mais ouvrent la route vers leur roi.",
+    "7": "Échec !",
+    "9": "On ignore le fou et on avance : le pion attaque f2.",
+    "10": "Erreur : les blancs prennent le fou.",
+    "11": "Échec ! Le pion prend f2.",
+    "12": "Le roi doit monter en e2.",
+    "13": "Le coup magique : le pion prend g1 et devient un CAVALIER, avec échec. Une dame ne ferait pas échec ici !",
+    "14": "La tour prend le cavalier.",
+    "15": "Échec du fou, et derrière le roi il y a la dame. Les noirs gagnent la dame."
+  },
+  "fleches": {
+    "9": [
+      "e3f2"
+    ],
+    "13": [
+      "g1e2"
+    ],
+    "15": [
+      "g4d1"
+    ]
+  },
+  "conclusion": "La promotion n'est pas toujours une dame. Choisis la pièce qui fait le plus mal.",
+  "defense": "Contre l'Albin, joue Cf3 au lieu de e3."
+}

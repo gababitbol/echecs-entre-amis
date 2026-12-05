@@ -1,0 +1,68 @@
+{
+  "lesson": "mat-de-boden",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Deux fous en croix. Voici le mat de Boden. Partie Schulder contre Boden, 1853. Les blancs font le grand roque. Les noirs sacrifient leur dame et font mat avec deux fous qui se croisent devant le roi."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Un gambit agressif : le pion f attaque e4."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "La position est ouverte, les deux camps ont des chances."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Les noirs roquent du grand côté."
+    },
+    {
+      "id": "23",
+      "at": 23,
+      "text": "Le fou f5 contrôle la grande diagonale vers b1."
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "Erreur : les blancs roquent aussi du grand côté, juste sous les yeux du fou f5."
+    },
+    {
+      "id": "25",
+      "at": 25,
+      "text": "Le pion ouvre la ligne pour le fou f8."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Les blancs prennent le pion."
+    },
+    {
+      "id": "27",
+      "at": 27,
+      "text": "Sacrifice de dame ! Elle prend c3 avec échec."
+    },
+    {
+      "id": "28",
+      "at": 28,
+      "text": "Le pion b2 est obligé de reprendre : la diagonale a3-c1 s'ouvre."
+    },
+    {
+      "id": "29",
+      "at": 29,
+      "text": "Le fou arrive en a3 : échec et mat ! Les deux fous se croisent et le roi n'a plus de case. C'est le mat de Boden."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Deux fous sur deux diagonales qui se croisent devant le roi : retiens bien ce dessin, il revient souvent. Et si tu joues les blancs : Avant de faire le grand roque, regarde les diagonales qui mènent à b1 et à a3. À toi de le rejouer !"
+    }
+  ]
+}

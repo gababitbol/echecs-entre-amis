@@ -1,0 +1,68 @@
+{
+  "lesson": "piege-monticelli",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "cavalier en g5 : deux menaces. Voici le piège de Monticelli. Un coup de cavalier en g5 crée deux menaces : mat en h7 et attaque du fou b7. Les noirs ne peuvent pas tout parer."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Le fou g2 s'oppose au fou b7 sur la grande diagonale."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le cavalier saute en e4."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "La dame attaque e4."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Erreur : le cavalier prend c3, croyant gagner une pièce."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Le coup clé : le cavalier en g5 ! Menace dame prend h7 mat ET le fou g2 attaque le fou b7."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Les noirs bloquent la menace de mat."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "On prend le cavalier."
+    },
+    {
+      "id": "22",
+      "at": 22,
+      "text": "La dame reprend."
+    },
+    {
+      "id": "23",
+      "at": 23,
+      "text": "Les noirs prennent le cavalier g5."
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "La dame mange la tour a8. Les blancs ont une tour de plus."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un bon coup crée deux menaces en même temps. L'adversaire ne peut en parer qu'une. Et si tu joues les noirs : Ne prends pas en c3 : joue f5 pour garder le cavalier e4 solide. À toi de le rejouer !"
+    }
+  ]
+}

@@ -1,0 +1,1395 @@
+{
+ "id": "mat-du-berger-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 2561,
+ "meta": {
+  "nom": "Le mat du berger",
+  "accroche": "Mat en 4 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "ouverture": "Ouverture du fou",
+  "fin": "mat",
+  "conclusion": "Deux pièces qui attaquent la même case faible, contre un seul défenseur : c'est le principe de tout le mat du berger.",
+  "defense": "Contre Dh5, joue ...g6 : le pion bloque la diagonale de la dame. Ensuite ...Cf6 la chasse avec gain de temps."
+ },
+ "scenes": {
+  "boardStart": 385,
+  "outroStart": 1966
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 385,
+   "hold": 148
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 533,
+   "hold": 90
+  },
+  {
+   "san": "Bc4",
+   "label": "2. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": null,
+   "start": 623,
+   "hold": 146
+  },
+  {
+   "san": "Nc6",
+   "label": "2… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 769,
+   "hold": 206
+  },
+  {
+   "san": "Qh5",
+   "label": "3. Dh5",
+   "desc": "La dame va en h5",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "h5",
+     "f7"
+    ],
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": null,
+   "start": 975,
+   "hold": 260
+  },
+  {
+   "san": "Nf6",
+   "label": "3… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1235,
+   "hold": 228
+  },
+  {
+   "san": "Qxf7#",
+   "label": "4. Dxf7#",
+   "desc": "La dame prend le pion en f7",
+   "color": "w",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "h5",
+     "to": "f7"
+    }
+   ],
+   "removed": "bp-f7",
+   "removedSquare": "f7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": true,
+   "king": "e8",
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": "!",
+   "think": 1463,
+   "start": 1610,
+   "hold": 356
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/mat-du-berger/00-intro.mp3",
+   "start": 27,
+   "dur": 359,
+   "text": "Mat en 4 coups. Voici le mat du berger. Au début de la partie, la case f7 est le point faible des noirs : seul le roi la protège. On va l'attaquer avec la dame et le fou en même temps.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "4",
+     "s": 13,
+     "e": 30
+    },
+    {
+     "w": "coups.",
+     "s": 54,
+     "e": 65
+    },
+    {
+     "w": "Voici",
+     "s": 66,
+     "e": 74
+    },
+    {
+     "w": "le",
+     "s": 74,
+     "e": 77
+    },
+    {
+     "w": "mat",
+     "s": 78,
+     "e": 92
+    },
+    {
+     "w": "du",
+     "s": 116,
+     "e": 120
+    },
+    {
+     "w": "berger.",
+     "s": 121,
+     "e": 131
+    },
+    {
+     "w": "Au",
+     "s": 131,
+     "e": 133
+    },
+    {
+     "w": "début",
+     "s": 133,
+     "e": 145
+    },
+    {
+     "w": "de",
+     "s": 154,
+     "e": 158
+    },
+    {
+     "w": "la",
+     "s": 159,
+     "e": 165
+    },
+    {
+     "w": "partie,",
+     "s": 165,
+     "e": 179
+    },
+    {
+     "w": "la",
+     "s": 180,
+     "e": 186
+    },
+    {
+     "w": "case",
+     "s": 186,
+     "e": 194
+    },
+    {
+     "w": "f7",
+     "s": 194,
+     "e": 197
+    },
+    {
+     "w": "est",
+     "s": 197,
+     "e": 207
+    },
+    {
+     "w": "le",
+     "s": 215,
+     "e": 221
+    },
+    {
+     "w": "point",
+     "s": 221,
+     "e": 228
+    },
+    {
+     "w": "faible",
+     "s": 228,
+     "e": 248
+    },
+    {
+     "w": "des",
+     "s": 272,
+     "e": 279
+    },
+    {
+     "w": "noirs",
+     "s": 279,
+     "e": 291
+    },
+    {
+     "w": ":",
+     "s": 279,
+     "e": 291
+    },
+    {
+     "w": "seul",
+     "s": 291,
+     "e": 298
+    },
+    {
+     "w": "le",
+     "s": 298,
+     "e": 302
+    },
+    {
+     "w": "roi",
+     "s": 302,
+     "e": 309
+    },
+    {
+     "w": "la",
+     "s": 309,
+     "e": 310
+    },
+    {
+     "w": "protège.",
+     "s": 311,
+     "e": 321
+    },
+    {
+     "w": "On",
+     "s": 322,
+     "e": 327
+    },
+    {
+     "w": "va",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "l'attaquer",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "avec",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "la",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "dame",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "et",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "le",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "fou",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "en",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "même",
+     "s": 328,
+     "e": 335
+    },
+    {
+     "w": "temps.",
+     "s": 328,
+     "e": 335
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/00.mp3",
+   "start": 448,
+   "dur": 71,
+   "text": "On ouvre la route à la dame et au fou.",
+   "ply": 0,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "ouvre",
+     "s": 7,
+     "e": 14
+    },
+    {
+     "w": "la",
+     "s": 14,
+     "e": 17
+    },
+    {
+     "w": "route",
+     "s": 18,
+     "e": 24
+    },
+    {
+     "w": "à",
+     "s": 24,
+     "e": 25
+    },
+    {
+     "w": "la",
+     "s": 25,
+     "e": 28
+    },
+    {
+     "w": "dame",
+     "s": 28,
+     "e": 35
+    },
+    {
+     "w": "et",
+     "s": 35,
+     "e": 37
+    },
+    {
+     "w": "au",
+     "s": 37,
+     "e": 39
+    },
+    {
+     "w": "fou.",
+     "s": 39,
+     "e": 48
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/02.mp3",
+   "start": 686,
+   "dur": 69,
+   "text": "Le fou vise déjà f7.",
+   "ply": 2,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 15,
+     "e": 20
+    },
+    {
+     "w": "déjà",
+     "s": 20,
+     "e": 29
+    },
+    {
+     "w": "f7.",
+     "s": 29,
+     "e": 45
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/03.mp3",
+   "start": 832,
+   "dur": 130,
+   "text": "Les noirs développent un cavalier. Rien de grave pour l'instant.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "développent",
+     "s": 14,
+     "e": 26
+    },
+    {
+     "w": "un",
+     "s": 26,
+     "e": 28
+    },
+    {
+     "w": "cavalier.",
+     "s": 28,
+     "e": 44
+    },
+    {
+     "w": "Rien",
+     "s": 68,
+     "e": 75
+    },
+    {
+     "w": "de",
+     "s": 76,
+     "e": 78
+    },
+    {
+     "w": "grave",
+     "s": 79,
+     "e": 87
+    },
+    {
+     "w": "pour",
+     "s": 87,
+     "e": 92
+    },
+    {
+     "w": "l'instant.",
+     "s": 92,
+     "e": 106
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/04.mp3",
+   "start": 1038,
+   "dur": 184,
+   "text": "La dame sort et vise f7 elle aussi. Deux attaquants, un seul défenseur : le roi.",
+   "ply": 4,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "sort",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "et",
+     "s": 23,
+     "e": 24
+    },
+    {
+     "w": "vise",
+     "s": 25,
+     "e": 31
+    },
+    {
+     "w": "f7",
+     "s": 32,
+     "e": 42
+    },
+    {
+     "w": "elle",
+     "s": 42,
+     "e": 45
+    },
+    {
+     "w": "aussi.",
+     "s": 45,
+     "e": 55
+    },
+    {
+     "w": "Deux",
+     "s": 79,
+     "e": 86
+    },
+    {
+     "w": "attaquants,",
+     "s": 87,
+     "e": 102
+    },
+    {
+     "w": "un",
+     "s": 109,
+     "e": 112
+    },
+    {
+     "w": "seul",
+     "s": 113,
+     "e": 119
+    },
+    {
+     "w": "défenseur",
+     "s": 119,
+     "e": 138
+    },
+    {
+     "w": ":",
+     "s": 119,
+     "e": 138
+    },
+    {
+     "w": "le",
+     "s": 146,
+     "e": 148
+    },
+    {
+     "w": "roi.",
+     "s": 149,
+     "e": 160
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/05.mp3",
+   "start": 1298,
+   "dur": 151,
+   "text": "Erreur ! Le cavalier attaque la dame, mais il ne défend pas f7.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 18
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 18
+    },
+    {
+     "w": "Le",
+     "s": 41,
+     "e": 46
+    },
+    {
+     "w": "cavalier",
+     "s": 46,
+     "e": 58
+    },
+    {
+     "w": "attaque",
+     "s": 58,
+     "e": 67
+    },
+    {
+     "w": "la",
+     "s": 67,
+     "e": 70
+    },
+    {
+     "w": "dame,",
+     "s": 71,
+     "e": 79
+    },
+    {
+     "w": "mais",
+     "s": 88,
+     "e": 91
+    },
+    {
+     "w": "il",
+     "s": 91,
+     "e": 93
+    },
+    {
+     "w": "ne",
+     "s": 94,
+     "e": 96
+    },
+    {
+     "w": "défend",
+     "s": 97,
+     "e": 105
+    },
+    {
+     "w": "pas",
+     "s": 106,
+     "e": 110
+    },
+    {
+     "w": "f7.",
+     "s": 110,
+     "e": 127
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/06.mp3",
+   "start": 1673,
+   "dur": 204,
+   "text": "La dame prend f7, protégée par le fou. Le roi ne peut pas la reprendre : échec et mat en 4 coups !",
+   "ply": 6,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "prend",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "f7,",
+     "s": 22,
+     "e": 35
+    },
+    {
+     "w": "protégée",
+     "s": 42,
+     "e": 56
+    },
+    {
+     "w": "par",
+     "s": 56,
+     "e": 60
+    },
+    {
+     "w": "le",
+     "s": 60,
+     "e": 63
+    },
+    {
+     "w": "fou.",
+     "s": 63,
+     "e": 71
+    },
+    {
+     "w": "Le",
+     "s": 94,
+     "e": 99
+    },
+    {
+     "w": "roi",
+     "s": 99,
+     "e": 104
+    },
+    {
+     "w": "ne",
+     "s": 105,
+     "e": 107
+    },
+    {
+     "w": "peut",
+     "s": 108,
+     "e": 112
+    },
+    {
+     "w": "pas",
+     "s": 112,
+     "e": 116
+    },
+    {
+     "w": "la",
+     "s": 116,
+     "e": 119
+    },
+    {
+     "w": "reprendre",
+     "s": 119,
+     "e": 134
+    },
+    {
+     "w": ":",
+     "s": 119,
+     "e": 134
+    },
+    {
+     "w": "échec",
+     "s": 143,
+     "e": 152
+    },
+    {
+     "w": "et",
+     "s": 153,
+     "e": 154
+    },
+    {
+     "w": "mat",
+     "s": 154,
+     "e": 161
+    },
+    {
+     "w": "en",
+     "s": 161,
+     "e": 163
+    },
+    {
+     "w": "4",
+     "s": 163,
+     "e": 180
+    },
+    {
+     "w": "coups",
+     "s": 163,
+     "e": 180
+    },
+    {
+     "w": "!",
+     "s": 163,
+     "e": 180
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-du-berger/99-outro.mp3",
+   "start": 1984,
+   "dur": 536,
+   "text": "À retenir : Deux pièces qui attaquent la même case faible, contre un seul défenseur : c'est le principe de tout le mat du berger. Et si tu joues les noirs : Contre dame en h5, joue g6 : le pion bloque la diagonale de la dame. Ensuite cavalier en f6 la chasse avec gain de temps. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Deux",
+     "s": 32,
+     "e": 36
+    },
+    {
+     "w": "pièces",
+     "s": 36,
+     "e": 44
+    },
+    {
+     "w": "qui",
+     "s": 44,
+     "e": 48
+    },
+    {
+     "w": "attaquent",
+     "s": 48,
+     "e": 56
+    },
+    {
+     "w": "la",
+     "s": 56,
+     "e": 58
+    },
+    {
+     "w": "même",
+     "s": 59,
+     "e": 65
+    },
+    {
+     "w": "case",
+     "s": 65,
+     "e": 72
+    },
+    {
+     "w": "faible,",
+     "s": 72,
+     "e": 82
+    },
+    {
+     "w": "contre",
+     "s": 90,
+     "e": 98
+    },
+    {
+     "w": "un",
+     "s": 98,
+     "e": 100
+    },
+    {
+     "w": "seul",
+     "s": 100,
+     "e": 106
+    },
+    {
+     "w": "défenseur",
+     "s": 107,
+     "e": 125
+    },
+    {
+     "w": ":",
+     "s": 107,
+     "e": 125
+    },
+    {
+     "w": "c'est",
+     "s": 132,
+     "e": 136
+    },
+    {
+     "w": "le",
+     "s": 136,
+     "e": 139
+    },
+    {
+     "w": "principe",
+     "s": 139,
+     "e": 151
+    },
+    {
+     "w": "de",
+     "s": 151,
+     "e": 155
+    },
+    {
+     "w": "tout",
+     "s": 156,
+     "e": 160
+    },
+    {
+     "w": "le",
+     "s": 160,
+     "e": 162
+    },
+    {
+     "w": "mat",
+     "s": 162,
+     "e": 167
+    },
+    {
+     "w": "du",
+     "s": 168,
+     "e": 171
+    },
+    {
+     "w": "berger.",
+     "s": 171,
+     "e": 186
+    },
+    {
+     "w": "Et",
+     "s": 209,
+     "e": 213
+    },
+    {
+     "w": "si",
+     "s": 213,
+     "e": 218
+    },
+    {
+     "w": "tu",
+     "s": 218,
+     "e": 222
+    },
+    {
+     "w": "joues",
+     "s": 223,
+     "e": 226
+    },
+    {
+     "w": "les",
+     "s": 226,
+     "e": 229
+    },
+    {
+     "w": "noirs",
+     "s": 229,
+     "e": 240
+    },
+    {
+     "w": ":",
+     "s": 229,
+     "e": 240
+    },
+    {
+     "w": "Contre",
+     "s": 248,
+     "e": 255
+    },
+    {
+     "w": "dame",
+     "s": 256,
+     "e": 261
+    },
+    {
+     "w": "en",
+     "s": 261,
+     "e": 263
+    },
+    {
+     "w": "h5,",
+     "s": 263,
+     "e": 279
+    },
+    {
+     "w": "joue",
+     "s": 286,
+     "e": 290
+    },
+    {
+     "w": "g6",
+     "s": 290,
+     "e": 306
+    },
+    {
+     "w": ":",
+     "s": 290,
+     "e": 306
+    },
+    {
+     "w": "le",
+     "s": 313,
+     "e": 316
+    },
+    {
+     "w": "pion",
+     "s": 316,
+     "e": 322
+    },
+    {
+     "w": "bloque",
+     "s": 322,
+     "e": 329
+    },
+    {
+     "w": "la",
+     "s": 330,
+     "e": 332
+    },
+    {
+     "w": "diagonale",
+     "s": 333,
+     "e": 346
+    },
+    {
+     "w": "de",
+     "s": 346,
+     "e": 348
+    },
+    {
+     "w": "la",
+     "s": 349,
+     "e": 351
+    },
+    {
+     "w": "dame.",
+     "s": 352,
+     "e": 363
+    },
+    {
+     "w": "Ensuite",
+     "s": 387,
+     "e": 398
+    },
+    {
+     "w": "cavalier",
+     "s": 398,
+     "e": 410
+    },
+    {
+     "w": "en",
+     "s": 410,
+     "e": 413
+    },
+    {
+     "w": "f6",
+     "s": 413,
+     "e": 425
+    },
+    {
+     "w": "la",
+     "s": 425,
+     "e": 429
+    },
+    {
+     "w": "chasse",
+     "s": 429,
+     "e": 437
+    },
+    {
+     "w": "avec",
+     "s": 437,
+     "e": 443
+    },
+    {
+     "w": "gain",
+     "s": 444,
+     "e": 447
+    },
+    {
+     "w": "de",
+     "s": 448,
+     "e": 451
+    },
+    {
+     "w": "temps.",
+     "s": 452,
+     "e": 460
+    },
+    {
+     "w": "À",
+     "s": 483,
+     "e": 487
+    },
+    {
+     "w": "toi",
+     "s": 488,
+     "e": 494
+    },
+    {
+     "w": "de",
+     "s": 494,
+     "e": 496
+    },
+    {
+     "w": "le",
+     "s": 497,
+     "e": 499
+    },
+    {
+     "w": "rejouer",
+     "s": 499,
+     "e": 513
+    },
+    {
+     "w": "!",
+     "s": 499,
+     "e": 513
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "arche-de-noe",
+  "ordre": 10,
+  "nom": "L'arche de Noé",
+  "accroche": "Enfermer le fou",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Partie espagnole",
+  "idee": "Dans l'espagnole, le fou blanc se cache en b3. Les pions noirs a6, b5 et c4 peuvent former une cage : le fou y reste enfermé.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "a6",
+    "Ba4",
+    "d6",
+    "d4",
+    "b5",
+    "Bb3",
+    "Nxd4",
+    "Nxd4",
+    "exd4",
+    "Qxd4",
+    "c5",
+    "Qd5",
+    "Be6",
+    "Qc6+",
+    "Bd7",
+    "Qd5",
+    "c4"
+  ],
+  "erreur": 14,
+  "fin": "gain-piece",
+  "explications": {
+    "4": "La partie espagnole : le fou attaque notre cavalier.",
+    "9": "On chasse le fou.",
+    "11": "On échange les cavaliers.",
+    "13": "Le pion d4 a l'air gratuit…",
+    "14": "Erreur : la dame prend le pion, mais le fou b3 n'a plus de sortie.",
+    "15": "Le pion attaque la dame.",
+    "16": "La dame attaque la tour a8.",
+    "17": "Le fou attaque la dame.",
+    "18": "Échec.",
+    "19": "Le fou bloque.",
+    "20": "La dame revient.",
+    "21": "La cage se ferme : c4 ! Le fou b3 est entouré par a6, b5 et c4. Il est perdu."
+  },
+  "fleches": {
+    "15": [
+      "c5d4"
+    ],
+    "16": [
+      "d5a8"
+    ],
+    "17": [
+      "e6d5"
+    ],
+    "21": [
+      "c4b3"
+    ]
+  },
+  "conclusion": "Une pièce qui n'a aucune case libre est une pièce qu'on peut gagner. Compte les sorties de tes fous !",
+  "defense": "Au lieu de Dxd4, joue Fd5 : le fou sort de la cage avant qu'elle se ferme."
+}

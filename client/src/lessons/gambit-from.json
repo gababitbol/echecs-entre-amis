@@ -1,0 +1,53 @@
+{
+  "id": "gambit-from",
+  "ordre": 19,
+  "nom": "Le piège du gambit From",
+  "accroche": "Mat en 6 coups avec le fou",
+  "categorie": "mat-rapide",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Ouverture Bird",
+  "idee": "Contre 1.f4, on sacrifie deux pions, puis la dame, pour un mat avec le fou.",
+  "coups": [
+    "f4",
+    "e5",
+    "fxe5",
+    "d6",
+    "exd6",
+    "Bxd6",
+    "Nc3",
+    "Qh4+",
+    "g3",
+    "Qxg3+",
+    "hxg3",
+    "Bxg3#"
+  ],
+  "erreur": 6,
+  "fin": "mat",
+  "explications": {
+    "0": "L'ouverture Bird : le pion f quitte le roi.",
+    "1": "Le gambit From : on offre un pion.",
+    "3": "Et encore un !",
+    "5": "Le fou vise g3, près du roi blanc.",
+    "6": "Erreur : il fallait Cf3 pour couvrir la case h4.",
+    "7": "Échec.",
+    "8": "Seule défense.",
+    "9": "On sacrifie la dame !",
+    "10": "Le pion la prend.",
+    "11": "Le fou prend g3 : échec et mat ! Le roi n'a aucune case."
+  },
+  "fleches": {
+    "5": [
+      "d6g3",
+      "d8h4"
+    ],
+    "7": [
+      "h4e1"
+    ],
+    "11": [
+      "g3e1"
+    ]
+  },
+  "conclusion": "Quand le pion f est parti, la diagonale e1-h4 devient une autoroute vers le roi.",
+  "defense": "Contre le gambit From, joue vite Cf3 : il couvre h4."
+}

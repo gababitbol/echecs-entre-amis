@@ -1,0 +1,88 @@
+{
+  "lesson": "chasse-au-roi",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Le roi traîné jusqu'en g1. Voici la chasse au roi. Edward Lasker contre Thomas, Londres 1912 : un sacrifice de dame, puis le roi noir est poussé à travers tout l'échiquier jusqu'à la dernière rangée des blancs."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le cavalier se place au centre."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Le fou vise h7."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "La dame vise h7 aussi."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Erreur : la dame noire ne défend pas h7. Il fallait fou prend e5."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "Sacrifice de dame ! Échec en h7."
+    },
+    {
+      "id": "21",
+      "at": 21,
+      "text": "Le roi est obligé de prendre."
+    },
+    {
+      "id": "22",
+      "at": 22,
+      "text": "Double échec : le cavalier et le fou d3 attaquent le roi en même temps."
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "Échec : le roi est chassé."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Échec du pion."
+    },
+    {
+      "id": "28",
+      "at": 28,
+      "text": "Encore un échec : le roi avance toujours."
+    },
+    {
+      "id": "30",
+      "at": 30,
+      "text": "Le fou chasse le roi en g2."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "Échec de la tour."
+    },
+    {
+      "id": "33",
+      "at": 33,
+      "text": "Le roi noir est arrivé en g1, sur la case de départ du roi blanc !"
+    },
+    {
+      "id": "34",
+      "at": 34,
+      "text": "Le roi blanc bouge et découvre l'échec de la tour a1 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Après un sacrifice, il faut enchaîner les échecs pour ne laisser aucune respiration au roi. Et si tu joues les noirs : Quand une dame et un fou visent h7, défends-toi tout de suite : ici fou prend e5 enlevait un attaquant. À toi de le rejouer !"
+    }
+  ]
+}

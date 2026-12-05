@@ -1,0 +1,80 @@
+{
+  "id": "fischer-fine",
+  "ordre": 40,
+  "nom": "Fischer en 17 coups",
+  "accroche": "Fischer contre Fine, 1963",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Gambit Evans",
+  "idee": "Bobby Fischer bat un grand maître en 17 coups. Il donne des pions pour sortir ses pièces, puis attaque le roi resté au centre.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5",
+    "b4",
+    "Bxb4",
+    "c3",
+    "Ba5",
+    "d4",
+    "exd4",
+    "O-O",
+    "dxc3",
+    "Qb3",
+    "Qe7",
+    "Nxc3",
+    "Nf6",
+    "Nd5",
+    "Nxd5",
+    "exd5",
+    "Ne5",
+    "Nxe5",
+    "Qxe5",
+    "Bb2",
+    "Qg5",
+    "h4",
+    "Qxh4",
+    "Bxg7",
+    "Rg8",
+    "Rfe1+",
+    "Kd8",
+    "Qg3"
+  ],
+  "erreur": 27,
+  "fin": "attaque",
+  "explications": {
+    "6": "Le gambit Evans : Fischer donne un pion.",
+    "12": "Encore un pion donné pour sortir les pièces.",
+    "14": "La dame vise f7.",
+    "18": "Le cavalier s'installe en d5.",
+    "24": "Le fou b2 vise g7 et h8.",
+    "26": "Le pion h4 chasse la dame noire.",
+    "27": "Erreur : la dame mange un pion et s'éloigne de son roi.",
+    "28": "Le fou prend g7 et attaque la tour h8.",
+    "30": "Échec de la tour sur la colonne e.",
+    "32": "La dame propose l'échange… mais si les noirs prennent, Ff6+ gagne tout. Fine a abandonné."
+  },
+  "fleches": {
+    "14": [
+      "b3f7"
+    ],
+    "24": [
+      "b2g7"
+    ],
+    "28": [
+      "g7h8"
+    ],
+    "30": [
+      "e1e8"
+    ],
+    "32": [
+      "g3c7",
+      "g7f6"
+    ]
+  },
+  "conclusion": "Des pions de moins, mais toutes les pièces actives et un roi adverse au centre : c'est le style de Fischer.",
+  "defense": "Contre un gambit, rends un pion pour sortir tes pièces et roquer."
+}

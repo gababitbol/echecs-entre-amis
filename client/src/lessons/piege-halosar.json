@@ -1,0 +1,56 @@
+{
+  "id": "piege-halosar",
+  "ordre": 25,
+  "nom": "Le piège de Halosar",
+  "accroche": "Mat en c7",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Gambit Blackmar-Diemer",
+  "idee": "Les blancs donnent un pion pour ouvrir les lignes. Si les noirs attaquent notre dame au mauvais moment, un cavalier fait mat en c7.",
+  "coups": [
+    "d4",
+    "d5",
+    "e4",
+    "dxe4",
+    "Nc3",
+    "Nf6",
+    "f3",
+    "exf3",
+    "Qxf3",
+    "Qxd4",
+    "Be3",
+    "Qb4",
+    "O-O-O",
+    "Bg4",
+    "Nb5",
+    "Bxf3",
+    "Nxc7#"
+  ],
+  "erreur": 15,
+  "fin": "mat",
+  "explications": {
+    "2": "Le gambit Blackmar-Diemer : on donne le pion e4.",
+    "6": "Et encore un pion pour ouvrir la colonne f.",
+    "9": "Les noirs ramassent un deuxième pion.",
+    "12": "Grand roque : notre tour arrive sur la colonne d, en face de la dame et du roi.",
+    "13": "Le fou attaque notre dame.",
+    "14": "On laisse la dame ! Le cavalier vise c7.",
+    "15": "Erreur : les noirs prennent la dame.",
+    "16": "Cavalier en c7 : échec et mat ! La tour d1 contrôle toute la colonne d, le roi ne peut pas s'enfuir."
+  },
+  "fleches": {
+    "12": [
+      "d1d8"
+    ],
+    "14": [
+      "b5c7"
+    ],
+    "16": [
+      "c7e8",
+      "d1d8"
+    ]
+  },
+  "conclusion": "Une tour sur une colonne ouverte, plus un cavalier qui fait échec : c'est souvent mat.",
+  "defense": "Ne joue pas …Fg4 : la case c7 n'est défendue que par la dame. Développe plutôt avec …e6 ou …Cc6."
+}

@@ -1,0 +1,58 @@
+{
+  "lesson": "sacrifice-grec",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "fou prend h7, échec puis cavalier en g5, échec. Voici le sacrifice grec. Le sacrifice le plus classique contre le petit roque : le fou prend h7, le cavalier saute en g5, la dame arrive en h5."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le pion e5 chasse le cavalier f6, le meilleur défenseur de h7."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le fou vise h7."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Imprudent : le roi va se cacher… là où notre fou vise."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Sacrifice ! Le fou prend h7 avec échec."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Le roi prend."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Échec du cavalier."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Le roi recule."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "La dame arrive : elle menace dame en h7 mat. Les noirs doivent donner beaucoup de matériel pour survivre."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Les trois ingrédients du sacrifice grec : un fou qui vise h7, un cavalier qui peut aller en g5, une dame qui peut venir en h5. Et pas de cavalier noir en f6. Et si tu joues les noirs : Garde un cavalier en f6 pour défendre h7, ou ne roque pas tant que le fou blanc vise h7. À toi de le rejouer !"
+    }
+  ]
+}

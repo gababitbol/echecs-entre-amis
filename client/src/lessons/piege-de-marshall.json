@@ -1,0 +1,74 @@
+{
+  "id": "piege-de-marshall",
+  "ordre": 34,
+  "nom": "Le piège de Marshall",
+  "accroche": "Sacrifice en h2",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 3,
+  "ouverture": "Défense Petrov",
+  "idee": "Frank Marshall a préparé ce piège dans la Petrov : un fou se sacrifie en h2, un cavalier s'invite en f2, et la tour e1 tombe.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5",
+    "d6",
+    "Nf3",
+    "Nxe4",
+    "d4",
+    "d5",
+    "Bd3",
+    "Bd6",
+    "O-O",
+    "O-O",
+    "c4",
+    "Bg4",
+    "cxd5",
+    "f5",
+    "Re1",
+    "Bxh2+",
+    "Kxh2",
+    "Nxf2",
+    "Qe2",
+    "Nxd3",
+    "Qxd3",
+    "Bxf3",
+    "Qxf3",
+    "Qh4+",
+    "Kg1",
+    "Qxe1+"
+  ],
+  "erreur": 18,
+  "fin": "gain-materiel",
+  "explications": {
+    "7": "Le cavalier s'installe en e4.",
+    "15": "Le fou cloue le cavalier f3.",
+    "17": "Le pion f défend notre cavalier e4.",
+    "18": "Imprécis : la tour attaque e4… mais elle se met sur une case dangereuse.",
+    "19": "Sacrifice ! Le fou prend h2 avec échec.",
+    "20": "Le roi prend.",
+    "21": "Le cavalier prend f2 et attaque la dame.",
+    "23": "On prend le fou d3.",
+    "25": "On enlève le cavalier qui protégeait le roi.",
+    "27": "Échec de la dame.",
+    "29": "La dame prend la tour e1 avec échec. Les noirs ont gagné du matériel et l'attaque continue."
+  },
+  "fleches": {
+    "19": [
+      "h2g1"
+    ],
+    "21": [
+      "f2d1"
+    ],
+    "27": [
+      "h4e1"
+    ],
+    "29": [
+      "e1g1"
+    ]
+  },
+  "conclusion": "Un fou qui vise h2 et une dame qui peut arriver en h4 : c'est le début de beaucoup d'attaques.",
+  "defense": "Ne place pas ta tour en e1 si les pièces noires peuvent attaquer f2 et h2."
+}

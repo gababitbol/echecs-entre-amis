@@ -1,0 +1,66 @@
+{
+  "id": "scandinave-ba6",
+  "ordre": 22,
+  "nom": "Le mat du fou en a6",
+  "accroche": "Donner trois pièces et mater",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Défense scandinave",
+  "idee": "Les noirs font le grand roque trop vite. Les blancs donnent leurs deux tours et leur dame, puis font mat avec un seul fou !",
+  "coups": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qa5",
+    "d4",
+    "c6",
+    "Nf3",
+    "Bg4",
+    "Bf4",
+    "e6",
+    "h3",
+    "Bxf3",
+    "Qxf3",
+    "Bb4",
+    "Be2",
+    "Nd7",
+    "a3",
+    "O-O-O",
+    "axb4",
+    "Qxa1+",
+    "Kd2",
+    "Qxh1",
+    "Qxc6+",
+    "bxc6",
+    "Ba6#"
+  ],
+  "erreur": 19,
+  "fin": "mat",
+  "explications": {
+    "1": "La défense scandinave.",
+    "15": "Le fou noir cloue notre cavalier c3.",
+    "18": "On attaque le fou.",
+    "19": "Erreur : les noirs roquent du grand côté, juste à côté de nos pions.",
+    "20": "On prend le fou et on laisse la tour a1 !",
+    "21": "La dame prend la tour avec échec.",
+    "22": "Le roi s'écarte.",
+    "23": "Elle prend aussi la tour h1. Les noirs ont deux tours de plus…",
+    "24": "Sacrifice de dame ! Elle prend c6 avec échec.",
+    "25": "Le pion b7 doit reprendre.",
+    "26": "Le fou en a6 : échec et mat ! Le fou f4 contrôle b8 et c7. Le roi n'a plus de case."
+  },
+  "fleches": {
+    "24": [
+      "c6c8"
+    ],
+    "26": [
+      "a6c8",
+      "f4b8"
+    ]
+  },
+  "conclusion": "Le matériel ne compte pas quand le roi est maté. Regarde toujours d'abord la sécurité des rois.",
+  "defense": "Ne fais pas le grand roque quand l'adversaire peut ouvrir les colonnes a et b devant ton roi."
+}

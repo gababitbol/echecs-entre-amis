@@ -1,0 +1,66 @@
+{
+  "id": "piege-monticelli",
+  "ordre": 35,
+  "nom": "Le piège de Monticelli",
+  "accroche": "Cg5 : deux menaces",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense ouest-indienne",
+  "idee": "Un coup de cavalier en g5 crée deux menaces : mat en h7 et attaque du fou b7. Les noirs ne peuvent pas tout parer.",
+  "coups": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e6",
+    "Nf3",
+    "b6",
+    "g3",
+    "Bb7",
+    "Bg2",
+    "Bb4+",
+    "Bd2",
+    "Bxd2+",
+    "Qxd2",
+    "O-O",
+    "Nc3",
+    "Ne4",
+    "Qc2",
+    "Nxc3",
+    "Ng5",
+    "Ne4",
+    "Bxe4",
+    "Bxe4",
+    "Qxe4",
+    "Qxg5",
+    "Qxa8"
+  ],
+  "erreur": 17,
+  "fin": "gain-materiel",
+  "explications": {
+    "8": "Le fou g2 s'oppose au fou b7 sur la grande diagonale.",
+    "15": "Le cavalier saute en e4.",
+    "16": "La dame attaque e4.",
+    "17": "Erreur : le cavalier prend c3, croyant gagner une pièce.",
+    "18": "Le coup clé : le cavalier en g5 ! Menace Dxh7 mat ET le fou g2 attaque le fou b7.",
+    "19": "Les noirs bloquent la menace de mat.",
+    "20": "On prend le cavalier.",
+    "22": "La dame reprend.",
+    "23": "Les noirs prennent le cavalier g5.",
+    "24": "La dame mange la tour a8. Les blancs ont une tour de plus."
+  },
+  "fleches": {
+    "18": [
+      "c2h7",
+      "g2b7"
+    ],
+    "22": [
+      "e4h7"
+    ],
+    "24": [
+      "a8f8"
+    ]
+  },
+  "conclusion": "Un bon coup crée deux menaces en même temps. L'adversaire ne peut en parer qu'une.",
+  "defense": "Ne prends pas en c3 : joue …f5 pour garder le cavalier e4 solide."
+}

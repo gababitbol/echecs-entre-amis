@@ -1,0 +1,1722 @@
+{
+ "id": "fried-liver",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2731,
+ "meta": {
+  "nom": "L'attaque Fried Liver",
+  "accroche": "Le roi noir au milieu du plateau",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "ouverture": "Défense des deux cavaliers",
+  "fin": "attaque",
+  "conclusion": "Un roi au centre avec des pièces ennemies partout, c'est presque toujours perdu, même avec une pièce de plus.",
+  "defense": "Au 5e coup des noirs, joue ...Ca5 au lieu de reprendre en d5 avec le cavalier."
+ },
+ "scenes": {
+  "boardStart": 447,
+  "outroStart": 2234
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 447,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 492,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 537,
+   "hold": 45
+  },
+  {
+   "san": "Nc6",
+   "label": "2… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 582,
+   "hold": 45
+  },
+  {
+   "san": "Bc4",
+   "label": "3. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 627,
+   "hold": 45
+  },
+  {
+   "san": "Nf6",
+   "label": "3… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 672,
+   "hold": 45
+  },
+  {
+   "san": "Ng5",
+   "label": "4. Cg5",
+   "desc": "Le cavalier va en g5",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "g5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "g5",
+     "f7"
+    ],
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": null,
+   "start": 717,
+   "hold": 138
+  },
+  {
+   "san": "d5",
+   "label": "4… d5",
+   "desc": "Le pion va en d5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 855,
+   "hold": 143
+  },
+  {
+   "san": "exd5",
+   "label": "5. exd5",
+   "desc": "Le pion prend le pion en d5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e4",
+     "to": "d5"
+    }
+   ],
+   "removed": "bp-d7",
+   "removedSquare": "d5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 998,
+   "hold": 77
+  },
+  {
+   "san": "Nxd5",
+   "label": "5… Cxd5",
+   "desc": "Le cavalier prend le pion en d5",
+   "color": "b",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "d5"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "d5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1075,
+   "hold": 215
+  },
+  {
+   "san": "Nxf7",
+   "label": "6. Cxf7",
+   "desc": "Le cavalier prend le pion en f7",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g5",
+     "to": "f7"
+    }
+   ],
+   "removed": "bp-f7",
+   "removedSquare": "f7",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "f7",
+     "d8"
+    ],
+    [
+     "f7",
+     "h8"
+    ]
+   ],
+   "mark": "!",
+   "think": 1290,
+   "start": 1392,
+   "hold": 179
+  },
+  {
+   "san": "Kxf7",
+   "label": "6… Rxf7",
+   "desc": "Le roi prend le cavalier en f7",
+   "color": "b",
+   "piece": "k",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "e8",
+     "to": "f7"
+    }
+   ],
+   "removed": "wn-g1",
+   "removedSquare": "f7",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1571,
+   "hold": 90
+  },
+  {
+   "san": "Qf3+",
+   "label": "7. Df3+",
+   "desc": "La dame va en f3",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "f7",
+   "arrows": [
+    [
+     "f3",
+     "d5"
+    ]
+   ],
+   "mark": null,
+   "start": 1661,
+   "hold": 182
+  },
+  {
+   "san": "Ke6",
+   "label": "7… Re6",
+   "desc": "Le roi va en e6",
+   "color": "b",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "f7",
+     "to": "e6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1843,
+   "hold": 175
+  },
+  {
+   "san": "Nc3",
+   "label": "8. Cc3",
+   "desc": "Le cavalier va en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ],
+    [
+     "f3",
+     "d5"
+    ],
+    [
+     "c4",
+     "d5"
+    ]
+   ],
+   "mark": null,
+   "start": 2019,
+   "hold": 216
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/fried-liver/00-intro.mp3",
+   "start": 27,
+   "dur": 421,
+   "text": "Le roi noir au milieu du plateau. Voici l'attaque Fried Liver. Encore f7 ! Le cavalier et le fou l'attaquent ensemble. Si les noirs reprennent mal, on sacrifie un cavalier et leur roi se retrouve au centre, sans abri.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 9,
+     "e": 13
+    },
+    {
+     "w": "noir",
+     "s": 14,
+     "e": 21
+    },
+    {
+     "w": "au",
+     "s": 21,
+     "e": 22
+    },
+    {
+     "w": "milieu",
+     "s": 23,
+     "e": 30
+    },
+    {
+     "w": "du",
+     "s": 31,
+     "e": 34
+    },
+    {
+     "w": "plateau.",
+     "s": 34,
+     "e": 47
+    },
+    {
+     "w": "Voici",
+     "s": 71,
+     "e": 82
+    },
+    {
+     "w": "l'attaque",
+     "s": 83,
+     "e": 92
+    },
+    {
+     "w": "Fried",
+     "s": 93,
+     "e": 102
+    },
+    {
+     "w": "Liver.",
+     "s": 102,
+     "e": 113
+    },
+    {
+     "w": "Encore",
+     "s": 136,
+     "e": 147
+    },
+    {
+     "w": "f7",
+     "s": 148,
+     "e": 164
+    },
+    {
+     "w": "!",
+     "s": 148,
+     "e": 164
+    },
+    {
+     "w": "Le",
+     "s": 188,
+     "e": 193
+    },
+    {
+     "w": "cavalier",
+     "s": 193,
+     "e": 206
+    },
+    {
+     "w": "et",
+     "s": 206,
+     "e": 208
+    },
+    {
+     "w": "le",
+     "s": 208,
+     "e": 211
+    },
+    {
+     "w": "fou",
+     "s": 212,
+     "e": 216
+    },
+    {
+     "w": "l'attaquent",
+     "s": 216,
+     "e": 226
+    },
+    {
+     "w": "ensemble.",
+     "s": 226,
+     "e": 241
+    },
+    {
+     "w": "Si",
+     "s": 264,
+     "e": 270
+    },
+    {
+     "w": "les",
+     "s": 270,
+     "e": 272
+    },
+    {
+     "w": "noirs",
+     "s": 273,
+     "e": 279
+    },
+    {
+     "w": "reprennent",
+     "s": 279,
+     "e": 289
+    },
+    {
+     "w": "mal,",
+     "s": 289,
+     "e": 298
+    },
+    {
+     "w": "on",
+     "s": 305,
+     "e": 306
+    },
+    {
+     "w": "sacrifie",
+     "s": 307,
+     "e": 321
+    },
+    {
+     "w": "un",
+     "s": 321,
+     "e": 324
+    },
+    {
+     "w": "cavalier",
+     "s": 324,
+     "e": 336
+    },
+    {
+     "w": "et",
+     "s": 336,
+     "e": 337
+    },
+    {
+     "w": "leur",
+     "s": 338,
+     "e": 342
+    },
+    {
+     "w": "roi",
+     "s": 342,
+     "e": 348
+    },
+    {
+     "w": "se",
+     "s": 348,
+     "e": 351
+    },
+    {
+     "w": "retrouve",
+     "s": 352,
+     "e": 362
+    },
+    {
+     "w": "au",
+     "s": 362,
+     "e": 364
+    },
+    {
+     "w": "centre,",
+     "s": 364,
+     "e": 376
+    },
+    {
+     "w": "sans",
+     "s": 380,
+     "e": 385
+    },
+    {
+     "w": "abri.",
+     "s": 385,
+     "e": 397
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/06.mp3",
+   "start": 748,
+   "dur": 109,
+   "text": "Le cavalier vient en g5 : deux pièces attaquent f7.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 8,
+     "e": 20
+    },
+    {
+     "w": "vient",
+     "s": 20,
+     "e": 26
+    },
+    {
+     "w": "en",
+     "s": 26,
+     "e": 28
+    },
+    {
+     "w": "g5",
+     "s": 28,
+     "e": 43
+    },
+    {
+     "w": ":",
+     "s": 28,
+     "e": 43
+    },
+    {
+     "w": "deux",
+     "s": 50,
+     "e": 54
+    },
+    {
+     "w": "pièces",
+     "s": 54,
+     "e": 60
+    },
+    {
+     "w": "attaquent",
+     "s": 61,
+     "e": 69
+    },
+    {
+     "w": "f7.",
+     "s": 69,
+     "e": 86
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/07.mp3",
+   "start": 886,
+   "dur": 114,
+   "text": "Bonne défense : le pion bloque la diagonale de notre fou.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Bonne",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "défense",
+     "s": 12,
+     "e": 29
+    },
+    {
+     "w": ":",
+     "s": 12,
+     "e": 29
+    },
+    {
+     "w": "le",
+     "s": 36,
+     "e": 40
+    },
+    {
+     "w": "pion",
+     "s": 40,
+     "e": 46
+    },
+    {
+     "w": "bloque",
+     "s": 47,
+     "e": 54
+    },
+    {
+     "w": "la",
+     "s": 55,
+     "e": 57
+    },
+    {
+     "w": "diagonale",
+     "s": 58,
+     "e": 71
+    },
+    {
+     "w": "de",
+     "s": 71,
+     "e": 74
+    },
+    {
+     "w": "notre",
+     "s": 74,
+     "e": 82
+    },
+    {
+     "w": "fou.",
+     "s": 83,
+     "e": 91
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/08.mp3",
+   "start": 1030,
+   "dur": 56,
+   "text": "On prend le pion.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "prend",
+     "s": 7,
+     "e": 12
+    },
+    {
+     "w": "le",
+     "s": 13,
+     "e": 16
+    },
+    {
+     "w": "pion.",
+     "s": 16,
+     "e": 25
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/09.mp3",
+   "start": 1107,
+   "dur": 186,
+   "text": "L'erreur : reprendre avec le cavalier. Il fallait jouer cavalier en a5 pour chasser notre fou.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "L'erreur",
+     "s": 3,
+     "e": 17
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 17
+    },
+    {
+     "w": "reprendre",
+     "s": 25,
+     "e": 38
+    },
+    {
+     "w": "avec",
+     "s": 38,
+     "e": 43
+    },
+    {
+     "w": "le",
+     "s": 44,
+     "e": 46
+    },
+    {
+     "w": "cavalier.",
+     "s": 46,
+     "e": 62
+    },
+    {
+     "w": "Il",
+     "s": 85,
+     "e": 90
+    },
+    {
+     "w": "fallait",
+     "s": 91,
+     "e": 97
+    },
+    {
+     "w": "jouer",
+     "s": 98,
+     "e": 103
+    },
+    {
+     "w": "cavalier",
+     "s": 103,
+     "e": 117
+    },
+    {
+     "w": "en",
+     "s": 117,
+     "e": 119
+    },
+    {
+     "w": "a5",
+     "s": 119,
+     "e": 132
+    },
+    {
+     "w": "pour",
+     "s": 132,
+     "e": 137
+    },
+    {
+     "w": "chasser",
+     "s": 138,
+     "e": 146
+    },
+    {
+     "w": "notre",
+     "s": 146,
+     "e": 154
+    },
+    {
+     "w": "fou.",
+     "s": 155,
+     "e": 162
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/10.mp3",
+   "start": 1424,
+   "dur": 150,
+   "text": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Sacrifice",
+     "s": 3,
+     "e": 28
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 28
+    },
+    {
+     "w": "Le",
+     "s": 51,
+     "e": 56
+    },
+    {
+     "w": "cavalier",
+     "s": 56,
+     "e": 68
+    },
+    {
+     "w": "prend",
+     "s": 69,
+     "e": 75
+    },
+    {
+     "w": "f7",
+     "s": 75,
+     "e": 86
+    },
+    {
+     "w": "et",
+     "s": 86,
+     "e": 88
+    },
+    {
+     "w": "attaque",
+     "s": 88,
+     "e": 97
+    },
+    {
+     "w": "la",
+     "s": 97,
+     "e": 101
+    },
+    {
+     "w": "dame",
+     "s": 101,
+     "e": 107
+    },
+    {
+     "w": "et",
+     "s": 108,
+     "e": 108
+    },
+    {
+     "w": "la",
+     "s": 109,
+     "e": 112
+    },
+    {
+     "w": "tour.",
+     "s": 112,
+     "e": 126
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/11.mp3",
+   "start": 1602,
+   "dur": 61,
+   "text": "Le roi prend le cavalier.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "prend",
+     "s": 13,
+     "e": 19
+    },
+    {
+     "w": "le",
+     "s": 19,
+     "e": 22
+    },
+    {
+     "w": "cavalier.",
+     "s": 22,
+     "e": 38
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/12.mp3",
+   "start": 1692,
+   "dur": 154,
+   "text": "Échec ! Et la dame attaque le cavalier d5, cloué devant le roi.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "Et",
+     "s": 44,
+     "e": 47
+    },
+    {
+     "w": "la",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "dame",
+     "s": 51,
+     "e": 57
+    },
+    {
+     "w": "attaque",
+     "s": 57,
+     "e": 65
+    },
+    {
+     "w": "le",
+     "s": 66,
+     "e": 69
+    },
+    {
+     "w": "cavalier",
+     "s": 69,
+     "e": 80
+    },
+    {
+     "w": "d5,",
+     "s": 80,
+     "e": 94
+    },
+    {
+     "w": "cloué",
+     "s": 101,
+     "e": 108
+    },
+    {
+     "w": "devant",
+     "s": 108,
+     "e": 115
+    },
+    {
+     "w": "le",
+     "s": 115,
+     "e": 118
+    },
+    {
+     "w": "roi.",
+     "s": 118,
+     "e": 130
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/13.mp3",
+   "start": 1875,
+   "dur": 147,
+   "text": "Le roi doit avancer pour protéger son cavalier. Il est au milieu de tout.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "doit",
+     "s": 13,
+     "e": 17
+    },
+    {
+     "w": "avancer",
+     "s": 17,
+     "e": 30
+    },
+    {
+     "w": "pour",
+     "s": 30,
+     "e": 35
+    },
+    {
+     "w": "protéger",
+     "s": 36,
+     "e": 49
+    },
+    {
+     "w": "son",
+     "s": 49,
+     "e": 53
+    },
+    {
+     "w": "cavalier.",
+     "s": 53,
+     "e": 69
+    },
+    {
+     "w": "Il",
+     "s": 93,
+     "e": 98
+    },
+    {
+     "w": "est",
+     "s": 98,
+     "e": 99
+    },
+    {
+     "w": "au",
+     "s": 100,
+     "e": 103
+    },
+    {
+     "w": "milieu",
+     "s": 103,
+     "e": 110
+    },
+    {
+     "w": "de",
+     "s": 111,
+     "e": 115
+    },
+    {
+     "w": "tout.",
+     "s": 115,
+     "e": 123
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/14.mp3",
+   "start": 2050,
+   "dur": 187,
+   "text": "Une pièce de plus attaque d5. Le roi noir n'a plus d'abri : l'attaque des blancs est gagnante.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "Une",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pièce",
+     "s": 9,
+     "e": 16
+    },
+    {
+     "w": "de",
+     "s": 17,
+     "e": 20
+    },
+    {
+     "w": "plus",
+     "s": 21,
+     "e": 25
+    },
+    {
+     "w": "attaque",
+     "s": 26,
+     "e": 35
+    },
+    {
+     "w": "d5.",
+     "s": 36,
+     "e": 52
+    },
+    {
+     "w": "Le",
+     "s": 76,
+     "e": 80
+    },
+    {
+     "w": "roi",
+     "s": 81,
+     "e": 86
+    },
+    {
+     "w": "noir",
+     "s": 86,
+     "e": 93
+    },
+    {
+     "w": "n'a",
+     "s": 94,
+     "e": 97
+    },
+    {
+     "w": "plus",
+     "s": 98,
+     "e": 102
+    },
+    {
+     "w": "d'abri",
+     "s": 102,
+     "e": 114
+    },
+    {
+     "w": ":",
+     "s": 102,
+     "e": 114
+    },
+    {
+     "w": "l'attaque",
+     "s": 123,
+     "e": 133
+    },
+    {
+     "w": "des",
+     "s": 133,
+     "e": 137
+    },
+    {
+     "w": "blancs",
+     "s": 137,
+     "e": 143
+    },
+    {
+     "w": "est",
+     "s": 144,
+     "e": 145
+    },
+    {
+     "w": "gagnante.",
+     "s": 145,
+     "e": 163
+    }
+   ]
+  },
+  {
+   "src": "voices/fried-liver/99-outro.mp3",
+   "start": 2252,
+   "dur": 438,
+   "text": "À retenir : Un roi au centre avec des pièces ennemies partout, c'est presque toujours perdu, même avec une pièce de plus. Et si tu joues les noirs : Au 5e coup des noirs, joue cavalier en a5 au lieu de reprendre en d5 avec le cavalier. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Un",
+     "s": 29,
+     "e": 31
+    },
+    {
+     "w": "roi",
+     "s": 32,
+     "e": 37
+    },
+    {
+     "w": "au",
+     "s": 37,
+     "e": 39
+    },
+    {
+     "w": "centre",
+     "s": 40,
+     "e": 48
+    },
+    {
+     "w": "avec",
+     "s": 49,
+     "e": 53
+    },
+    {
+     "w": "des",
+     "s": 54,
+     "e": 57
+    },
+    {
+     "w": "pièces",
+     "s": 57,
+     "e": 64
+    },
+    {
+     "w": "ennemies",
+     "s": 64,
+     "e": 72
+    },
+    {
+     "w": "partout,",
+     "s": 73,
+     "e": 84
+    },
+    {
+     "w": "c'est",
+     "s": 93,
+     "e": 96
+    },
+    {
+     "w": "presque",
+     "s": 96,
+     "e": 106
+    },
+    {
+     "w": "toujours",
+     "s": 107,
+     "e": 116
+    },
+    {
+     "w": "perdu,",
+     "s": 117,
+     "e": 128
+    },
+    {
+     "w": "même",
+     "s": 135,
+     "e": 140
+    },
+    {
+     "w": "avec",
+     "s": 140,
+     "e": 146
+    },
+    {
+     "w": "une",
+     "s": 147,
+     "e": 150
+    },
+    {
+     "w": "pièce",
+     "s": 150,
+     "e": 157
+    },
+    {
+     "w": "de",
+     "s": 157,
+     "e": 160
+    },
+    {
+     "w": "plus.",
+     "s": 161,
+     "e": 174
+    },
+    {
+     "w": "Et",
+     "s": 197,
+     "e": 201
+    },
+    {
+     "w": "si",
+     "s": 201,
+     "e": 206
+    },
+    {
+     "w": "tu",
+     "s": 206,
+     "e": 210
+    },
+    {
+     "w": "joues",
+     "s": 211,
+     "e": 214
+    },
+    {
+     "w": "les",
+     "s": 214,
+     "e": 217
+    },
+    {
+     "w": "noirs",
+     "s": 217,
+     "e": 227
+    },
+    {
+     "w": ":",
+     "s": 217,
+     "e": 227
+    },
+    {
+     "w": "Au",
+     "s": 233,
+     "e": 235
+    },
+    {
+     "w": "5e",
+     "s": 235,
+     "e": 246
+    },
+    {
+     "w": "coup",
+     "s": 246,
+     "e": 250
+    },
+    {
+     "w": "des",
+     "s": 250,
+     "e": 253
+    },
+    {
+     "w": "noirs,",
+     "s": 253,
+     "e": 264
+    },
+    {
+     "w": "joue",
+     "s": 270,
+     "e": 273
+    },
+    {
+     "w": "cavalier",
+     "s": 274,
+     "e": 286
+    },
+    {
+     "w": "en",
+     "s": 286,
+     "e": 288
+    },
+    {
+     "w": "a5",
+     "s": 288,
+     "e": 299
+    },
+    {
+     "w": "au",
+     "s": 300,
+     "e": 301
+    },
+    {
+     "w": "lieu",
+     "s": 301,
+     "e": 305
+    },
+    {
+     "w": "de",
+     "s": 305,
+     "e": 308
+    },
+    {
+     "w": "reprendre",
+     "s": 308,
+     "e": 322
+    },
+    {
+     "w": "en",
+     "s": 322,
+     "e": 324
+    },
+    {
+     "w": "d5",
+     "s": 324,
+     "e": 336
+    },
+    {
+     "w": "avec",
+     "s": 336,
+     "e": 342
+    },
+    {
+     "w": "le",
+     "s": 342,
+     "e": 345
+    },
+    {
+     "w": "cavalier.",
+     "s": 345,
+     "e": 361
+    },
+    {
+     "w": "À",
+     "s": 385,
+     "e": 389
+    },
+    {
+     "w": "toi",
+     "s": 389,
+     "e": 395
+    },
+    {
+     "w": "de",
+     "s": 396,
+     "e": 398
+    },
+    {
+     "w": "le",
+     "s": 398,
+     "e": 401
+    },
+    {
+     "w": "rejouer",
+     "s": 401,
+     "e": 414
+    },
+    {
+     "w": "!",
+     "s": 401,
+     "e": 414
+    }
+   ]
+  }
+ ]
+}

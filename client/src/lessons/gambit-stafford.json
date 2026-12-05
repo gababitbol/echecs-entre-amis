@@ -1,0 +1,59 @@
+{
+  "id": "gambit-stafford",
+  "ordre": 6,
+  "nom": "Le piège du gambit Stafford",
+  "accroche": "Donner la dame et mater",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 3,
+  "ouverture": "Défense Petrov",
+  "idee": "Un gambit sauvage : on donne un pion pour ouvrir les lignes vers le roi blanc. Les joueurs qui ne le connaissent pas tombent souvent dans un mat.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5",
+    "Nc6",
+    "Nxc6",
+    "dxc6",
+    "d3",
+    "Bc5",
+    "Bg5",
+    "Nxe4",
+    "Bxd8",
+    "Bxf2+",
+    "Ke2",
+    "Bg4#"
+  ],
+  "erreur": 10,
+  "fin": "mat",
+  "explications": {
+    "5": "Le gambit Stafford : on ne reprend pas le pion, on développe.",
+    "7": "Les lignes s'ouvrent : notre dame et le fou c8 sont libres.",
+    "9": "Le fou vise f2, le point faible des blancs.",
+    "10": "Erreur : les blancs croient clouer notre cavalier contre la dame.",
+    "11": "Le cavalier prend e4 et offre la dame !",
+    "12": "Les blancs prennent la dame.",
+    "13": "Échec du fou en f2.",
+    "14": "Seule case pour le roi.",
+    "15": "Le fou arrive en g4 : échec et mat ! Le roi est entouré."
+  },
+  "fleches": {
+    "9": [
+      "c5f2"
+    ],
+    "11": [
+      "c5f2",
+      "e4f2"
+    ],
+    "13": [
+      "f2e1"
+    ],
+    "15": [
+      "g4e2"
+    ]
+  },
+  "conclusion": "Quand tes pièces visent le roi adverse, même la dame peut être donnée.",
+  "defense": "Contre le Stafford, joue d3, Fe2, Cc3 et roque : ne cherche pas à clouer avec Fg5."
+}

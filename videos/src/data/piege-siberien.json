@@ -1,0 +1,1636 @@
+{
+ "id": "piege-siberien",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2533,
+ "meta": {
+  "nom": "Le piège sibérien",
+  "accroche": "Mat en h2 caché",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Gambit Smith-Morra",
+  "fin": "mat",
+  "conclusion": "Quand une case n'a qu'un seul défenseur, cherche un coup qui l'oblige à partir.",
+  "defense": "Sur ...Cg4, joue g3 : le pion ferme la diagonale de la dame vers h2."
+ },
+ "scenes": {
+  "boardStart": 373,
+  "outroStart": 2072
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 373,
+   "hold": 45
+  },
+  {
+   "san": "c5",
+   "label": "1… c5",
+   "desc": "Le pion va en c5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "c7",
+     "to": "c5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 418,
+   "hold": 45
+  },
+  {
+   "san": "d4",
+   "label": "2. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 463,
+   "hold": 45
+  },
+  {
+   "san": "cxd4",
+   "label": "2… cxd4",
+   "desc": "Le pion prend le pion en d4",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "c5",
+     "to": "d4"
+    }
+   ],
+   "removed": "wp-d2",
+   "removedSquare": "d4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 508,
+   "hold": 45
+  },
+  {
+   "san": "c3",
+   "label": "3. c3",
+   "desc": "Le pion va en c3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-c2",
+     "from": "c2",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 553,
+   "hold": 145
+  },
+  {
+   "san": "dxc3",
+   "label": "3… dxc3",
+   "desc": "Le pion prend le pion en c3",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "d4",
+     "to": "c3"
+    }
+   ],
+   "removed": "wp-c2",
+   "removedSquare": "c3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 698,
+   "hold": 45
+  },
+  {
+   "san": "Nxc3",
+   "label": "4. Cxc3",
+   "desc": "Le cavalier prend le pion en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": "bp-c7",
+   "removedSquare": "c3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 743,
+   "hold": 45
+  },
+  {
+   "san": "Nc6",
+   "label": "4… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 788,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "5. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 833,
+   "hold": 45
+  },
+  {
+   "san": "e6",
+   "label": "5… e6",
+   "desc": "Le pion va en e6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 878,
+   "hold": 45
+  },
+  {
+   "san": "Bc4",
+   "label": "6. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 923,
+   "hold": 45
+  },
+  {
+   "san": "Qc7",
+   "label": "6… Dc7",
+   "desc": "La dame va en c7",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "c7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c7",
+     "h2"
+    ]
+   ],
+   "mark": null,
+   "start": 968,
+   "hold": 125
+  },
+  {
+   "san": "O-O",
+   "label": "7. O-O",
+   "desc": "Petit roque",
+   "color": "w",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wk-e1",
+     "from": "e1",
+     "to": "g1"
+    },
+    {
+     "id": "wr-h1",
+     "from": "h1",
+     "to": "f1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1093,
+   "hold": 45
+  },
+  {
+   "san": "Nf6",
+   "label": "7… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1138,
+   "hold": 45
+  },
+  {
+   "san": "Qe2",
+   "label": "8. De2",
+   "desc": "La dame va en e2",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1183,
+   "hold": 45
+  },
+  {
+   "san": "Ng4",
+   "label": "8… Cg4",
+   "desc": "Le cavalier va en g4",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "g4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c7",
+     "h2"
+    ],
+    [
+     "g4",
+     "h2"
+    ]
+   ],
+   "mark": null,
+   "start": 1228,
+   "hold": 142
+  },
+  {
+   "san": "h3",
+   "label": "9. h3",
+   "desc": "Le pion va en h3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-h2",
+     "from": "h2",
+     "to": "h3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1370,
+   "hold": 136
+  },
+  {
+   "san": "Nd4",
+   "label": "9… Cd4",
+   "desc": "Le cavalier va en d4",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "c6",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d4",
+     "e2"
+    ],
+    [
+     "c7",
+     "h2"
+    ]
+   ],
+   "mark": "!",
+   "think": 1506,
+   "start": 1608,
+   "hold": 153
+  },
+  {
+   "san": "Nxd4",
+   "label": "10. Cxd4",
+   "desc": "Le cavalier prend le cavalier en d4",
+   "color": "w",
+   "piece": "n",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "d4"
+    }
+   ],
+   "removed": "bn-b8",
+   "removedSquare": "d4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1761,
+   "hold": 162
+  },
+  {
+   "san": "Qh2#",
+   "label": "10… Dh2#",
+   "desc": "La dame va en h2",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "c7",
+     "to": "h2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "g1",
+   "arrows": [
+    [
+     "h2",
+     "g1"
+    ]
+   ],
+   "mark": null,
+   "start": 1923,
+   "hold": 149
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-siberien/00-intro.mp3",
+   "start": 27,
+   "dur": 348,
+   "text": "Mat en h2 caché. Voici le piège sibérien. Notre dame en c7 vise discrètement la case h2. Un cavalier vient l'aider, et un coup génial retire le seul défenseur.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "h2",
+     "s": 13,
+     "e": 25
+    },
+    {
+     "w": "caché.",
+     "s": 25,
+     "e": 39
+    },
+    {
+     "w": "Voici",
+     "s": 62,
+     "e": 74
+    },
+    {
+     "w": "le",
+     "s": 74,
+     "e": 77
+    },
+    {
+     "w": "piège",
+     "s": 77,
+     "e": 85
+    },
+    {
+     "w": "sibérien.",
+     "s": 86,
+     "e": 101
+    },
+    {
+     "w": "Notre",
+     "s": 124,
+     "e": 134
+    },
+    {
+     "w": "dame",
+     "s": 135,
+     "e": 140
+    },
+    {
+     "w": "en",
+     "s": 140,
+     "e": 142
+    },
+    {
+     "w": "c7",
+     "s": 143,
+     "e": 153
+    },
+    {
+     "w": "vise",
+     "s": 154,
+     "e": 159
+    },
+    {
+     "w": "discrètement",
+     "s": 159,
+     "e": 175
+    },
+    {
+     "w": "la",
+     "s": 175,
+     "e": 178
+    },
+    {
+     "w": "case",
+     "s": 179,
+     "e": 186
+    },
+    {
+     "w": "h2.",
+     "s": 186,
+     "e": 198
+    },
+    {
+     "w": "Un",
+     "s": 222,
+     "e": 226
+    },
+    {
+     "w": "cavalier",
+     "s": 226,
+     "e": 239
+    },
+    {
+     "w": "vient",
+     "s": 239,
+     "e": 244
+    },
+    {
+     "w": "l'aider,",
+     "s": 244,
+     "e": 254
+    },
+    {
+     "w": "et",
+     "s": 263,
+     "e": 265
+    },
+    {
+     "w": "un",
+     "s": 266,
+     "e": 268
+    },
+    {
+     "w": "coup",
+     "s": 268,
+     "e": 272
+    },
+    {
+     "w": "génial",
+     "s": 273,
+     "e": 282
+    },
+    {
+     "w": "retire",
+     "s": 282,
+     "e": 292
+    },
+    {
+     "w": "le",
+     "s": 293,
+     "e": 296
+    },
+    {
+     "w": "seul",
+     "s": 297,
+     "e": 302
+    },
+    {
+     "w": "défenseur.",
+     "s": 302,
+     "e": 324
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/04.mp3",
+   "start": 585,
+   "dur": 117,
+   "text": "Le gambit Smith-Morra : les blancs donnent un pion pour jouer vite.",
+   "ply": 4,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "gambit",
+     "s": 9,
+     "e": 17
+    },
+    {
+     "w": "Smith-Morra",
+     "s": 18,
+     "e": 35
+    },
+    {
+     "w": ":",
+     "s": 18,
+     "e": 35
+    },
+    {
+     "w": "les",
+     "s": 43,
+     "e": 47
+    },
+    {
+     "w": "blancs",
+     "s": 47,
+     "e": 52
+    },
+    {
+     "w": "donnent",
+     "s": 53,
+     "e": 58
+    },
+    {
+     "w": "un",
+     "s": 58,
+     "e": 60
+    },
+    {
+     "w": "pion",
+     "s": 61,
+     "e": 68
+    },
+    {
+     "w": "pour",
+     "s": 68,
+     "e": 74
+    },
+    {
+     "w": "jouer",
+     "s": 74,
+     "e": 80
+    },
+    {
+     "w": "vite.",
+     "s": 81,
+     "e": 93
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/11.mp3",
+   "start": 1000,
+   "dur": 96,
+   "text": "La dame se place sur la diagonale qui mène à h2.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "se",
+     "s": 15,
+     "e": 19
+    },
+    {
+     "w": "place",
+     "s": 19,
+     "e": 26
+    },
+    {
+     "w": "sur",
+     "s": 27,
+     "e": 30
+    },
+    {
+     "w": "la",
+     "s": 31,
+     "e": 33
+    },
+    {
+     "w": "diagonale",
+     "s": 34,
+     "e": 48
+    },
+    {
+     "w": "qui",
+     "s": 48,
+     "e": 52
+    },
+    {
+     "w": "mène",
+     "s": 53,
+     "e": 58
+    },
+    {
+     "w": "à",
+     "s": 58,
+     "e": 59
+    },
+    {
+     "w": "h2.",
+     "s": 60,
+     "e": 72
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/15.mp3",
+   "start": 1259,
+   "dur": 113,
+   "text": "Le cavalier attaque h2 avec la dame : menace de mat !",
+   "ply": 15,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 8,
+     "e": 20
+    },
+    {
+     "w": "attaque",
+     "s": 20,
+     "e": 29
+    },
+    {
+     "w": "h2",
+     "s": 29,
+     "e": 39
+    },
+    {
+     "w": "avec",
+     "s": 39,
+     "e": 45
+    },
+    {
+     "w": "la",
+     "s": 46,
+     "e": 49
+    },
+    {
+     "w": "dame",
+     "s": 49,
+     "e": 57
+    },
+    {
+     "w": ":",
+     "s": 49,
+     "e": 57
+    },
+    {
+     "w": "menace",
+     "s": 64,
+     "e": 73
+    },
+    {
+     "w": "de",
+     "s": 73,
+     "e": 76
+    },
+    {
+     "w": "mat",
+     "s": 77,
+     "e": 89
+    },
+    {
+     "w": "!",
+     "s": 77,
+     "e": 89
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/16.mp3",
+   "start": 1401,
+   "dur": 108,
+   "text": "Erreur : les blancs chassent le cavalier sans voir le danger.",
+   "ply": 16,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "les",
+     "s": 25,
+     "e": 28
+    },
+    {
+     "w": "blancs",
+     "s": 29,
+     "e": 34
+    },
+    {
+     "w": "chassent",
+     "s": 35,
+     "e": 43
+    },
+    {
+     "w": "le",
+     "s": 43,
+     "e": 46
+    },
+    {
+     "w": "cavalier",
+     "s": 47,
+     "e": 59
+    },
+    {
+     "w": "sans",
+     "s": 59,
+     "e": 64
+    },
+    {
+     "w": "voir",
+     "s": 64,
+     "e": 69
+    },
+    {
+     "w": "le",
+     "s": 69,
+     "e": 71
+    },
+    {
+     "w": "danger.",
+     "s": 71,
+     "e": 84
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/17.mp3",
+   "start": 1640,
+   "dur": 124,
+   "text": "Coup génial : le cavalier saute en d4 et attaque la dame blanche.",
+   "ply": 17,
+   "words": [
+    {
+     "w": "Coup",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "génial",
+     "s": 8,
+     "e": 21
+    },
+    {
+     "w": ":",
+     "s": 8,
+     "e": 21
+    },
+    {
+     "w": "le",
+     "s": 30,
+     "e": 32
+    },
+    {
+     "w": "cavalier",
+     "s": 32,
+     "e": 43
+    },
+    {
+     "w": "saute",
+     "s": 44,
+     "e": 51
+    },
+    {
+     "w": "en",
+     "s": 51,
+     "e": 53
+    },
+    {
+     "w": "d4",
+     "s": 53,
+     "e": 65
+    },
+    {
+     "w": "et",
+     "s": 66,
+     "e": 67
+    },
+    {
+     "w": "attaque",
+     "s": 67,
+     "e": 76
+    },
+    {
+     "w": "la",
+     "s": 77,
+     "e": 79
+    },
+    {
+     "w": "dame",
+     "s": 80,
+     "e": 85
+    },
+    {
+     "w": "blanche.",
+     "s": 85,
+     "e": 100
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/18.mp3",
+   "start": 1792,
+   "dur": 133,
+   "text": "Les blancs prennent le cavalier… et leur cavalier f3 quitte la défense de h2.",
+   "ply": 18,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "prennent",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "le",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "cavalier…",
+     "s": 25,
+     "e": 39
+    },
+    {
+     "w": "et",
+     "s": 47,
+     "e": 48
+    },
+    {
+     "w": "leur",
+     "s": 48,
+     "e": 52
+    },
+    {
+     "w": "cavalier",
+     "s": 52,
+     "e": 64
+    },
+    {
+     "w": "f3",
+     "s": 64,
+     "e": 73
+    },
+    {
+     "w": "quitte",
+     "s": 74,
+     "e": 80
+    },
+    {
+     "w": "la",
+     "s": 80,
+     "e": 82
+    },
+    {
+     "w": "défense",
+     "s": 83,
+     "e": 94
+    },
+    {
+     "w": "de",
+     "s": 94,
+     "e": 97
+    },
+    {
+     "w": "h2.",
+     "s": 98,
+     "e": 110
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/19.mp3",
+   "start": 1954,
+   "dur": 83,
+   "text": "Dame en h2 : échec et mat !",
+   "ply": 19,
+   "words": [
+    {
+     "w": "Dame",
+     "s": 3,
+     "e": 12
+    },
+    {
+     "w": "en",
+     "s": 12,
+     "e": 14
+    },
+    {
+     "w": "h2",
+     "s": 14,
+     "e": 28
+    },
+    {
+     "w": ":",
+     "s": 14,
+     "e": 28
+    },
+    {
+     "w": "échec",
+     "s": 34,
+     "e": 44
+    },
+    {
+     "w": "et",
+     "s": 44,
+     "e": 46
+    },
+    {
+     "w": "mat",
+     "s": 46,
+     "e": 59
+    },
+    {
+     "w": "!",
+     "s": 46,
+     "e": 59
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-siberien/99-outro.mp3",
+   "start": 2090,
+   "dur": 402,
+   "text": "À retenir : Quand une case n'a qu'un seul défenseur, cherche un coup qui l'oblige à partir. Et si tu joues les blancs : Sur cavalier en g4, joue g3 : le pion ferme la diagonale de la dame vers h2. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Quand",
+     "s": 29,
+     "e": 33
+    },
+    {
+     "w": "une",
+     "s": 33,
+     "e": 38
+    },
+    {
+     "w": "case",
+     "s": 39,
+     "e": 47
+    },
+    {
+     "w": "n'a",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "qu'un",
+     "s": 51,
+     "e": 56
+    },
+    {
+     "w": "seul",
+     "s": 56,
+     "e": 62
+    },
+    {
+     "w": "défenseur,",
+     "s": 62,
+     "e": 81
+    },
+    {
+     "w": "cherche",
+     "s": 88,
+     "e": 97
+    },
+    {
+     "w": "un",
+     "s": 98,
+     "e": 100
+    },
+    {
+     "w": "coup",
+     "s": 100,
+     "e": 104
+    },
+    {
+     "w": "qui",
+     "s": 105,
+     "e": 109
+    },
+    {
+     "w": "l'oblige",
+     "s": 109,
+     "e": 119
+    },
+    {
+     "w": "à",
+     "s": 120,
+     "e": 121
+    },
+    {
+     "w": "partir.",
+     "s": 121,
+     "e": 138
+    },
+    {
+     "w": "Et",
+     "s": 161,
+     "e": 165
+    },
+    {
+     "w": "si",
+     "s": 165,
+     "e": 169
+    },
+    {
+     "w": "tu",
+     "s": 170,
+     "e": 174
+    },
+    {
+     "w": "joues",
+     "s": 174,
+     "e": 178
+    },
+    {
+     "w": "les",
+     "s": 178,
+     "e": 181
+    },
+    {
+     "w": "blancs",
+     "s": 181,
+     "e": 189
+    },
+    {
+     "w": ":",
+     "s": 181,
+     "e": 189
+    },
+    {
+     "w": "Sur",
+     "s": 196,
+     "e": 201
+    },
+    {
+     "w": "cavalier",
+     "s": 201,
+     "e": 213
+    },
+    {
+     "w": "en",
+     "s": 214,
+     "e": 215
+    },
+    {
+     "w": "g4,",
+     "s": 216,
+     "e": 231
+    },
+    {
+     "w": "joue",
+     "s": 238,
+     "e": 242
+    },
+    {
+     "w": "g3",
+     "s": 242,
+     "e": 256
+    },
+    {
+     "w": ":",
+     "s": 242,
+     "e": 256
+    },
+    {
+     "w": "le",
+     "s": 264,
+     "e": 267
+    },
+    {
+     "w": "pion",
+     "s": 267,
+     "e": 272
+    },
+    {
+     "w": "ferme",
+     "s": 273,
+     "e": 280
+    },
+    {
+     "w": "la",
+     "s": 280,
+     "e": 283
+    },
+    {
+     "w": "diagonale",
+     "s": 283,
+     "e": 296
+    },
+    {
+     "w": "de",
+     "s": 296,
+     "e": 299
+    },
+    {
+     "w": "la",
+     "s": 299,
+     "e": 302
+    },
+    {
+     "w": "dame",
+     "s": 302,
+     "e": 308
+    },
+    {
+     "w": "vers",
+     "s": 309,
+     "e": 314
+    },
+    {
+     "w": "h2.",
+     "s": 314,
+     "e": 326
+    },
+    {
+     "w": "À",
+     "s": 349,
+     "e": 354
+    },
+    {
+     "w": "toi",
+     "s": 354,
+     "e": 360
+    },
+    {
+     "w": "de",
+     "s": 360,
+     "e": 362
+    },
+    {
+     "w": "le",
+     "s": 363,
+     "e": 365
+    },
+    {
+     "w": "rejouer",
+     "s": 365,
+     "e": 379
+    },
+    {
+     "w": "!",
+     "s": 365,
+     "e": 379
+    }
+   ]
+  }
+ ]
+}

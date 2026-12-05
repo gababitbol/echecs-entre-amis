@@ -1,0 +1,67 @@
+{
+  "id": "piege-de-tarrasch",
+  "ordre": 21,
+  "nom": "Le piège de Tarrasch",
+  "accroche": "Sacrifice de tour, gain de dame",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Espagnole ouverte",
+  "idee": "Un sacrifice de tour ouvre la diagonale du fou b3. Un échec en e6 gagne ensuite la dame noire.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "a6",
+    "Ba4",
+    "Nf6",
+    "O-O",
+    "Nxe4",
+    "d4",
+    "b5",
+    "Bb3",
+    "d5",
+    "dxe5",
+    "Be6",
+    "c3",
+    "Be7",
+    "Re1",
+    "O-O",
+    "Nd4",
+    "Qd7",
+    "Nxe6",
+    "fxe6",
+    "Rxe4",
+    "dxe4",
+    "Bxe6+"
+  ],
+  "erreur": 21,
+  "fin": "gain-dame",
+  "explications": {
+    "9": "Les noirs prennent e4 : c'est l'espagnole ouverte.",
+    "12": "Notre fou b3 vise le roi noir, mais le pion d5 bloque.",
+    "20": "Le cavalier attaque le fou e6.",
+    "21": "Erreur : la dame vient en d7. Il fallait jouer ...Cxd4.",
+    "22": "On échange notre cavalier contre le fou.",
+    "23": "Le pion reprend. La case e6 devient faible.",
+    "24": "Sacrifice ! La tour prend le cavalier e4. Si le pion d5 la reprend, la diagonale du fou s'ouvre.",
+    "25": "Les noirs reprennent la tour. Erreur.",
+    "26": "Échec du fou en e6, et il attaque la dame d7. Les blancs gagnent la dame."
+  },
+  "fleches": {
+    "12": [
+      "b3g8"
+    ],
+    "24": [
+      "b3g8"
+    ],
+    "26": [
+      "e6g8",
+      "e6d7"
+    ]
+  },
+  "conclusion": "Parfois on donne une tour juste pour ouvrir une ligne. Ce qui compte, c'est ce qu'on gagne après.",
+  "defense": "Au lieu de ...Dd7, joue ...Cxd4 : le cavalier blanc disparaît et le piège avec."
+}

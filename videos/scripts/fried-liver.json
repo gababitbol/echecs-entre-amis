@@ -1,0 +1,63 @@
+{
+  "lesson": "fried-liver",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Le roi noir au milieu du plateau. Voici l'attaque Fried Liver. Encore f7 ! Le cavalier et le fou l'attaquent ensemble. Si les noirs reprennent mal, on sacrifie un cavalier et leur roi se retrouve au centre, sans abri."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le cavalier vient en g5 : deux pièces attaquent f7."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Bonne défense : le pion bloque la diagonale de notre fou."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "On prend le pion."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "L'erreur : reprendre avec le cavalier. Il fallait jouer cavalier en a5 pour chasser notre fou."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Le roi prend le cavalier."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Échec ! Et la dame attaque le cavalier d5, cloué devant le roi."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Le roi doit avancer pour protéger son cavalier. Il est au milieu de tout."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Une pièce de plus attaque d5. Le roi noir n'a plus d'abri : l'attaque des blancs est gagnante."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un roi au centre avec des pièces ennemies partout, c'est presque toujours perdu, même avec une pièce de plus. Et si tu joues les noirs : Au 5e coup des noirs, joue cavalier en a5 au lieu de reprendre en d5 avec le cavalier. À toi de le rejouer !"
+    }
+  ]
+}

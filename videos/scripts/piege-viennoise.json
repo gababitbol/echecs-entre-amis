@@ -1,0 +1,48 @@
+{
+  "lesson": "piege-viennoise",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en 5 coups. Voici le piège de la Viennoise. Les noirs prennent notre pion e4. Notre dame arrive en h5 avec deux menaces : la case f7, et le cavalier e4."
+    },
+    {
+      "id": "02",
+      "at": 2,
+      "text": "La partie viennoise."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "Le fou vise f7."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Les noirs prennent le pion e4."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "La dame menace dame prend f7 mat, et attaque le cavalier e4."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Erreur : le cavalier se développe, mais ne défend pas f7. Il fallait cavalier en d6."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "La dame prend f7 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Toujours la même cible : f7. Un fou et une dame qui la visent, c'est une menace de mat. Et si tu joues les noirs : Après dame en h5, joue cavalier en d6 : le cavalier protège f7 et attaque le fou. À toi de le rejouer !"
+    }
+  ]
+}

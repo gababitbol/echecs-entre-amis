@@ -1,0 +1,45 @@
+{
+  "id": "petrov-decouverte",
+  "ordre": 14,
+  "nom": "Le piège de la Petrov",
+  "accroche": "Gagner la dame en 5 coups",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Défense Petrov",
+  "idee": "Dans la Petrov, copier l'adversaire est dangereux : un échec à la découverte gagne la dame.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5",
+    "Nxe4",
+    "Qe2",
+    "Nf6",
+    "Nc6+"
+  ],
+  "erreur": 7,
+  "fin": "gain-dame",
+  "explications": {
+    "3": "La défense Petrov : les noirs attaquent aussi notre pion.",
+    "5": "Les noirs copient et prennent e4. Imprécis : il fallait d'abord chasser notre cavalier avec ...d6.",
+    "6": "La dame attaque le cavalier e4 et se place sur la colonne du roi noir.",
+    "7": "Erreur : le cavalier recule, et la colonne e s'ouvre vers le roi.",
+    "8": "Le cavalier saute en c6 : échec à la découverte par notre dame, ET il attaque la dame d8. Les noirs perdent leur dame."
+  },
+  "fleches": {
+    "6": [
+      "e2e4"
+    ],
+    "7": [
+      "e2e8"
+    ],
+    "8": [
+      "c6d8",
+      "e2e8"
+    ]
+  },
+  "conclusion": "Un échec à la découverte, c'est deux attaques en un seul coup : la pièce qui bouge, et celle qui était derrière.",
+  "defense": "Après Cxe5, joue d'abord ...d6, puis ...Cxe4."
+}

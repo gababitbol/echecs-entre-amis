@@ -1,0 +1,62 @@
+{
+  "id": "piege-cambridge-springs",
+  "ordre": 26,
+  "nom": "Le piège de Cambridge Springs",
+  "accroche": "Clouage et double attaque",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Gambit dame refusé",
+  "idee": "Notre dame en a5 cloue le cavalier c3. Avec un cavalier en e4, on attaque deux pièces à la fois.",
+  "coups": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Nbd7",
+    "e3",
+    "c6",
+    "Nf3",
+    "Qa5",
+    "Bd3",
+    "dxc4",
+    "Bxc4",
+    "Ne4",
+    "Rc1",
+    "Nxg5",
+    "Nxg5",
+    "Qxg5"
+  ],
+  "erreur": 12,
+  "fin": "gain-piece",
+  "explications": {
+    "6": "Le fou cloue notre cavalier.",
+    "11": "La variante Cambridge Springs : la dame cloue le cavalier c3 contre le roi.",
+    "12": "Imprécis : le fou sort, mais il va devoir reprendre en c4.",
+    "13": "On prend le pion c4.",
+    "14": "Le fou reprend.",
+    "15": "Le cavalier attaque le fou g5 ET le cavalier c3, qui est cloué. Double attaque !",
+    "16": "Les blancs protègent c3.",
+    "17": "On prend le fou.",
+    "18": "Le cavalier reprend.",
+    "19": "La dame reprend aussi. Les noirs ont une pièce de plus."
+  },
+  "fleches": {
+    "11": [
+      "a5c3",
+      "a5e1"
+    ],
+    "15": [
+      "e4g5",
+      "e4c3"
+    ],
+    "19": [
+      "g5g2"
+    ]
+  },
+  "conclusion": "Une pièce clouée ne compte pas comme défenseur. Attaque-la une deuxième fois.",
+  "defense": "Pour éviter ce piège, les blancs jouent cxd5 ou Cd2 avant de sortir le fou f1."
+}

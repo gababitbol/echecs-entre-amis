@@ -1,0 +1,73 @@
+{
+  "lesson": "canne-a-peche",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "L'hameçon en g4. Voici la canne à pêche. On offre un cavalier en g4. Si les blancs mordent à l'hameçon, la colonne h s'ouvre et notre dame fonce vers leur roi."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "L'appât : le cavalier va en g4."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Les blancs attaquent le cavalier."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "On ne recule pas ! On le défend avec le pion h."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Les blancs prennent le cavalier : ils mordent à l'hameçon."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Le pion reprend. Notre tour h8 voit maintenant jusqu'en h1."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Le cavalier est attaqué, les blancs prennent un pion."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "La dame arrive sur la colonne h."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Les blancs essaient d'ouvrir une case pour leur roi."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le pion g3 ferme la porte. Plus rien n'arrête le mat."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Peu importe ce que jouent les blancs…"
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Dame en h2 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une colonne ouverte devant le roi adverse, avec une tour et une dame dessus, c'est souvent mortel. Et si tu joues les blancs : Ne prends pas en g4 : joue d4 ou cavalier en c3. Le cavalier en g4 ne fait aucun mal. À toi de le rejouer !"
+    }
+  ]
+}

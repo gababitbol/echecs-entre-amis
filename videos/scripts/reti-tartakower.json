@@ -1,0 +1,73 @@
+{
+  "lesson": "reti-tartakower",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Sacrifice de dame et mat des fous. Voici : Réti contre Tartakower. Une des parties les plus célèbres de l'histoire (Vienne, 1910) : un sacrifice de dame, puis un mat avec les deux fous."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "La dame sort sur la colonne d."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Les noirs ouvrent le jeu alors que leur roi est encore au centre."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Échec, et la dame va reprendre le pion e5."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Les noirs ont regagné le pion, mais leur dame est loin de leur roi."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le grand roque ! Notre tour arrive sur la colonne d, en face du roi noir."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Erreur : les noirs prennent le cavalier."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Échec ! On donne la dame !"
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Le roi est obligé de la prendre."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Double échec : le fou g5 ET la tour d1 attaquent le roi en même temps."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Le roi fuit en c7. (Après roi en e8, tour en d8 était mat.)"
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "Le fou en d8 : échec et mat ! Le roi est enfermé par ses propres pièces."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un double échec oblige toujours le roi à bouger : aucune pièce ne peut bloquer deux attaques. Et si tu joues les noirs : Avant d'ouvrir le centre, mets ton roi à l'abri en roquant. À toi de le rejouer !"
+    }
+  ]
+}

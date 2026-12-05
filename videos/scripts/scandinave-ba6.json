@@ -1,0 +1,73 @@
+{
+  "lesson": "scandinave-ba6",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Donner trois pièces et mater. Voici le mat du fou en a6. Les noirs font le grand roque trop vite. Les blancs donnent leurs deux tours et leur dame, puis font mat avec un seul fou !"
+    },
+    {
+      "id": "01",
+      "at": 1,
+      "text": "La défense scandinave."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le fou noir cloue notre cavalier c3."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "On attaque le fou."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Erreur : les noirs roquent du grand côté, juste à côté de nos pions."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "On prend le fou et on laisse la tour a1 !"
+    },
+    {
+      "id": "21",
+      "at": 21,
+      "text": "La dame prend la tour avec échec."
+    },
+    {
+      "id": "22",
+      "at": 22,
+      "text": "Le roi s'écarte."
+    },
+    {
+      "id": "23",
+      "at": 23,
+      "text": "Elle prend aussi la tour h1. Les noirs ont deux tours de plus…"
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "Sacrifice de dame ! Elle prend c6 avec échec."
+    },
+    {
+      "id": "25",
+      "at": 25,
+      "text": "Le pion b7 doit reprendre."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Le fou en a6 : échec et mat ! Le fou f4 contrôle b8 et c7. Le roi n'a plus de case."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Le matériel ne compte pas quand le roi est maté. Regarde toujours d'abord la sécurité des rois. Et si tu joues les noirs : Ne fais pas le grand roque quand l'adversaire peut ouvrir les colonnes a et b devant ton roi. À toi de le rejouer !"
+    }
+  ]
+}

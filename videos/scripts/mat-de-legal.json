@@ -1,0 +1,58 @@
+{
+  "lesson": "mat-de-legal",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Et si je te disais qu'on peut donner sa dame… et mater quand même ? Voici le mat de Légal. Un piège qui a plus de deux cent cinquante ans."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Les noirs choisissent la défense Philidor. Solide… mais passive."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "Notre fou vise déjà la case f7. Retiens bien cette case."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le fou noir cloue notre cavalier. S'il bouge, notre dame peut être prise."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Et là, les noirs perdent un temps. Au lieu de sortir une pièce, ils jouent g6."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "C'est le moment. Le cavalier prend en e5… et ignore complètement le clouage. Notre dame est offerte !"
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Les noirs ne résistent pas. Ils prennent la dame. Grosse erreur."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Échec ! Le fou prend f7, protégé par le cavalier. Le roi n'a qu'une seule case : e7."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Et le deuxième cavalier saute en d5. Échec et mat ! Trois petites pièces… et pas de dame."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "Retiens bien ça : un clouage sur la dame n'est pas un vrai clouage. Et si tu joues les noirs, après cavalier prend e5, ne prends surtout pas la dame. À toi de le rejouer !"
+    }
+  ],
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%"
+}

@@ -1,0 +1,1367 @@
+{
+ "id": "defense-damiano",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2208,
+ "meta": {
+  "nom": "La punition de la Damiano",
+  "accroche": "Gagner une tour en 6 coups",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "ouverture": "Défense Damiano",
+  "fin": "gain-piece",
+  "conclusion": "Le pion f protège ton roi. Ne l'utilise pas pour défendre le centre.",
+  "defense": "Pour défendre e5, utilise le cavalier (...Cc6), jamais le pion f."
+ },
+ "scenes": {
+  "boardStart": 374,
+  "outroStart": 1725
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 374,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 419,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 464,
+   "hold": 45
+  },
+  {
+   "san": "f6",
+   "label": "2… f6",
+   "desc": "Le pion va en f6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-f7",
+     "from": "f7",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 509,
+   "hold": 187
+  },
+  {
+   "san": "Nxe5",
+   "label": "3. Cxe5",
+   "desc": "Le cavalier prend le pion en e5",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d1",
+     "h5"
+    ]
+   ],
+   "mark": null,
+   "start": 696,
+   "hold": 93
+  },
+  {
+   "san": "fxe5",
+   "label": "3… fxe5",
+   "desc": "Le pion prend le cavalier en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "bp-f7",
+     "from": "f6",
+     "to": "e5"
+    }
+   ],
+   "removed": "wn-g1",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 788,
+   "hold": 120
+  },
+  {
+   "san": "Qh5+",
+   "label": "4. Dh5+",
+   "desc": "La dame va en h5",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "h5",
+     "e8"
+    ]
+   ],
+   "mark": "!",
+   "think": 908,
+   "start": 1010,
+   "hold": 84
+  },
+  {
+   "san": "g6",
+   "label": "4… g6",
+   "desc": "Le pion va en g6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-g7",
+     "from": "g7",
+     "to": "g6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1094,
+   "hold": 178
+  },
+  {
+   "san": "Qxe5+",
+   "label": "5. Dxe5+",
+   "desc": "La dame prend le pion en e5",
+   "color": "w",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "h5",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-f7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "e5",
+     "e8"
+    ],
+    [
+     "e5",
+     "h8"
+    ]
+   ],
+   "mark": null,
+   "start": 1272,
+   "hold": 186
+  },
+  {
+   "san": "Qe7",
+   "label": "5… De7",
+   "desc": "La dame va en e7",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "e7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1458,
+   "hold": 93
+  },
+  {
+   "san": "Qxh8",
+   "label": "6. Dxh8",
+   "desc": "La dame prend la tour en h8",
+   "color": "w",
+   "piece": "q",
+   "captured": "r",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "e5",
+     "to": "h8"
+    }
+   ],
+   "removed": "br-h8",
+   "removedSquare": "h8",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1551,
+   "hold": 175
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/defense-damiano/00-intro.mp3",
+   "start": 27,
+   "dur": 348,
+   "text": "Gagner une tour en 6 coups. Voici la punition de la Damiano. Défendre e5 avec le pion f est une grosse faute : ça affaiblit le roi noir. On sacrifie le cavalier pour le prouver.",
+   "words": [
+    {
+     "w": "Gagner",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "une",
+     "s": 14,
+     "e": 18
+    },
+    {
+     "w": "tour",
+     "s": 18,
+     "e": 24
+    },
+    {
+     "w": "en",
+     "s": 24,
+     "e": 26
+    },
+    {
+     "w": "6",
+     "s": 27,
+     "e": 40
+    },
+    {
+     "w": "coups.",
+     "s": 63,
+     "e": 75
+    },
+    {
+     "w": "Voici",
+     "s": 75,
+     "e": 91
+    },
+    {
+     "w": "la",
+     "s": 92,
+     "e": 94
+    },
+    {
+     "w": "punition",
+     "s": 94,
+     "e": 113
+    },
+    {
+     "w": "de",
+     "s": 136,
+     "e": 151
+    },
+    {
+     "w": "la",
+     "s": 151,
+     "e": 160
+    },
+    {
+     "w": "Damiano.",
+     "s": 161,
+     "e": 177
+    },
+    {
+     "w": "Défendre",
+     "s": 177,
+     "e": 196
+    },
+    {
+     "w": "e5",
+     "s": 196,
+     "e": 206
+    },
+    {
+     "w": "avec",
+     "s": 213,
+     "e": 227
+    },
+    {
+     "w": "le",
+     "s": 227,
+     "e": 230
+    },
+    {
+     "w": "pion",
+     "s": 230,
+     "e": 247
+    },
+    {
+     "w": "f",
+     "s": 271,
+     "e": 275
+    },
+    {
+     "w": "est",
+     "s": 275,
+     "e": 289
+    },
+    {
+     "w": "une",
+     "s": 289,
+     "e": 305
+    },
+    {
+     "w": "grosse",
+     "s": 305,
+     "e": 312
+    },
+    {
+     "w": "faute",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": ":",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "ça",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "affaiblit",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "le",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "roi",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "noir.",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "On",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "sacrifie",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "le",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "cavalier",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "pour",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "le",
+     "s": 312,
+     "e": 325
+    },
+    {
+     "w": "prouver.",
+     "s": 312,
+     "e": 325
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/03.mp3",
+   "start": 541,
+   "dur": 158,
+   "text": "La défense Damiano : f6 protège e5, mais ouvre la diagonale vers le roi noir.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "défense",
+     "s": 8,
+     "e": 20
+    },
+    {
+     "w": "Damiano",
+     "s": 20,
+     "e": 35
+    },
+    {
+     "w": ":",
+     "s": 20,
+     "e": 35
+    },
+    {
+     "w": "f6",
+     "s": 41,
+     "e": 51
+    },
+    {
+     "w": "protège",
+     "s": 51,
+     "e": 61
+    },
+    {
+     "w": "e5,",
+     "s": 61,
+     "e": 74
+    },
+    {
+     "w": "mais",
+     "s": 82,
+     "e": 86
+    },
+    {
+     "w": "ouvre",
+     "s": 86,
+     "e": 92
+    },
+    {
+     "w": "la",
+     "s": 92,
+     "e": 95
+    },
+    {
+     "w": "diagonale",
+     "s": 95,
+     "e": 109
+    },
+    {
+     "w": "vers",
+     "s": 109,
+     "e": 114
+    },
+    {
+     "w": "le",
+     "s": 114,
+     "e": 116
+    },
+    {
+     "w": "roi",
+     "s": 116,
+     "e": 120
+    },
+    {
+     "w": "noir.",
+     "s": 120,
+     "e": 134
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/04.mp3",
+   "start": 727,
+   "dur": 64,
+   "text": "On sacrifie le cavalier !",
+   "ply": 4,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "sacrifie",
+     "s": 7,
+     "e": 21
+    },
+    {
+     "w": "le",
+     "s": 21,
+     "e": 24
+    },
+    {
+     "w": "cavalier",
+     "s": 24,
+     "e": 40
+    },
+    {
+     "w": "!",
+     "s": 24,
+     "e": 40
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/05.mp3",
+   "start": 820,
+   "dur": 91,
+   "text": "Les noirs le prennent. Erreur.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "le",
+     "s": 14,
+     "e": 16
+    },
+    {
+     "w": "prennent.",
+     "s": 17,
+     "e": 29
+    },
+    {
+     "w": "Erreur.",
+     "s": 53,
+     "e": 67
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/06.mp3",
+   "start": 1041,
+   "dur": 56,
+   "text": "Échec de la dame.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 14
+    },
+    {
+     "w": "de",
+     "s": 14,
+     "e": 17
+    },
+    {
+     "w": "la",
+     "s": 18,
+     "e": 20
+    },
+    {
+     "w": "dame.",
+     "s": 21,
+     "e": 32
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/07.mp3",
+   "start": 1126,
+   "dur": 150,
+   "text": "Les noirs bloquent avec g6. Si le roi bouge, c'est encore pire.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "bloquent",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "avec",
+     "s": 23,
+     "e": 29
+    },
+    {
+     "w": "g6.",
+     "s": 30,
+     "e": 47
+    },
+    {
+     "w": "Si",
+     "s": 71,
+     "e": 77
+    },
+    {
+     "w": "le",
+     "s": 77,
+     "e": 79
+    },
+    {
+     "w": "roi",
+     "s": 80,
+     "e": 85
+    },
+    {
+     "w": "bouge,",
+     "s": 85,
+     "e": 95
+    },
+    {
+     "w": "c'est",
+     "s": 101,
+     "e": 104
+    },
+    {
+     "w": "encore",
+     "s": 104,
+     "e": 114
+    },
+    {
+     "w": "pire.",
+     "s": 115,
+     "e": 125
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/08.mp3",
+   "start": 1304,
+   "dur": 158,
+   "text": "La dame prend e5 avec échec ET attaque la tour h8. Double attaque !",
+   "ply": 8,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "prend",
+     "s": 14,
+     "e": 21
+    },
+    {
+     "w": "e5",
+     "s": 21,
+     "e": 30
+    },
+    {
+     "w": "avec",
+     "s": 31,
+     "e": 37
+    },
+    {
+     "w": "échec",
+     "s": 37,
+     "e": 45
+    },
+    {
+     "w": "ET",
+     "s": 46,
+     "e": 52
+    },
+    {
+     "w": "attaque",
+     "s": 52,
+     "e": 60
+    },
+    {
+     "w": "la",
+     "s": 60,
+     "e": 64
+    },
+    {
+     "w": "tour",
+     "s": 64,
+     "e": 69
+    },
+    {
+     "w": "h8.",
+     "s": 70,
+     "e": 86
+    },
+    {
+     "w": "Double",
+     "s": 109,
+     "e": 118
+    },
+    {
+     "w": "attaque",
+     "s": 119,
+     "e": 134
+    },
+    {
+     "w": "!",
+     "s": 119,
+     "e": 134
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/09.mp3",
+   "start": 1490,
+   "dur": 64,
+   "text": "Les noirs parent l'échec.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "parent",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "l'échec.",
+     "s": 23,
+     "e": 40
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/10.mp3",
+   "start": 1582,
+   "dur": 146,
+   "text": "On ramasse la tour. Les blancs ont une tour et deux pions pour un cavalier.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "ramasse",
+     "s": 7,
+     "e": 16
+    },
+    {
+     "w": "la",
+     "s": 17,
+     "e": 20
+    },
+    {
+     "w": "tour.",
+     "s": 20,
+     "e": 34
+    },
+    {
+     "w": "Les",
+     "s": 57,
+     "e": 63
+    },
+    {
+     "w": "blancs",
+     "s": 63,
+     "e": 69
+    },
+    {
+     "w": "ont",
+     "s": 70,
+     "e": 72
+    },
+    {
+     "w": "une",
+     "s": 72,
+     "e": 76
+    },
+    {
+     "w": "tour",
+     "s": 77,
+     "e": 85
+    },
+    {
+     "w": "et",
+     "s": 85,
+     "e": 86
+    },
+    {
+     "w": "deux",
+     "s": 87,
+     "e": 91
+    },
+    {
+     "w": "pions",
+     "s": 91,
+     "e": 98
+    },
+    {
+     "w": "pour",
+     "s": 99,
+     "e": 104
+    },
+    {
+     "w": "un",
+     "s": 104,
+     "e": 106
+    },
+    {
+     "w": "cavalier.",
+     "s": 106,
+     "e": 122
+    }
+   ]
+  },
+  {
+   "src": "voices/defense-damiano/99-outro.mp3",
+   "start": 1743,
+   "dur": 424,
+   "text": "À retenir : Le pion f protège ton roi. Ne l'utilise pas pour défendre le centre. Et si tu joues les noirs : Pour défendre e5, utilise le cavalier (cavalier en c6), jamais le pion f. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Le",
+     "s": 29,
+     "e": 32
+    },
+    {
+     "w": "pion",
+     "s": 32,
+     "e": 38
+    },
+    {
+     "w": "f",
+     "s": 38,
+     "e": 42
+    },
+    {
+     "w": "protège",
+     "s": 42,
+     "e": 52
+    },
+    {
+     "w": "ton",
+     "s": 53,
+     "e": 57
+    },
+    {
+     "w": "roi.",
+     "s": 57,
+     "e": 69
+    },
+    {
+     "w": "Ne",
+     "s": 92,
+     "e": 97
+    },
+    {
+     "w": "l'utilise",
+     "s": 98,
+     "e": 110
+    },
+    {
+     "w": "pas",
+     "s": 110,
+     "e": 115
+    },
+    {
+     "w": "pour",
+     "s": 115,
+     "e": 120
+    },
+    {
+     "w": "défendre",
+     "s": 121,
+     "e": 133
+    },
+    {
+     "w": "le",
+     "s": 133,
+     "e": 136
+    },
+    {
+     "w": "centre.",
+     "s": 136,
+     "e": 149
+    },
+    {
+     "w": "Et",
+     "s": 173,
+     "e": 177
+    },
+    {
+     "w": "si",
+     "s": 177,
+     "e": 182
+    },
+    {
+     "w": "tu",
+     "s": 182,
+     "e": 186
+    },
+    {
+     "w": "joues",
+     "s": 186,
+     "e": 190
+    },
+    {
+     "w": "les",
+     "s": 190,
+     "e": 193
+    },
+    {
+     "w": "noirs",
+     "s": 193,
+     "e": 204
+    },
+    {
+     "w": ":",
+     "s": 193,
+     "e": 204
+    },
+    {
+     "w": "Pour",
+     "s": 210,
+     "e": 216
+    },
+    {
+     "w": "défendre",
+     "s": 216,
+     "e": 228
+    },
+    {
+     "w": "e5,",
+     "s": 228,
+     "e": 239
+    },
+    {
+     "w": "utilise",
+     "s": 247,
+     "e": 259
+    },
+    {
+     "w": "le",
+     "s": 259,
+     "e": 262
+    },
+    {
+     "w": "cavalier",
+     "s": 262,
+     "e": 276
+    },
+    {
+     "w": "(cavalier",
+     "s": 282,
+     "e": 295
+    },
+    {
+     "w": "en",
+     "s": 295,
+     "e": 297
+    },
+    {
+     "w": "c6),",
+     "s": 297,
+     "e": 313
+    },
+    {
+     "w": "jamais",
+     "s": 319,
+     "e": 327
+    },
+    {
+     "w": "le",
+     "s": 327,
+     "e": 330
+    },
+    {
+     "w": "pion",
+     "s": 330,
+     "e": 336
+    },
+    {
+     "w": "f.",
+     "s": 336,
+     "e": 347
+    },
+    {
+     "w": "À",
+     "s": 371,
+     "e": 375
+    },
+    {
+     "w": "toi",
+     "s": 375,
+     "e": 381
+    },
+    {
+     "w": "de",
+     "s": 382,
+     "e": 384
+    },
+    {
+     "w": "le",
+     "s": 384,
+     "e": 387
+    },
+    {
+     "w": "rejouer",
+     "s": 387,
+     "e": 400
+    },
+    {
+     "w": "!",
+     "s": 387,
+     "e": 400
+    }
+   ]
+  }
+ ]
+}

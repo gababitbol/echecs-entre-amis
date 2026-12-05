@@ -1,0 +1,83 @@
+{
+  "id": "chasse-au-roi",
+  "ordre": 28,
+  "nom": "La chasse au roi",
+  "accroche": "Le roi traîné jusqu'en g1",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Défense hollandaise",
+  "idee": "Edward Lasker contre Thomas, Londres 1912 : un sacrifice de dame, puis le roi noir est poussé à travers tout l'échiquier jusqu'à la dernière rangée des blancs.",
+  "coups": [
+    "d4",
+    "e6",
+    "Nf3",
+    "f5",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Be7",
+    "Bxf6",
+    "Bxf6",
+    "e4",
+    "fxe4",
+    "Nxe4",
+    "b6",
+    "Ne5",
+    "O-O",
+    "Bd3",
+    "Bb7",
+    "Qh5",
+    "Qe7",
+    "Qxh7+",
+    "Kxh7",
+    "Nxf6+",
+    "Kh6",
+    "Neg4+",
+    "Kg5",
+    "h4+",
+    "Kf4",
+    "g3+",
+    "Kf3",
+    "Be2+",
+    "Kg2",
+    "Rh2+",
+    "Kg1",
+    "Kd2#"
+  ],
+  "erreur": 19,
+  "fin": "mat",
+  "explications": {
+    "14": "Le cavalier se place au centre.",
+    "16": "Le fou vise h7.",
+    "18": "La dame vise h7 aussi.",
+    "19": "Erreur : la dame noire ne défend pas h7. Il fallait …Fxe5.",
+    "20": "Sacrifice de dame ! Échec en h7.",
+    "21": "Le roi est obligé de prendre.",
+    "22": "Double échec : le cavalier et le fou d3 attaquent le roi en même temps.",
+    "24": "Échec : le roi est chassé.",
+    "26": "Échec du pion.",
+    "28": "Encore un échec : le roi avance toujours.",
+    "30": "Le fou chasse le roi en g2.",
+    "32": "Échec de la tour.",
+    "33": "Le roi noir est arrivé en g1, sur la case de départ du roi blanc !",
+    "34": "Le roi blanc bouge et découvre l'échec de la tour a1 : échec et mat !"
+  },
+  "fleches": {
+    "16": [
+      "d3h7"
+    ],
+    "18": [
+      "h5h7"
+    ],
+    "22": [
+      "f6h7",
+      "d3h7"
+    ],
+    "34": [
+      "a1g1"
+    ]
+  },
+  "conclusion": "Après un sacrifice, il faut enchaîner les échecs pour ne laisser aucune respiration au roi.",
+  "defense": "Quand une dame et un fou visent h7, défends-toi tout de suite : ici …Fxe5 enlevait un attaquant."
+}

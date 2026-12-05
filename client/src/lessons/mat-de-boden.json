@@ -1,0 +1,74 @@
+{
+  "id": "mat-de-boden",
+  "ordre": 24,
+  "nom": "Le mat de Boden",
+  "accroche": "Deux fous en croix",
+  "categorie": "partie-celebre",
+  "couleur": "noirs",
+  "niveau": 3,
+  "ouverture": "Défense Philidor",
+  "idee": "Partie Schulder contre Boden, 1853. Les blancs font le grand roque. Les noirs sacrifient leur dame et font mat avec deux fous qui se croisent devant le roi.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "c3",
+    "f5",
+    "Bc4",
+    "Nf6",
+    "d4",
+    "fxe4",
+    "dxe5",
+    "exf3",
+    "exf6",
+    "Qxf6",
+    "gxf3",
+    "Nc6",
+    "f4",
+    "Bd7",
+    "Be3",
+    "O-O-O",
+    "Nd2",
+    "Re8",
+    "Qf3",
+    "Bf5",
+    "O-O-O",
+    "d5",
+    "Bxd5",
+    "Qxc3+",
+    "bxc3",
+    "Ba3#"
+  ],
+  "erreur": 24,
+  "fin": "mat",
+  "explications": {
+    "5": "Un gambit agressif : le pion f attaque e4.",
+    "13": "La position est ouverte, les deux camps ont des chances.",
+    "19": "Les noirs roquent du grand côté.",
+    "23": "Le fou f5 contrôle la grande diagonale vers b1.",
+    "24": "Erreur : les blancs roquent aussi du grand côté, juste sous les yeux du fou f5.",
+    "25": "Le pion ouvre la ligne pour le fou f8.",
+    "26": "Les blancs prennent le pion.",
+    "27": "Sacrifice de dame ! Elle prend c3 avec échec.",
+    "28": "Le pion b2 est obligé de reprendre : la diagonale a3-c1 s'ouvre.",
+    "29": "Le fou arrive en a3 : échec et mat ! Les deux fous se croisent et le roi n'a plus de case. C'est le mat de Boden."
+  },
+  "fleches": {
+    "23": [
+      "f5b1"
+    ],
+    "25": [
+      "f8a3"
+    ],
+    "27": [
+      "c3c1"
+    ],
+    "29": [
+      "a3c1",
+      "f5b1"
+    ]
+  },
+  "conclusion": "Deux fous sur deux diagonales qui se croisent devant le roi : retiens bien ce dessin, il revient souvent.",
+  "defense": "Avant de faire le grand roque, regarde les diagonales qui mènent à b1 et à a3."
+}

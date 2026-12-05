@@ -1,0 +1,44 @@
+{
+  "id": "mat-du-berger",
+  "ordre": 1,
+  "nom": "Le mat du berger",
+  "accroche": "Mat en 4 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Ouverture du fou",
+  "idee": "Au début de la partie, la case f7 est le point faible des noirs : seul le roi la protège. On va l'attaquer avec la dame et le fou en même temps.",
+  "coups": [
+    "e4",
+    "e5",
+    "Bc4",
+    "Nc6",
+    "Qh5",
+    "Nf6",
+    "Qxf7#"
+  ],
+  "erreur": 5,
+  "fin": "mat",
+  "explications": {
+    "0": "On ouvre la route à la dame et au fou.",
+    "2": "Le fou vise déjà f7.",
+    "3": "Les noirs développent un cavalier. Rien de grave pour l'instant.",
+    "4": "La dame sort et vise f7 elle aussi. Deux attaquants, un seul défenseur : le roi.",
+    "5": "Erreur ! Le cavalier attaque la dame, mais il ne défend pas f7.",
+    "6": "La dame prend f7, protégée par le fou. Le roi ne peut pas la reprendre : échec et mat en 4 coups !"
+  },
+  "fleches": {
+    "2": [
+      "c4f7"
+    ],
+    "4": [
+      "h5f7",
+      "c4f7"
+    ],
+    "6": [
+      "c4f7"
+    ]
+  },
+  "conclusion": "Deux pièces qui attaquent la même case faible, contre un seul défenseur : c'est le principe de tout le mat du berger.",
+  "defense": "Contre Dh5, joue ...g6 : le pion bloque la diagonale de la dame. Ensuite ...Cf6 la chasse avec gain de temps."
+}

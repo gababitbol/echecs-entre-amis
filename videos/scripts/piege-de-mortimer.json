@@ -1,0 +1,53 @@
+{
+  "lesson": "piege-de-mortimer",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Le faux pion gratuit. Voici le piège de Mortimer. Un coup bizarre, cavalier en e7, fait croire que le pion e5 est gratuit. En fait une fourchette de dame attend le cavalier blanc."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Le cavalier recule ! On dirait une erreur : e5 n'est plus protégé."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Les blancs prennent le pion."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Le pion attaque le fou."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Le fou recule en a4."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Échec ET attaque du cavalier e5. Fourchette !"
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Les blancs doivent parer l'échec."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "La dame prend le cavalier. Les noirs ont une pièce de plus."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une fourchette, c'est une pièce qui attaque deux choses à la fois. Avec un échec, c'est encore plus fort. Et si tu joues les blancs : Ne prends pas e5 : joue cavalier en c3 ou roque. À toi de le rejouer !"
+    }
+  ]
+}

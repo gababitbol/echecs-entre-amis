@@ -1,0 +1,235 @@
+// Construit la timeline d'une vidéo de leçon : node tools/build-timeline.mjs <id-leçon>
+// Entrées : client/src/lessons/<id>.json (coups, flèches, erreur)
+//           scripts/<id>.json (texte de la voix off, découpé en phrases)
+//           public/voices/<id>/*.mp3 (voix ElevenLabs déjà générées)
+// Sortie :  src/data/<id>.json (tout ce que la composition Remotion doit savoir)
+import fs from "node:fs"
+import path from "node:path"
+import { execFileSync } from "node:child_process"
+import { fileURLToPath } from "node:url"
+import { Chess } from "../../server/node_modules/chess.js/dist/esm/chess.js"
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
+const id = process.argv[2]
+// --lent : version ×0,5 — les coups vont deux fois moins vite, la voix garde sa vitesse normale
+const TEMPO = process.argv.includes("--lent") ? 2 : 1
+// --short : vidéo courte pour TikTok/Reels/Shorts (accroche → avance rapide → erreur → « à toi » → solution)
+const SHORT = process.argv.includes("--short")
+const outId = SHORT ? `${id}-short` : TEMPO > 1 ? `${id}-lent` : id
+if (!id) throw new Error("usage : node tools/build-timeline.mjs <id-leçon>")
+
+const lesson = JSON.parse(fs.readFileSync(path.join(ROOT, "../client/src/lessons", `${id}.json`), "utf8"))
+const script = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", `${id}.json`), "utf8"))
+const FPS = 30
+
+const duration = (file) =>
+  Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString())
+
+// Aligne les mots du texte (avec ponctuation) sur les mots minutés renvoyés par la voix
+const norm = (w) => w.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "")
+function align(text, timed) {
+  const out = []
+  let j = 0
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const n = norm(w)
+    if (!n || j >= timed.length) {
+      const prev = out[out.length - 1]
+      out.push({ w, s: prev?.s ?? 0, e: prev?.e ?? 0 })
+      continue
+    }
+    const s = timed[j].start
+    let got = ""
+    let e = timed[j].end
+    while (j < timed.length && got.length < n.length) {
+      got += norm(timed[j].text)
+      e = timed[j].end
+      j++
+    }
+    out.push({ w, s, e })
+  }
+  return out
+}
+
+const voices = {}
+for (const s of script.segments) {
+  const file = path.join(ROOT, "public/voices", id, `${s.id}.mp3`)
+  if (!fs.existsSync(file)) throw new Error(`voix manquante : ${file}`)
+  const wf = file.replace(/\.mp3$/, ".words.json")
+  const words = fs.existsSync(wf) ? align(s.text, JSON.parse(fs.readFileSync(wf, "utf8"))) : null
+  voices[String(s.at)] = { id: s.id, text: s.text, src: `voices/${id}/${s.id}.mp3`, dur: duration(file), words }
+}
+
+// ---- Pièces avec identité stable (pour les faire glisser d'une case à l'autre)
+const chess = new Chess()
+const pieces = []
+for (const row of chess.board()) for (const p of row) if (p) pieces.push({ id: `${p.color}${p.type}-${p.square}`, color: p.color, type: p.type, square: p.square })
+const at = new Map(pieces.map((p) => [p.square, p.id]))
+
+const FR = { K: "R", Q: "D", R: "T", B: "F", N: "C" }
+const label = (san, i) => `${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${san.replace(/[KQRBN]/g, (c) => FR[c])}`
+
+const NOM = { k: "Le roi", q: "La dame", r: "La tour", b: "Le fou", n: "Le cavalier", p: "Le pion" }
+const NOM_PRIS = { k: "le roi", q: "la dame", r: "la tour", b: "le fou", n: "le cavalier", p: "le pion" }
+function describe(m) {
+  if (m.isKingsideCastle()) return "Petit roque"
+  if (m.isQueensideCastle()) return "Grand roque"
+  let d = m.captured ? `${NOM[m.piece]} prend ${NOM_PRIS[m.captured]} en ${m.to}` : `${NOM[m.piece]} va en ${m.to}`
+  if (m.promotion) d += ` et devient ${NOM_PRIS[m.promotion]}`
+  return d
+}
+
+const plies = lesson.coups.map((san, i) => {
+  const m = chess.move(san)
+  const moves = [{ id: at.get(m.from), from: m.from, to: m.to }]
+  let removed = null
+  let removedSquare = m.captured ? m.to : null
+  if (m.isEnPassant()) {
+    const sq = m.to[0] + m.from[1]
+    removedSquare = sq
+    removed = at.get(sq)
+    at.delete(sq)
+  } else if (m.captured) removed = at.get(m.to)
+  at.set(m.to, at.get(m.from))
+  at.delete(m.from)
+  if (m.isKingsideCastle() || m.isQueensideCastle()) {
+    const r = m.color === "w" ? "1" : "8"
+    const [rf, rt] = m.isKingsideCastle() ? [`h${r}`, `f${r}`] : [`a${r}`, `d${r}`]
+    moves.push({ id: at.get(rf), from: rf, to: rt })
+    at.set(rt, at.get(rf))
+    at.delete(rf)
+  }
+  let king = null
+  if (chess.inCheck()) for (const row of chess.board()) for (const p of row) if (p?.type === "k" && p.color === chess.turn()) king = p.square
+  return {
+    san: m.san,
+    label: label(m.san, i),
+    desc: describe(m),
+    color: m.color,
+    piece: m.piece,
+    captured: m.captured ?? null,
+    moves,
+    removed,
+    removedSquare,
+    promotion: m.promotion ? { id: moves[0].id, type: m.promotion } : null,
+    capture: !!m.captured,
+    check: chess.inCheck(),
+    mate: chess.isCheckmate(),
+    king,
+    arrows: (lesson.fleches[String(i)] ?? []).map((a) => [a.slice(0, 2), a.slice(2, 4)]),
+    mark: i === lesson.erreur ? "??" : lesson.erreur !== undefined && i === lesson.erreur + 1 ? "!" : null,
+  }
+})
+
+// ---- Minutage (en secondes, converti en images à la fin)
+const VOICE_AT = 1.05 * TEMPO // la voix parle une fois la pièce arrivée
+const THINK = 3.4 + (TEMPO - 1) * 1.5 // pause « Trouve le coup ! » avant le coup gagnant
+// durée réellement parlée (sans le silence à la fin du mp3)
+const speech = (v) => (v.words?.length ? Math.min(v.dur, v.words[v.words.length - 1].e + 0.15) : v.dur)
+let t = 0
+const scenes = {}
+const voiceTrack = []
+// voix isolée (accroche, phrases communes) → même forme que les voix de la leçon
+function line(rel) {
+  const file = path.join(ROOT, "public", `${rel}.mp3`)
+  const text = fs.readFileSync(path.join(ROOT, "public", `${rel}.txt`), "utf8")
+  const words = align(text, JSON.parse(fs.readFileSync(path.join(ROOT, "public", `${rel}.words.json`), "utf8")))
+  return { text, src: `${rel}.mp3`, dur: duration(file), words }
+}
+const say = (v, at, extra = {}) => voiceTrack.push({ src: v.src, start: at, dur: v.dur, text: v.text, words: v.words, ...extra })
+
+if (SHORT) {
+  const E = lesson.erreur
+  const hook = line(`voices/${id}/hook`)
+  say(hook, 0.25)
+  scenes.boardStart = 0.4
+  t = 0.7
+  // avance rapide jusqu'à l'erreur (pendant l'accroche)
+  const fast = Math.min(0.6, Math.max(0.22, 5.5 / Math.max(1, E)))
+  for (const [i, p] of plies.entries()) {
+    if (i < E) {
+      p.start = t
+      p.hold = fast
+    } else if (i === E) {
+      t = Math.max(t, 0.25 + speech(hook) - 0.2)
+      p.start = t
+      const v = line("voices/_common/erreur")
+      say(v, t + 0.9, { ply: i })
+      p.hold = 0.9 + speech(v) + 0.5
+    } else if (i === E + 1) {
+      const think = line("voices/_common/think")
+      p.think = t
+      say(think, t + 0.2)
+      t += 0.2 + speech(think) + 1.2
+      p.start = t
+      const v = voices[String(i)]
+      if (v) say(v, t + VOICE_AT, { ply: i })
+      p.hold = v ? VOICE_AT + speech(v) + 0.4 : 1.6
+    } else {
+      p.start = t
+      const last = i === plies.length - 1
+      const v = last ? voices[String(i)] : null
+      if (v) say(v, t + VOICE_AT, { ply: i })
+      p.hold = v ? VOICE_AT + speech(v) + 0.4 : 0.9
+      if (p.mate || last) p.hold = Math.max(p.hold, VOICE_AT + (v ? speech(v) : 0) + 1.6)
+    }
+    t += p.hold
+  }
+  scenes.outroStart = t
+  const outro = line("voices/_common/outro")
+  say(outro, t + 0.5)
+  t += 0.5 + speech(outro) + 1.4
+} else {
+  const intro = voices.intro
+  t = 0.4
+  if (intro) {
+    voiceTrack.push({ src: intro.src, start: t + 0.5, dur: intro.dur, text: intro.text, words: intro.words })
+    t += 0.5 + speech(intro) + 0.6
+  }
+  scenes.boardStart = t
+  for (const [i, p] of plies.entries()) {
+    if (lesson.erreur !== undefined && i === lesson.erreur + 1) {
+      p.think = t
+      t += THINK
+    }
+    p.start = t
+    const v = voices[String(i)]
+    if (v) {
+      voiceTrack.push({ src: v.src, start: t + VOICE_AT, dur: v.dur, text: v.text, ply: i, words: v.words })
+      p.hold = VOICE_AT + speech(v) + 0.55 * TEMPO
+    } else p.hold = 1.5 * TEMPO
+    if (p.mate) p.hold = Math.max(p.hold, VOICE_AT + (v ? speech(v) : 0) + 1.8 * TEMPO)
+    t += p.hold
+  }
+  scenes.outroStart = t
+  const outro = voices.outro
+  if (outro) {
+    voiceTrack.push({ src: outro.src, start: t + 0.6, dur: outro.dur, text: outro.text, words: outro.words })
+    t += 0.6 + speech(outro) + 2
+  } else t += 3
+}
+
+const f = (s) => Math.round(s * FPS)
+const data = {
+  id: outId,
+  tempo: TEMPO,
+  short: SHORT || undefined,
+  fps: FPS,
+  durationInFrames: f(t),
+  meta: {
+    nom: lesson.nom,
+    accroche: lesson.accroche,
+    categorie: lesson.categorie,
+    couleur: lesson.couleur,
+    ouverture: lesson.ouverture,
+    fin: lesson.fin,
+    conclusion: lesson.conclusion,
+    defense: lesson.defense,
+  },
+  scenes: { boardStart: f(scenes.boardStart), outroStart: f(scenes.outroStart) },
+  pieces,
+  plies: plies.map((p) => ({ ...p, start: f(p.start), hold: f(p.hold), think: p.think === undefined ? undefined : f(p.think) })),
+  voices: voiceTrack.map((v) => ({ ...v, start: f(v.start), dur: f(v.dur), words: v.words?.map((w) => ({ w: w.w, s: f(w.s), e: f(w.e) })) })),
+}
+fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })
+fs.writeFileSync(path.join(ROOT, "src/data", `${outId}.json`), JSON.stringify(data, null, 1))
+console.log(`${outId} : ${(t).toFixed(1)} s, ${plies.length} coups, ${voiceTrack.length} phrases`)

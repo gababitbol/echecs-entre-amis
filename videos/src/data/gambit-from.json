@@ -1,0 +1,1351 @@
+{
+ "id": "gambit-from",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2065,
+ "meta": {
+  "nom": "Le piège du gambit From",
+  "accroche": "Mat en 6 coups avec le fou",
+  "categorie": "mat-rapide",
+  "couleur": "noirs",
+  "ouverture": "Ouverture Bird",
+  "fin": "mat",
+  "conclusion": "Quand le pion f est parti, la diagonale e1-h4 devient une autoroute vers le roi.",
+  "defense": "Contre le gambit From, joue vite Cf3 : il couvre h4."
+ },
+ "scenes": {
+  "boardStart": 300,
+  "outroStart": 1606
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "f4",
+   "label": "1. f4",
+   "desc": "Le pion va en f4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f2",
+     "to": "f4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 300,
+   "hold": 124
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 424,
+   "hold": 106
+  },
+  {
+   "san": "fxe5",
+   "label": "2. fxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f4",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 530,
+   "hold": 45
+  },
+  {
+   "san": "d6",
+   "label": "2… d6",
+   "desc": "Le pion va en d6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 575,
+   "hold": 72
+  },
+  {
+   "san": "exd6",
+   "label": "3. exd6",
+   "desc": "Le pion prend le pion en d6",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "e5",
+     "to": "d6"
+    }
+   ],
+   "removed": "bp-d7",
+   "removedSquare": "d6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 647,
+   "hold": 45
+  },
+  {
+   "san": "Bxd6",
+   "label": "3… Fxd6",
+   "desc": "Le fou prend le pion en d6",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "d6"
+    }
+   ],
+   "removed": "wp-f2",
+   "removedSquare": "d6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d6",
+     "g3"
+    ],
+    [
+     "d8",
+     "h4"
+    ]
+   ],
+   "mark": null,
+   "start": 692,
+   "hold": 116
+  },
+  {
+   "san": "Nc3",
+   "label": "4. Cc3",
+   "desc": "Le cavalier va en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 808,
+   "hold": 156
+  },
+  {
+   "san": "Qh4+",
+   "label": "4… Dh4+",
+   "desc": "La dame va en h4",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "h4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [
+    [
+     "h4",
+     "e1"
+    ]
+   ],
+   "mark": "!",
+   "think": 964,
+   "start": 1066,
+   "hold": 71
+  },
+  {
+   "san": "g3",
+   "label": "5. g3",
+   "desc": "Le pion va en g3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-g2",
+     "from": "g2",
+     "to": "g3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1137,
+   "hold": 83
+  },
+  {
+   "san": "Qxg3+",
+   "label": "5… Dxg3+",
+   "desc": "La dame prend le pion en g3",
+   "color": "b",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "h4",
+     "to": "g3"
+    }
+   ],
+   "removed": "wp-g2",
+   "removedSquare": "g3",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [],
+   "mark": null,
+   "start": 1220,
+   "hold": 90
+  },
+  {
+   "san": "hxg3",
+   "label": "6. hxg3",
+   "desc": "Le pion prend la dame en g3",
+   "color": "w",
+   "piece": "p",
+   "captured": "q",
+   "moves": [
+    {
+     "id": "wp-h2",
+     "from": "h2",
+     "to": "g3"
+    }
+   ],
+   "removed": "bq-d8",
+   "removedSquare": "g3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1310,
+   "hold": 80
+  },
+  {
+   "san": "Bxg3#",
+   "label": "6… Fxg3#",
+   "desc": "Le fou prend le pion en g3",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "d6",
+     "to": "g3"
+    }
+   ],
+   "removed": "wp-h2",
+   "removedSquare": "g3",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": true,
+   "king": "e1",
+   "arrows": [
+    [
+     "g3",
+     "e1"
+    ]
+   ],
+   "mark": null,
+   "start": 1389,
+   "hold": 216
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/gambit-from/00-intro.mp3",
+   "start": 27,
+   "dur": 274,
+   "text": "Mat en 6 coups avec le fou. Voici le piège du gambit From. Contre f4, on sacrifie deux pions, puis la dame, pour un mat avec le fou.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "6",
+     "s": 13,
+     "e": 23
+    },
+    {
+     "w": "coups",
+     "s": 23,
+     "e": 32
+    },
+    {
+     "w": "avec",
+     "s": 32,
+     "e": 75
+    },
+    {
+     "w": "le",
+     "s": 75,
+     "e": 78
+    },
+    {
+     "w": "fou.",
+     "s": 79,
+     "e": 86
+    },
+    {
+     "w": "Voici",
+     "s": 87,
+     "e": 98
+    },
+    {
+     "w": "le",
+     "s": 99,
+     "e": 111
+    },
+    {
+     "w": "piège",
+     "s": 134,
+     "e": 143
+    },
+    {
+     "w": "du",
+     "s": 143,
+     "e": 156
+    },
+    {
+     "w": "gambit",
+     "s": 162,
+     "e": 177
+    },
+    {
+     "w": "From.",
+     "s": 178,
+     "e": 182
+    },
+    {
+     "w": "Contre",
+     "s": 182,
+     "e": 201
+    },
+    {
+     "w": "f4,",
+     "s": 201,
+     "e": 205
+    },
+    {
+     "w": "on",
+     "s": 205,
+     "e": 214
+    },
+    {
+     "w": "sacrifie",
+     "s": 220,
+     "e": 233
+    },
+    {
+     "w": "deux",
+     "s": 234,
+     "e": 239
+    },
+    {
+     "w": "pions,",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "puis",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "la",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "dame,",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "pour",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "un",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "mat",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "avec",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "le",
+     "s": 239,
+     "e": 250
+    },
+    {
+     "w": "fou.",
+     "s": 239,
+     "e": 250
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/00.mp3",
+   "start": 331,
+   "dur": 95,
+   "text": "L'ouverture Bird : le pion f quitte le roi.",
+   "ply": 0,
+   "words": [
+    {
+     "w": "L'ouverture",
+     "s": 3,
+     "e": 19
+    },
+    {
+     "w": "Bird",
+     "s": 19,
+     "e": 29
+    },
+    {
+     "w": ":",
+     "s": 19,
+     "e": 29
+    },
+    {
+     "w": "le",
+     "s": 36,
+     "e": 39
+    },
+    {
+     "w": "pion",
+     "s": 40,
+     "e": 46
+    },
+    {
+     "w": "f",
+     "s": 46,
+     "e": 50
+    },
+    {
+     "w": "quitte",
+     "s": 51,
+     "e": 57
+    },
+    {
+     "w": "le",
+     "s": 57,
+     "e": 60
+    },
+    {
+     "w": "roi.",
+     "s": 60,
+     "e": 71
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/01.mp3",
+   "start": 455,
+   "dur": 78,
+   "text": "Le gambit From : on offre un pion.",
+   "ply": 1,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "gambit",
+     "s": 9,
+     "e": 17
+    },
+    {
+     "w": "From",
+     "s": 17,
+     "e": 27
+    },
+    {
+     "w": ":",
+     "s": 17,
+     "e": 27
+    },
+    {
+     "w": "on",
+     "s": 33,
+     "e": 34
+    },
+    {
+     "w": "offre",
+     "s": 35,
+     "e": 42
+    },
+    {
+     "w": "un",
+     "s": 43,
+     "e": 44
+    },
+    {
+     "w": "pion.",
+     "s": 45,
+     "e": 54
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/03.mp3",
+   "start": 606,
+   "dur": 56,
+   "text": "Et encore un !",
+   "ply": 3,
+   "words": [
+    {
+     "w": "Et",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "encore",
+     "s": 7,
+     "e": 16
+    },
+    {
+     "w": "un",
+     "s": 17,
+     "e": 20
+    },
+    {
+     "w": "!",
+     "s": 17,
+     "e": 20
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/05.mp3",
+   "start": 724,
+   "dur": 87,
+   "text": "Le fou vise g3, près du roi blanc.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 15,
+     "e": 20
+    },
+    {
+     "w": "g3,",
+     "s": 21,
+     "e": 34
+    },
+    {
+     "w": "près",
+     "s": 41,
+     "e": 46
+    },
+    {
+     "w": "du",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "roi",
+     "s": 50,
+     "e": 55
+    },
+    {
+     "w": "blanc.",
+     "s": 55,
+     "e": 63
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/06.mp3",
+   "start": 839,
+   "dur": 127,
+   "text": "Erreur : il fallait cavalier en f3 pour couvrir la case h4.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "il",
+     "s": 24,
+     "e": 27
+    },
+    {
+     "w": "fallait",
+     "s": 27,
+     "e": 34
+    },
+    {
+     "w": "cavalier",
+     "s": 34,
+     "e": 46
+    },
+    {
+     "w": "en",
+     "s": 47,
+     "e": 49
+    },
+    {
+     "w": "f3",
+     "s": 49,
+     "e": 60
+    },
+    {
+     "w": "pour",
+     "s": 60,
+     "e": 65
+    },
+    {
+     "w": "couvrir",
+     "s": 66,
+     "e": 75
+    },
+    {
+     "w": "la",
+     "s": 76,
+     "e": 79
+    },
+    {
+     "w": "case",
+     "s": 79,
+     "e": 86
+    },
+    {
+     "w": "h4.",
+     "s": 86,
+     "e": 104
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/07.mp3",
+   "start": 1098,
+   "dur": 56,
+   "text": "Échec.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Échec.",
+     "s": 3,
+     "e": 19
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/08.mp3",
+   "start": 1169,
+   "dur": 56,
+   "text": "Seule défense.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "Seule",
+     "s": 3,
+     "e": 12
+    },
+    {
+     "w": "défense.",
+     "s": 12,
+     "e": 30
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/09.mp3",
+   "start": 1251,
+   "dur": 61,
+   "text": "On sacrifie la dame !",
+   "ply": 9,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "sacrifie",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "la",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "dame",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "!",
+     "s": 25,
+     "e": 37
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/10.mp3",
+   "start": 1341,
+   "dur": 56,
+   "text": "Le pion la prend.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "la",
+     "s": 14,
+     "e": 18
+    },
+    {
+     "w": "prend.",
+     "s": 18,
+     "e": 27
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/11.mp3",
+   "start": 1421,
+   "dur": 150,
+   "text": "Le fou prend g3 : échec et mat ! Le roi n'a aucune case.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "prend",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "g3",
+     "s": 21,
+     "e": 34
+    },
+    {
+     "w": ":",
+     "s": 21,
+     "e": 34
+    },
+    {
+     "w": "échec",
+     "s": 42,
+     "e": 52
+    },
+    {
+     "w": "et",
+     "s": 52,
+     "e": 54
+    },
+    {
+     "w": "mat",
+     "s": 54,
+     "e": 67
+    },
+    {
+     "w": "!",
+     "s": 54,
+     "e": 67
+    },
+    {
+     "w": "Le",
+     "s": 90,
+     "e": 95
+    },
+    {
+     "w": "roi",
+     "s": 96,
+     "e": 101
+    },
+    {
+     "w": "n'a",
+     "s": 102,
+     "e": 105
+    },
+    {
+     "w": "aucune",
+     "s": 105,
+     "e": 113
+    },
+    {
+     "w": "case.",
+     "s": 114,
+     "e": 126
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-from/99-outro.mp3",
+   "start": 1624,
+   "dur": 401,
+   "text": "À retenir : Quand le pion f est parti, la diagonale e1-h4 devient une autoroute vers le roi. Et si tu joues les blancs : Contre le gambit From, joue vite cavalier en f3 : il couvre h4. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Quand",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "le",
+     "s": 35,
+     "e": 38
+    },
+    {
+     "w": "pion",
+     "s": 38,
+     "e": 44
+    },
+    {
+     "w": "f",
+     "s": 44,
+     "e": 49
+    },
+    {
+     "w": "est",
+     "s": 49,
+     "e": 50
+    },
+    {
+     "w": "parti,",
+     "s": 51,
+     "e": 62
+    },
+    {
+     "w": "la",
+     "s": 70,
+     "e": 74
+    },
+    {
+     "w": "diagonale",
+     "s": 74,
+     "e": 87
+    },
+    {
+     "w": "e1-h4",
+     "s": 88,
+     "e": 108
+    },
+    {
+     "w": "devient",
+     "s": 108,
+     "e": 117
+    },
+    {
+     "w": "une",
+     "s": 117,
+     "e": 121
+    },
+    {
+     "w": "autoroute",
+     "s": 121,
+     "e": 133
+    },
+    {
+     "w": "vers",
+     "s": 133,
+     "e": 138
+    },
+    {
+     "w": "le",
+     "s": 138,
+     "e": 140
+    },
+    {
+     "w": "roi.",
+     "s": 141,
+     "e": 151
+    },
+    {
+     "w": "Et",
+     "s": 175,
+     "e": 178
+    },
+    {
+     "w": "si",
+     "s": 179,
+     "e": 183
+    },
+    {
+     "w": "tu",
+     "s": 183,
+     "e": 188
+    },
+    {
+     "w": "joues",
+     "s": 188,
+     "e": 191
+    },
+    {
+     "w": "les",
+     "s": 192,
+     "e": 195
+    },
+    {
+     "w": "blancs",
+     "s": 195,
+     "e": 203
+    },
+    {
+     "w": ":",
+     "s": 195,
+     "e": 203
+    },
+    {
+     "w": "Contre",
+     "s": 211,
+     "e": 219
+    },
+    {
+     "w": "le",
+     "s": 219,
+     "e": 222
+    },
+    {
+     "w": "gambit",
+     "s": 222,
+     "e": 229
+    },
+    {
+     "w": "From,",
+     "s": 230,
+     "e": 240
+    },
+    {
+     "w": "joue",
+     "s": 249,
+     "e": 252
+    },
+    {
+     "w": "vite",
+     "s": 253,
+     "e": 258
+    },
+    {
+     "w": "cavalier",
+     "s": 258,
+     "e": 271
+    },
+    {
+     "w": "en",
+     "s": 271,
+     "e": 273
+    },
+    {
+     "w": "f3",
+     "s": 273,
+     "e": 286
+    },
+    {
+     "w": ":",
+     "s": 273,
+     "e": 286
+    },
+    {
+     "w": "il",
+     "s": 294,
+     "e": 297
+    },
+    {
+     "w": "couvre",
+     "s": 298,
+     "e": 305
+    },
+    {
+     "w": "h4.",
+     "s": 306,
+     "e": 324
+    },
+    {
+     "w": "À",
+     "s": 347,
+     "e": 352
+    },
+    {
+     "w": "toi",
+     "s": 352,
+     "e": 358
+    },
+    {
+     "w": "de",
+     "s": 359,
+     "e": 361
+    },
+    {
+     "w": "le",
+     "s": 361,
+     "e": 363
+    },
+    {
+     "w": "rejouer",
+     "s": 364,
+     "e": 377
+    },
+    {
+     "w": "!",
+     "s": 364,
+     "e": 377
+    }
+   ]
+  }
+ ]
+}

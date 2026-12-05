@@ -1,0 +1,94 @@
+{
+  "id": "lasker-bauer",
+  "ordre": 37,
+  "nom": "Le double sacrifice des fous",
+  "accroche": "Lasker, 1889",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Ouverture Bird",
+  "idee": "Emanuel Lasker contre Bauer, Amsterdam 1889 : les deux fous se sacrifient en h7 et g7, le roi noir n'a plus d'abri.",
+  "coups": [
+    "f4",
+    "d5",
+    "e3",
+    "Nf6",
+    "b3",
+    "e6",
+    "Bb2",
+    "Be7",
+    "Bd3",
+    "b6",
+    "Nc3",
+    "Bb7",
+    "Nf3",
+    "Nbd7",
+    "O-O",
+    "O-O",
+    "Ne2",
+    "c5",
+    "Ng3",
+    "Qc7",
+    "Ne5",
+    "Nxe5",
+    "Bxe5",
+    "Qc6",
+    "Qe2",
+    "a6",
+    "Nh5",
+    "Nxh5",
+    "Bxh7+",
+    "Kxh7",
+    "Qxh5+",
+    "Kg8",
+    "Bxg7",
+    "Kxg7",
+    "Qg4+",
+    "Kh7",
+    "Rf3",
+    "e5",
+    "Rh3+",
+    "Qh6",
+    "Rxh6+",
+    "Kxh6",
+    "Qd7"
+  ],
+  "erreur": 27,
+  "fin": "gain-piece",
+  "explications": {
+    "6": "Le fou b2 vise g7.",
+    "8": "Le fou d3 vise h7.",
+    "26": "Le cavalier attaque le cavalier f6, le défenseur du roi.",
+    "27": "Les noirs prennent. Le roi perd son défenseur.",
+    "28": "Premier sacrifice : le fou prend h7 avec échec.",
+    "30": "La dame reprend le cavalier avec échec.",
+    "32": "Deuxième sacrifice : le fou prend g7 !",
+    "33": "Le roi prend.",
+    "34": "Échec de la dame.",
+    "36": "La tour arrive par la 3e rangée.",
+    "38": "Échec de la tour.",
+    "39": "La dame noire doit se sacrifier.",
+    "41": "Le roi reprend.",
+    "42": "Fourchette : la dame attaque les deux fous noirs. Les blancs gagnent une pièce et la partie."
+  },
+  "fleches": {
+    "6": [
+      "b2g7"
+    ],
+    "8": [
+      "d3h7"
+    ],
+    "32": [
+      "h5h8"
+    ],
+    "36": [
+      "f3h3"
+    ],
+    "42": [
+      "d7e7",
+      "d7b7"
+    ]
+  },
+  "conclusion": "Deux fous qui visent h7 et g7 sont des bombes : quand le défenseur f6 disparaît, ils explosent.",
+  "defense": "Garde toujours un défenseur pour h7, et ne laisse pas le cavalier f6 se faire échanger si facilement."
+}

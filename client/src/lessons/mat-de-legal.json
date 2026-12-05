@@ -1,0 +1,57 @@
+{
+  "id": "mat-de-legal",
+  "ordre": 3,
+  "nom": "Le mat de Légal",
+  "accroche": "Sacrifier sa dame pour mater",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense Philidor",
+  "idee": "On offre notre propre dame ! Si l'adversaire la prend par gourmandise, nos petites pièces font mat. Ce piège a plus de 250 ans.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "Bc4",
+    "Bg4",
+    "Nc3",
+    "g6",
+    "Nxe5",
+    "Bxd1",
+    "Bxf7+",
+    "Ke7",
+    "Nd5#"
+  ],
+  "erreur": 9,
+  "fin": "mat",
+  "explications": {
+    "3": "La défense Philidor : solide, mais un peu passive.",
+    "4": "Le fou vise f7, comme toujours.",
+    "5": "Le fou noir cloue notre cavalier : s'il bouge, notre dame en d1 peut être prise.",
+    "7": "Les noirs perdent un temps au lieu de sortir une pièce.",
+    "8": "Le coup génial : le cavalier prend e5 et ignore le clouage. Notre dame est offerte !",
+    "9": "Grosse erreur : les noirs prennent la dame.",
+    "10": "Échec ! Le fou prend f7, protégé par le cavalier. Le roi doit avancer en e7.",
+    "11": "Seule case pour le roi.",
+    "12": "Le deuxième cavalier saute en d5 : échec et mat avec trois petites pièces. Gagné sans dame !"
+  },
+  "fleches": {
+    "5": [
+      "g4d1"
+    ],
+    "8": [
+      "g4d1",
+      "e5f7"
+    ],
+    "10": [
+      "e5f7"
+    ],
+    "12": [
+      "d5e7",
+      "f7e6"
+    ]
+  },
+  "conclusion": "Un clouage sur la dame n'est pas un vrai clouage. Si le gain est plus grand que la dame, on peut la laisser.",
+  "defense": "Après Cxe5, ne prends pas la dame : joue ...dxe5. Tu perds juste un pion. Et plus tôt, développe une pièce au lieu de jouer ...g6."
+}

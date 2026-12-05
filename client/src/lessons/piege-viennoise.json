@@ -1,0 +1,46 @@
+{
+  "id": "piege-viennoise",
+  "ordre": 41,
+  "nom": "Le piège de la Viennoise",
+  "accroche": "Mat en 5 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Partie viennoise",
+  "idee": "Les noirs prennent notre pion e4. Notre dame arrive en h5 avec deux menaces : la case f7, et le cavalier e4.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nc3",
+    "Nf6",
+    "Bc4",
+    "Nxe4",
+    "Qh5",
+    "Nc6",
+    "Qxf7#"
+  ],
+  "erreur": 7,
+  "fin": "mat",
+  "explications": {
+    "2": "La partie viennoise.",
+    "4": "Le fou vise f7.",
+    "5": "Les noirs prennent le pion e4.",
+    "6": "La dame menace Dxf7 mat, et attaque le cavalier e4.",
+    "7": "Erreur : le cavalier se développe, mais ne défend pas f7. Il fallait …Cd6.",
+    "8": "La dame prend f7 : échec et mat !"
+  },
+  "fleches": {
+    "4": [
+      "c4f7"
+    ],
+    "6": [
+      "h5f7",
+      "h5e5"
+    ],
+    "8": [
+      "c4f7"
+    ]
+  },
+  "conclusion": "Toujours la même cible : f7. Un fou et une dame qui la visent, c'est une menace de mat.",
+  "defense": "Après Dh5, joue …Cd6 : le cavalier protège f7 et attaque le fou."
+}

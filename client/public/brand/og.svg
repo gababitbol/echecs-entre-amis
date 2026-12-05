@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 80) scale(700 500)">
+      <stop offset="0" stop-color="#e0b15a" stop-opacity=".28"/><stop offset="1" stop-color="#e0b15a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1100 600) scale(700 500)">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity=".2"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#14161b"/>
+  <rect width="1200" height="630" fill="url(#a)"/>
+  <rect width="1200" height="630" fill="url(#b)"/>
+  <image href="mark.svg" x="790" y="105" width="400" height="400"/>
+  <text x="80" y="250" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="800" font-size="104" fill="#f3f4f6">Fou du Roi</text>
+  <text x="84" y="330" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="600" font-size="44" fill="#e0b15a">L'école d'échecs en vidéo</text>
+  <text x="84" y="420" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="500" font-size="34" fill="#9aa3b2">Pièges, mats rapides et parties de légende.</text>
+  <text x="84" y="468" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="500" font-size="34" fill="#9aa3b2">1 minute par jour. Gratuit, sans compte.</text>
+</svg>

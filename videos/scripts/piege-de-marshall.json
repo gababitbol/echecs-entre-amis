@@ -1,0 +1,73 @@
+{
+  "lesson": "piege-de-marshall",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Sacrifice en h2. Voici le piège de Marshall. Frank Marshall a préparé ce piège dans la Petrov : un fou se sacrifie en h2, un cavalier s'invite en f2, et la tour e1 tombe."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Le cavalier s'installe en e4."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le fou cloue le cavalier f3."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Le pion f défend notre cavalier e4."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Imprécis : la tour attaque e4… mais elle se met sur une case dangereuse."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Sacrifice ! Le fou prend h2 avec échec."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "Le roi prend."
+    },
+    {
+      "id": "21",
+      "at": 21,
+      "text": "Le cavalier prend f2 et attaque la dame."
+    },
+    {
+      "id": "23",
+      "at": 23,
+      "text": "On prend le fou d3."
+    },
+    {
+      "id": "25",
+      "at": 25,
+      "text": "On enlève le cavalier qui protégeait le roi."
+    },
+    {
+      "id": "27",
+      "at": 27,
+      "text": "Échec de la dame."
+    },
+    {
+      "id": "29",
+      "at": 29,
+      "text": "La dame prend la tour e1 avec échec. Les noirs ont gagné du matériel et l'attaque continue."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un fou qui vise h2 et une dame qui peut arriver en h4 : c'est le début de beaucoup d'attaques. Et si tu joues les blancs : Ne place pas ta tour en e1 si les pièces noires peuvent attaquer f2 et h2. À toi de le rejouer !"
+    }
+  ]
+}

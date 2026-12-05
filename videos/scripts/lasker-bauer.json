@@ -1,0 +1,88 @@
+{
+  "lesson": "lasker-bauer",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Lasker, 1889. Voici le double sacrifice des fous. Emanuel Lasker contre Bauer, Amsterdam 1889 : les deux fous se sacrifient en h7 et g7, le roi noir n'a plus d'abri."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le fou b2 vise g7."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Le fou d3 vise h7."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Le cavalier attaque le cavalier f6, le défenseur du roi."
+    },
+    {
+      "id": "27",
+      "at": 27,
+      "text": "Les noirs prennent. Le roi perd son défenseur."
+    },
+    {
+      "id": "28",
+      "at": 28,
+      "text": "Premier sacrifice : le fou prend h7 avec échec."
+    },
+    {
+      "id": "30",
+      "at": 30,
+      "text": "La dame reprend le cavalier avec échec."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "Deuxième sacrifice : le fou prend g7 !"
+    },
+    {
+      "id": "33",
+      "at": 33,
+      "text": "Le roi prend."
+    },
+    {
+      "id": "34",
+      "at": 34,
+      "text": "Échec de la dame."
+    },
+    {
+      "id": "36",
+      "at": 36,
+      "text": "La tour arrive par la 3e rangée."
+    },
+    {
+      "id": "38",
+      "at": 38,
+      "text": "Échec de la tour."
+    },
+    {
+      "id": "39",
+      "at": 39,
+      "text": "La dame noire doit se sacrifier."
+    },
+    {
+      "id": "41",
+      "at": 41,
+      "text": "Le roi reprend."
+    },
+    {
+      "id": "42",
+      "at": 42,
+      "text": "Fourchette : la dame attaque les deux fous noirs. Les blancs gagnent une pièce et la partie."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Deux fous qui visent h7 et g7 sont des bombes : quand le défenseur f6 disparaît, ils explosent. Et si tu joues les noirs : Garde toujours un défenseur pour h7, et ne laisse pas le cavalier f6 se faire échanger si facilement. À toi de le rejouer !"
+    }
+  ]
+}

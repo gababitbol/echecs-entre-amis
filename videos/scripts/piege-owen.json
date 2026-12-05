@@ -1,0 +1,68 @@
+{
+  "lesson": "piege-owen",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat avec un fou en g6. Voici le piège de la défense Owen. Les noirs avancent le pion f et laissent leur roi tout nu. Le pion g6 avance avec des échecs et un fou termine le travail."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "Le fou vise la case g6."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Les noirs attaquent e4 avec le pion f : leur roi s'affaiblit."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Le fou noir mange g2 et vise notre tour h1."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "Échec de la dame en h5."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Les noirs bloquent avec g6, et ce pion attaque notre dame."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "On prend g6 ! On menace pion g prend h7 avec échec à la découverte."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Erreur : le cavalier attaque la dame."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Échec à la découverte du pion ! Il prend h7."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Le cavalier prend la dame."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le fou en g6 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un pion qui avance vers la promotion, avec échec, peut être plus fort qu'une dame. Et si tu joues les noirs : Ne joue pas f5 si tôt. Et après dame en h5, échec g6 pion f prend g6, joue fou en g7 pour défendre. À toi de le rejouer !"
+    }
+  ]
+}

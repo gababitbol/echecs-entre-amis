@@ -1,0 +1,60 @@
+{
+  "id": "piege-englund",
+  "ordre": 7,
+  "nom": "Le piège du gambit Englund",
+  "accroche": "Mat en c1 en 8 coups",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Gambit Englund",
+  "idee": "On donne le pion e5 contre 1.d4. Notre dame va manger le pion b2, et le coin de l'échiquier devient un piège mortel.",
+  "coups": [
+    "d4",
+    "e5",
+    "dxe5",
+    "Nc6",
+    "Nf3",
+    "Qe7",
+    "Bf4",
+    "Qb4+",
+    "Bd2",
+    "Qxb2",
+    "Bc3",
+    "Bb4",
+    "Qd2",
+    "Bxc3",
+    "Qxc3",
+    "Qc1#"
+  ],
+  "erreur": 10,
+  "fin": "mat",
+  "explications": {
+    "1": "Le gambit Englund : on offre un pion tout de suite.",
+    "5": "La dame attaque e5 et prépare sa sortie.",
+    "7": "Échec, et la dame attaque aussi b2. Double attaque !",
+    "9": "La dame mange b2 et menace la tour a1.",
+    "10": "Erreur : le fou attaque la dame. Il fallait jouer Cc3.",
+    "11": "Contre-attaque : notre fou cloue le fou c3 contre le roi.",
+    "12": "Les blancs défendent avec la dame.",
+    "13": "On prend le fou.",
+    "14": "La dame reprend… mais elle abandonne la case c1.",
+    "15": "Dame en c1 : échec et mat !"
+  },
+  "fleches": {
+    "7": [
+      "b4e1",
+      "b4b2"
+    ],
+    "9": [
+      "b2a1"
+    ],
+    "11": [
+      "b4e1"
+    ],
+    "15": [
+      "c1e1"
+    ]
+  },
+  "conclusion": "Quand ta dame est dans le camp adverse, cherche les cases que plus personne ne défend.",
+  "defense": "Après ...Dxb2, joue Cc3 : la tour est protégée et tout va bien."
+}

@@ -1,0 +1,43 @@
+{
+  "lesson": "caro-kann-etouffe",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en 6 coups. Voici le mat étouffé de la Caro-Kann. Un piège d'à peine 6 coups. Notre dame se place en face du roi noir, et un cavalier fait mat étouffé."
+    },
+    {
+      "id": "01",
+      "at": 1,
+      "text": "La défense Caro-Kann."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Notre cavalier est bien placé au centre."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "La dame se met sur la colonne e, en face du roi. Elle tend un piège."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Erreur naturelle : le cavalier se développe… mais la case d6 n'est plus surveillée."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Cavalier en d6 : échec et mat ! Le pion e7 ne peut pas le prendre : il est cloué par notre dame. Le roi est étouffé par ses pièces."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Un pion cloué devant son roi ne défend plus rien. Et si tu joues les noirs : Après dame en e2, joue cavalier d en f6 : le cavalier d7 chasse notre cavalier et libère la case. À toi de le rejouer !"
+    }
+  ]
+}

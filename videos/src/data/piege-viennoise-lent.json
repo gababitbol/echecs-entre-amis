@@ -1,0 +1,1212 @@
+{
+ "id": "piege-viennoise-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 2454,
+ "meta": {
+  "nom": "Le piège de la Viennoise",
+  "accroche": "Mat en 5 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "ouverture": "Partie viennoise",
+  "fin": "mat",
+  "conclusion": "Toujours la même cible : f7. Un fou et une dame qui la visent, c'est une menace de mat.",
+  "defense": "Après Dh5, joue …Cd6 : le cavalier protège f7 et attaque le fou."
+ },
+ "scenes": {
+  "boardStart": 380,
+  "outroStart": 1936
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 380,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 470,
+   "hold": 90
+  },
+  {
+   "san": "Nc3",
+   "label": "2. Cc3",
+   "desc": "Le cavalier va en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 560,
+   "hold": 137
+  },
+  {
+   "san": "Nf6",
+   "label": "2… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 697,
+   "hold": 90
+  },
+  {
+   "san": "Bc4",
+   "label": "3. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": null,
+   "start": 787,
+   "hold": 138
+  },
+  {
+   "san": "Nxe4",
+   "label": "3… Cxe4",
+   "desc": "Le cavalier prend le pion en e4",
+   "color": "b",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "e4"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 925,
+   "hold": 148
+  },
+  {
+   "san": "Qh5",
+   "label": "4. Dh5",
+   "desc": "La dame va en h5",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "h5",
+     "f7"
+    ],
+    [
+     "h5",
+     "e5"
+    ]
+   ],
+   "mark": null,
+   "start": 1073,
+   "hold": 204
+  },
+  {
+   "san": "Nc6",
+   "label": "4… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1278,
+   "hold": 270
+  },
+  {
+   "san": "Qxf7#",
+   "label": "5. Dxf7#",
+   "desc": "La dame prend le pion en f7",
+   "color": "w",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "h5",
+     "to": "f7"
+    }
+   ],
+   "removed": "bp-f7",
+   "removedSquare": "f7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": true,
+   "king": "e8",
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": "!",
+   "think": 1548,
+   "start": 1695,
+   "hold": 241
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-viennoise/00-intro.mp3",
+   "start": 27,
+   "dur": 354,
+   "text": "Mat en 5 coups. Voici le piège de la Viennoise. Les noirs prennent notre pion e4. Notre dame arrive en h5 avec deux menaces : la case f7, et le cavalier e4.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "5",
+     "s": 13,
+     "e": 28
+    },
+    {
+     "w": "coups.",
+     "s": 52,
+     "e": 63
+    },
+    {
+     "w": "Voici",
+     "s": 64,
+     "e": 75
+    },
+    {
+     "w": "le",
+     "s": 75,
+     "e": 78
+    },
+    {
+     "w": "piège",
+     "s": 78,
+     "e": 99
+    },
+    {
+     "w": "de",
+     "s": 122,
+     "e": 127
+    },
+    {
+     "w": "la",
+     "s": 127,
+     "e": 134
+    },
+    {
+     "w": "Viennoise.",
+     "s": 135,
+     "e": 150
+    },
+    {
+     "w": "Les",
+     "s": 151,
+     "e": 157
+    },
+    {
+     "w": "noirs",
+     "s": 157,
+     "e": 207
+    },
+    {
+     "w": "prennent",
+     "s": 207,
+     "e": 220
+    },
+    {
+     "w": "notre",
+     "s": 220,
+     "e": 241
+    },
+    {
+     "w": "pion",
+     "s": 241,
+     "e": 245
+    },
+    {
+     "w": "e4.",
+     "s": 245,
+     "e": 260
+    },
+    {
+     "w": "Notre",
+     "s": 267,
+     "e": 279
+    },
+    {
+     "w": "dame",
+     "s": 279,
+     "e": 300
+    },
+    {
+     "w": "arrive",
+     "s": 301,
+     "e": 315
+    },
+    {
+     "w": "en",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "h5",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "avec",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "deux",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "menaces",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": ":",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "la",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "case",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "f7,",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "et",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "le",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "cavalier",
+     "s": 315,
+     "e": 330
+    },
+    {
+     "w": "e4.",
+     "s": 315,
+     "e": 330
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/02.mp3",
+   "start": 623,
+   "dur": 60,
+   "text": "La partie viennoise.",
+   "ply": 2,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "partie",
+     "s": 9,
+     "e": 18
+    },
+    {
+     "w": "viennoise.",
+     "s": 18,
+     "e": 37
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/04.mp3",
+   "start": 850,
+   "dur": 61,
+   "text": "Le fou vise f7.",
+   "ply": 4,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "f7.",
+     "s": 21,
+     "e": 38
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/05.mp3",
+   "start": 988,
+   "dur": 72,
+   "text": "Les noirs prennent le pion e4.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "prennent",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "pion",
+     "s": 26,
+     "e": 32
+    },
+    {
+     "w": "e4.",
+     "s": 33,
+     "e": 48
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/06.mp3",
+   "start": 1136,
+   "dur": 127,
+   "text": "La dame menace dame prend f7 mat, et attaque le cavalier e4.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "menace",
+     "s": 14,
+     "e": 24
+    },
+    {
+     "w": "dame",
+     "s": 24,
+     "e": 30
+    },
+    {
+     "w": "prend",
+     "s": 30,
+     "e": 36
+    },
+    {
+     "w": "f7",
+     "s": 37,
+     "e": 46
+    },
+    {
+     "w": "mat,",
+     "s": 46,
+     "e": 54
+    },
+    {
+     "w": "et",
+     "s": 63,
+     "e": 65
+    },
+    {
+     "w": "attaque",
+     "s": 65,
+     "e": 73
+    },
+    {
+     "w": "le",
+     "s": 74,
+     "e": 76
+    },
+    {
+     "w": "cavalier",
+     "s": 77,
+     "e": 88
+    },
+    {
+     "w": "e4.",
+     "s": 89,
+     "e": 104
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/07.mp3",
+   "start": 1341,
+   "dur": 194,
+   "text": "Erreur : le cavalier se développe, mais ne défend pas f7. Il fallait cavalier en d6.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "le",
+     "s": 24,
+     "e": 26
+    },
+    {
+     "w": "cavalier",
+     "s": 26,
+     "e": 38
+    },
+    {
+     "w": "se",
+     "s": 38,
+     "e": 41
+    },
+    {
+     "w": "développe,",
+     "s": 42,
+     "e": 54
+    },
+    {
+     "w": "mais",
+     "s": 63,
+     "e": 66
+    },
+    {
+     "w": "ne",
+     "s": 66,
+     "e": 69
+    },
+    {
+     "w": "défend",
+     "s": 69,
+     "e": 78
+    },
+    {
+     "w": "pas",
+     "s": 78,
+     "e": 83
+    },
+    {
+     "w": "f7.",
+     "s": 83,
+     "e": 100
+    },
+    {
+     "w": "Il",
+     "s": 123,
+     "e": 129
+    },
+    {
+     "w": "fallait",
+     "s": 129,
+     "e": 136
+    },
+    {
+     "w": "cavalier",
+     "s": 136,
+     "e": 149
+    },
+    {
+     "w": "en",
+     "s": 149,
+     "e": 151
+    },
+    {
+     "w": "d6.",
+     "s": 151,
+     "e": 169
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/08.mp3",
+   "start": 1758,
+   "dur": 89,
+   "text": "La dame prend f7 : échec et mat !",
+   "ply": 8,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "prend",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "f7",
+     "s": 22,
+     "e": 34
+    },
+    {
+     "w": ":",
+     "s": 22,
+     "e": 34
+    },
+    {
+     "w": "échec",
+     "s": 40,
+     "e": 50
+    },
+    {
+     "w": "et",
+     "s": 50,
+     "e": 52
+    },
+    {
+     "w": "mat",
+     "s": 52,
+     "e": 66
+    },
+    {
+     "w": "!",
+     "s": 52,
+     "e": 66
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-viennoise/99-outro.mp3",
+   "start": 1954,
+   "dur": 459,
+   "text": "À retenir : Toujours la même cible : f7. Un fou et une dame qui la visent, c'est une menace de mat. Et si tu joues les noirs : Après dame en h5, joue cavalier en d6 : le cavalier protège f7 et attaque le fou. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Toujours",
+     "s": 30,
+     "e": 39
+    },
+    {
+     "w": "la",
+     "s": 40,
+     "e": 42
+    },
+    {
+     "w": "même",
+     "s": 42,
+     "e": 48
+    },
+    {
+     "w": "cible",
+     "s": 48,
+     "e": 58
+    },
+    {
+     "w": ":",
+     "s": 48,
+     "e": 58
+    },
+    {
+     "w": "f7.",
+     "s": 65,
+     "e": 82
+    },
+    {
+     "w": "Un",
+     "s": 105,
+     "e": 110
+    },
+    {
+     "w": "fou",
+     "s": 110,
+     "e": 117
+    },
+    {
+     "w": "et",
+     "s": 117,
+     "e": 119
+    },
+    {
+     "w": "une",
+     "s": 119,
+     "e": 123
+    },
+    {
+     "w": "dame",
+     "s": 123,
+     "e": 130
+    },
+    {
+     "w": "qui",
+     "s": 130,
+     "e": 134
+    },
+    {
+     "w": "la",
+     "s": 134,
+     "e": 137
+    },
+    {
+     "w": "visent,",
+     "s": 137,
+     "e": 147
+    },
+    {
+     "w": "c'est",
+     "s": 153,
+     "e": 156
+    },
+    {
+     "w": "une",
+     "s": 157,
+     "e": 162
+    },
+    {
+     "w": "menace",
+     "s": 162,
+     "e": 171
+    },
+    {
+     "w": "de",
+     "s": 171,
+     "e": 175
+    },
+    {
+     "w": "mat.",
+     "s": 175,
+     "e": 188
+    },
+    {
+     "w": "Et",
+     "s": 212,
+     "e": 215
+    },
+    {
+     "w": "si",
+     "s": 216,
+     "e": 220
+    },
+    {
+     "w": "tu",
+     "s": 221,
+     "e": 225
+    },
+    {
+     "w": "joues",
+     "s": 225,
+     "e": 228
+    },
+    {
+     "w": "les",
+     "s": 229,
+     "e": 231
+    },
+    {
+     "w": "noirs",
+     "s": 231,
+     "e": 242
+    },
+    {
+     "w": ":",
+     "s": 231,
+     "e": 242
+    },
+    {
+     "w": "Après",
+     "s": 248,
+     "e": 255
+    },
+    {
+     "w": "dame",
+     "s": 255,
+     "e": 261
+    },
+    {
+     "w": "en",
+     "s": 262,
+     "e": 263
+    },
+    {
+     "w": "h5,",
+     "s": 264,
+     "e": 278
+    },
+    {
+     "w": "joue",
+     "s": 285,
+     "e": 288
+    },
+    {
+     "w": "cavalier",
+     "s": 288,
+     "e": 300
+    },
+    {
+     "w": "en",
+     "s": 300,
+     "e": 302
+    },
+    {
+     "w": "d6",
+     "s": 302,
+     "e": 318
+    },
+    {
+     "w": ":",
+     "s": 302,
+     "e": 318
+    },
+    {
+     "w": "le",
+     "s": 325,
+     "e": 327
+    },
+    {
+     "w": "cavalier",
+     "s": 327,
+     "e": 339
+    },
+    {
+     "w": "protège",
+     "s": 339,
+     "e": 351
+    },
+    {
+     "w": "f7",
+     "s": 351,
+     "e": 361
+    },
+    {
+     "w": "et",
+     "s": 361,
+     "e": 363
+    },
+    {
+     "w": "attaque",
+     "s": 363,
+     "e": 371
+    },
+    {
+     "w": "le",
+     "s": 371,
+     "e": 374
+    },
+    {
+     "w": "fou.",
+     "s": 375,
+     "e": 382
+    },
+    {
+     "w": "À",
+     "s": 406,
+     "e": 410
+    },
+    {
+     "w": "toi",
+     "s": 410,
+     "e": 417
+    },
+    {
+     "w": "de",
+     "s": 417,
+     "e": 419
+    },
+    {
+     "w": "le",
+     "s": 419,
+     "e": 422
+    },
+    {
+     "w": "rejouer",
+     "s": 422,
+     "e": 435
+    },
+    {
+     "w": "!",
+     "s": 422,
+     "e": 435
+    }
+   ]
+  }
+ ]
+}

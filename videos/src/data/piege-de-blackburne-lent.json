@@ -1,0 +1,1679 @@
+{
+ "id": "piege-de-blackburne-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 3387,
+ "meta": {
+  "nom": "Le piège de Blackburne",
+  "accroche": "Mat étouffé en 7 coups",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Partie italienne",
+  "fin": "mat",
+  "conclusion": "Un pion qui a l'air gratuit au début de la partie cache souvent un piège. Demande-toi toujours : pourquoi il me le laisse ?",
+  "defense": "Contre ...Cd4, ne prends pas e5 : échange en d4 (Cxd4) ou roque tranquillement."
+ },
+ "scenes": {
+  "boardStart": 403,
+  "outroStart": 2811
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 403,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 493,
+   "hold": 90
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 583,
+   "hold": 90
+  },
+  {
+   "san": "Nc6",
+   "label": "2… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 673,
+   "hold": 90
+  },
+  {
+   "san": "Bc4",
+   "label": "3. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 763,
+   "hold": 90
+  },
+  {
+   "san": "Nd4",
+   "label": "3… Cd4",
+   "desc": "Le cavalier va en d4",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "c6",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d4",
+     "f3"
+    ]
+   ],
+   "mark": null,
+   "start": 853,
+   "hold": 213
+  },
+  {
+   "san": "Nxe5",
+   "label": "4. Cxe5",
+   "desc": "Le cavalier prend le pion en e5",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1066,
+   "hold": 134
+  },
+  {
+   "san": "Qg5",
+   "label": "4… Dg5",
+   "desc": "La dame va en g5",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "g5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "g5",
+     "e5"
+    ],
+    [
+     "g5",
+     "g2"
+    ]
+   ],
+   "mark": null,
+   "start": 1200,
+   "hold": 181
+  },
+  {
+   "san": "Nxf7",
+   "label": "5. Cxf7",
+   "desc": "Le cavalier prend le pion en f7",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "e5",
+     "to": "f7"
+    }
+   ],
+   "removed": "bp-f7",
+   "removedSquare": "f7",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1381,
+   "hold": 217
+  },
+  {
+   "san": "Qxg2",
+   "label": "5… Dxg2",
+   "desc": "La dame prend le pion en g2",
+   "color": "b",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "g5",
+     "to": "g2"
+    }
+   ],
+   "removed": "wp-g2",
+   "removedSquare": "g2",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "g2",
+     "h1"
+    ]
+   ],
+   "mark": "!",
+   "think": 1598,
+   "start": 1745,
+   "hold": 163
+  },
+  {
+   "san": "Rf1",
+   "label": "6. Tf1",
+   "desc": "La tour va en f1",
+   "color": "w",
+   "piece": "r",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wr-h1",
+     "from": "h1",
+     "to": "f1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1908,
+   "hold": 132
+  },
+  {
+   "san": "Qxe4+",
+   "label": "6… Dxe4+",
+   "desc": "La dame prend le pion en e4",
+   "color": "b",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "g2",
+     "to": "e4"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [],
+   "mark": null,
+   "start": 2040,
+   "hold": 179
+  },
+  {
+   "san": "Be2",
+   "label": "7. Fe2",
+   "desc": "Le fou va en e2",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "c4",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d4",
+     "f3"
+    ]
+   ],
+   "mark": null,
+   "start": 2218,
+   "hold": 202
+  },
+  {
+   "san": "Nf3#",
+   "label": "7… Cf3#",
+   "desc": "Le cavalier va en f3",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "d4",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e1",
+   "arrows": [
+    [
+     "f3",
+     "e1"
+    ]
+   ],
+   "mark": null,
+   "start": 2421,
+   "hold": 391
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-de-blackburne/00-intro.mp3",
+   "start": 27,
+   "dur": 377,
+   "text": "Mat étouffé en 7 coups. Voici le piège de Blackburne. On laisse le pion e5 comme appât. Si les blancs le prennent avec le cavalier, notre dame attaque deux choses à la fois, et le roi blanc finit étouffé.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "étouffé",
+     "s": 11,
+     "e": 22
+    },
+    {
+     "w": "en",
+     "s": 22,
+     "e": 24
+    },
+    {
+     "w": "7",
+     "s": 24,
+     "e": 39
+    },
+    {
+     "w": "coups.",
+     "s": 63,
+     "e": 74
+    },
+    {
+     "w": "Voici",
+     "s": 75,
+     "e": 86
+    },
+    {
+     "w": "le",
+     "s": 87,
+     "e": 90
+    },
+    {
+     "w": "piège",
+     "s": 90,
+     "e": 109
+    },
+    {
+     "w": "de",
+     "s": 132,
+     "e": 135
+    },
+    {
+     "w": "Blackburne.",
+     "s": 136,
+     "e": 152
+    },
+    {
+     "w": "On",
+     "s": 153,
+     "e": 162
+    },
+    {
+     "w": "laisse",
+     "s": 163,
+     "e": 178
+    },
+    {
+     "w": "le",
+     "s": 201,
+     "e": 208
+    },
+    {
+     "w": "pion",
+     "s": 208,
+     "e": 216
+    },
+    {
+     "w": "e5",
+     "s": 216,
+     "e": 220
+    },
+    {
+     "w": "comme",
+     "s": 220,
+     "e": 228
+    },
+    {
+     "w": "appât.",
+     "s": 228,
+     "e": 237
+    },
+    {
+     "w": "Si",
+     "s": 237,
+     "e": 252
+    },
+    {
+     "w": "les",
+     "s": 259,
+     "e": 266
+    },
+    {
+     "w": "blancs",
+     "s": 267,
+     "e": 281
+    },
+    {
+     "w": "le",
+     "s": 281,
+     "e": 285
+    },
+    {
+     "w": "prennent",
+     "s": 286,
+     "e": 297
+    },
+    {
+     "w": "avec",
+     "s": 297,
+     "e": 306
+    },
+    {
+     "w": "le",
+     "s": 315,
+     "e": 315
+    },
+    {
+     "w": "cavalier,",
+     "s": 316,
+     "e": 329
+    },
+    {
+     "w": "notre",
+     "s": 329,
+     "e": 336
+    },
+    {
+     "w": "dame",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "attaque",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "deux",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "choses",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "à",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "la",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "fois,",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "et",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "le",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "roi",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "blanc",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "finit",
+     "s": 337,
+     "e": 353
+    },
+    {
+     "w": "étouffé.",
+     "s": 337,
+     "e": 353
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/05.mp3",
+   "start": 916,
+   "dur": 137,
+   "text": "Coup piège : le cavalier saute en d4 et laisse le pion e5 sans défense.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Coup",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "piège",
+     "s": 8,
+     "e": 20
+    },
+    {
+     "w": ":",
+     "s": 8,
+     "e": 20
+    },
+    {
+     "w": "le",
+     "s": 27,
+     "e": 29
+    },
+    {
+     "w": "cavalier",
+     "s": 30,
+     "e": 41
+    },
+    {
+     "w": "saute",
+     "s": 42,
+     "e": 49
+    },
+    {
+     "w": "en",
+     "s": 49,
+     "e": 51
+    },
+    {
+     "w": "d4",
+     "s": 51,
+     "e": 63
+    },
+    {
+     "w": "et",
+     "s": 64,
+     "e": 65
+    },
+    {
+     "w": "laisse",
+     "s": 65,
+     "e": 71
+    },
+    {
+     "w": "le",
+     "s": 71,
+     "e": 75
+    },
+    {
+     "w": "pion",
+     "s": 75,
+     "e": 82
+    },
+    {
+     "w": "e5",
+     "s": 82,
+     "e": 90
+    },
+    {
+     "w": "sans",
+     "s": 90,
+     "e": 94
+    },
+    {
+     "w": "défense.",
+     "s": 94,
+     "e": 113
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/06.mp3",
+   "start": 1129,
+   "dur": 58,
+   "text": "Les blancs prennent l'appât.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "prennent",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "l'appât.",
+     "s": 22,
+     "e": 34
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/07.mp3",
+   "start": 1263,
+   "dur": 104,
+   "text": "La dame attaque à la fois le cavalier e5 et le pion g2.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "attaque",
+     "s": 13,
+     "e": 22
+    },
+    {
+     "w": "à",
+     "s": 22,
+     "e": 23
+    },
+    {
+     "w": "la",
+     "s": 24,
+     "e": 26
+    },
+    {
+     "w": "fois",
+     "s": 27,
+     "e": 31
+    },
+    {
+     "w": "le",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "cavalier",
+     "s": 35,
+     "e": 47
+    },
+    {
+     "w": "e5",
+     "s": 48,
+     "e": 58
+    },
+    {
+     "w": "et",
+     "s": 58,
+     "e": 59
+    },
+    {
+     "w": "le",
+     "s": 59,
+     "e": 63
+    },
+    {
+     "w": "pion",
+     "s": 63,
+     "e": 69
+    },
+    {
+     "w": "g2.",
+     "s": 69,
+     "e": 81
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/08.mp3",
+   "start": 1444,
+   "dur": 140,
+   "text": "Erreur fatale : le cavalier attaque la dame et la tour, mais oublie son roi.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "fatale",
+     "s": 12,
+     "e": 27
+    },
+    {
+     "w": ":",
+     "s": 12,
+     "e": 27
+    },
+    {
+     "w": "le",
+     "s": 35,
+     "e": 37
+    },
+    {
+     "w": "cavalier",
+     "s": 37,
+     "e": 49
+    },
+    {
+     "w": "attaque",
+     "s": 49,
+     "e": 58
+    },
+    {
+     "w": "la",
+     "s": 58,
+     "e": 61
+    },
+    {
+     "w": "dame",
+     "s": 62,
+     "e": 68
+    },
+    {
+     "w": "et",
+     "s": 68,
+     "e": 69
+    },
+    {
+     "w": "la",
+     "s": 69,
+     "e": 72
+    },
+    {
+     "w": "tour,",
+     "s": 73,
+     "e": 82
+    },
+    {
+     "w": "mais",
+     "s": 88,
+     "e": 91
+    },
+    {
+     "w": "oublie",
+     "s": 92,
+     "e": 100
+    },
+    {
+     "w": "son",
+     "s": 101,
+     "e": 105
+    },
+    {
+     "w": "roi.",
+     "s": 105,
+     "e": 116
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/09.mp3",
+   "start": 1808,
+   "dur": 86,
+   "text": "La dame prend g2 et menace la tour h1.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "prend",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "g2",
+     "s": 22,
+     "e": 31
+    },
+    {
+     "w": "et",
+     "s": 31,
+     "e": 33
+    },
+    {
+     "w": "menace",
+     "s": 33,
+     "e": 42
+    },
+    {
+     "w": "la",
+     "s": 42,
+     "e": 46
+    },
+    {
+     "w": "tour",
+     "s": 47,
+     "e": 53
+    },
+    {
+     "w": "h1.",
+     "s": 53,
+     "e": 63
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/10.mp3",
+   "start": 1971,
+   "dur": 56,
+   "text": "La tour se sauve.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "tour",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "se",
+     "s": 15,
+     "e": 19
+    },
+    {
+     "w": "sauve.",
+     "s": 19,
+     "e": 31
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/11.mp3",
+   "start": 2103,
+   "dur": 102,
+   "text": "Échec ! La dame prend e4.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "La",
+     "s": 44,
+     "e": 49
+    },
+    {
+     "w": "dame",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": "prend",
+     "s": 56,
+     "e": 62
+    },
+    {
+     "w": "e4.",
+     "s": 63,
+     "e": 78
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/12.mp3",
+   "start": 2281,
+   "dur": 125,
+   "text": "Le fou bloque l'échec. Mais regarde la case f3…",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "bloque",
+     "s": 14,
+     "e": 22
+    },
+    {
+     "w": "l'échec.",
+     "s": 22,
+     "e": 38
+    },
+    {
+     "w": "Mais",
+     "s": 62,
+     "e": 67
+    },
+    {
+     "w": "regarde",
+     "s": 67,
+     "e": 77
+    },
+    {
+     "w": "la",
+     "s": 78,
+     "e": 81
+    },
+    {
+     "w": "case",
+     "s": 81,
+     "e": 88
+    },
+    {
+     "w": "f3…",
+     "s": 89,
+     "e": 102
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/13.mp3",
+   "start": 2484,
+   "dur": 239,
+   "text": "Le cavalier saute en f3 : échec et mat ! Le roi est enfermé par ses propres pièces. C'est un mat étouffé.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 9,
+     "e": 21
+    },
+    {
+     "w": "saute",
+     "s": 21,
+     "e": 28
+    },
+    {
+     "w": "en",
+     "s": 29,
+     "e": 31
+    },
+    {
+     "w": "f3",
+     "s": 31,
+     "e": 43
+    },
+    {
+     "w": ":",
+     "s": 31,
+     "e": 43
+    },
+    {
+     "w": "échec",
+     "s": 52,
+     "e": 61
+    },
+    {
+     "w": "et",
+     "s": 62,
+     "e": 63
+    },
+    {
+     "w": "mat",
+     "s": 64,
+     "e": 77
+    },
+    {
+     "w": "!",
+     "s": 64,
+     "e": 77
+    },
+    {
+     "w": "Le",
+     "s": 101,
+     "e": 106
+    },
+    {
+     "w": "roi",
+     "s": 106,
+     "e": 112
+    },
+    {
+     "w": "est",
+     "s": 112,
+     "e": 114
+    },
+    {
+     "w": "enfermé",
+     "s": 114,
+     "e": 128
+    },
+    {
+     "w": "par",
+     "s": 129,
+     "e": 134
+    },
+    {
+     "w": "ses",
+     "s": 134,
+     "e": 137
+    },
+    {
+     "w": "propres",
+     "s": 138,
+     "e": 146
+    },
+    {
+     "w": "pièces.",
+     "s": 146,
+     "e": 162
+    },
+    {
+     "w": "C'est",
+     "s": 185,
+     "e": 190
+    },
+    {
+     "w": "un",
+     "s": 191,
+     "e": 194
+    },
+    {
+     "w": "mat",
+     "s": 195,
+     "e": 200
+    },
+    {
+     "w": "étouffé.",
+     "s": 201,
+     "e": 215
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-blackburne/99-outro.mp3",
+   "start": 2829,
+   "dur": 517,
+   "text": "À retenir : Un pion qui a l'air gratuit au début de la partie cache souvent un piège. Demande-toi toujours : pourquoi il me le laisse ? Et si tu joues les blancs : Contre cavalier en d4, ne prends pas e5 : échange en d4 (cavalier prend d4) ou roque tranquillement. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Un",
+     "s": 30,
+     "e": 33
+    },
+    {
+     "w": "pion",
+     "s": 33,
+     "e": 39
+    },
+    {
+     "w": "qui",
+     "s": 39,
+     "e": 44
+    },
+    {
+     "w": "a",
+     "s": 44,
+     "e": 46
+    },
+    {
+     "w": "l'air",
+     "s": 46,
+     "e": 50
+    },
+    {
+     "w": "gratuit",
+     "s": 51,
+     "e": 61
+    },
+    {
+     "w": "au",
+     "s": 62,
+     "e": 64
+    },
+    {
+     "w": "début",
+     "s": 65,
+     "e": 72
+    },
+    {
+     "w": "de",
+     "s": 72,
+     "e": 75
+    },
+    {
+     "w": "la",
+     "s": 75,
+     "e": 78
+    },
+    {
+     "w": "partie",
+     "s": 78,
+     "e": 87
+    },
+    {
+     "w": "cache",
+     "s": 87,
+     "e": 94
+    },
+    {
+     "w": "souvent",
+     "s": 95,
+     "e": 102
+    },
+    {
+     "w": "un",
+     "s": 103,
+     "e": 104
+    },
+    {
+     "w": "piège.",
+     "s": 105,
+     "e": 120
+    },
+    {
+     "w": "Demande-toi",
+     "s": 144,
+     "e": 159
+    },
+    {
+     "w": "toujours",
+     "s": 160,
+     "e": 173
+    },
+    {
+     "w": ":",
+     "s": 160,
+     "e": 173
+    },
+    {
+     "w": "pourquoi",
+     "s": 179,
+     "e": 188
+    },
+    {
+     "w": "il",
+     "s": 188,
+     "e": 191
+    },
+    {
+     "w": "me",
+     "s": 191,
+     "e": 193
+    },
+    {
+     "w": "le",
+     "s": 194,
+     "e": 195
+    },
+    {
+     "w": "laisse",
+     "s": 196,
+     "e": 208
+    },
+    {
+     "w": "?",
+     "s": 196,
+     "e": 208
+    },
+    {
+     "w": "Et",
+     "s": 232,
+     "e": 236
+    },
+    {
+     "w": "si",
+     "s": 236,
+     "e": 240
+    },
+    {
+     "w": "tu",
+     "s": 241,
+     "e": 245
+    },
+    {
+     "w": "joues",
+     "s": 245,
+     "e": 249
+    },
+    {
+     "w": "les",
+     "s": 249,
+     "e": 252
+    },
+    {
+     "w": "blancs",
+     "s": 252,
+     "e": 260
+    },
+    {
+     "w": ":",
+     "s": 252,
+     "e": 260
+    },
+    {
+     "w": "Contre",
+     "s": 269,
+     "e": 276
+    },
+    {
+     "w": "cavalier",
+     "s": 277,
+     "e": 289
+    },
+    {
+     "w": "en",
+     "s": 289,
+     "e": 291
+    },
+    {
+     "w": "d4,",
+     "s": 291,
+     "e": 305
+    },
+    {
+     "w": "ne",
+     "s": 313,
+     "e": 316
+    },
+    {
+     "w": "prends",
+     "s": 316,
+     "e": 321
+    },
+    {
+     "w": "pas",
+     "s": 322,
+     "e": 326
+    },
+    {
+     "w": "e5",
+     "s": 326,
+     "e": 338
+    },
+    {
+     "w": ":",
+     "s": 326,
+     "e": 338
+    },
+    {
+     "w": "échange",
+     "s": 345,
+     "e": 355
+    },
+    {
+     "w": "en",
+     "s": 355,
+     "e": 357
+    },
+    {
+     "w": "d4",
+     "s": 357,
+     "e": 372
+    },
+    {
+     "w": "(cavalier",
+     "s": 378,
+     "e": 390
+    },
+    {
+     "w": "prend",
+     "s": 391,
+     "e": 396
+    },
+    {
+     "w": "d4)",
+     "s": 396,
+     "e": 409
+    },
+    {
+     "w": "ou",
+     "s": 415,
+     "e": 417
+    },
+    {
+     "w": "roque",
+     "s": 417,
+     "e": 422
+    },
+    {
+     "w": "tranquillement.",
+     "s": 423,
+     "e": 440
+    },
+    {
+     "w": "À",
+     "s": 463,
+     "e": 468
+    },
+    {
+     "w": "toi",
+     "s": 468,
+     "e": 474
+    },
+    {
+     "w": "de",
+     "s": 475,
+     "e": 477
+    },
+    {
+     "w": "le",
+     "s": 477,
+     "e": 479
+    },
+    {
+     "w": "rejouer",
+     "s": 480,
+     "e": 493
+    },
+    {
+     "w": "!",
+     "s": 480,
+     "e": 493
+    }
+   ]
+  }
+ ]
+}

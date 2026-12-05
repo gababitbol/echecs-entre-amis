@@ -1,0 +1,1708 @@
+{
+ "id": "piege-de-lasker-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 3418,
+ "meta": {
+  "nom": "Le piège de Lasker",
+  "accroche": "Promouvoir en cavalier !",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Contre-gambit Albin",
+  "fin": "gain-dame",
+  "conclusion": "La promotion n'est pas toujours une dame. Choisis la pièce qui fait le plus mal.",
+  "defense": "Contre l'Albin, joue Cf3 au lieu de e3."
+ },
+ "scenes": {
+  "boardStart": 377,
+  "outroStart": 2989
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "d4",
+   "label": "1. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 377,
+   "hold": 90
+  },
+  {
+   "san": "d5",
+   "label": "1… d5",
+   "desc": "Le pion va en d5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 467,
+   "hold": 90
+  },
+  {
+   "san": "c4",
+   "label": "2. c4",
+   "desc": "Le pion va en c4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-c2",
+     "from": "c2",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 557,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "2… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 647,
+   "hold": 211
+  },
+  {
+   "san": "dxe5",
+   "label": "3. dxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d4",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 858,
+   "hold": 90
+  },
+  {
+   "san": "d4",
+   "label": "3… d4",
+   "desc": "Le pion va en d4",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d5",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 948,
+   "hold": 159
+  },
+  {
+   "san": "e3",
+   "label": "4. e3",
+   "desc": "Le pion va en e3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1107,
+   "hold": 210
+  },
+  {
+   "san": "Bb4+",
+   "label": "4… Fb4+",
+   "desc": "Le fou va en b4",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "b4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [],
+   "mark": null,
+   "start": 1317,
+   "hold": 121
+  },
+  {
+   "san": "Bd2",
+   "label": "5. Fd2",
+   "desc": "Le fou va en d2",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "d2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1438,
+   "hold": 90
+  },
+  {
+   "san": "dxe3",
+   "label": "5… dxe3",
+   "desc": "Le pion prend le pion en e3",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d4",
+     "to": "e3"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "e3",
+     "f2"
+    ]
+   ],
+   "mark": null,
+   "start": 1528,
+   "hold": 183
+  },
+  {
+   "san": "Bxb4",
+   "label": "6. Fxb4",
+   "desc": "Le fou prend le fou en b4",
+   "color": "w",
+   "piece": "b",
+   "captured": "b",
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "d2",
+     "to": "b4"
+    }
+   ],
+   "removed": "bb-f8",
+   "removedSquare": "b4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1710,
+   "hold": 156
+  },
+  {
+   "san": "exf2+",
+   "label": "6… exf2+",
+   "desc": "Le pion prend le pion en f2",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "e3",
+     "to": "f2"
+    }
+   ],
+   "removed": "wp-f2",
+   "removedSquare": "f2",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [],
+   "mark": "!",
+   "think": 1866,
+   "start": 2013,
+   "hold": 175
+  },
+  {
+   "san": "Ke2",
+   "label": "7. Re2",
+   "desc": "Le roi va en e2",
+   "color": "w",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wk-e1",
+     "from": "e1",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2188,
+   "hold": 141
+  },
+  {
+   "san": "fxg1=N+",
+   "label": "7… fxg1=C+",
+   "desc": "Le pion prend le cavalier en g1 et devient le cavalier",
+   "color": "b",
+   "piece": "p",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "f2",
+     "to": "g1"
+    }
+   ],
+   "removed": "wn-g1",
+   "removedSquare": "g1",
+   "promotion": {
+    "id": "bp-d7",
+    "type": "n"
+   },
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e2",
+   "arrows": [
+    [
+     "g1",
+     "e2"
+    ]
+   ],
+   "mark": null,
+   "start": 2329,
+   "hold": 285
+  },
+  {
+   "san": "Rxg1",
+   "label": "8. Txg1",
+   "desc": "La tour prend le cavalier en g1",
+   "color": "w",
+   "piece": "r",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wr-h1",
+     "from": "h1",
+     "to": "g1"
+    }
+   ],
+   "removed": "bp-d7",
+   "removedSquare": "g1",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2614,
+   "hold": 142
+  },
+  {
+   "san": "Bg4+",
+   "label": "8… Fg4+",
+   "desc": "Le fou va en g4",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-c8",
+     "from": "c8",
+     "to": "g4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e2",
+   "arrows": [
+    [
+     "g4",
+     "d1"
+    ]
+   ],
+   "mark": null,
+   "start": 2755,
+   "hold": 233
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-de-lasker/00-intro.mp3",
+   "start": 27,
+   "dur": 351,
+   "text": "Promouvoir en cavalier !. Voici le piège de Lasker. Un des pièges les plus beaux : un pion traverse le plateau et devient… un cavalier, avec échec. Puis la dame blanche tombe.",
+   "words": [
+    {
+     "w": "Promouvoir",
+     "s": 3,
+     "e": 19
+    },
+    {
+     "w": "en",
+     "s": 19,
+     "e": 21
+    },
+    {
+     "w": "cavalier",
+     "s": 21,
+     "e": 38
+    },
+    {
+     "w": "!.",
+     "s": 21,
+     "e": 38
+    },
+    {
+     "w": "Voici",
+     "s": 61,
+     "e": 73
+    },
+    {
+     "w": "le",
+     "s": 73,
+     "e": 76
+    },
+    {
+     "w": "piège",
+     "s": 77,
+     "e": 84
+    },
+    {
+     "w": "de",
+     "s": 85,
+     "e": 87
+    },
+    {
+     "w": "Lasker.",
+     "s": 88,
+     "e": 104
+    },
+    {
+     "w": "Un",
+     "s": 128,
+     "e": 132
+    },
+    {
+     "w": "des",
+     "s": 132,
+     "e": 135
+    },
+    {
+     "w": "pièges",
+     "s": 136,
+     "e": 144
+    },
+    {
+     "w": "les",
+     "s": 145,
+     "e": 148
+    },
+    {
+     "w": "plus",
+     "s": 148,
+     "e": 154
+    },
+    {
+     "w": "beaux",
+     "s": 154,
+     "e": 160
+    },
+    {
+     "w": ":",
+     "s": 154,
+     "e": 160
+    },
+    {
+     "w": "un",
+     "s": 167,
+     "e": 170
+    },
+    {
+     "w": "pion",
+     "s": 170,
+     "e": 175
+    },
+    {
+     "w": "traverse",
+     "s": 176,
+     "e": 188
+    },
+    {
+     "w": "le",
+     "s": 189,
+     "e": 192
+    },
+    {
+     "w": "plateau",
+     "s": 193,
+     "e": 204
+    },
+    {
+     "w": "et",
+     "s": 204,
+     "e": 205
+    },
+    {
+     "w": "devient…",
+     "s": 206,
+     "e": 218
+    },
+    {
+     "w": "un",
+     "s": 223,
+     "e": 226
+    },
+    {
+     "w": "cavalier,",
+     "s": 226,
+     "e": 240
+    },
+    {
+     "w": "avec",
+     "s": 245,
+     "e": 254
+    },
+    {
+     "w": "échec.",
+     "s": 254,
+     "e": 268
+    },
+    {
+     "w": "Puis",
+     "s": 292,
+     "e": 297
+    },
+    {
+     "w": "la",
+     "s": 298,
+     "e": 301
+    },
+    {
+     "w": "dame",
+     "s": 301,
+     "e": 307
+    },
+    {
+     "w": "blanche",
+     "s": 308,
+     "e": 316
+    },
+    {
+     "w": "tombe.",
+     "s": 316,
+     "e": 327
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/03.mp3",
+   "start": 710,
+   "dur": 135,
+   "text": "Le contre-gambit Albin : on donne un pion pour avoir un pion gênant en d4.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "contre-gambit",
+     "s": 9,
+     "e": 26
+    },
+    {
+     "w": "Albin",
+     "s": 26,
+     "e": 36
+    },
+    {
+     "w": ":",
+     "s": 26,
+     "e": 36
+    },
+    {
+     "w": "on",
+     "s": 43,
+     "e": 46
+    },
+    {
+     "w": "donne",
+     "s": 46,
+     "e": 52
+    },
+    {
+     "w": "un",
+     "s": 52,
+     "e": 54
+    },
+    {
+     "w": "pion",
+     "s": 55,
+     "e": 62
+    },
+    {
+     "w": "pour",
+     "s": 62,
+     "e": 68
+    },
+    {
+     "w": "avoir",
+     "s": 68,
+     "e": 74
+    },
+    {
+     "w": "un",
+     "s": 75,
+     "e": 77
+    },
+    {
+     "w": "pion",
+     "s": 77,
+     "e": 82
+    },
+    {
+     "w": "gênant",
+     "s": 83,
+     "e": 92
+    },
+    {
+     "w": "en",
+     "s": 92,
+     "e": 94
+    },
+    {
+     "w": "d4.",
+     "s": 94,
+     "e": 111
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/05.mp3",
+   "start": 1011,
+   "dur": 82,
+   "text": "Le pion d4 coupe le camp blanc en deux.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 13
+    },
+    {
+     "w": "d4",
+     "s": 14,
+     "e": 26
+    },
+    {
+     "w": "coupe",
+     "s": 26,
+     "e": 32
+    },
+    {
+     "w": "le",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "camp",
+     "s": 35,
+     "e": 41
+    },
+    {
+     "w": "blanc",
+     "s": 41,
+     "e": 47
+    },
+    {
+     "w": "en",
+     "s": 48,
+     "e": 50
+    },
+    {
+     "w": "deux.",
+     "s": 50,
+     "e": 58
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/06.mp3",
+   "start": 1170,
+   "dur": 134,
+   "text": "Imprécis : les blancs attaquent notre pion, mais ouvrent la route vers leur roi.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Imprécis",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "les",
+     "s": 28,
+     "e": 32
+    },
+    {
+     "w": "blancs",
+     "s": 33,
+     "e": 38
+    },
+    {
+     "w": "attaquent",
+     "s": 39,
+     "e": 47
+    },
+    {
+     "w": "notre",
+     "s": 48,
+     "e": 55
+    },
+    {
+     "w": "pion,",
+     "s": 56,
+     "e": 64
+    },
+    {
+     "w": "mais",
+     "s": 72,
+     "e": 75
+    },
+    {
+     "w": "ouvrent",
+     "s": 75,
+     "e": 81
+    },
+    {
+     "w": "la",
+     "s": 81,
+     "e": 84
+    },
+    {
+     "w": "route",
+     "s": 84,
+     "e": 89
+    },
+    {
+     "w": "vers",
+     "s": 90,
+     "e": 94
+    },
+    {
+     "w": "leur",
+     "s": 95,
+     "e": 98
+    },
+    {
+     "w": "roi.",
+     "s": 98,
+     "e": 110
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/07.mp3",
+   "start": 1380,
+   "dur": 56,
+   "text": "Échec !",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 20
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/09.mp3",
+   "start": 1591,
+   "dur": 106,
+   "text": "On ignore le fou et on avance : le pion attaque f2.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "ignore",
+     "s": 7,
+     "e": 16
+    },
+    {
+     "w": "le",
+     "s": 16,
+     "e": 20
+    },
+    {
+     "w": "fou",
+     "s": 20,
+     "e": 25
+    },
+    {
+     "w": "et",
+     "s": 25,
+     "e": 27
+    },
+    {
+     "w": "on",
+     "s": 28,
+     "e": 30
+    },
+    {
+     "w": "avance",
+     "s": 30,
+     "e": 45
+    },
+    {
+     "w": ":",
+     "s": 30,
+     "e": 45
+    },
+    {
+     "w": "le",
+     "s": 52,
+     "e": 55
+    },
+    {
+     "w": "pion",
+     "s": 55,
+     "e": 61
+    },
+    {
+     "w": "attaque",
+     "s": 61,
+     "e": 70
+    },
+    {
+     "w": "f2.",
+     "s": 70,
+     "e": 82
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/10.mp3",
+   "start": 1773,
+   "dur": 78,
+   "text": "Erreur : les blancs prennent le fou.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 17
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 17
+    },
+    {
+     "w": "les",
+     "s": 26,
+     "e": 29
+    },
+    {
+     "w": "blancs",
+     "s": 30,
+     "e": 36
+    },
+    {
+     "w": "prennent",
+     "s": 36,
+     "e": 43
+    },
+    {
+     "w": "le",
+     "s": 43,
+     "e": 46
+    },
+    {
+     "w": "fou.",
+     "s": 47,
+     "e": 55
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/11.mp3",
+   "start": 2076,
+   "dur": 99,
+   "text": "Échec ! Le pion prend f2.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "!",
+     "s": 3,
+     "e": 20
+    },
+    {
+     "w": "Le",
+     "s": 44,
+     "e": 49
+    },
+    {
+     "w": "pion",
+     "s": 50,
+     "e": 56
+    },
+    {
+     "w": "prend",
+     "s": 56,
+     "e": 62
+    },
+    {
+     "w": "f2.",
+     "s": 62,
+     "e": 75
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/12.mp3",
+   "start": 2251,
+   "dur": 64,
+   "text": "Le roi doit monter en e2.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "doit",
+     "s": 14,
+     "e": 18
+    },
+    {
+     "w": "monter",
+     "s": 19,
+     "e": 27
+    },
+    {
+     "w": "en",
+     "s": 27,
+     "e": 29
+    },
+    {
+     "w": "e2.",
+     "s": 30,
+     "e": 40
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/13.mp3",
+   "start": 2392,
+   "dur": 208,
+   "text": "Le coup magique : le pion prend g1 et devient un CAVALIER, avec échec. Une dame ne ferait pas échec ici !",
+   "ply": 13,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "coup",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "magique",
+     "s": 14,
+     "e": 27
+    },
+    {
+     "w": ":",
+     "s": 14,
+     "e": 27
+    },
+    {
+     "w": "le",
+     "s": 34,
+     "e": 37
+    },
+    {
+     "w": "pion",
+     "s": 37,
+     "e": 43
+    },
+    {
+     "w": "prend",
+     "s": 43,
+     "e": 49
+    },
+    {
+     "w": "g1",
+     "s": 49,
+     "e": 57
+    },
+    {
+     "w": "et",
+     "s": 58,
+     "e": 59
+    },
+    {
+     "w": "devient",
+     "s": 59,
+     "e": 69
+    },
+    {
+     "w": "un",
+     "s": 69,
+     "e": 71
+    },
+    {
+     "w": "CAVALIER,",
+     "s": 71,
+     "e": 85
+    },
+    {
+     "w": "avec",
+     "s": 91,
+     "e": 99
+    },
+    {
+     "w": "échec.",
+     "s": 99,
+     "e": 114
+    },
+    {
+     "w": "Une",
+     "s": 137,
+     "e": 144
+    },
+    {
+     "w": "dame",
+     "s": 144,
+     "e": 150
+    },
+    {
+     "w": "ne",
+     "s": 150,
+     "e": 153
+    },
+    {
+     "w": "ferait",
+     "s": 153,
+     "e": 160
+    },
+    {
+     "w": "pas",
+     "s": 161,
+     "e": 165
+    },
+    {
+     "w": "échec",
+     "s": 165,
+     "e": 175
+    },
+    {
+     "w": "ici",
+     "s": 175,
+     "e": 184
+    },
+    {
+     "w": "!",
+     "s": 175,
+     "e": 184
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/14.mp3",
+   "start": 2677,
+   "dur": 65,
+   "text": "La tour prend le cavalier.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "tour",
+     "s": 9,
+     "e": 17
+    },
+    {
+     "w": "prend",
+     "s": 17,
+     "e": 22
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 25
+    },
+    {
+     "w": "cavalier.",
+     "s": 25,
+     "e": 41
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/15.mp3",
+   "start": 2818,
+   "dur": 157,
+   "text": "Échec du fou, et derrière le roi il y a la dame. Les noirs gagnent la dame.",
+   "ply": 15,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "du",
+     "s": 14,
+     "e": 18
+    },
+    {
+     "w": "fou,",
+     "s": 18,
+     "e": 25
+    },
+    {
+     "w": "et",
+     "s": 34,
+     "e": 35
+    },
+    {
+     "w": "derrière",
+     "s": 35,
+     "e": 44
+    },
+    {
+     "w": "le",
+     "s": 45,
+     "e": 48
+    },
+    {
+     "w": "roi",
+     "s": 48,
+     "e": 53
+    },
+    {
+     "w": "il",
+     "s": 53,
+     "e": 56
+    },
+    {
+     "w": "y",
+     "s": 57,
+     "e": 59
+    },
+    {
+     "w": "a",
+     "s": 59,
+     "e": 60
+    },
+    {
+     "w": "la",
+     "s": 60,
+     "e": 63
+    },
+    {
+     "w": "dame.",
+     "s": 63,
+     "e": 75
+    },
+    {
+     "w": "Les",
+     "s": 99,
+     "e": 103
+    },
+    {
+     "w": "noirs",
+     "s": 104,
+     "e": 111
+    },
+    {
+     "w": "gagnent",
+     "s": 111,
+     "e": 117
+    },
+    {
+     "w": "la",
+     "s": 118,
+     "e": 121
+    },
+    {
+     "w": "dame.",
+     "s": 121,
+     "e": 133
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-de-lasker/99-outro.mp3",
+   "start": 3007,
+   "dur": 370,
+   "text": "À retenir : La promotion n'est pas toujours une dame. Choisis la pièce qui fait le plus mal. Et si tu joues les blancs : Contre l'Albin, joue cavalier en f3 au lieu de e3. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "La",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "promotion",
+     "s": 34,
+     "e": 47
+    },
+    {
+     "w": "n'est",
+     "s": 48,
+     "e": 51
+    },
+    {
+     "w": "pas",
+     "s": 51,
+     "e": 55
+    },
+    {
+     "w": "toujours",
+     "s": 55,
+     "e": 64
+    },
+    {
+     "w": "une",
+     "s": 64,
+     "e": 67
+    },
+    {
+     "w": "dame.",
+     "s": 68,
+     "e": 80
+    },
+    {
+     "w": "Choisis",
+     "s": 103,
+     "e": 115
+    },
+    {
+     "w": "la",
+     "s": 115,
+     "e": 118
+    },
+    {
+     "w": "pièce",
+     "s": 119,
+     "e": 127
+    },
+    {
+     "w": "qui",
+     "s": 127,
+     "e": 131
+    },
+    {
+     "w": "fait",
+     "s": 131,
+     "e": 134
+    },
+    {
+     "w": "le",
+     "s": 135,
+     "e": 137
+    },
+    {
+     "w": "plus",
+     "s": 138,
+     "e": 142
+    },
+    {
+     "w": "mal.",
+     "s": 143,
+     "e": 153
+    },
+    {
+     "w": "Et",
+     "s": 177,
+     "e": 180
+    },
+    {
+     "w": "si",
+     "s": 181,
+     "e": 185
+    },
+    {
+     "w": "tu",
+     "s": 185,
+     "e": 190
+    },
+    {
+     "w": "joues",
+     "s": 190,
+     "e": 193
+    },
+    {
+     "w": "les",
+     "s": 194,
+     "e": 197
+    },
+    {
+     "w": "blancs",
+     "s": 197,
+     "e": 205
+    },
+    {
+     "w": ":",
+     "s": 197,
+     "e": 205
+    },
+    {
+     "w": "Contre",
+     "s": 213,
+     "e": 221
+    },
+    {
+     "w": "l'Albin,",
+     "s": 222,
+     "e": 233
+    },
+    {
+     "w": "joue",
+     "s": 241,
+     "e": 245
+    },
+    {
+     "w": "cavalier",
+     "s": 245,
+     "e": 257
+    },
+    {
+     "w": "en",
+     "s": 258,
+     "e": 260
+    },
+    {
+     "w": "f3",
+     "s": 260,
+     "e": 271
+    },
+    {
+     "w": "au",
+     "s": 271,
+     "e": 273
+    },
+    {
+     "w": "lieu",
+     "s": 273,
+     "e": 278
+    },
+    {
+     "w": "de",
+     "s": 278,
+     "e": 281
+    },
+    {
+     "w": "e3.",
+     "s": 281,
+     "e": 293
+    },
+    {
+     "w": "À",
+     "s": 317,
+     "e": 321
+    },
+    {
+     "w": "toi",
+     "s": 321,
+     "e": 328
+    },
+    {
+     "w": "de",
+     "s": 328,
+     "e": 330
+    },
+    {
+     "w": "le",
+     "s": 330,
+     "e": 333
+    },
+    {
+     "w": "rejouer",
+     "s": 333,
+     "e": 346
+    },
+    {
+     "w": "!",
+     "s": 333,
+     "e": 346
+    }
+   ]
+  }
+ ]
+}

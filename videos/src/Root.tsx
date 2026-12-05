@@ -1,0 +1,26 @@
+import React from "react";
+import { Composition } from "remotion";
+import { LessonVideo } from "./LessonVideo";
+import { LessonVideoData } from "./types";
+
+// Une composition par leçon dont la timeline existe (src/data/<id>.json)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ctx = (require as any).context("./data", false, /\.json$/);
+const all: LessonVideoData[] = ctx.keys().map((k: string) => ctx(k));
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {all.map((data) => (
+      <Composition
+        key={data.id}
+        id={data.id}
+        component={LessonVideo}
+        durationInFrames={data.durationInFrames}
+        fps={data.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{ data }}
+      />
+    ))}
+  </>
+);

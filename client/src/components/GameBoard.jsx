@@ -13,7 +13,11 @@ import PromotionPicker from "./PromotionPicker.jsx"
 //   lastMove     { from, to } ou null
 //   movableColor "w" | "b" | "both" | "none" : qui a le droit de bouger ici
 //   onMove       ({ from, to, promotion }) => boolean (true = coup accepté)
-export default function GameBoard({ fen, orientation = "white", lastMove = null, movableColor = "both", onMove }) {
+//   arrows       [{ from, to, color? }] flèches imposées (leçons)
+//   highlights   { e4: "good" | "bad" } cases colorées en plus (leçons)
+export default function GameBoard({
+  fen, orientation = "white", lastMove = null, movableColor = "both", onMove, arrows = null, highlights = null,
+}) {
   const [selected, setSelected] = useState(null)
   const [promotion, setPromotion] = useState(null) // { from, to, color }
 
@@ -66,6 +70,9 @@ export default function GameBoard({ fen, orientation = "white", lastMove = null,
     squareStyles[lastMove.from] = { background: "var(--last-move)" }
     squareStyles[lastMove.to] = { background: "var(--last-move)" }
   }
+  for (const [sq, kind] of Object.entries(highlights ?? {})) {
+    squareStyles[sq] = { background: kind === "bad" ? "var(--bad-square)" : "var(--good-square)" }
+  }
   if (game.inCheck()) {
     const king = findKing(game, turn)
     if (king) {
@@ -99,7 +106,10 @@ export default function GameBoard({ fen, orientation = "white", lastMove = null,
           canDragPiece: ({ piece }) => canPlay && piece.pieceType[0] === turn,
           squareStyles,
           animationDurationInMs: 160,
-          allowDrawingArrows: true,
+          allowDrawingArrows: !arrows,
+          ...(arrows && {
+            arrows: arrows.map((a) => ({ startSquare: a.from, endSquare: a.to, color: a.color ?? "rgba(240, 170, 60, 0.9)" })),
+          }),
           lightSquareStyle: { backgroundColor: "var(--sq-light)" },
           darkSquareStyle: { backgroundColor: "var(--sq-dark)" },
           lightSquareNotationStyle: { color: "var(--sq-dark)", fontWeight: 600 },

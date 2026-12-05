@@ -1,0 +1,1731 @@
+{
+ "id": "canne-a-peche-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 3630,
+ "meta": {
+  "nom": "La canne à pêche",
+  "accroche": "L'hameçon en g4",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Partie espagnole",
+  "fin": "mat",
+  "conclusion": "Une colonne ouverte devant le roi adverse, avec une tour et une dame dessus, c'est souvent mortel.",
+  "defense": "Ne prends pas en g4 : joue d4 ou Cc3. Le cavalier en g4 ne fait aucun mal."
+ },
+ "scenes": {
+  "boardStart": 358,
+  "outroStart": 3099
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 358,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 448,
+   "hold": 90
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 538,
+   "hold": 90
+  },
+  {
+   "san": "Nc6",
+   "label": "2… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 628,
+   "hold": 90
+  },
+  {
+   "san": "Bb5",
+   "label": "3. Fb5",
+   "desc": "Le fou va en b5",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "b5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 718,
+   "hold": 90
+  },
+  {
+   "san": "Nf6",
+   "label": "3… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 808,
+   "hold": 90
+  },
+  {
+   "san": "O-O",
+   "label": "4. O-O",
+   "desc": "Petit roque",
+   "color": "w",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wk-e1",
+     "from": "e1",
+     "to": "g1"
+    },
+    {
+     "id": "wr-h1",
+     "from": "h1",
+     "to": "f1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 898,
+   "hold": 90
+  },
+  {
+   "san": "Ng4",
+   "label": "4… Cg4",
+   "desc": "Le cavalier va en g4",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "g4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "g4",
+     "h2"
+    ]
+   ],
+   "mark": null,
+   "start": 988,
+   "hold": 162
+  },
+  {
+   "san": "h3",
+   "label": "5. h3",
+   "desc": "Le pion va en h3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-h2",
+     "from": "h2",
+     "to": "h3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1151,
+   "hold": 143
+  },
+  {
+   "san": "h5",
+   "label": "5… h5",
+   "desc": "Le pion va en h5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-h7",
+     "from": "h7",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1293,
+   "hold": 195
+  },
+  {
+   "san": "hxg4",
+   "label": "6. hxg4",
+   "desc": "Le pion prend le cavalier en g4",
+   "color": "w",
+   "piece": "p",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wp-h2",
+     "from": "h3",
+     "to": "g4"
+    }
+   ],
+   "removed": "bn-g8",
+   "removedSquare": "g4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1489,
+   "hold": 172
+  },
+  {
+   "san": "hxg4",
+   "label": "6… hxg4",
+   "desc": "Le pion prend le pion en g4",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-h7",
+     "from": "h5",
+     "to": "g4"
+    }
+   ],
+   "removed": "wp-h2",
+   "removedSquare": "g4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "h8",
+     "h1"
+    ]
+   ],
+   "mark": "!",
+   "think": 1660,
+   "start": 1807,
+   "hold": 215
+  },
+  {
+   "san": "Nxe5",
+   "label": "7. Cxe5",
+   "desc": "Le cavalier prend le pion en e5",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2022,
+   "hold": 175
+  },
+  {
+   "san": "Qh4",
+   "label": "7… Dh4",
+   "desc": "La dame va en h4",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "h4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "h4",
+     "h1"
+    ]
+   ],
+   "mark": null,
+   "start": 2198,
+   "hold": 151
+  },
+  {
+   "san": "f3",
+   "label": "8. f3",
+   "desc": "Le pion va en f3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f2",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2349,
+   "hold": 165
+  },
+  {
+   "san": "g3",
+   "label": "8… g3",
+   "desc": "Le pion va en g3",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-h7",
+     "from": "g4",
+     "to": "g3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "h4",
+     "h2"
+    ],
+    [
+     "g3",
+     "h2"
+    ]
+   ],
+   "mark": null,
+   "start": 2514,
+   "hold": 208
+  },
+  {
+   "san": "d4",
+   "label": "9. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2722,
+   "hold": 143
+  },
+  {
+   "san": "Qh2#",
+   "label": "9… Dh2#",
+   "desc": "La dame va en h2",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "h4",
+     "to": "h2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "g1",
+   "arrows": [
+    [
+     "h2",
+     "g1"
+    ]
+   ],
+   "mark": null,
+   "start": 2865,
+   "hold": 235
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/canne-a-peche/00-intro.mp3",
+   "start": 27,
+   "dur": 333,
+   "text": "L'hameçon en g4. Voici la canne à pêche. On offre un cavalier en g4. Si les blancs mordent à l'hameçon, la colonne h s'ouvre et notre dame fonce vers leur roi.",
+   "words": [
+    {
+     "w": "L'hameçon",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "en",
+     "s": 16,
+     "e": 18
+    },
+    {
+     "w": "g4.",
+     "s": 18,
+     "e": 36
+    },
+    {
+     "w": "Voici",
+     "s": 59,
+     "e": 71
+    },
+    {
+     "w": "la",
+     "s": 71,
+     "e": 74
+    },
+    {
+     "w": "canne",
+     "s": 75,
+     "e": 81
+    },
+    {
+     "w": "à",
+     "s": 81,
+     "e": 83
+    },
+    {
+     "w": "pêche.",
+     "s": 84,
+     "e": 97
+    },
+    {
+     "w": "On",
+     "s": 120,
+     "e": 124
+    },
+    {
+     "w": "offre",
+     "s": 124,
+     "e": 133
+    },
+    {
+     "w": "un",
+     "s": 133,
+     "e": 135
+    },
+    {
+     "w": "cavalier",
+     "s": 135,
+     "e": 149
+    },
+    {
+     "w": "en",
+     "s": 149,
+     "e": 151
+    },
+    {
+     "w": "g4.",
+     "s": 151,
+     "e": 169
+    },
+    {
+     "w": "Si",
+     "s": 193,
+     "e": 199
+    },
+    {
+     "w": "les",
+     "s": 200,
+     "e": 203
+    },
+    {
+     "w": "blancs",
+     "s": 203,
+     "e": 209
+    },
+    {
+     "w": "mordent",
+     "s": 209,
+     "e": 216
+    },
+    {
+     "w": "à",
+     "s": 217,
+     "e": 218
+    },
+    {
+     "w": "l'hameçon,",
+     "s": 218,
+     "e": 231
+    },
+    {
+     "w": "la",
+     "s": 240,
+     "e": 243
+    },
+    {
+     "w": "colonne",
+     "s": 243,
+     "e": 252
+    },
+    {
+     "w": "h",
+     "s": 252,
+     "e": 256
+    },
+    {
+     "w": "s'ouvre",
+     "s": 256,
+     "e": 266
+    },
+    {
+     "w": "et",
+     "s": 266,
+     "e": 267
+    },
+    {
+     "w": "notre",
+     "s": 267,
+     "e": 274
+    },
+    {
+     "w": "dame",
+     "s": 275,
+     "e": 281
+    },
+    {
+     "w": "fonce",
+     "s": 281,
+     "e": 288
+    },
+    {
+     "w": "vers",
+     "s": 289,
+     "e": 294
+    },
+    {
+     "w": "leur",
+     "s": 294,
+     "e": 298
+    },
+    {
+     "w": "roi.",
+     "s": 298,
+     "e": 309
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/07.mp3",
+   "start": 1051,
+   "dur": 86,
+   "text": "L'appât : le cavalier va en g4.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "L'appât",
+     "s": 3,
+     "e": 14
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 14
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 25
+    },
+    {
+     "w": "cavalier",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "va",
+     "s": 37,
+     "e": 42
+    },
+    {
+     "w": "en",
+     "s": 42,
+     "e": 44
+    },
+    {
+     "w": "g4.",
+     "s": 44,
+     "e": 62
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/08.mp3",
+   "start": 1214,
+   "dur": 66,
+   "text": "Les blancs attaquent le cavalier.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "attaquent",
+     "s": 14,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "cavalier.",
+     "s": 26,
+     "e": 42
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/09.mp3",
+   "start": 1356,
+   "dur": 119,
+   "text": "On ne recule pas ! On le défend avec le pion h.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "ne",
+     "s": 7,
+     "e": 10
+    },
+    {
+     "w": "recule",
+     "s": 10,
+     "e": 19
+    },
+    {
+     "w": "pas",
+     "s": 20,
+     "e": 27
+    },
+    {
+     "w": "!",
+     "s": 20,
+     "e": 27
+    },
+    {
+     "w": "On",
+     "s": 50,
+     "e": 54
+    },
+    {
+     "w": "le",
+     "s": 54,
+     "e": 56
+    },
+    {
+     "w": "défend",
+     "s": 57,
+     "e": 66
+    },
+    {
+     "w": "avec",
+     "s": 66,
+     "e": 73
+    },
+    {
+     "w": "le",
+     "s": 73,
+     "e": 76
+    },
+    {
+     "w": "pion",
+     "s": 76,
+     "e": 83
+    },
+    {
+     "w": "h.",
+     "s": 83,
+     "e": 95
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/10.mp3",
+   "start": 1552,
+   "dur": 95,
+   "text": "Les blancs prennent le cavalier : ils mordent à l'hameçon.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "prennent",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "le",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "cavalier",
+     "s": 25,
+     "e": 39
+    },
+    {
+     "w": ":",
+     "s": 25,
+     "e": 39
+    },
+    {
+     "w": "ils",
+     "s": 45,
+     "e": 49
+    },
+    {
+     "w": "mordent",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": "à",
+     "s": 56,
+     "e": 57
+    },
+    {
+     "w": "l'hameçon.",
+     "s": 58,
+     "e": 71
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/11.mp3",
+   "start": 1870,
+   "dur": 139,
+   "text": "Le pion reprend. Notre tour h8 voit maintenant jusqu'en h1.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "reprend.",
+     "s": 15,
+     "e": 27
+    },
+    {
+     "w": "Notre",
+     "s": 51,
+     "e": 62
+    },
+    {
+     "w": "tour",
+     "s": 62,
+     "e": 68
+    },
+    {
+     "w": "h8",
+     "s": 69,
+     "e": 79
+    },
+    {
+     "w": "voit",
+     "s": 79,
+     "e": 84
+    },
+    {
+     "w": "maintenant",
+     "s": 84,
+     "e": 95
+    },
+    {
+     "w": "jusqu'en",
+     "s": 95,
+     "e": 106
+    },
+    {
+     "w": "h1.",
+     "s": 106,
+     "e": 115
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/12.mp3",
+   "start": 2085,
+   "dur": 99,
+   "text": "Le cavalier est attaqué, les blancs prennent un pion.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 9,
+     "e": 21
+    },
+    {
+     "w": "est",
+     "s": 22,
+     "e": 23
+    },
+    {
+     "w": "attaqué,",
+     "s": 23,
+     "e": 39
+    },
+    {
+     "w": "les",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "blancs",
+     "s": 50,
+     "e": 56
+    },
+    {
+     "w": "prennent",
+     "s": 57,
+     "e": 64
+    },
+    {
+     "w": "un",
+     "s": 64,
+     "e": 66
+    },
+    {
+     "w": "pion.",
+     "s": 66,
+     "e": 75
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/13.mp3",
+   "start": 2261,
+   "dur": 74,
+   "text": "La dame arrive sur la colonne h.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "arrive",
+     "s": 14,
+     "e": 22
+    },
+    {
+     "w": "sur",
+     "s": 22,
+     "e": 26
+    },
+    {
+     "w": "la",
+     "s": 27,
+     "e": 29
+    },
+    {
+     "w": "colonne",
+     "s": 29,
+     "e": 38
+    },
+    {
+     "w": "h.",
+     "s": 39,
+     "e": 50
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/14.mp3",
+   "start": 2412,
+   "dur": 89,
+   "text": "Les blancs essaient d'ouvrir une case pour leur roi.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "essaient",
+     "s": 14,
+     "e": 21
+    },
+    {
+     "w": "d'ouvrir",
+     "s": 21,
+     "e": 31
+    },
+    {
+     "w": "une",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "case",
+     "s": 35,
+     "e": 44
+    },
+    {
+     "w": "pour",
+     "s": 44,
+     "e": 49
+    },
+    {
+     "w": "leur",
+     "s": 49,
+     "e": 52
+    },
+    {
+     "w": "roi.",
+     "s": 53,
+     "e": 65
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/15.mp3",
+   "start": 2577,
+   "dur": 131,
+   "text": "Le pion g3 ferme la porte. Plus rien n'arrête le mat.",
+   "ply": 15,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "g3",
+     "s": 15,
+     "e": 25
+    },
+    {
+     "w": "ferme",
+     "s": 25,
+     "e": 31
+    },
+    {
+     "w": "la",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "porte.",
+     "s": 35,
+     "e": 49
+    },
+    {
+     "w": "Plus",
+     "s": 72,
+     "e": 77
+    },
+    {
+     "w": "rien",
+     "s": 78,
+     "e": 83
+    },
+    {
+     "w": "n'arrête",
+     "s": 84,
+     "e": 92
+    },
+    {
+     "w": "le",
+     "s": 93,
+     "e": 95
+    },
+    {
+     "w": "mat.",
+     "s": 95,
+     "e": 107
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/16.mp3",
+   "start": 2785,
+   "dur": 66,
+   "text": "Peu importe ce que jouent les blancs…",
+   "ply": 16,
+   "words": [
+    {
+     "w": "Peu",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "importe",
+     "s": 8,
+     "e": 19
+    },
+    {
+     "w": "ce",
+     "s": 20,
+     "e": 23
+    },
+    {
+     "w": "que",
+     "s": 23,
+     "e": 27
+    },
+    {
+     "w": "jouent",
+     "s": 28,
+     "e": 31
+    },
+    {
+     "w": "les",
+     "s": 32,
+     "e": 35
+    },
+    {
+     "w": "blancs…",
+     "s": 35,
+     "e": 42
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/17.mp3",
+   "start": 2928,
+   "dur": 83,
+   "text": "Dame en h2 : échec et mat !",
+   "ply": 17,
+   "words": [
+    {
+     "w": "Dame",
+     "s": 3,
+     "e": 12
+    },
+    {
+     "w": "en",
+     "s": 12,
+     "e": 14
+    },
+    {
+     "w": "h2",
+     "s": 14,
+     "e": 28
+    },
+    {
+     "w": ":",
+     "s": 14,
+     "e": 28
+    },
+    {
+     "w": "échec",
+     "s": 34,
+     "e": 44
+    },
+    {
+     "w": "et",
+     "s": 44,
+     "e": 46
+    },
+    {
+     "w": "mat",
+     "s": 46,
+     "e": 59
+    },
+    {
+     "w": "!",
+     "s": 46,
+     "e": 59
+    }
+   ]
+  },
+  {
+   "src": "voices/canne-a-peche/99-outro.mp3",
+   "start": 3117,
+   "dur": 472,
+   "text": "À retenir : Une colonne ouverte devant le roi adverse, avec une tour et une dame dessus, c'est souvent mortel. Et si tu joues les blancs : Ne prends pas en g4 : joue d4 ou cavalier en c3. Le cavalier en g4 ne fait aucun mal. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Une",
+     "s": 29,
+     "e": 32
+    },
+    {
+     "w": "colonne",
+     "s": 33,
+     "e": 41
+    },
+    {
+     "w": "ouverte",
+     "s": 42,
+     "e": 51
+    },
+    {
+     "w": "devant",
+     "s": 51,
+     "e": 57
+    },
+    {
+     "w": "le",
+     "s": 57,
+     "e": 59
+    },
+    {
+     "w": "roi",
+     "s": 60,
+     "e": 64
+    },
+    {
+     "w": "adverse,",
+     "s": 64,
+     "e": 80
+    },
+    {
+     "w": "avec",
+     "s": 87,
+     "e": 94
+    },
+    {
+     "w": "une",
+     "s": 94,
+     "e": 97
+    },
+    {
+     "w": "tour",
+     "s": 98,
+     "e": 105
+    },
+    {
+     "w": "et",
+     "s": 105,
+     "e": 106
+    },
+    {
+     "w": "une",
+     "s": 107,
+     "e": 110
+    },
+    {
+     "w": "dame",
+     "s": 110,
+     "e": 116
+    },
+    {
+     "w": "dessus,",
+     "s": 116,
+     "e": 127
+    },
+    {
+     "w": "c'est",
+     "s": 135,
+     "e": 139
+    },
+    {
+     "w": "souvent",
+     "s": 140,
+     "e": 148
+    },
+    {
+     "w": "mortel.",
+     "s": 148,
+     "e": 164
+    },
+    {
+     "w": "Et",
+     "s": 188,
+     "e": 192
+    },
+    {
+     "w": "si",
+     "s": 192,
+     "e": 197
+    },
+    {
+     "w": "tu",
+     "s": 197,
+     "e": 201
+    },
+    {
+     "w": "joues",
+     "s": 201,
+     "e": 205
+    },
+    {
+     "w": "les",
+     "s": 205,
+     "e": 208
+    },
+    {
+     "w": "blancs",
+     "s": 209,
+     "e": 216
+    },
+    {
+     "w": ":",
+     "s": 209,
+     "e": 216
+    },
+    {
+     "w": "Ne",
+     "s": 224,
+     "e": 227
+    },
+    {
+     "w": "prends",
+     "s": 227,
+     "e": 233
+    },
+    {
+     "w": "pas",
+     "s": 233,
+     "e": 237
+    },
+    {
+     "w": "en",
+     "s": 238,
+     "e": 241
+    },
+    {
+     "w": "g4",
+     "s": 242,
+     "e": 257
+    },
+    {
+     "w": ":",
+     "s": 242,
+     "e": 257
+    },
+    {
+     "w": "joue",
+     "s": 265,
+     "e": 268
+    },
+    {
+     "w": "d4",
+     "s": 269,
+     "e": 280
+    },
+    {
+     "w": "ou",
+     "s": 280,
+     "e": 281
+    },
+    {
+     "w": "cavalier",
+     "s": 282,
+     "e": 294
+    },
+    {
+     "w": "en",
+     "s": 294,
+     "e": 296
+    },
+    {
+     "w": "c3.",
+     "s": 296,
+     "e": 312
+    },
+    {
+     "w": "Le",
+     "s": 335,
+     "e": 341
+    },
+    {
+     "w": "cavalier",
+     "s": 341,
+     "e": 353
+    },
+    {
+     "w": "en",
+     "s": 353,
+     "e": 355
+    },
+    {
+     "w": "g4",
+     "s": 355,
+     "e": 369
+    },
+    {
+     "w": "ne",
+     "s": 369,
+     "e": 372
+    },
+    {
+     "w": "fait",
+     "s": 373,
+     "e": 377
+    },
+    {
+     "w": "aucun",
+     "s": 377,
+     "e": 385
+    },
+    {
+     "w": "mal.",
+     "s": 385,
+     "e": 395
+    },
+    {
+     "w": "À",
+     "s": 419,
+     "e": 423
+    },
+    {
+     "w": "toi",
+     "s": 424,
+     "e": 430
+    },
+    {
+     "w": "de",
+     "s": 430,
+     "e": 432
+    },
+    {
+     "w": "le",
+     "s": 433,
+     "e": 435
+    },
+    {
+     "w": "rejouer",
+     "s": 435,
+     "e": 449
+    },
+    {
+     "w": "!",
+     "s": 435,
+     "e": 449
+    }
+   ]
+  }
+ ]
+}

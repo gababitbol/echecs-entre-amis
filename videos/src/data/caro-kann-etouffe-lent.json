@@ -1,0 +1,1320 @@
+{
+ "id": "caro-kann-etouffe-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 2651,
+ "meta": {
+  "nom": "Le mat étouffé de la Caro-Kann",
+  "accroche": "Mat en 6 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "ouverture": "Défense Caro-Kann",
+  "fin": "mat",
+  "conclusion": "Un pion cloué devant son roi ne défend plus rien.",
+  "defense": "Après De2, joue ...Cdf6 : le cavalier d7 chasse notre cavalier et libère la case."
+ },
+ "scenes": {
+  "boardStart": 343,
+  "outroStart": 2209
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 343,
+   "hold": 90
+  },
+  {
+   "san": "c6",
+   "label": "1… c6",
+   "desc": "Le pion va en c6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-c7",
+     "from": "c7",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 433,
+   "hold": 140
+  },
+  {
+   "san": "d4",
+   "label": "2. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 572,
+   "hold": 90
+  },
+  {
+   "san": "d5",
+   "label": "2… d5",
+   "desc": "Le pion va en d5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 662,
+   "hold": 90
+  },
+  {
+   "san": "Nc3",
+   "label": "3. Cc3",
+   "desc": "Le cavalier va en c3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 752,
+   "hold": 90
+  },
+  {
+   "san": "dxe4",
+   "label": "3… dxe4",
+   "desc": "Le pion prend le pion en e4",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d5",
+     "to": "e4"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 842,
+   "hold": 90
+  },
+  {
+   "san": "Nxe4",
+   "label": "4. Cxe4",
+   "desc": "Le cavalier prend le pion en e4",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "c3",
+     "to": "e4"
+    }
+   ],
+   "removed": "bp-d7",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 932,
+   "hold": 162
+  },
+  {
+   "san": "Nd7",
+   "label": "4… Cd7",
+   "desc": "Le cavalier va en d7",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "d7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1094,
+   "hold": 90
+  },
+  {
+   "san": "Qe2",
+   "label": "5. De2",
+   "desc": "La dame va en e2",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "e2",
+     "e8"
+    ]
+   ],
+   "mark": null,
+   "start": 1184,
+   "hold": 223
+  },
+  {
+   "san": "Ngf6",
+   "label": "5… Cgf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1407,
+   "hold": 224
+  },
+  {
+   "san": "Nd6#",
+   "label": "6. Cd6#",
+   "desc": "Le cavalier va en d6",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "e4",
+     "to": "d6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e8",
+   "arrows": [
+    [
+     "d6",
+     "e8"
+    ],
+    [
+     "e2",
+     "e8"
+    ]
+   ],
+   "mark": "!",
+   "think": 1631,
+   "start": 1778,
+   "hold": 431
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/caro-kann-etouffe/00-intro.mp3",
+   "start": 27,
+   "dur": 317,
+   "text": "Mat en 6 coups. Voici le mat étouffé de la Caro-Kann. Un piège d'à peine 6 coups. Notre dame se place en face du roi noir, et un cavalier fait mat étouffé.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "6",
+     "s": 13,
+     "e": 26
+    },
+    {
+     "w": "coups.",
+     "s": 49,
+     "e": 61
+    },
+    {
+     "w": "Voici",
+     "s": 62,
+     "e": 70
+    },
+    {
+     "w": "le",
+     "s": 70,
+     "e": 80
+    },
+    {
+     "w": "mat",
+     "s": 80,
+     "e": 85
+    },
+    {
+     "w": "étouffé",
+     "s": 86,
+     "e": 104
+    },
+    {
+     "w": "de",
+     "s": 127,
+     "e": 132
+    },
+    {
+     "w": "la",
+     "s": 132,
+     "e": 140
+    },
+    {
+     "w": "Caro-Kann.",
+     "s": 140,
+     "e": 163
+    },
+    {
+     "w": "Un",
+     "s": 186,
+     "e": 196
+    },
+    {
+     "w": "piège",
+     "s": 197,
+     "e": 206
+    },
+    {
+     "w": "d'à",
+     "s": 207,
+     "e": 214
+    },
+    {
+     "w": "peine",
+     "s": 214,
+     "e": 223
+    },
+    {
+     "w": "6",
+     "s": 223,
+     "e": 226
+    },
+    {
+     "w": "coups.",
+     "s": 227,
+     "e": 242
+    },
+    {
+     "w": "Notre",
+     "s": 251,
+     "e": 268
+    },
+    {
+     "w": "dame",
+     "s": 268,
+     "e": 273
+    },
+    {
+     "w": "se",
+     "s": 273,
+     "e": 278
+    },
+    {
+     "w": "place",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "en",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "face",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "du",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "roi",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "noir,",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "et",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "un",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "cavalier",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "fait",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "mat",
+     "s": 279,
+     "e": 293
+    },
+    {
+     "w": "étouffé.",
+     "s": 279,
+     "e": 293
+    }
+   ]
+  },
+  {
+   "src": "voices/caro-kann-etouffe/01.mp3",
+   "start": 496,
+   "dur": 63,
+   "text": "La défense Caro-Kann.",
+   "ply": 1,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "défense",
+     "s": 9,
+     "e": 20
+    },
+    {
+     "w": "Caro-Kann.",
+     "s": 20,
+     "e": 39
+    }
+   ]
+  },
+  {
+   "src": "voices/caro-kann-etouffe/06.mp3",
+   "start": 995,
+   "dur": 85,
+   "text": "Notre cavalier est bien placé au centre.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Notre",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "cavalier",
+     "s": 13,
+     "e": 26
+    },
+    {
+     "w": "est",
+     "s": 26,
+     "e": 28
+    },
+    {
+     "w": "bien",
+     "s": 28,
+     "e": 35
+    },
+    {
+     "w": "placé",
+     "s": 35,
+     "e": 45
+    },
+    {
+     "w": "au",
+     "s": 45,
+     "e": 48
+    },
+    {
+     "w": "centre.",
+     "s": 48,
+     "e": 61
+    }
+   ]
+  },
+  {
+   "src": "voices/caro-kann-etouffe/08.mp3",
+   "start": 1247,
+   "dur": 147,
+   "text": "La dame se met sur la colonne e, en face du roi. Elle tend un piège.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "se",
+     "s": 15,
+     "e": 19
+    },
+    {
+     "w": "met",
+     "s": 20,
+     "e": 23
+    },
+    {
+     "w": "sur",
+     "s": 23,
+     "e": 27
+    },
+    {
+     "w": "la",
+     "s": 27,
+     "e": 30
+    },
+    {
+     "w": "colonne",
+     "s": 30,
+     "e": 40
+    },
+    {
+     "w": "e,",
+     "s": 40,
+     "e": 42
+    },
+    {
+     "w": "en",
+     "s": 47,
+     "e": 49
+    },
+    {
+     "w": "face",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": "du",
+     "s": 57,
+     "e": 60
+    },
+    {
+     "w": "roi.",
+     "s": 60,
+     "e": 72
+    },
+    {
+     "w": "Elle",
+     "s": 95,
+     "e": 101
+    },
+    {
+     "w": "tend",
+     "s": 102,
+     "e": 106
+    },
+    {
+     "w": "un",
+     "s": 107,
+     "e": 108
+    },
+    {
+     "w": "piège.",
+     "s": 109,
+     "e": 123
+    }
+   ]
+  },
+  {
+   "src": "voices/caro-kann-etouffe/09.mp3",
+   "start": 1470,
+   "dur": 147,
+   "text": "Erreur naturelle : le cavalier se développe… mais la case d6 n'est plus surveillée.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 12
+    },
+    {
+     "w": "naturelle",
+     "s": 12,
+     "e": 28
+    },
+    {
+     "w": ":",
+     "s": 12,
+     "e": 28
+    },
+    {
+     "w": "le",
+     "s": 36,
+     "e": 38
+    },
+    {
+     "w": "cavalier",
+     "s": 39,
+     "e": 50
+    },
+    {
+     "w": "se",
+     "s": 51,
+     "e": 54
+    },
+    {
+     "w": "développe…",
+     "s": 54,
+     "e": 67
+    },
+    {
+     "w": "mais",
+     "s": 73,
+     "e": 76
+    },
+    {
+     "w": "la",
+     "s": 76,
+     "e": 79
+    },
+    {
+     "w": "case",
+     "s": 79,
+     "e": 86
+    },
+    {
+     "w": "d6",
+     "s": 86,
+     "e": 98
+    },
+    {
+     "w": "n'est",
+     "s": 98,
+     "e": 102
+    },
+    {
+     "w": "plus",
+     "s": 102,
+     "e": 108
+    },
+    {
+     "w": "surveillée.",
+     "s": 108,
+     "e": 123
+    }
+   ]
+  },
+  {
+   "src": "voices/caro-kann-etouffe/10.mp3",
+   "start": 1841,
+   "dur": 279,
+   "text": "Cavalier en d6 : échec et mat ! Le pion e7 ne peut pas le prendre : il est cloué par notre dame. Le roi est étouffé par ses pièces.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "en",
+     "s": 16,
+     "e": 19
+    },
+    {
+     "w": "d6",
+     "s": 19,
+     "e": 34
+    },
+    {
+     "w": ":",
+     "s": 19,
+     "e": 34
+    },
+    {
+     "w": "échec",
+     "s": 39,
+     "e": 49
+    },
+    {
+     "w": "et",
+     "s": 49,
+     "e": 51
+    },
+    {
+     "w": "mat",
+     "s": 51,
+     "e": 64
+    },
+    {
+     "w": "!",
+     "s": 51,
+     "e": 64
+    },
+    {
+     "w": "Le",
+     "s": 88,
+     "e": 93
+    },
+    {
+     "w": "pion",
+     "s": 94,
+     "e": 100
+    },
+    {
+     "w": "e7",
+     "s": 100,
+     "e": 109
+    },
+    {
+     "w": "ne",
+     "s": 109,
+     "e": 113
+    },
+    {
+     "w": "peut",
+     "s": 113,
+     "e": 117
+    },
+    {
+     "w": "pas",
+     "s": 117,
+     "e": 121
+    },
+    {
+     "w": "le",
+     "s": 121,
+     "e": 124
+    },
+    {
+     "w": "prendre",
+     "s": 125,
+     "e": 135
+    },
+    {
+     "w": ":",
+     "s": 125,
+     "e": 135
+    },
+    {
+     "w": "il",
+     "s": 143,
+     "e": 145
+    },
+    {
+     "w": "est",
+     "s": 145,
+     "e": 147
+    },
+    {
+     "w": "cloué",
+     "s": 147,
+     "e": 154
+    },
+    {
+     "w": "par",
+     "s": 155,
+     "e": 160
+    },
+    {
+     "w": "notre",
+     "s": 160,
+     "e": 167
+    },
+    {
+     "w": "dame.",
+     "s": 168,
+     "e": 180
+    },
+    {
+     "w": "Le",
+     "s": 204,
+     "e": 209
+    },
+    {
+     "w": "roi",
+     "s": 209,
+     "e": 215
+    },
+    {
+     "w": "est",
+     "s": 216,
+     "e": 217
+    },
+    {
+     "w": "étouffé",
+     "s": 218,
+     "e": 230
+    },
+    {
+     "w": "par",
+     "s": 231,
+     "e": 236
+    },
+    {
+     "w": "ses",
+     "s": 236,
+     "e": 239
+    },
+    {
+     "w": "pièces.",
+     "s": 240,
+     "e": 255
+    }
+   ]
+  },
+  {
+   "src": "voices/caro-kann-etouffe/99-outro.mp3",
+   "start": 2227,
+   "dur": 383,
+   "text": "À retenir : Un pion cloué devant son roi ne défend plus rien. Et si tu joues les noirs : Après dame en e2, joue cavalier d en f6 : le cavalier d7 chasse notre cavalier et libère la case. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Un",
+     "s": 30,
+     "e": 33
+    },
+    {
+     "w": "pion",
+     "s": 33,
+     "e": 39
+    },
+    {
+     "w": "cloué",
+     "s": 39,
+     "e": 47
+    },
+    {
+     "w": "devant",
+     "s": 47,
+     "e": 54
+    },
+    {
+     "w": "son",
+     "s": 55,
+     "e": 59
+    },
+    {
+     "w": "roi",
+     "s": 59,
+     "e": 64
+    },
+    {
+     "w": "ne",
+     "s": 65,
+     "e": 67
+    },
+    {
+     "w": "défend",
+     "s": 68,
+     "e": 76
+    },
+    {
+     "w": "plus",
+     "s": 76,
+     "e": 81
+    },
+    {
+     "w": "rien.",
+     "s": 81,
+     "e": 89
+    },
+    {
+     "w": "Et",
+     "s": 113,
+     "e": 117
+    },
+    {
+     "w": "si",
+     "s": 117,
+     "e": 121
+    },
+    {
+     "w": "tu",
+     "s": 122,
+     "e": 126
+    },
+    {
+     "w": "joues",
+     "s": 126,
+     "e": 130
+    },
+    {
+     "w": "les",
+     "s": 130,
+     "e": 132
+    },
+    {
+     "w": "noirs",
+     "s": 133,
+     "e": 143
+    },
+    {
+     "w": ":",
+     "s": 133,
+     "e": 143
+    },
+    {
+     "w": "Après",
+     "s": 149,
+     "e": 156
+    },
+    {
+     "w": "dame",
+     "s": 157,
+     "e": 163
+    },
+    {
+     "w": "en",
+     "s": 164,
+     "e": 165
+    },
+    {
+     "w": "e2,",
+     "s": 166,
+     "e": 176
+    },
+    {
+     "w": "joue",
+     "s": 183,
+     "e": 186
+    },
+    {
+     "w": "cavalier",
+     "s": 187,
+     "e": 198
+    },
+    {
+     "w": "d",
+     "s": 198,
+     "e": 202
+    },
+    {
+     "w": "en",
+     "s": 202,
+     "e": 205
+    },
+    {
+     "w": "f6",
+     "s": 205,
+     "e": 221
+    },
+    {
+     "w": ":",
+     "s": 205,
+     "e": 221
+    },
+    {
+     "w": "le",
+     "s": 228,
+     "e": 230
+    },
+    {
+     "w": "cavalier",
+     "s": 230,
+     "e": 241
+    },
+    {
+     "w": "d7",
+     "s": 241,
+     "e": 251
+    },
+    {
+     "w": "chasse",
+     "s": 252,
+     "e": 259
+    },
+    {
+     "w": "notre",
+     "s": 260,
+     "e": 267
+    },
+    {
+     "w": "cavalier",
+     "s": 268,
+     "e": 280
+    },
+    {
+     "w": "et",
+     "s": 281,
+     "e": 282
+    },
+    {
+     "w": "libère",
+     "s": 282,
+     "e": 290
+    },
+    {
+     "w": "la",
+     "s": 291,
+     "e": 294
+    },
+    {
+     "w": "case.",
+     "s": 294,
+     "e": 306
+    },
+    {
+     "w": "À",
+     "s": 330,
+     "e": 334
+    },
+    {
+     "w": "toi",
+     "s": 334,
+     "e": 341
+    },
+    {
+     "w": "de",
+     "s": 341,
+     "e": 343
+    },
+    {
+     "w": "le",
+     "s": 343,
+     "e": 346
+    },
+    {
+     "w": "rejouer",
+     "s": 346,
+     "e": 359
+    },
+    {
+     "w": "!",
+     "s": 346,
+     "e": 359
+    }
+   ]
+  }
+ ]
+}

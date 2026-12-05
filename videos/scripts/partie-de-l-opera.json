@@ -1,0 +1,93 @@
+{
+  "lesson": "partie-de-l-opera",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Morphy, 1858 : le développement gagne. Voici la partie de l'Opéra. Paul Morphy joue à l'Opéra de Paris contre deux nobles. Il sort toutes ses pièces pendant qu'eux perdent du temps, puis il finit par un sacrifice de dame et un mat avec une tour."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le fou noir cloue notre cavalier."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Les noirs donnent leur fou contre un cavalier. Résultat : nos pièces sortent avec gain de temps."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Le fou vise f7."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Double attaque : la dame vise f7 ET le pion b7."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Les noirs défendent f7, mais leur dame bloque le fou f8. Leurs pièces sont coincées."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Encore une pièce qui sort, avec un clouage sur le cavalier f6."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Morphy donne un cavalier pour ouvrir les lignes vers le roi."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "Échec, et le cavalier d7 est cloué."
+    },
+    {
+      "id": "22",
+      "at": 22,
+      "text": "Grand roque : la tour arrive sur la colonne d."
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "La tour prend en d7 : encore un sacrifice pour garder l'attaque."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Une deuxième tour arrive sur la colonne d."
+    },
+    {
+      "id": "28",
+      "at": 28,
+      "text": "Le fou prend d7 avec échec."
+    },
+    {
+      "id": "30",
+      "at": 30,
+      "text": "Sacrifice de dame ! Échec en b8."
+    },
+    {
+      "id": "31",
+      "at": 31,
+      "text": "Le cavalier est obligé de prendre."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "La tour en d8 : échec et mat ! Le fou g5 protège la tour."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Toutes les pièces de Morphy ont joué. Celles des noirs (le fou f8 et la tour h8) n'ont jamais bougé. Celui qui développe le plus vite gagne. Et si tu joues les noirs : Sors tes pièces avant d'attaquer, ne perds pas de temps avec la dame et roque vite. À toi de le rejouer !"
+    }
+  ]
+}

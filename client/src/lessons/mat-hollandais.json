@@ -1,0 +1,58 @@
+{
+  "id": "mat-hollandais",
+  "ordre": 31,
+  "nom": "Le mat de la hollandaise",
+  "accroche": "Mat en 8 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 1,
+  "ouverture": "Défense hollandaise",
+  "idee": "Les noirs avancent tous les pions devant leur roi. La diagonale h5-e8 s'ouvre et un simple fou fait mat.",
+  "coups": [
+    "d4",
+    "f5",
+    "Bg5",
+    "h6",
+    "Bh4",
+    "g5",
+    "Bg3",
+    "f4",
+    "e3",
+    "h5",
+    "Bd3",
+    "Rh6",
+    "Qxh5+",
+    "Rxh5",
+    "Bg6#"
+  ],
+  "erreur": 11,
+  "fin": "mat",
+  "explications": {
+    "1": "La défense hollandaise : le pion f s'avance tout de suite.",
+    "3": "Les noirs chassent le fou.",
+    "5": "Encore un pion devant le roi.",
+    "7": "Le pion attaque notre fou.",
+    "8": "On ouvre la route à la dame.",
+    "10": "Le fou vise g6.",
+    "11": "Erreur : la tour défend h5 et la case g6 en même temps. Elle ne pourra pas faire les deux.",
+    "12": "Sacrifice de dame ! Si la tour la prend, elle abandonne la case g6.",
+    "13": "La tour prend la dame.",
+    "14": "Le fou en g6 : échec et mat ! Tous les pions du roi sont partis."
+  },
+  "fleches": {
+    "8": [
+      "d1h5"
+    ],
+    "10": [
+      "d3g6"
+    ],
+    "12": [
+      "h5e8"
+    ],
+    "14": [
+      "g6e8"
+    ]
+  },
+  "conclusion": "Chaque pion qui avance devant ton roi ouvre une nouvelle porte vers lui.",
+  "defense": "Ne pousse pas les pions f, g et h en même temps. Sors tes pièces d'abord."
+}

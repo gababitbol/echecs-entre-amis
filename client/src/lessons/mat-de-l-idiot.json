@@ -1,0 +1,38 @@
+{
+  "id": "mat-de-l-idiot",
+  "ordre": 2,
+  "nom": "Le mat de l'idiot",
+  "accroche": "Mat en 2 coups",
+  "categorie": "mat-rapide",
+  "couleur": "noirs",
+  "niveau": 1,
+  "ouverture": "Ouverture Barnes",
+  "idee": "Le mat le plus rapide possible aux échecs. Il arrive quand les blancs avancent n'importe comment les pions qui protègent leur roi.",
+  "coups": [
+    "f3",
+    "e5",
+    "g4",
+    "Qh4#"
+  ],
+  "erreur": 2,
+  "fin": "mat",
+  "explications": {
+    "0": "Les blancs avancent le pion f : ils ouvrent une diagonale vers leur propre roi.",
+    "1": "On libère notre dame.",
+    "2": "Énorme erreur : la diagonale qui va de h4 au roi blanc est grande ouverte.",
+    "3": "La dame arrive en h4 : échec. Le roi ne peut ni fuir, ni être protégé. Mat en 2 coups !"
+  },
+  "fleches": {
+    "1": [
+      "d8h4"
+    ],
+    "2": [
+      "d8h4"
+    ],
+    "3": [
+      "h4e1"
+    ]
+  },
+  "conclusion": "Les pions f et g sont le bouclier du roi. Si tu les avances tous les deux, une seule pièce peut suffire à te mater.",
+  "defense": "Au début, ne bouge jamais les pions f et g en même temps."
+}

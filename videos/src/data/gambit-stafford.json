@@ -1,0 +1,1621 @@
+{
+ "id": "gambit-stafford",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2454,
+ "meta": {
+  "nom": "Le piège du gambit Stafford",
+  "accroche": "Donner la dame et mater",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Défense Petrov",
+  "fin": "mat",
+  "conclusion": "Quand tes pièces visent le roi adverse, même la dame peut être donnée.",
+  "defense": "Contre le Stafford, joue d3, Fe2, Cc3 et roque : ne cherche pas à clouer avec Fg5."
+ },
+ "scenes": {
+  "boardStart": 381,
+  "outroStart": 1947
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 381,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 426,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 471,
+   "hold": 45
+  },
+  {
+   "san": "Nf6",
+   "label": "2… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 516,
+   "hold": 45
+  },
+  {
+   "san": "Nxe5",
+   "label": "3. Cxe5",
+   "desc": "Le cavalier prend le pion en e5",
+   "color": "w",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "f3",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 561,
+   "hold": 45
+  },
+  {
+   "san": "Nc6",
+   "label": "3… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 606,
+   "hold": 145
+  },
+  {
+   "san": "Nxc6",
+   "label": "4. Cxc6",
+   "desc": "Le cavalier prend le cavalier en c6",
+   "color": "w",
+   "piece": "n",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "e5",
+     "to": "c6"
+    }
+   ],
+   "removed": "bn-b8",
+   "removedSquare": "c6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 751,
+   "hold": 45
+  },
+  {
+   "san": "dxc6",
+   "label": "4… dxc6",
+   "desc": "Le pion prend le cavalier en c6",
+   "color": "b",
+   "piece": "p",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "c6"
+    }
+   ],
+   "removed": "wn-g1",
+   "removedSquare": "c6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 796,
+   "hold": 140
+  },
+  {
+   "san": "d3",
+   "label": "5. d3",
+   "desc": "Le pion va en d3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 936,
+   "hold": 45
+  },
+  {
+   "san": "Bc5",
+   "label": "5… Fc5",
+   "desc": "Le fou va en c5",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "c5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c5",
+     "f2"
+    ]
+   ],
+   "mark": null,
+   "start": 981,
+   "hold": 122
+  },
+  {
+   "san": "Bg5",
+   "label": "6. Fg5",
+   "desc": "Le fou va en g5",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "g5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1103,
+   "hold": 145
+  },
+  {
+   "san": "Nxe4",
+   "label": "6… Cxe4",
+   "desc": "Le cavalier prend le pion en e4",
+   "color": "b",
+   "piece": "n",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "e4"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c5",
+     "f2"
+    ],
+    [
+     "e4",
+     "f2"
+    ]
+   ],
+   "mark": "!",
+   "think": 1249,
+   "start": 1351,
+   "hold": 114
+  },
+  {
+   "san": "Bxd8",
+   "label": "7. Fxd8",
+   "desc": "Le fou prend la dame en d8",
+   "color": "w",
+   "piece": "b",
+   "captured": "q",
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "g5",
+     "to": "d8"
+    }
+   ],
+   "removed": "bq-d8",
+   "removedSquare": "d8",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1465,
+   "hold": 90
+  },
+  {
+   "san": "Bxf2+",
+   "label": "7… Fxf2+",
+   "desc": "Le fou prend le pion en f2",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "c5",
+     "to": "f2"
+    }
+   ],
+   "removed": "wp-f2",
+   "removedSquare": "f2",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [
+    [
+     "f2",
+     "e1"
+    ]
+   ],
+   "mark": null,
+   "start": 1554,
+   "hold": 90
+  },
+  {
+   "san": "Ke2",
+   "label": "8. Re2",
+   "desc": "Le roi va en e2",
+   "color": "w",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wk-e1",
+     "from": "e1",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1645,
+   "hold": 89
+  },
+  {
+   "san": "Bg4#",
+   "label": "8… Fg4#",
+   "desc": "Le fou va en g4",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-c8",
+     "from": "c8",
+     "to": "g4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e2",
+   "arrows": [
+    [
+     "g4",
+     "e2"
+    ]
+   ],
+   "mark": null,
+   "start": 1734,
+   "hold": 213
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/gambit-stafford/00-intro.mp3",
+   "start": 27,
+   "dur": 355,
+   "text": "Donner la dame et mater. Voici le piège du gambit Stafford. Un gambit sauvage : on donne un pion pour ouvrir les lignes vers le roi blanc. Les joueurs qui ne le connaissent pas tombent souvent dans un mat.",
+   "words": [
+    {
+     "w": "Donner",
+     "s": 3,
+     "e": 12
+    },
+    {
+     "w": "la",
+     "s": 12,
+     "e": 16
+    },
+    {
+     "w": "dame",
+     "s": 16,
+     "e": 22
+    },
+    {
+     "w": "et",
+     "s": 23,
+     "e": 24
+    },
+    {
+     "w": "mater.",
+     "s": 24,
+     "e": 36
+    },
+    {
+     "w": "Voici",
+     "s": 60,
+     "e": 72
+    },
+    {
+     "w": "le",
+     "s": 72,
+     "e": 75
+    },
+    {
+     "w": "piège",
+     "s": 76,
+     "e": 83
+    },
+    {
+     "w": "du",
+     "s": 84,
+     "e": 87
+    },
+    {
+     "w": "gambit",
+     "s": 87,
+     "e": 95
+    },
+    {
+     "w": "Stafford.",
+     "s": 96,
+     "e": 114
+    },
+    {
+     "w": "Un",
+     "s": 137,
+     "e": 141
+    },
+    {
+     "w": "gambit",
+     "s": 142,
+     "e": 150
+    },
+    {
+     "w": "sauvage",
+     "s": 151,
+     "e": 165
+    },
+    {
+     "w": ":",
+     "s": 151,
+     "e": 165
+    },
+    {
+     "w": "on",
+     "s": 171,
+     "e": 174
+    },
+    {
+     "w": "donne",
+     "s": 174,
+     "e": 180
+    },
+    {
+     "w": "un",
+     "s": 180,
+     "e": 182
+    },
+    {
+     "w": "pion",
+     "s": 182,
+     "e": 190
+    },
+    {
+     "w": "pour",
+     "s": 190,
+     "e": 195
+    },
+    {
+     "w": "ouvrir",
+     "s": 196,
+     "e": 204
+    },
+    {
+     "w": "les",
+     "s": 205,
+     "e": 207
+    },
+    {
+     "w": "lignes",
+     "s": 207,
+     "e": 214
+    },
+    {
+     "w": "vers",
+     "s": 214,
+     "e": 219
+    },
+    {
+     "w": "le",
+     "s": 220,
+     "e": 222
+    },
+    {
+     "w": "roi",
+     "s": 222,
+     "e": 226
+    },
+    {
+     "w": "blanc.",
+     "s": 227,
+     "e": 235
+    },
+    {
+     "w": "Les",
+     "s": 259,
+     "e": 264
+    },
+    {
+     "w": "joueurs",
+     "s": 265,
+     "e": 273
+    },
+    {
+     "w": "qui",
+     "s": 273,
+     "e": 276
+    },
+    {
+     "w": "ne",
+     "s": 277,
+     "e": 279
+    },
+    {
+     "w": "le",
+     "s": 279,
+     "e": 282
+    },
+    {
+     "w": "connaissent",
+     "s": 283,
+     "e": 291
+    },
+    {
+     "w": "pas",
+     "s": 292,
+     "e": 296
+    },
+    {
+     "w": "tombent",
+     "s": 296,
+     "e": 302
+    },
+    {
+     "w": "souvent",
+     "s": 302,
+     "e": 311
+    },
+    {
+     "w": "dans",
+     "s": 312,
+     "e": 315
+    },
+    {
+     "w": "un",
+     "s": 315,
+     "e": 319
+    },
+    {
+     "w": "mat.",
+     "s": 319,
+     "e": 331
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/05.mp3",
+   "start": 637,
+   "dur": 116,
+   "text": "Le gambit Stafford : on ne reprend pas le pion, on développe.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "gambit",
+     "s": 9,
+     "e": 17
+    },
+    {
+     "w": "Stafford",
+     "s": 17,
+     "e": 33
+    },
+    {
+     "w": ":",
+     "s": 17,
+     "e": 33
+    },
+    {
+     "w": "on",
+     "s": 40,
+     "e": 41
+    },
+    {
+     "w": "ne",
+     "s": 41,
+     "e": 44
+    },
+    {
+     "w": "reprend",
+     "s": 44,
+     "e": 52
+    },
+    {
+     "w": "pas",
+     "s": 53,
+     "e": 56
+    },
+    {
+     "w": "le",
+     "s": 57,
+     "e": 60
+    },
+    {
+     "w": "pion,",
+     "s": 60,
+     "e": 68
+    },
+    {
+     "w": "on",
+     "s": 74,
+     "e": 76
+    },
+    {
+     "w": "développe.",
+     "s": 76,
+     "e": 93
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/07.mp3",
+   "start": 827,
+   "dur": 112,
+   "text": "Les lignes s'ouvrent : notre dame et le fou c8 sont libres.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "lignes",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "s'ouvrent",
+     "s": 14,
+     "e": 27
+    },
+    {
+     "w": ":",
+     "s": 14,
+     "e": 27
+    },
+    {
+     "w": "notre",
+     "s": 35,
+     "e": 43
+    },
+    {
+     "w": "dame",
+     "s": 43,
+     "e": 49
+    },
+    {
+     "w": "et",
+     "s": 50,
+     "e": 51
+    },
+    {
+     "w": "le",
+     "s": 51,
+     "e": 55
+    },
+    {
+     "w": "fou",
+     "s": 55,
+     "e": 60
+    },
+    {
+     "w": "c8",
+     "s": 61,
+     "e": 71
+    },
+    {
+     "w": "sont",
+     "s": 72,
+     "e": 75
+    },
+    {
+     "w": "libres.",
+     "s": 76,
+     "e": 88
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/09.mp3",
+   "start": 1013,
+   "dur": 94,
+   "text": "Le fou vise f2, le point faible des blancs.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 14,
+     "e": 21
+    },
+    {
+     "w": "f2,",
+     "s": 21,
+     "e": 33
+    },
+    {
+     "w": "le",
+     "s": 40,
+     "e": 43
+    },
+    {
+     "w": "point",
+     "s": 43,
+     "e": 49
+    },
+    {
+     "w": "faible",
+     "s": 50,
+     "e": 57
+    },
+    {
+     "w": "des",
+     "s": 58,
+     "e": 61
+    },
+    {
+     "w": "blancs.",
+     "s": 61,
+     "e": 70
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/10.mp3",
+   "start": 1135,
+   "dur": 117,
+   "text": "Erreur : les blancs croient clouer notre cavalier contre la dame.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "les",
+     "s": 25,
+     "e": 28
+    },
+    {
+     "w": "blancs",
+     "s": 29,
+     "e": 35
+    },
+    {
+     "w": "croient",
+     "s": 35,
+     "e": 41
+    },
+    {
+     "w": "clouer",
+     "s": 41,
+     "e": 49
+    },
+    {
+     "w": "notre",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": "cavalier",
+     "s": 56,
+     "e": 68
+    },
+    {
+     "w": "contre",
+     "s": 69,
+     "e": 77
+    },
+    {
+     "w": "la",
+     "s": 77,
+     "e": 80
+    },
+    {
+     "w": "dame.",
+     "s": 80,
+     "e": 93
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/11.mp3",
+   "start": 1382,
+   "dur": 85,
+   "text": "Le cavalier prend e4 et offre la dame !",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 8,
+     "e": 21
+    },
+    {
+     "w": "prend",
+     "s": 21,
+     "e": 27
+    },
+    {
+     "w": "e4",
+     "s": 27,
+     "e": 38
+    },
+    {
+     "w": "et",
+     "s": 38,
+     "e": 40
+    },
+    {
+     "w": "offre",
+     "s": 40,
+     "e": 46
+    },
+    {
+     "w": "la",
+     "s": 47,
+     "e": 49
+    },
+    {
+     "w": "dame",
+     "s": 50,
+     "e": 61
+    },
+    {
+     "w": "!",
+     "s": 50,
+     "e": 61
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/12.mp3",
+   "start": 1496,
+   "dur": 61,
+   "text": "Les blancs prennent la dame.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "prennent",
+     "s": 14,
+     "e": 22
+    },
+    {
+     "w": "la",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "dame.",
+     "s": 25,
+     "e": 37
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/13.mp3",
+   "start": 1586,
+   "dur": 61,
+   "text": "Échec du fou en f2.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "du",
+     "s": 13,
+     "e": 17
+    },
+    {
+     "w": "fou",
+     "s": 17,
+     "e": 22
+    },
+    {
+     "w": "en",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "f2.",
+     "s": 25,
+     "e": 38
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/14.mp3",
+   "start": 1676,
+   "dur": 60,
+   "text": "Seule case pour le roi.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "Seule",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "case",
+     "s": 11,
+     "e": 19
+    },
+    {
+     "w": "pour",
+     "s": 19,
+     "e": 24
+    },
+    {
+     "w": "le",
+     "s": 24,
+     "e": 26
+    },
+    {
+     "w": "roi.",
+     "s": 27,
+     "e": 37
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/15.mp3",
+   "start": 1765,
+   "dur": 147,
+   "text": "Le fou arrive en g4 : échec et mat ! Le roi est entouré.",
+   "ply": 15,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "arrive",
+     "s": 14,
+     "e": 22
+    },
+    {
+     "w": "en",
+     "s": 22,
+     "e": 23
+    },
+    {
+     "w": "g4",
+     "s": 24,
+     "e": 38
+    },
+    {
+     "w": ":",
+     "s": 24,
+     "e": 38
+    },
+    {
+     "w": "échec",
+     "s": 45,
+     "e": 55
+    },
+    {
+     "w": "et",
+     "s": 55,
+     "e": 57
+    },
+    {
+     "w": "mat",
+     "s": 57,
+     "e": 70
+    },
+    {
+     "w": "!",
+     "s": 57,
+     "e": 70
+    },
+    {
+     "w": "Le",
+     "s": 94,
+     "e": 99
+    },
+    {
+     "w": "roi",
+     "s": 99,
+     "e": 105
+    },
+    {
+     "w": "est",
+     "s": 106,
+     "e": 107
+    },
+    {
+     "w": "entouré.",
+     "s": 108,
+     "e": 123
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-stafford/99-outro.mp3",
+   "start": 1965,
+   "dur": 449,
+   "text": "À retenir : Quand tes pièces visent le roi adverse, même la dame peut être donnée. Et si tu joues les blancs : Contre le Stafford, joue d3, fou en e2, cavalier en c3 et roque : ne cherche pas à clouer avec fou en g5. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Quand",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "tes",
+     "s": 34,
+     "e": 37
+    },
+    {
+     "w": "pièces",
+     "s": 38,
+     "e": 46
+    },
+    {
+     "w": "visent",
+     "s": 47,
+     "e": 52
+    },
+    {
+     "w": "le",
+     "s": 52,
+     "e": 55
+    },
+    {
+     "w": "roi",
+     "s": 55,
+     "e": 60
+    },
+    {
+     "w": "adverse,",
+     "s": 60,
+     "e": 75
+    },
+    {
+     "w": "même",
+     "s": 83,
+     "e": 89
+    },
+    {
+     "w": "la",
+     "s": 90,
+     "e": 93
+    },
+    {
+     "w": "dame",
+     "s": 93,
+     "e": 100
+    },
+    {
+     "w": "peut",
+     "s": 100,
+     "e": 104
+    },
+    {
+     "w": "être",
+     "s": 104,
+     "e": 112
+    },
+    {
+     "w": "donnée.",
+     "s": 112,
+     "e": 123
+    },
+    {
+     "w": "Et",
+     "s": 146,
+     "e": 150
+    },
+    {
+     "w": "si",
+     "s": 150,
+     "e": 155
+    },
+    {
+     "w": "tu",
+     "s": 155,
+     "e": 159
+    },
+    {
+     "w": "joues",
+     "s": 160,
+     "e": 163
+    },
+    {
+     "w": "les",
+     "s": 163,
+     "e": 166
+    },
+    {
+     "w": "blancs",
+     "s": 167,
+     "e": 175
+    },
+    {
+     "w": ":",
+     "s": 167,
+     "e": 175
+    },
+    {
+     "w": "Contre",
+     "s": 183,
+     "e": 191
+    },
+    {
+     "w": "le",
+     "s": 191,
+     "e": 194
+    },
+    {
+     "w": "Stafford,",
+     "s": 194,
+     "e": 211
+    },
+    {
+     "w": "joue",
+     "s": 219,
+     "e": 223
+    },
+    {
+     "w": "d3,",
+     "s": 223,
+     "e": 236
+    },
+    {
+     "w": "fou",
+     "s": 244,
+     "e": 249
+    },
+    {
+     "w": "en",
+     "s": 250,
+     "e": 252
+    },
+    {
+     "w": "e2,",
+     "s": 252,
+     "e": 261
+    },
+    {
+     "w": "cavalier",
+     "s": 270,
+     "e": 282
+    },
+    {
+     "w": "en",
+     "s": 282,
+     "e": 284
+    },
+    {
+     "w": "c3",
+     "s": 285,
+     "e": 296
+    },
+    {
+     "w": "et",
+     "s": 296,
+     "e": 298
+    },
+    {
+     "w": "roque",
+     "s": 298,
+     "e": 306
+    },
+    {
+     "w": ":",
+     "s": 298,
+     "e": 306
+    },
+    {
+     "w": "ne",
+     "s": 313,
+     "e": 317
+    },
+    {
+     "w": "cherche",
+     "s": 317,
+     "e": 325
+    },
+    {
+     "w": "pas",
+     "s": 326,
+     "e": 329
+    },
+    {
+     "w": "à",
+     "s": 330,
+     "e": 333
+    },
+    {
+     "w": "clouer",
+     "s": 333,
+     "e": 341
+    },
+    {
+     "w": "avec",
+     "s": 341,
+     "e": 347
+    },
+    {
+     "w": "fou",
+     "s": 348,
+     "e": 352
+    },
+    {
+     "w": "en",
+     "s": 353,
+     "e": 354
+    },
+    {
+     "w": "g5.",
+     "s": 355,
+     "e": 372
+    },
+    {
+     "w": "À",
+     "s": 395,
+     "e": 400
+    },
+    {
+     "w": "toi",
+     "s": 400,
+     "e": 406
+    },
+    {
+     "w": "de",
+     "s": 407,
+     "e": 409
+    },
+    {
+     "w": "le",
+     "s": 409,
+     "e": 411
+    },
+    {
+     "w": "rejouer",
+     "s": 412,
+     "e": 425
+    },
+    {
+     "w": "!",
+     "s": 412,
+     "e": 425
+    }
+   ]
+  }
+ ]
+}

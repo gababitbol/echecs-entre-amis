@@ -1,0 +1,60 @@
+{
+  "id": "sacrifice-grec",
+  "ordre": 29,
+  "nom": "Le sacrifice grec",
+  "accroche": "Fxh7+ puis Cg5+",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense française",
+  "idee": "Le sacrifice le plus classique contre le petit roque : le fou prend h7, le cavalier saute en g5, la dame arrive en h5.",
+  "coups": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "Nc3",
+    "Nf6",
+    "e5",
+    "Nfd7",
+    "f4",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "Be3",
+    "Be7",
+    "Bd3",
+    "O-O",
+    "Bxh7+",
+    "Kxh7",
+    "Ng5+",
+    "Kg8",
+    "Qh5"
+  ],
+  "erreur": 15,
+  "fin": "attaque",
+  "explications": {
+    "6": "Le pion e5 chasse le cavalier f6, le meilleur défenseur de h7.",
+    "14": "Le fou vise h7.",
+    "15": "Imprudent : le roi va se cacher… là où notre fou vise.",
+    "16": "Sacrifice ! Le fou prend h7 avec échec.",
+    "17": "Le roi prend.",
+    "18": "Échec du cavalier.",
+    "19": "Le roi recule.",
+    "20": "La dame arrive : elle menace Dh7 mat. Les noirs doivent donner beaucoup de matériel pour survivre."
+  },
+  "fleches": {
+    "14": [
+      "d3h7"
+    ],
+    "18": [
+      "g5h7"
+    ],
+    "20": [
+      "h5h7",
+      "g5h7"
+    ]
+  },
+  "conclusion": "Les trois ingrédients du sacrifice grec : un fou qui vise h7, un cavalier qui peut aller en g5, une dame qui peut venir en h5. Et pas de cavalier noir en f6.",
+  "defense": "Garde un cavalier en f6 pour défendre h7, ou ne roque pas tant que le fou blanc vise h7."
+}

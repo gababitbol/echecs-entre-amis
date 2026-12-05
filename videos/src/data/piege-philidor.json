@@ -1,0 +1,1405 @@
+{
+ "id": "piege-philidor",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2193,
+ "meta": {
+  "nom": "Le piège de la Philidor",
+  "accroche": "Gagner une pièce avec Dd5",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "ouverture": "Défense Philidor",
+  "fin": "gain-piece",
+  "conclusion": "Quand un défenseur est le seul à empêcher un mat, il suffit de le prendre.",
+  "defense": "Après dxe5, reprends avec le cavalier (…Cxe5), pas avec le pion."
+ },
+ "scenes": {
+  "boardStart": 341,
+  "outroStart": 1725
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 341,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 386,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 431,
+   "hold": 45
+  },
+  {
+   "san": "d6",
+   "label": "2… d6",
+   "desc": "Le pion va en d6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d7",
+     "to": "d6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 476,
+   "hold": 45
+  },
+  {
+   "san": "d4",
+   "label": "3. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 521,
+   "hold": 45
+  },
+  {
+   "san": "Nd7",
+   "label": "3… Cd7",
+   "desc": "Le cavalier va en d7",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "d7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 566,
+   "hold": 121
+  },
+  {
+   "san": "Bc4",
+   "label": "4. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 686,
+   "hold": 45
+  },
+  {
+   "san": "Be7",
+   "label": "4… Fe7",
+   "desc": "Le fou va en e7",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "e7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 731,
+   "hold": 123
+  },
+  {
+   "san": "dxe5",
+   "label": "5. dxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d4",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 854,
+   "hold": 85
+  },
+  {
+   "san": "dxe5",
+   "label": "5… dxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-d7",
+     "from": "d6",
+     "to": "e5"
+    }
+   ],
+   "removed": "wp-d2",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 939,
+   "hold": 129
+  },
+  {
+   "san": "Qd5",
+   "label": "6. Dd5",
+   "desc": "La dame va en d5",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "d5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d5",
+     "f7"
+    ],
+    [
+     "c4",
+     "f7"
+    ]
+   ],
+   "mark": "!",
+   "think": 1068,
+   "start": 1170,
+   "hold": 141
+  },
+  {
+   "san": "Nh6",
+   "label": "6… Ch6",
+   "desc": "Le cavalier va en h6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "h6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1311,
+   "hold": 149
+  },
+  {
+   "san": "Bxh6",
+   "label": "7. Fxh6",
+   "desc": "Le fou prend le cavalier en h6",
+   "color": "w",
+   "piece": "b",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "h6"
+    }
+   ],
+   "removed": "bn-g8",
+   "removedSquare": "h6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d5",
+     "f7"
+    ]
+   ],
+   "mark": null,
+   "start": 1461,
+   "hold": 265
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-philidor/00-intro.mp3",
+   "start": 27,
+   "dur": 315,
+   "text": "Gagner une pièce avec dame en d5. Voici le piège de la Philidor. Si les noirs ouvrent la colonne d au mauvais moment, notre dame arrive en d5 et menace mat en f7.",
+   "words": [
+    {
+     "w": "Gagner",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "une",
+     "s": 13,
+     "e": 17
+    },
+    {
+     "w": "pièce",
+     "s": 18,
+     "e": 26
+    },
+    {
+     "w": "avec",
+     "s": 26,
+     "e": 32
+    },
+    {
+     "w": "dame",
+     "s": 33,
+     "e": 39
+    },
+    {
+     "w": "en",
+     "s": 39,
+     "e": 40
+    },
+    {
+     "w": "d5.",
+     "s": 41,
+     "e": 57
+    },
+    {
+     "w": "Voici",
+     "s": 80,
+     "e": 92
+    },
+    {
+     "w": "le",
+     "s": 93,
+     "e": 96
+    },
+    {
+     "w": "piège",
+     "s": 96,
+     "e": 104
+    },
+    {
+     "w": "de",
+     "s": 104,
+     "e": 107
+    },
+    {
+     "w": "la",
+     "s": 107,
+     "e": 109
+    },
+    {
+     "w": "Philidor.",
+     "s": 110,
+     "e": 127
+    },
+    {
+     "w": "Si",
+     "s": 151,
+     "e": 157
+    },
+    {
+     "w": "les",
+     "s": 158,
+     "e": 160
+    },
+    {
+     "w": "noirs",
+     "s": 160,
+     "e": 168
+    },
+    {
+     "w": "ouvrent",
+     "s": 168,
+     "e": 174
+    },
+    {
+     "w": "la",
+     "s": 175,
+     "e": 178
+    },
+    {
+     "w": "colonne",
+     "s": 178,
+     "e": 187
+    },
+    {
+     "w": "d",
+     "s": 188,
+     "e": 192
+    },
+    {
+     "w": "au",
+     "s": 192,
+     "e": 194
+    },
+    {
+     "w": "mauvais",
+     "s": 194,
+     "e": 202
+    },
+    {
+     "w": "moment,",
+     "s": 203,
+     "e": 213
+    },
+    {
+     "w": "notre",
+     "s": 221,
+     "e": 228
+    },
+    {
+     "w": "dame",
+     "s": 228,
+     "e": 233
+    },
+    {
+     "w": "arrive",
+     "s": 234,
+     "e": 240
+    },
+    {
+     "w": "en",
+     "s": 241,
+     "e": 242
+    },
+    {
+     "w": "d5",
+     "s": 242,
+     "e": 254
+    },
+    {
+     "w": "et",
+     "s": 254,
+     "e": 255
+    },
+    {
+     "w": "menace",
+     "s": 256,
+     "e": 266
+    },
+    {
+     "w": "mat",
+     "s": 266,
+     "e": 272
+    },
+    {
+     "w": "en",
+     "s": 272,
+     "e": 274
+    },
+    {
+     "w": "f7.",
+     "s": 274,
+     "e": 291
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/05.mp3",
+   "start": 597,
+   "dur": 92,
+   "text": "La défense Philidor, variante Hanham.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "défense",
+     "s": 9,
+     "e": 20
+    },
+    {
+     "w": "Philidor,",
+     "s": 20,
+     "e": 36
+    },
+    {
+     "w": "variante",
+     "s": 43,
+     "e": 55
+    },
+    {
+     "w": "Hanham.",
+     "s": 55,
+     "e": 68
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/07.mp3",
+   "start": 763,
+   "dur": 94,
+   "text": "Imprécis : le fou ne protège pas f7.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Imprécis",
+     "s": 3,
+     "e": 19
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 19
+    },
+    {
+     "w": "le",
+     "s": 26,
+     "e": 31
+    },
+    {
+     "w": "fou",
+     "s": 32,
+     "e": 36
+    },
+    {
+     "w": "ne",
+     "s": 36,
+     "e": 39
+    },
+    {
+     "w": "protège",
+     "s": 39,
+     "e": 50
+    },
+    {
+     "w": "pas",
+     "s": 50,
+     "e": 54
+    },
+    {
+     "w": "f7.",
+     "s": 54,
+     "e": 70
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/08.mp3",
+   "start": 886,
+   "dur": 56,
+   "text": "On échange au centre.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "échange",
+     "s": 7,
+     "e": 18
+    },
+    {
+     "w": "au",
+     "s": 18,
+     "e": 20
+    },
+    {
+     "w": "centre.",
+     "s": 20,
+     "e": 33
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/09.mp3",
+   "start": 971,
+   "dur": 100,
+   "text": "Erreur : la colonne d s'ouvre pour notre dame.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "la",
+     "s": 24,
+     "e": 28
+    },
+    {
+     "w": "colonne",
+     "s": 28,
+     "e": 38
+    },
+    {
+     "w": "d",
+     "s": 38,
+     "e": 42
+    },
+    {
+     "w": "s'ouvre",
+     "s": 42,
+     "e": 51
+    },
+    {
+     "w": "pour",
+     "s": 52,
+     "e": 56
+    },
+    {
+     "w": "notre",
+     "s": 57,
+     "e": 64
+    },
+    {
+     "w": "dame.",
+     "s": 64,
+     "e": 76
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/10.mp3",
+   "start": 1201,
+   "dur": 113,
+   "text": "La dame arrive en d5 : menace dame prend f7 mat !",
+   "ply": 10,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "arrive",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "en",
+     "s": 22,
+     "e": 24
+    },
+    {
+     "w": "d5",
+     "s": 24,
+     "e": 37
+    },
+    {
+     "w": ":",
+     "s": 24,
+     "e": 37
+    },
+    {
+     "w": "menace",
+     "s": 44,
+     "e": 52
+    },
+    {
+     "w": "dame",
+     "s": 52,
+     "e": 59
+    },
+    {
+     "w": "prend",
+     "s": 59,
+     "e": 66
+    },
+    {
+     "w": "f7",
+     "s": 66,
+     "e": 75
+    },
+    {
+     "w": "mat",
+     "s": 75,
+     "e": 89
+    },
+    {
+     "w": "!",
+     "s": 75,
+     "e": 89
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/11.mp3",
+   "start": 1343,
+   "dur": 121,
+   "text": "Le seul moyen de défendre f7 : le cavalier en h6.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "seul",
+     "s": 10,
+     "e": 15
+    },
+    {
+     "w": "moyen",
+     "s": 15,
+     "e": 24
+    },
+    {
+     "w": "de",
+     "s": 24,
+     "e": 27
+    },
+    {
+     "w": "défendre",
+     "s": 28,
+     "e": 40
+    },
+    {
+     "w": "f7",
+     "s": 40,
+     "e": 53
+    },
+    {
+     "w": ":",
+     "s": 40,
+     "e": 53
+    },
+    {
+     "w": "le",
+     "s": 60,
+     "e": 62
+    },
+    {
+     "w": "cavalier",
+     "s": 63,
+     "e": 75
+    },
+    {
+     "w": "en",
+     "s": 75,
+     "e": 77
+    },
+    {
+     "w": "h6.",
+     "s": 78,
+     "e": 97
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/12.mp3",
+   "start": 1492,
+   "dur": 236,
+   "text": "Le fou prend le cavalier. Si pion g prend h6, alors dame prend f7 est mat ! Les blancs gagnent une pièce.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "prend",
+     "s": 14,
+     "e": 20
+    },
+    {
+     "w": "le",
+     "s": 20,
+     "e": 22
+    },
+    {
+     "w": "cavalier.",
+     "s": 23,
+     "e": 39
+    },
+    {
+     "w": "Si",
+     "s": 62,
+     "e": 69
+    },
+    {
+     "w": "pion",
+     "s": 69,
+     "e": 74
+    },
+    {
+     "w": "g",
+     "s": 75,
+     "e": 79
+    },
+    {
+     "w": "prend",
+     "s": 79,
+     "e": 85
+    },
+    {
+     "w": "h6,",
+     "s": 85,
+     "e": 100
+    },
+    {
+     "w": "alors",
+     "s": 108,
+     "e": 113
+    },
+    {
+     "w": "dame",
+     "s": 114,
+     "e": 120
+    },
+    {
+     "w": "prend",
+     "s": 120,
+     "e": 127
+    },
+    {
+     "w": "f7",
+     "s": 127,
+     "e": 137
+    },
+    {
+     "w": "est",
+     "s": 137,
+     "e": 139
+    },
+    {
+     "w": "mat",
+     "s": 139,
+     "e": 151
+    },
+    {
+     "w": "!",
+     "s": 139,
+     "e": 151
+    },
+    {
+     "w": "Les",
+     "s": 175,
+     "e": 180
+    },
+    {
+     "w": "blancs",
+     "s": 181,
+     "e": 186
+    },
+    {
+     "w": "gagnent",
+     "s": 187,
+     "e": 193
+    },
+    {
+     "w": "une",
+     "s": 194,
+     "e": 197
+    },
+    {
+     "w": "pièce.",
+     "s": 197,
+     "e": 212
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-philidor/99-outro.mp3",
+   "start": 1743,
+   "dur": 409,
+   "text": "À retenir : Quand un défenseur est le seul à empêcher un mat, il suffit de le prendre. Et si tu joues les noirs : Après pion d prend e5, reprends avec le cavalier (cavalier prend e5), pas avec le pion. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Quand",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "un",
+     "s": 34,
+     "e": 38
+    },
+    {
+     "w": "défenseur",
+     "s": 38,
+     "e": 52
+    },
+    {
+     "w": "est",
+     "s": 53,
+     "e": 54
+    },
+    {
+     "w": "le",
+     "s": 54,
+     "e": 57
+    },
+    {
+     "w": "seul",
+     "s": 57,
+     "e": 64
+    },
+    {
+     "w": "à",
+     "s": 65,
+     "e": 66
+    },
+    {
+     "w": "empêcher",
+     "s": 66,
+     "e": 77
+    },
+    {
+     "w": "un",
+     "s": 78,
+     "e": 80
+    },
+    {
+     "w": "mat,",
+     "s": 80,
+     "e": 88
+    },
+    {
+     "w": "il",
+     "s": 96,
+     "e": 100
+    },
+    {
+     "w": "suffit",
+     "s": 100,
+     "e": 108
+    },
+    {
+     "w": "de",
+     "s": 109,
+     "e": 111
+    },
+    {
+     "w": "le",
+     "s": 111,
+     "e": 113
+    },
+    {
+     "w": "prendre.",
+     "s": 114,
+     "e": 128
+    },
+    {
+     "w": "Et",
+     "s": 152,
+     "e": 155
+    },
+    {
+     "w": "si",
+     "s": 156,
+     "e": 160
+    },
+    {
+     "w": "tu",
+     "s": 161,
+     "e": 165
+    },
+    {
+     "w": "joues",
+     "s": 165,
+     "e": 168
+    },
+    {
+     "w": "les",
+     "s": 169,
+     "e": 171
+    },
+    {
+     "w": "noirs",
+     "s": 171,
+     "e": 182
+    },
+    {
+     "w": ":",
+     "s": 171,
+     "e": 182
+    },
+    {
+     "w": "Après",
+     "s": 189,
+     "e": 196
+    },
+    {
+     "w": "pion",
+     "s": 196,
+     "e": 201
+    },
+    {
+     "w": "d",
+     "s": 201,
+     "e": 205
+    },
+    {
+     "w": "prend",
+     "s": 205,
+     "e": 211
+    },
+    {
+     "w": "e5,",
+     "s": 211,
+     "e": 224
+    },
+    {
+     "w": "reprends",
+     "s": 232,
+     "e": 242
+    },
+    {
+     "w": "avec",
+     "s": 242,
+     "e": 248
+    },
+    {
+     "w": "le",
+     "s": 248,
+     "e": 251
+    },
+    {
+     "w": "cavalier",
+     "s": 251,
+     "e": 265
+    },
+    {
+     "w": "(cavalier",
+     "s": 271,
+     "e": 284
+    },
+    {
+     "w": "prend",
+     "s": 284,
+     "e": 290
+    },
+    {
+     "w": "e5),",
+     "s": 290,
+     "e": 301
+    },
+    {
+     "w": "pas",
+     "s": 309,
+     "e": 313
+    },
+    {
+     "w": "avec",
+     "s": 313,
+     "e": 320
+    },
+    {
+     "w": "le",
+     "s": 320,
+     "e": 324
+    },
+    {
+     "w": "pion.",
+     "s": 324,
+     "e": 332
+    },
+    {
+     "w": "À",
+     "s": 356,
+     "e": 360
+    },
+    {
+     "w": "toi",
+     "s": 360,
+     "e": 366
+    },
+    {
+     "w": "de",
+     "s": 367,
+     "e": 369
+    },
+    {
+     "w": "le",
+     "s": 369,
+     "e": 372
+    },
+    {
+     "w": "rejouer",
+     "s": 372,
+     "e": 385
+    },
+    {
+     "w": "!",
+     "s": 372,
+     "e": 385
+    }
+   ]
+  }
+ ]
+}

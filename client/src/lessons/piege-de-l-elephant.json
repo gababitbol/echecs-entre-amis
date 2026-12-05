@@ -1,0 +1,58 @@
+{
+  "id": "piege-de-l-elephant",
+  "ordre": 15,
+  "nom": "Le piège de l'éléphant",
+  "accroche": "Le faux clouage",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Gambit dame refusé",
+  "idee": "On a l'air de laisser un pion gratuit parce que notre cavalier est cloué. Mais en donnant la dame, on gagne une pièce.",
+  "coups": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Nbd7",
+    "cxd5",
+    "exd5",
+    "Nxd5",
+    "Nxd5",
+    "Bxd8",
+    "Bb4+",
+    "Qd2",
+    "Bxd2+",
+    "Kxd2",
+    "Kxd8"
+  ],
+  "erreur": 10,
+  "fin": "gain-piece",
+  "explications": {
+    "6": "Le fou cloue notre cavalier f6 contre la dame.",
+    "7": "Le cavalier va en d7. On dirait que d5 va tomber…",
+    "10": "Les blancs croient gagner un pion, puisque notre cavalier est cloué.",
+    "11": "Surprise : on prend quand même, et on donne la dame !",
+    "12": "Le fou prend la dame.",
+    "13": "Échec du fou ! La dame blanche doit s'interposer.",
+    "14": "Seule défense raisonnable.",
+    "15": "On prend la dame avec échec.",
+    "16": "Le roi reprend.",
+    "17": "Et on reprend le fou. Bilan : les noirs ont une pièce de plus."
+  },
+  "fleches": {
+    "6": [
+      "g5d8"
+    ],
+    "11": [
+      "f8b4"
+    ],
+    "13": [
+      "b4e1"
+    ]
+  },
+  "conclusion": "Avant de prendre une pièce clouée, regarde ce que l'adversaire peut faire s'il ignore le clouage.",
+  "defense": "N'avale pas le pion d5 : continue avec e3 et Cf3."
+}

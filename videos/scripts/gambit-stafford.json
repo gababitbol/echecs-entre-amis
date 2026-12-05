@@ -1,0 +1,63 @@
+{
+  "lesson": "gambit-stafford",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Donner la dame et mater. Voici le piège du gambit Stafford. Un gambit sauvage : on donne un pion pour ouvrir les lignes vers le roi blanc. Les joueurs qui ne le connaissent pas tombent souvent dans un mat."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le gambit Stafford : on ne reprend pas le pion, on développe."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Les lignes s'ouvrent : notre dame et le fou c8 sont libres."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Le fou vise f2, le point faible des blancs."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Erreur : les blancs croient clouer notre cavalier contre la dame."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Le cavalier prend e4 et offre la dame !"
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Les blancs prennent la dame."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Échec du fou en f2."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Seule case pour le roi."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le fou arrive en g4 : échec et mat ! Le roi est entouré."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand tes pièces visent le roi adverse, même la dame peut être donnée. Et si tu joues les blancs : Contre le Stafford, joue d3, fou en e2, cavalier en c3 et roque : ne cherche pas à clouer avec fou en g5. À toi de le rejouer !"
+    }
+  ]
+}

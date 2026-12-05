@@ -1,0 +1,58 @@
+{
+  "lesson": "piege-kieninger",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat étouffé en d3. Voici le piège de Kieninger. On donne un pion, on le reprend… et si les blancs sont gourmands, un cavalier fait mat étouffé en d3."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Le gambit de Budapest : on offre le pion e5."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le cavalier attaque e5."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Échec du fou."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "La dame vise e5 et se place sur la colonne du roi blanc."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Les blancs attaquent le fou."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "On ignore la menace et on reprend le pion."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Erreur : les blancs prennent le fou."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Cavalier en d3 : échec et mat étouffé ! La dame contrôle e2, et le roi est muré par ses propres pièces."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand le roi adverse est entouré de ses pièces, un échec de cavalier peut suffire. Et si tu joues les blancs : Après cavalier g prend e5, joue cavalier prend e5 au lieu de prendre le fou. À toi de le rejouer !"
+    }
+  ]
+}

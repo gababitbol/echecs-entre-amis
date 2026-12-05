@@ -1,0 +1,78 @@
+{
+  "lesson": "arche-de-noe",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Enfermer le fou. Voici l'arche de Noé. Dans l'espagnole, le fou blanc se cache en b3. Les pions noirs a6, b5 et c4 peuvent former une cage : le fou y reste enfermé."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "La partie espagnole : le fou attaque notre cavalier."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "On chasse le fou."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "On échange les cavaliers."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Le pion d4 a l'air gratuit…"
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Erreur : la dame prend le pion, mais le fou b3 n'a plus de sortie."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le pion attaque la dame."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "La dame attaque la tour a8."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Le fou attaque la dame."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Échec."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Le fou bloque."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "La dame revient."
+    },
+    {
+      "id": "21",
+      "at": 21,
+      "text": "La cage se ferme : c4 ! Le fou b3 est entouré par a6, b5 et c4. Il est perdu."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Une pièce qui n'a aucune case libre est une pièce qu'on peut gagner. Compte les sorties de tes fous ! Et si tu joues les blancs : Au lieu de dame prend d4, joue fou en d5 : le fou sort de la cage avant qu'elle se ferme. À toi de le rejouer !"
+    }
+  ]
+}

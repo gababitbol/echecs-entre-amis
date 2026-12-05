@@ -1,0 +1,1654 @@
+{
+ "id": "piege-owen-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 3355,
+ "meta": {
+  "nom": "Le piège de la défense Owen",
+  "accroche": "Mat avec un fou en g6",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "ouverture": "Défense Owen",
+  "fin": "mat",
+  "conclusion": "Un pion qui avance vers la promotion, avec échec, peut être plus fort qu'une dame.",
+  "defense": "Ne joue pas …f5 si tôt. Et après Dh5+ g6 fxg6, joue …Fg7 pour défendre."
+ },
+ "scenes": {
+  "boardStart": 377,
+  "outroStart": 2805
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 377,
+   "hold": 90
+  },
+  {
+   "san": "b6",
+   "label": "1… b6",
+   "desc": "Le pion va en b6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-b7",
+     "from": "b7",
+     "to": "b6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 467,
+   "hold": 90
+  },
+  {
+   "san": "d4",
+   "label": "2. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 557,
+   "hold": 90
+  },
+  {
+   "san": "Bb7",
+   "label": "2… Fb7",
+   "desc": "Le fou va en b7",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-c8",
+     "from": "c8",
+     "to": "b7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 647,
+   "hold": 90
+  },
+  {
+   "san": "Bd3",
+   "label": "3. Fd3",
+   "desc": "Le fou va en d3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "d3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 737,
+   "hold": 150
+  },
+  {
+   "san": "f5",
+   "label": "3… f5",
+   "desc": "Le pion va en f5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-f7",
+     "from": "f7",
+     "to": "f5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 887,
+   "hold": 191
+  },
+  {
+   "san": "exf5",
+   "label": "4. exf5",
+   "desc": "Le pion prend le pion en f5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e4",
+     "to": "f5"
+    }
+   ],
+   "removed": "bp-f7",
+   "removedSquare": "f5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1078,
+   "hold": 90
+  },
+  {
+   "san": "Bxg2",
+   "label": "4… Fxg2",
+   "desc": "Le fou prend le pion en g2",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-c8",
+     "from": "b7",
+     "to": "g2"
+    }
+   ],
+   "removed": "wp-g2",
+   "removedSquare": "g2",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "g2",
+     "h1"
+    ]
+   ],
+   "mark": null,
+   "start": 1168,
+   "hold": 172
+  },
+  {
+   "san": "Qh5+",
+   "label": "5. Dh5+",
+   "desc": "La dame va en h5",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "h5",
+     "e8"
+    ]
+   ],
+   "mark": null,
+   "start": 1339,
+   "hold": 147
+  },
+  {
+   "san": "g6",
+   "label": "5… g6",
+   "desc": "Le pion va en g6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-g7",
+     "from": "g7",
+     "to": "g6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1486,
+   "hold": 192
+  },
+  {
+   "san": "fxg6",
+   "label": "6. fxg6",
+   "desc": "Le pion prend le pion en g6",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "f5",
+     "to": "g6"
+    }
+   ],
+   "removed": "bp-g7",
+   "removedSquare": "g6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1678,
+   "hold": 238
+  },
+  {
+   "san": "Nf6",
+   "label": "6… Cf6",
+   "desc": "Le cavalier va en f6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1916,
+   "hold": 162
+  },
+  {
+   "san": "gxh7+",
+   "label": "7. gxh7+",
+   "desc": "Le pion prend le pion en h7",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "g6",
+     "to": "h7"
+    }
+   ],
+   "removed": "bp-h7",
+   "removedSquare": "h7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "h7",
+     "g8"
+    ],
+    [
+     "h5",
+     "e8"
+    ]
+   ],
+   "mark": "!",
+   "think": 2079,
+   "start": 2226,
+   "hold": 200
+  },
+  {
+   "san": "Nxh5",
+   "label": "7… Cxh5",
+   "desc": "Le cavalier prend la dame en h5",
+   "color": "b",
+   "piece": "n",
+   "captured": "q",
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "f6",
+     "to": "h5"
+    }
+   ],
+   "removed": "wq-d1",
+   "removedSquare": "h5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2426,
+   "hold": 141
+  },
+  {
+   "san": "Bg6#",
+   "label": "8. Fg6#",
+   "desc": "Le fou va en g6",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "d3",
+     "to": "g6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e8",
+   "arrows": [
+    [
+     "g6",
+     "e8"
+    ]
+   ],
+   "mark": null,
+   "start": 2567,
+   "hold": 238
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/piege-owen/00-intro.mp3",
+   "start": 27,
+   "dur": 351,
+   "text": "Mat avec un fou en g6. Voici le piège de la défense Owen. Les noirs avancent le pion f et laissent leur roi tout nu. Le pion g6 avance avec des échecs et un fou termine le travail.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "avec",
+     "s": 11,
+     "e": 17
+    },
+    {
+     "w": "un",
+     "s": 18,
+     "e": 20
+    },
+    {
+     "w": "fou",
+     "s": 20,
+     "e": 25
+    },
+    {
+     "w": "en",
+     "s": 25,
+     "e": 27
+    },
+    {
+     "w": "g6.",
+     "s": 27,
+     "e": 45
+    },
+    {
+     "w": "Voici",
+     "s": 69,
+     "e": 80
+    },
+    {
+     "w": "le",
+     "s": 81,
+     "e": 84
+    },
+    {
+     "w": "piège",
+     "s": 84,
+     "e": 92
+    },
+    {
+     "w": "de",
+     "s": 92,
+     "e": 95
+    },
+    {
+     "w": "la",
+     "s": 96,
+     "e": 98
+    },
+    {
+     "w": "défense",
+     "s": 99,
+     "e": 109
+    },
+    {
+     "w": "Owen.",
+     "s": 109,
+     "e": 122
+    },
+    {
+     "w": "Les",
+     "s": 146,
+     "e": 151
+    },
+    {
+     "w": "noirs",
+     "s": 151,
+     "e": 157
+    },
+    {
+     "w": "avancent",
+     "s": 158,
+     "e": 166
+    },
+    {
+     "w": "le",
+     "s": 166,
+     "e": 169
+    },
+    {
+     "w": "pion",
+     "s": 170,
+     "e": 176
+    },
+    {
+     "w": "f",
+     "s": 177,
+     "e": 181
+    },
+    {
+     "w": "et",
+     "s": 182,
+     "e": 183
+    },
+    {
+     "w": "laissent",
+     "s": 183,
+     "e": 190
+    },
+    {
+     "w": "leur",
+     "s": 190,
+     "e": 194
+    },
+    {
+     "w": "roi",
+     "s": 195,
+     "e": 200
+    },
+    {
+     "w": "tout",
+     "s": 200,
+     "e": 204
+    },
+    {
+     "w": "nu.",
+     "s": 205,
+     "e": 211
+    },
+    {
+     "w": "Le",
+     "s": 235,
+     "e": 240
+    },
+    {
+     "w": "pion",
+     "s": 240,
+     "e": 246
+    },
+    {
+     "w": "g6",
+     "s": 246,
+     "e": 258
+    },
+    {
+     "w": "avance",
+     "s": 259,
+     "e": 268
+    },
+    {
+     "w": "avec",
+     "s": 268,
+     "e": 273
+    },
+    {
+     "w": "des",
+     "s": 274,
+     "e": 277
+    },
+    {
+     "w": "échecs",
+     "s": 277,
+     "e": 288
+    },
+    {
+     "w": "et",
+     "s": 288,
+     "e": 290
+    },
+    {
+     "w": "un",
+     "s": 291,
+     "e": 293
+    },
+    {
+     "w": "fou",
+     "s": 293,
+     "e": 298
+    },
+    {
+     "w": "termine",
+     "s": 299,
+     "e": 308
+    },
+    {
+     "w": "le",
+     "s": 309,
+     "e": 311
+    },
+    {
+     "w": "travail.",
+     "s": 311,
+     "e": 327
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/04.mp3",
+   "start": 800,
+   "dur": 73,
+   "text": "Le fou vise la case g6.",
+   "ply": 4,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "la",
+     "s": 21,
+     "e": 24
+    },
+    {
+     "w": "case",
+     "s": 25,
+     "e": 31
+    },
+    {
+     "w": "g6.",
+     "s": 32,
+     "e": 50
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/05.mp3",
+   "start": 950,
+   "dur": 114,
+   "text": "Les noirs attaquent e4 avec le pion f : leur roi s'affaiblit.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "attaquent",
+     "s": 14,
+     "e": 22
+    },
+    {
+     "w": "e4",
+     "s": 23,
+     "e": 33
+    },
+    {
+     "w": "avec",
+     "s": 33,
+     "e": 38
+    },
+    {
+     "w": "le",
+     "s": 39,
+     "e": 42
+    },
+    {
+     "w": "pion",
+     "s": 42,
+     "e": 48
+    },
+    {
+     "w": "f",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": ":",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": "leur",
+     "s": 64,
+     "e": 69
+    },
+    {
+     "w": "roi",
+     "s": 69,
+     "e": 74
+    },
+    {
+     "w": "s'affaiblit.",
+     "s": 74,
+     "e": 90
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/07.mp3",
+   "start": 1231,
+   "dur": 95,
+   "text": "Le fou noir mange g2 et vise notre tour h1.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "noir",
+     "s": 14,
+     "e": 21
+    },
+    {
+     "w": "mange",
+     "s": 21,
+     "e": 28
+    },
+    {
+     "w": "g2",
+     "s": 28,
+     "e": 38
+    },
+    {
+     "w": "et",
+     "s": 38,
+     "e": 40
+    },
+    {
+     "w": "vise",
+     "s": 40,
+     "e": 46
+    },
+    {
+     "w": "notre",
+     "s": 47,
+     "e": 55
+    },
+    {
+     "w": "tour",
+     "s": 56,
+     "e": 62
+    },
+    {
+     "w": "h1.",
+     "s": 62,
+     "e": 71
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/08.mp3",
+   "start": 1402,
+   "dur": 70,
+   "text": "Échec de la dame en h5.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 14
+    },
+    {
+     "w": "de",
+     "s": 14,
+     "e": 16
+    },
+    {
+     "w": "la",
+     "s": 17,
+     "e": 20
+    },
+    {
+     "w": "dame",
+     "s": 20,
+     "e": 26
+    },
+    {
+     "w": "en",
+     "s": 27,
+     "e": 28
+    },
+    {
+     "w": "h5.",
+     "s": 28,
+     "e": 46
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/09.mp3",
+   "start": 1549,
+   "dur": 116,
+   "text": "Les noirs bloquent avec g6, et ce pion attaque notre dame.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "bloquent",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "avec",
+     "s": 23,
+     "e": 29
+    },
+    {
+     "w": "g6,",
+     "s": 30,
+     "e": 45
+    },
+    {
+     "w": "et",
+     "s": 51,
+     "e": 53
+    },
+    {
+     "w": "ce",
+     "s": 53,
+     "e": 57
+    },
+    {
+     "w": "pion",
+     "s": 57,
+     "e": 63
+    },
+    {
+     "w": "attaque",
+     "s": 63,
+     "e": 72
+    },
+    {
+     "w": "notre",
+     "s": 72,
+     "e": 80
+    },
+    {
+     "w": "dame.",
+     "s": 80,
+     "e": 92
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/10.mp3",
+   "start": 1741,
+   "dur": 161,
+   "text": "On prend g6 ! On menace pion g prend h7 avec échec à la découverte.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "prend",
+     "s": 7,
+     "e": 13
+    },
+    {
+     "w": "g6",
+     "s": 13,
+     "e": 32
+    },
+    {
+     "w": "!",
+     "s": 13,
+     "e": 32
+    },
+    {
+     "w": "On",
+     "s": 56,
+     "e": 60
+    },
+    {
+     "w": "menace",
+     "s": 60,
+     "e": 69
+    },
+    {
+     "w": "pion",
+     "s": 70,
+     "e": 75
+    },
+    {
+     "w": "g",
+     "s": 75,
+     "e": 80
+    },
+    {
+     "w": "prend",
+     "s": 80,
+     "e": 86
+    },
+    {
+     "w": "h7",
+     "s": 87,
+     "e": 97
+    },
+    {
+     "w": "avec",
+     "s": 98,
+     "e": 104
+    },
+    {
+     "w": "échec",
+     "s": 105,
+     "e": 114
+    },
+    {
+     "w": "à",
+     "s": 114,
+     "e": 115
+    },
+    {
+     "w": "la",
+     "s": 115,
+     "e": 117
+    },
+    {
+     "w": "découverte.",
+     "s": 118,
+     "e": 137
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/11.mp3",
+   "start": 1979,
+   "dur": 86,
+   "text": "Erreur : le cavalier attaque la dame.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 25
+    },
+    {
+     "w": "cavalier",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "attaque",
+     "s": 38,
+     "e": 46
+    },
+    {
+     "w": "la",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "dame.",
+     "s": 50,
+     "e": 62
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/12.mp3",
+   "start": 2289,
+   "dur": 124,
+   "text": "Échec à la découverte du pion ! Il prend h7.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 14
+    },
+    {
+     "w": "à",
+     "s": 15,
+     "e": 15
+    },
+    {
+     "w": "la",
+     "s": 16,
+     "e": 18
+    },
+    {
+     "w": "découverte",
+     "s": 19,
+     "e": 34
+    },
+    {
+     "w": "du",
+     "s": 35,
+     "e": 38
+    },
+    {
+     "w": "pion",
+     "s": 38,
+     "e": 47
+    },
+    {
+     "w": "!",
+     "s": 38,
+     "e": 47
+    },
+    {
+     "w": "Il",
+     "s": 71,
+     "e": 76
+    },
+    {
+     "w": "prend",
+     "s": 76,
+     "e": 82
+    },
+    {
+     "w": "h7.",
+     "s": 82,
+     "e": 100
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/13.mp3",
+   "start": 2489,
+   "dur": 65,
+   "text": "Le cavalier prend la dame.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 8,
+     "e": 21
+    },
+    {
+     "w": "prend",
+     "s": 21,
+     "e": 25
+    },
+    {
+     "w": "la",
+     "s": 26,
+     "e": 28
+    },
+    {
+     "w": "dame.",
+     "s": 29,
+     "e": 41
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/14.mp3",
+   "start": 2630,
+   "dur": 86,
+   "text": "Le fou en g6 : échec et mat !",
+   "ply": 14,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "en",
+     "s": 14,
+     "e": 16
+    },
+    {
+     "w": "g6",
+     "s": 17,
+     "e": 33
+    },
+    {
+     "w": ":",
+     "s": 17,
+     "e": 33
+    },
+    {
+     "w": "échec",
+     "s": 37,
+     "e": 48
+    },
+    {
+     "w": "et",
+     "s": 48,
+     "e": 49
+    },
+    {
+     "w": "mat",
+     "s": 50,
+     "e": 63
+    },
+    {
+     "w": "!",
+     "s": 50,
+     "e": 63
+    }
+   ]
+  },
+  {
+   "src": "voices/piege-owen/99-outro.mp3",
+   "start": 2823,
+   "dur": 491,
+   "text": "À retenir : Un pion qui avance vers la promotion, avec échec, peut être plus fort qu'une dame. Et si tu joues les noirs : Ne joue pas f5 si tôt. Et après dame en h5, échec g6 pion f prend g6, joue fou en g7 pour défendre. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 21
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 21
+    },
+    {
+     "w": "Un",
+     "s": 28,
+     "e": 30
+    },
+    {
+     "w": "pion",
+     "s": 30,
+     "e": 36
+    },
+    {
+     "w": "qui",
+     "s": 36,
+     "e": 41
+    },
+    {
+     "w": "avance",
+     "s": 41,
+     "e": 49
+    },
+    {
+     "w": "vers",
+     "s": 49,
+     "e": 53
+    },
+    {
+     "w": "la",
+     "s": 53,
+     "e": 56
+    },
+    {
+     "w": "promotion,",
+     "s": 56,
+     "e": 72
+    },
+    {
+     "w": "avec",
+     "s": 80,
+     "e": 87
+    },
+    {
+     "w": "échec,",
+     "s": 87,
+     "e": 98
+    },
+    {
+     "w": "peut",
+     "s": 106,
+     "e": 109
+    },
+    {
+     "w": "être",
+     "s": 110,
+     "e": 117
+    },
+    {
+     "w": "plus",
+     "s": 117,
+     "e": 122
+    },
+    {
+     "w": "fort",
+     "s": 122,
+     "e": 128
+    },
+    {
+     "w": "qu'une",
+     "s": 129,
+     "e": 134
+    },
+    {
+     "w": "dame.",
+     "s": 134,
+     "e": 146
+    },
+    {
+     "w": "Et",
+     "s": 169,
+     "e": 173
+    },
+    {
+     "w": "si",
+     "s": 173,
+     "e": 178
+    },
+    {
+     "w": "tu",
+     "s": 178,
+     "e": 182
+    },
+    {
+     "w": "joues",
+     "s": 182,
+     "e": 186
+    },
+    {
+     "w": "les",
+     "s": 186,
+     "e": 189
+    },
+    {
+     "w": "noirs",
+     "s": 190,
+     "e": 200
+    },
+    {
+     "w": ":",
+     "s": 190,
+     "e": 200
+    },
+    {
+     "w": "Ne",
+     "s": 207,
+     "e": 211
+    },
+    {
+     "w": "joue",
+     "s": 211,
+     "e": 215
+    },
+    {
+     "w": "pas",
+     "s": 215,
+     "e": 219
+    },
+    {
+     "w": "f5",
+     "s": 220,
+     "e": 229
+    },
+    {
+     "w": "si",
+     "s": 229,
+     "e": 234
+    },
+    {
+     "w": "tôt.",
+     "s": 234,
+     "e": 241
+    },
+    {
+     "w": "Et",
+     "s": 265,
+     "e": 269
+    },
+    {
+     "w": "après",
+     "s": 269,
+     "e": 276
+    },
+    {
+     "w": "dame",
+     "s": 276,
+     "e": 281
+    },
+    {
+     "w": "en",
+     "s": 282,
+     "e": 283
+    },
+    {
+     "w": "h5,",
+     "s": 283,
+     "e": 299
+    },
+    {
+     "w": "échec",
+     "s": 307,
+     "e": 316
+    },
+    {
+     "w": "g6",
+     "s": 316,
+     "e": 327
+    },
+    {
+     "w": "pion",
+     "s": 327,
+     "e": 333
+    },
+    {
+     "w": "f",
+     "s": 333,
+     "e": 338
+    },
+    {
+     "w": "prend",
+     "s": 338,
+     "e": 343
+    },
+    {
+     "w": "g6,",
+     "s": 343,
+     "e": 359
+    },
+    {
+     "w": "joue",
+     "s": 367,
+     "e": 372
+    },
+    {
+     "w": "fou",
+     "s": 373,
+     "e": 378
+    },
+    {
+     "w": "en",
+     "s": 378,
+     "e": 380
+    },
+    {
+     "w": "g7",
+     "s": 380,
+     "e": 392
+    },
+    {
+     "w": "pour",
+     "s": 392,
+     "e": 396
+    },
+    {
+     "w": "défendre.",
+     "s": 397,
+     "e": 414
+    },
+    {
+     "w": "À",
+     "s": 437,
+     "e": 442
+    },
+    {
+     "w": "toi",
+     "s": 442,
+     "e": 448
+    },
+    {
+     "w": "de",
+     "s": 449,
+     "e": 451
+    },
+    {
+     "w": "le",
+     "s": 451,
+     "e": 453
+    },
+    {
+     "w": "rejouer",
+     "s": 454,
+     "e": 467
+    },
+    {
+     "w": "!",
+     "s": 454,
+     "e": 467
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "lesson": "piege-philidor",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Gagner une pièce avec dame en d5. Voici le piège de la Philidor. Si les noirs ouvrent la colonne d au mauvais moment, notre dame arrive en d5 et menace mat en f7."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "La défense Philidor, variante Hanham."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Imprécis : le fou ne protège pas f7."
+    },
+    {
+      "id": "08",
+      "at": 8,
+      "text": "On échange au centre."
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "Erreur : la colonne d s'ouvre pour notre dame."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "La dame arrive en d5 : menace dame prend f7 mat !"
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Le seul moyen de défendre f7 : le cavalier en h6."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Le fou prend le cavalier. Si pion g prend h6, alors dame prend f7 est mat ! Les blancs gagnent une pièce."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand un défenseur est le seul à empêcher un mat, il suffit de le prendre. Et si tu joues les noirs : Après pion d prend e5, reprends avec le cavalier (cavalier prend e5), pas avec le pion. À toi de le rejouer !"
+    }
+  ]
+}

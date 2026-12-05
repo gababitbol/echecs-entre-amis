@@ -1,0 +1,68 @@
+{
+  "lesson": "piege-englund",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en c1 en 8 coups. Voici le piège du gambit Englund. On donne le pion e5 contre d4. Notre dame va manger le pion b2, et le coin de l'échiquier devient un piège mortel."
+    },
+    {
+      "id": "01",
+      "at": 1,
+      "text": "Le gambit Englund : on offre un pion tout de suite."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "La dame attaque e5 et prépare sa sortie."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Échec, et la dame attaque aussi b2. Double attaque !"
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "La dame mange b2 et menace la tour a1."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Erreur : le fou attaque la dame. Il fallait jouer cavalier en c3."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Contre-attaque : notre fou cloue le fou c3 contre le roi."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Les blancs défendent avec la dame."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "On prend le fou."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "La dame reprend… mais elle abandonne la case c1."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Dame en c1 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand ta dame est dans le camp adverse, cherche les cases que plus personne ne défend. Et si tu joues les blancs : Après dame prend b2, joue cavalier en c3 : la tour est protégée et tout va bien. À toi de le rejouer !"
+    }
+  ]
+}

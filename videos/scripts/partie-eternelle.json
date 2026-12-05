@@ -1,0 +1,78 @@
+{
+  "lesson": "partie-eternelle",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Anderssen, 1852. Voici la partie toujours jeune. Anderssen contre Dufresne, Berlin 1852 : un sacrifice de dame, et un mat final avec deux fous."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le gambit Evans : on donne un pion pour aller vite."
+    },
+    {
+      "id": "20",
+      "at": 20,
+      "text": "Le fou a3 empêche le roi noir de roquer."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "Sacrifice du cavalier pour ouvrir la colonne e."
+    },
+    {
+      "id": "34",
+      "at": 34,
+      "text": "Le pion f6 attaque le cavalier e7, cloué."
+    },
+    {
+      "id": "36",
+      "at": 36,
+      "text": "La tour arrive sur la colonne d."
+    },
+    {
+      "id": "37",
+      "at": 37,
+      "text": "Les noirs prennent le cavalier f3. Ils menacent eux aussi un mat en g2…"
+    },
+    {
+      "id": "38",
+      "at": 38,
+      "text": "…mais les blancs vont plus vite : la tour prend e7 avec échec."
+    },
+    {
+      "id": "40",
+      "at": 40,
+      "text": "Sacrifice de dame ! Échec en d7."
+    },
+    {
+      "id": "41",
+      "at": 41,
+      "text": "Le roi doit la prendre."
+    },
+    {
+      "id": "42",
+      "at": 42,
+      "text": "Double échec : le fou f5 et la tour d1."
+    },
+    {
+      "id": "44",
+      "at": 44,
+      "text": "Échec du fou."
+    },
+    {
+      "id": "46",
+      "at": 46,
+      "text": "Le fou prend e7 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand les deux camps attaquent, celui qui donne des échecs gagne : l'autre n'a jamais le temps de jouer ses menaces. Et si tu joues les noirs : Quand le roi est au centre, mets-le à l'abri avant d'aller manger des pièces. À toi de le rejouer !"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "lesson": "piege-siberien",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Mat en h2 caché. Voici le piège sibérien. Notre dame en c7 vise discrètement la case h2. Un cavalier vient l'aider, et un coup génial retire le seul défenseur."
+    },
+    {
+      "id": "04",
+      "at": 4,
+      "text": "Le gambit Smith-Morra : les blancs donnent un pion pour jouer vite."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "La dame se place sur la diagonale qui mène à h2."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Le cavalier attaque h2 avec la dame : menace de mat !"
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Erreur : les blancs chassent le cavalier sans voir le danger."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Coup génial : le cavalier saute en d4 et attaque la dame blanche."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Les blancs prennent le cavalier… et leur cavalier f3 quitte la défense de h2."
+    },
+    {
+      "id": "19",
+      "at": 19,
+      "text": "Dame en h2 : échec et mat !"
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand une case n'a qu'un seul défenseur, cherche un coup qui l'oblige à partir. Et si tu joues les blancs : Sur cavalier en g4, joue g3 : le pion ferme la diagonale de la dame vers h2. À toi de le rejouer !"
+    }
+  ]
+}

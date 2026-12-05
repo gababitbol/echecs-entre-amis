@@ -1,0 +1,2494 @@
+{
+ "id": "partie-eternelle",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 4011,
+ "meta": {
+  "nom": "La partie toujours jeune",
+  "accroche": "Anderssen, 1852",
+  "categorie": "partie-celebre",
+  "couleur": "blancs",
+  "ouverture": "Gambit Evans",
+  "fin": "mat",
+  "conclusion": "Quand les deux camps attaquent, celui qui donne des échecs gagne : l'autre n'a jamais le temps de jouer ses menaces.",
+  "defense": "Quand le roi est au centre, mets-le à l'abri avant d'aller manger des pièces."
+ },
+ "scenes": {
+  "boardStart": 365,
+  "outroStart": 3548
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 365,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 410,
+   "hold": 45
+  },
+  {
+   "san": "Nf3",
+   "label": "2. Cf3",
+   "desc": "Le cavalier va en f3",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-g1",
+     "from": "g1",
+     "to": "f3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 455,
+   "hold": 45
+  },
+  {
+   "san": "Nc6",
+   "label": "2… Cc6",
+   "desc": "Le cavalier va en c6",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "b8",
+     "to": "c6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 500,
+   "hold": 45
+  },
+  {
+   "san": "Bc4",
+   "label": "3. Fc4",
+   "desc": "Le fou va en c4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "c4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 545,
+   "hold": 45
+  },
+  {
+   "san": "Bc5",
+   "label": "3… Fc5",
+   "desc": "Le fou va en c5",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "c5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 590,
+   "hold": 45
+  },
+  {
+   "san": "b4",
+   "label": "4. b4",
+   "desc": "Le pion va en b4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-b2",
+     "from": "b2",
+     "to": "b4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 635,
+   "hold": 129
+  },
+  {
+   "san": "Bxb4",
+   "label": "4… Fxb4",
+   "desc": "Le fou prend le pion en b4",
+   "color": "b",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "c5",
+     "to": "b4"
+    }
+   ],
+   "removed": "wp-b2",
+   "removedSquare": "b4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 764,
+   "hold": 45
+  },
+  {
+   "san": "c3",
+   "label": "5. c3",
+   "desc": "Le pion va en c3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-c2",
+     "from": "c2",
+     "to": "c3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 809,
+   "hold": 45
+  },
+  {
+   "san": "Ba5",
+   "label": "5… Fa5",
+   "desc": "Le fou va en a5",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "b4",
+     "to": "a5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 854,
+   "hold": 45
+  },
+  {
+   "san": "d4",
+   "label": "6. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 899,
+   "hold": 45
+  },
+  {
+   "san": "exd4",
+   "label": "6… exd4",
+   "desc": "Le pion prend le pion en d4",
+   "color": "b",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e5",
+     "to": "d4"
+    }
+   ],
+   "removed": "wp-d2",
+   "removedSquare": "d4",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 944,
+   "hold": 45
+  },
+  {
+   "san": "O-O",
+   "label": "7. O-O",
+   "desc": "Petit roque",
+   "color": "w",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wk-e1",
+     "from": "e1",
+     "to": "g1"
+    },
+    {
+     "id": "wr-h1",
+     "from": "h1",
+     "to": "f1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 989,
+   "hold": 45
+  },
+  {
+   "san": "d3",
+   "label": "7… d3",
+   "desc": "Le pion va en d3",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "d4",
+     "to": "d3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1034,
+   "hold": 45
+  },
+  {
+   "san": "Qb3",
+   "label": "8. Db3",
+   "desc": "La dame va en b3",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "b3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1079,
+   "hold": 45
+  },
+  {
+   "san": "Qf6",
+   "label": "8… Df6",
+   "desc": "La dame va en f6",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1124,
+   "hold": 45
+  },
+  {
+   "san": "e5",
+   "label": "9. e5",
+   "desc": "Le pion va en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e4",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1169,
+   "hold": 45
+  },
+  {
+   "san": "Qg6",
+   "label": "9… Dg6",
+   "desc": "La dame va en g6",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "f6",
+     "to": "g6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1214,
+   "hold": 45
+  },
+  {
+   "san": "Re1",
+   "label": "10. Te1",
+   "desc": "La tour va en e1",
+   "color": "w",
+   "piece": "r",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wr-h1",
+     "from": "f1",
+     "to": "e1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1259,
+   "hold": 45
+  },
+  {
+   "san": "Nge7",
+   "label": "10… Cge7",
+   "desc": "Le cavalier va en e7",
+   "color": "b",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bn-g8",
+     "from": "g8",
+     "to": "e7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1304,
+   "hold": 45
+  },
+  {
+   "san": "Ba3",
+   "label": "11. Fa3",
+   "desc": "Le fou va en a3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "a3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "a3",
+     "f8"
+    ]
+   ],
+   "mark": null,
+   "start": 1349,
+   "hold": 118
+  },
+  {
+   "san": "b5",
+   "label": "11… b5",
+   "desc": "Le pion va en b5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-b7",
+     "from": "b7",
+     "to": "b5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1468,
+   "hold": 45
+  },
+  {
+   "san": "Qxb5",
+   "label": "12. Dxb5",
+   "desc": "La dame prend le pion en b5",
+   "color": "w",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "b3",
+     "to": "b5"
+    }
+   ],
+   "removed": "bp-b7",
+   "removedSquare": "b5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1513,
+   "hold": 45
+  },
+  {
+   "san": "Rb8",
+   "label": "12… Tb8",
+   "desc": "La tour va en b8",
+   "color": "b",
+   "piece": "r",
+   "captured": null,
+   "moves": [
+    {
+     "id": "br-a8",
+     "from": "a8",
+     "to": "b8"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1558,
+   "hold": 45
+  },
+  {
+   "san": "Qa4",
+   "label": "13. Da4",
+   "desc": "La dame va en a4",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "b5",
+     "to": "a4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1603,
+   "hold": 45
+  },
+  {
+   "san": "Bb6",
+   "label": "13… Fb6",
+   "desc": "Le fou va en b6",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "a5",
+     "to": "b6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1648,
+   "hold": 45
+  },
+  {
+   "san": "Nbd2",
+   "label": "14. Cbd2",
+   "desc": "Le cavalier va en d2",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "b1",
+     "to": "d2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1693,
+   "hold": 45
+  },
+  {
+   "san": "Bb7",
+   "label": "14… Fb7",
+   "desc": "Le fou va en b7",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-c8",
+     "from": "c8",
+     "to": "b7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1738,
+   "hold": 45
+  },
+  {
+   "san": "Ne4",
+   "label": "15. Ce4",
+   "desc": "Le cavalier va en e4",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "d2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1783,
+   "hold": 45
+  },
+  {
+   "san": "Qf5",
+   "label": "15… Df5",
+   "desc": "La dame va en f5",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "g6",
+     "to": "f5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1828,
+   "hold": 45
+  },
+  {
+   "san": "Bxd3",
+   "label": "16. Fxd3",
+   "desc": "Le fou prend le pion en d3",
+   "color": "w",
+   "piece": "b",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "c4",
+     "to": "d3"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "d3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1873,
+   "hold": 45
+  },
+  {
+   "san": "Qh5",
+   "label": "16… Dh5",
+   "desc": "La dame va en h5",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "f5",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1918,
+   "hold": 45
+  },
+  {
+   "san": "Nf6+",
+   "label": "17. Cf6+",
+   "desc": "Le cavalier va en f6",
+   "color": "w",
+   "piece": "n",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wn-b1",
+     "from": "e4",
+     "to": "f6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [],
+   "mark": null,
+   "start": 1963,
+   "hold": 121
+  },
+  {
+   "san": "gxf6",
+   "label": "17… gxf6",
+   "desc": "Le pion prend le cavalier en f6",
+   "color": "b",
+   "piece": "p",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "bp-g7",
+     "from": "g7",
+     "to": "f6"
+    }
+   ],
+   "removed": "wn-b1",
+   "removedSquare": "f6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2084,
+   "hold": 45
+  },
+  {
+   "san": "exf6",
+   "label": "18. exf6",
+   "desc": "Le pion prend le pion en f6",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e5",
+     "to": "f6"
+    }
+   ],
+   "removed": "bp-g7",
+   "removedSquare": "f6",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2129,
+   "hold": 133
+  },
+  {
+   "san": "Rg8",
+   "label": "18… Tg8",
+   "desc": "La tour va en g8",
+   "color": "b",
+   "piece": "r",
+   "captured": null,
+   "moves": [
+    {
+     "id": "br-h8",
+     "from": "h8",
+     "to": "g8"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2262,
+   "hold": 45
+  },
+  {
+   "san": "Rad1",
+   "label": "19. Tad1",
+   "desc": "La tour va en d1",
+   "color": "w",
+   "piece": "r",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wr-a1",
+     "from": "a1",
+     "to": "d1"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d1",
+     "d8"
+    ]
+   ],
+   "mark": null,
+   "start": 2307,
+   "hold": 100
+  },
+  {
+   "san": "Qxf3",
+   "label": "19… Dxf3",
+   "desc": "La dame prend le cavalier en f3",
+   "color": "b",
+   "piece": "q",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "h5",
+     "to": "f3"
+    }
+   ],
+   "removed": "wn-g1",
+   "removedSquare": "f3",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 2407,
+   "hold": 179
+  },
+  {
+   "san": "Rxe7+",
+   "label": "20. Txe7+",
+   "desc": "La tour prend le cavalier en e7",
+   "color": "w",
+   "piece": "r",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wr-h1",
+     "from": "e1",
+     "to": "e7"
+    }
+   ],
+   "removed": "bn-g8",
+   "removedSquare": "e7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [],
+   "mark": "!",
+   "think": 2586,
+   "start": 2688,
+   "hold": 141
+  },
+  {
+   "san": "Nxe7",
+   "label": "20… Cxe7",
+   "desc": "Le cavalier prend la tour en e7",
+   "color": "b",
+   "piece": "n",
+   "captured": "r",
+   "moves": [
+    {
+     "id": "bn-b8",
+     "from": "c6",
+     "to": "e7"
+    }
+   ],
+   "removed": "wr-h1",
+   "removedSquare": "e7",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 2828,
+   "hold": 45
+  },
+  {
+   "san": "Qxd7+",
+   "label": "21. Dxd7+",
+   "desc": "La dame prend le pion en d7",
+   "color": "w",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "a4",
+     "to": "d7"
+    }
+   ],
+   "removed": "bp-d7",
+   "removedSquare": "d7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "d7",
+     "e8"
+    ]
+   ],
+   "mark": null,
+   "start": 2873,
+   "hold": 143
+  },
+  {
+   "san": "Kxd7",
+   "label": "21… Rxd7",
+   "desc": "Le roi prend la dame en d7",
+   "color": "b",
+   "piece": "k",
+   "captured": "q",
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "e8",
+     "to": "d7"
+    }
+   ],
+   "removed": "wq-d1",
+   "removedSquare": "d7",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 3016,
+   "hold": 88
+  },
+  {
+   "san": "Bf5+",
+   "label": "22. Ff5+",
+   "desc": "Le fou va en f5",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "d3",
+     "to": "f5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "d7",
+   "arrows": [
+    [
+     "f5",
+     "d7"
+    ],
+    [
+     "d1",
+     "d7"
+    ]
+   ],
+   "mark": null,
+   "start": 3104,
+   "hold": 123
+  },
+  {
+   "san": "Ke8",
+   "label": "22… Re8",
+   "desc": "Le roi va en e8",
+   "color": "b",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "d7",
+     "to": "e8"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 3227,
+   "hold": 45
+  },
+  {
+   "san": "Bd7+",
+   "label": "23. Fd7+",
+   "desc": "Le fou va en d7",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f5",
+     "to": "d7"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [],
+   "mark": null,
+   "start": 3272,
+   "hold": 78
+  },
+  {
+   "san": "Kf8",
+   "label": "23… Rf8",
+   "desc": "Le roi va en f8",
+   "color": "b",
+   "piece": "k",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bk-e8",
+     "from": "e8",
+     "to": "f8"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 3350,
+   "hold": 45
+  },
+  {
+   "san": "Bxe7#",
+   "label": "24. Fxe7#",
+   "desc": "Le fou prend le cavalier en e7",
+   "color": "w",
+   "piece": "b",
+   "captured": "n",
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "a3",
+     "to": "e7"
+    }
+   ],
+   "removed": "bn-b8",
+   "removedSquare": "e7",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": true,
+   "king": "f8",
+   "arrows": [
+    [
+     "e7",
+     "f8"
+    ]
+   ],
+   "mark": null,
+   "start": 3395,
+   "hold": 153
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/partie-eternelle/00-intro.mp3",
+   "start": 27,
+   "dur": 339,
+   "text": "Anderssen, 1852. Voici la partie toujours jeune. Anderssen contre Dufresne, Berlin 1852 : un sacrifice de dame, et un mat final avec deux fous.",
+   "words": [
+    {
+     "w": "Anderssen,",
+     "s": 3,
+     "e": 22
+    },
+    {
+     "w": "1852.",
+     "s": 30,
+     "e": 60
+    },
+    {
+     "w": "Voici",
+     "s": 83,
+     "e": 95
+    },
+    {
+     "w": "la",
+     "s": 95,
+     "e": 98
+    },
+    {
+     "w": "partie",
+     "s": 98,
+     "e": 107
+    },
+    {
+     "w": "toujours",
+     "s": 108,
+     "e": 117
+    },
+    {
+     "w": "jeune.",
+     "s": 117,
+     "e": 128
+    },
+    {
+     "w": "Anderssen",
+     "s": 152,
+     "e": 166
+    },
+    {
+     "w": "contre",
+     "s": 166,
+     "e": 175
+    },
+    {
+     "w": "Dufresne,",
+     "s": 175,
+     "e": 189
+    },
+    {
+     "w": "Berlin",
+     "s": 198,
+     "e": 207
+    },
+    {
+     "w": "1852",
+     "s": 207,
+     "e": 235
+    },
+    {
+     "w": ":",
+     "s": 207,
+     "e": 235
+    },
+    {
+     "w": "un",
+     "s": 242,
+     "e": 244
+    },
+    {
+     "w": "sacrifice",
+     "s": 244,
+     "e": 259
+    },
+    {
+     "w": "de",
+     "s": 259,
+     "e": 263
+    },
+    {
+     "w": "dame,",
+     "s": 264,
+     "e": 272
+    },
+    {
+     "w": "et",
+     "s": 278,
+     "e": 280
+    },
+    {
+     "w": "un",
+     "s": 280,
+     "e": 282
+    },
+    {
+     "w": "mat",
+     "s": 282,
+     "e": 287
+    },
+    {
+     "w": "final",
+     "s": 288,
+     "e": 297
+    },
+    {
+     "w": "avec",
+     "s": 297,
+     "e": 303
+    },
+    {
+     "w": "deux",
+     "s": 304,
+     "e": 308
+    },
+    {
+     "w": "fous.",
+     "s": 308,
+     "e": 315
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/06.mp3",
+   "start": 666,
+   "dur": 101,
+   "text": "Le gambit Evans : on donne un pion pour aller vite.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "gambit",
+     "s": 9,
+     "e": 18
+    },
+    {
+     "w": "Evans",
+     "s": 18,
+     "e": 30
+    },
+    {
+     "w": ":",
+     "s": 18,
+     "e": 30
+    },
+    {
+     "w": "on",
+     "s": 36,
+     "e": 38
+    },
+    {
+     "w": "donne",
+     "s": 38,
+     "e": 44
+    },
+    {
+     "w": "un",
+     "s": 44,
+     "e": 46
+    },
+    {
+     "w": "pion",
+     "s": 47,
+     "e": 54
+    },
+    {
+     "w": "pour",
+     "s": 54,
+     "e": 60
+    },
+    {
+     "w": "aller",
+     "s": 60,
+     "e": 64
+    },
+    {
+     "w": "vite.",
+     "s": 64,
+     "e": 77
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/20.mp3",
+   "start": 1381,
+   "dur": 90,
+   "text": "Le fou a3 empêche le roi noir de roquer.",
+   "ply": 20,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "a3",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "empêche",
+     "s": 24,
+     "e": 35
+    },
+    {
+     "w": "le",
+     "s": 36,
+     "e": 39
+    },
+    {
+     "w": "roi",
+     "s": 39,
+     "e": 43
+    },
+    {
+     "w": "noir",
+     "s": 44,
+     "e": 50
+    },
+    {
+     "w": "de",
+     "s": 50,
+     "e": 53
+    },
+    {
+     "w": "roquer.",
+     "s": 53,
+     "e": 66
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/32.mp3",
+   "start": 1994,
+   "dur": 92,
+   "text": "Sacrifice du cavalier pour ouvrir la colonne e.",
+   "ply": 32,
+   "words": [
+    {
+     "w": "Sacrifice",
+     "s": 3,
+     "e": 19
+    },
+    {
+     "w": "du",
+     "s": 20,
+     "e": 23
+    },
+    {
+     "w": "cavalier",
+     "s": 23,
+     "e": 36
+    },
+    {
+     "w": "pour",
+     "s": 36,
+     "e": 42
+    },
+    {
+     "w": "ouvrir",
+     "s": 42,
+     "e": 50
+    },
+    {
+     "w": "la",
+     "s": 51,
+     "e": 53
+    },
+    {
+     "w": "colonne",
+     "s": 54,
+     "e": 63
+    },
+    {
+     "w": "e.",
+     "s": 64,
+     "e": 69
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/34.mp3",
+   "start": 2160,
+   "dur": 104,
+   "text": "Le pion f6 attaque le cavalier e7, cloué.",
+   "ply": 34,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "f6",
+     "s": 15,
+     "e": 25
+    },
+    {
+     "w": "attaque",
+     "s": 25,
+     "e": 34
+    },
+    {
+     "w": "le",
+     "s": 34,
+     "e": 36
+    },
+    {
+     "w": "cavalier",
+     "s": 37,
+     "e": 48
+    },
+    {
+     "w": "e7,",
+     "s": 49,
+     "e": 60
+    },
+    {
+     "w": "cloué.",
+     "s": 68,
+     "e": 80
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/36.mp3",
+   "start": 2338,
+   "dur": 71,
+   "text": "La tour arrive sur la colonne d.",
+   "ply": 36,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "tour",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "arrive",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "sur",
+     "s": 23,
+     "e": 28
+    },
+    {
+     "w": "la",
+     "s": 28,
+     "e": 30
+    },
+    {
+     "w": "colonne",
+     "s": 31,
+     "e": 40
+    },
+    {
+     "w": "d.",
+     "s": 40,
+     "e": 48
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/37.mp3",
+   "start": 2438,
+   "dur": 150,
+   "text": "Les noirs prennent le cavalier f3. Ils menacent eux aussi un mat en g2…",
+   "ply": 37,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "prennent",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "cavalier",
+     "s": 26,
+     "e": 38
+    },
+    {
+     "w": "f3.",
+     "s": 38,
+     "e": 53
+    },
+    {
+     "w": "Ils",
+     "s": 76,
+     "e": 81
+    },
+    {
+     "w": "menacent",
+     "s": 81,
+     "e": 92
+    },
+    {
+     "w": "eux",
+     "s": 92,
+     "e": 94
+    },
+    {
+     "w": "aussi",
+     "s": 94,
+     "e": 104
+    },
+    {
+     "w": "un",
+     "s": 104,
+     "e": 106
+    },
+    {
+     "w": "mat",
+     "s": 107,
+     "e": 113
+    },
+    {
+     "w": "en",
+     "s": 113,
+     "e": 115
+    },
+    {
+     "w": "g2…",
+     "s": 115,
+     "e": 127
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/38.mp3",
+   "start": 2719,
+   "dur": 112,
+   "text": "…mais les blancs vont plus vite : la tour prend e7 avec échec.",
+   "ply": 38,
+   "words": [
+    {
+     "w": "…mais",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "les",
+     "s": 9,
+     "e": 12
+    },
+    {
+     "w": "blancs",
+     "s": 12,
+     "e": 18
+    },
+    {
+     "w": "vont",
+     "s": 18,
+     "e": 22
+    },
+    {
+     "w": "plus",
+     "s": 22,
+     "e": 27
+    },
+    {
+     "w": "vite",
+     "s": 27,
+     "e": 35
+    },
+    {
+     "w": ":",
+     "s": 27,
+     "e": 35
+    },
+    {
+     "w": "la",
+     "s": 42,
+     "e": 45
+    },
+    {
+     "w": "tour",
+     "s": 45,
+     "e": 53
+    },
+    {
+     "w": "prend",
+     "s": 53,
+     "e": 59
+    },
+    {
+     "w": "e7",
+     "s": 59,
+     "e": 67
+    },
+    {
+     "w": "avec",
+     "s": 68,
+     "e": 73
+    },
+    {
+     "w": "échec.",
+     "s": 73,
+     "e": 88
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/40.mp3",
+   "start": 2905,
+   "dur": 114,
+   "text": "Sacrifice de dame ! Échec en d7.",
+   "ply": 40,
+   "words": [
+    {
+     "w": "Sacrifice",
+     "s": 3,
+     "e": 21
+    },
+    {
+     "w": "de",
+     "s": 21,
+     "e": 24
+    },
+    {
+     "w": "dame",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "!",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "Échec",
+     "s": 60,
+     "e": 71
+    },
+    {
+     "w": "en",
+     "s": 72,
+     "e": 73
+    },
+    {
+     "w": "d7.",
+     "s": 74,
+     "e": 90
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/41.mp3",
+   "start": 3048,
+   "dur": 59,
+   "text": "Le roi doit la prendre.",
+   "ply": 41,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "roi",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "doit",
+     "s": 13,
+     "e": 18
+    },
+    {
+     "w": "la",
+     "s": 18,
+     "e": 21
+    },
+    {
+     "w": "prendre.",
+     "s": 21,
+     "e": 35
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/42.mp3",
+   "start": 3136,
+   "dur": 95,
+   "text": "Double échec : le fou f5 et la tour d1.",
+   "ply": 42,
+   "words": [
+    {
+     "w": "Double",
+     "s": 3,
+     "e": 12
+    },
+    {
+     "w": "échec",
+     "s": 13,
+     "e": 24
+    },
+    {
+     "w": ":",
+     "s": 13,
+     "e": 24
+    },
+    {
+     "w": "le",
+     "s": 32,
+     "e": 36
+    },
+    {
+     "w": "fou",
+     "s": 36,
+     "e": 41
+    },
+    {
+     "w": "f5",
+     "s": 41,
+     "e": 53
+    },
+    {
+     "w": "et",
+     "s": 53,
+     "e": 54
+    },
+    {
+     "w": "la",
+     "s": 54,
+     "e": 57
+    },
+    {
+     "w": "tour",
+     "s": 57,
+     "e": 63
+    },
+    {
+     "w": "d1.",
+     "s": 64,
+     "e": 71
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/44.mp3",
+   "start": 3304,
+   "dur": 56,
+   "text": "Échec du fou.",
+   "ply": 44,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "du",
+     "s": 13,
+     "e": 17
+    },
+    {
+     "w": "fou.",
+     "s": 17,
+     "e": 25
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/46.mp3",
+   "start": 3427,
+   "dur": 86,
+   "text": "Le fou prend e7 : échec et mat !",
+   "ply": 46,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "prend",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "e7",
+     "s": 21,
+     "e": 31
+    },
+    {
+     "w": ":",
+     "s": 21,
+     "e": 31
+    },
+    {
+     "w": "échec",
+     "s": 38,
+     "e": 48
+    },
+    {
+     "w": "et",
+     "s": 48,
+     "e": 49
+    },
+    {
+     "w": "mat",
+     "s": 50,
+     "e": 63
+    },
+    {
+     "w": "!",
+     "s": 50,
+     "e": 63
+    }
+   ]
+  },
+  {
+   "src": "voices/partie-eternelle/99-outro.mp3",
+   "start": 3566,
+   "dur": 405,
+   "text": "À retenir : Quand les deux camps attaquent, celui qui donne des échecs gagne : l'autre n'a jamais le temps de jouer ses menaces. Et si tu joues les noirs : Quand le roi est au centre, mets-le à l'abri avant d'aller manger des pièces. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Quand",
+     "s": 30,
+     "e": 34
+    },
+    {
+     "w": "les",
+     "s": 35,
+     "e": 37
+    },
+    {
+     "w": "deux",
+     "s": 37,
+     "e": 41
+    },
+    {
+     "w": "camps",
+     "s": 41,
+     "e": 46
+    },
+    {
+     "w": "attaquent,",
+     "s": 47,
+     "e": 59
+    },
+    {
+     "w": "celui",
+     "s": 67,
+     "e": 74
+    },
+    {
+     "w": "qui",
+     "s": 74,
+     "e": 79
+    },
+    {
+     "w": "donne",
+     "s": 79,
+     "e": 84
+    },
+    {
+     "w": "des",
+     "s": 84,
+     "e": 87
+    },
+    {
+     "w": "échecs",
+     "s": 88,
+     "e": 97
+    },
+    {
+     "w": "gagne",
+     "s": 98,
+     "e": 107
+    },
+    {
+     "w": ":",
+     "s": 98,
+     "e": 107
+    },
+    {
+     "w": "l'autre",
+     "s": 116,
+     "e": 124
+    },
+    {
+     "w": "n'a",
+     "s": 125,
+     "e": 128
+    },
+    {
+     "w": "jamais",
+     "s": 128,
+     "e": 136
+    },
+    {
+     "w": "le",
+     "s": 136,
+     "e": 140
+    },
+    {
+     "w": "temps",
+     "s": 140,
+     "e": 145
+    },
+    {
+     "w": "de",
+     "s": 145,
+     "e": 149
+    },
+    {
+     "w": "jouer",
+     "s": 149,
+     "e": 155
+    },
+    {
+     "w": "ses",
+     "s": 155,
+     "e": 158
+    },
+    {
+     "w": "menaces.",
+     "s": 158,
+     "e": 174
+    },
+    {
+     "w": "Et",
+     "s": 197,
+     "e": 201
+    },
+    {
+     "w": "si",
+     "s": 201,
+     "e": 206
+    },
+    {
+     "w": "tu",
+     "s": 206,
+     "e": 210
+    },
+    {
+     "w": "joues",
+     "s": 210,
+     "e": 214
+    },
+    {
+     "w": "les",
+     "s": 214,
+     "e": 216
+    },
+    {
+     "w": "noirs",
+     "s": 217,
+     "e": 228
+    },
+    {
+     "w": ":",
+     "s": 217,
+     "e": 228
+    },
+    {
+     "w": "Quand",
+     "s": 235,
+     "e": 239
+    },
+    {
+     "w": "le",
+     "s": 239,
+     "e": 241
+    },
+    {
+     "w": "roi",
+     "s": 242,
+     "e": 247
+    },
+    {
+     "w": "est",
+     "s": 247,
+     "e": 249
+    },
+    {
+     "w": "au",
+     "s": 249,
+     "e": 253
+    },
+    {
+     "w": "centre,",
+     "s": 254,
+     "e": 264
+    },
+    {
+     "w": "mets-le",
+     "s": 272,
+     "e": 279
+    },
+    {
+     "w": "à",
+     "s": 279,
+     "e": 280
+    },
+    {
+     "w": "l'abri",
+     "s": 281,
+     "e": 289
+    },
+    {
+     "w": "avant",
+     "s": 289,
+     "e": 295
+    },
+    {
+     "w": "d'aller",
+     "s": 295,
+     "e": 300
+    },
+    {
+     "w": "manger",
+     "s": 301,
+     "e": 309
+    },
+    {
+     "w": "des",
+     "s": 310,
+     "e": 313
+    },
+    {
+     "w": "pièces.",
+     "s": 313,
+     "e": 328
+    },
+    {
+     "w": "À",
+     "s": 351,
+     "e": 356
+    },
+    {
+     "w": "toi",
+     "s": 356,
+     "e": 362
+    },
+    {
+     "w": "de",
+     "s": 363,
+     "e": 365
+    },
+    {
+     "w": "le",
+     "s": 365,
+     "e": 367
+    },
+    {
+     "w": "rejouer",
+     "s": 368,
+     "e": 381
+    },
+    {
+     "w": "!",
+     "s": 368,
+     "e": 381
+    }
+   ]
+  }
+ ]
+}

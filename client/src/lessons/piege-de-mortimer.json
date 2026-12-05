@@ -1,0 +1,52 @@
+{
+  "id": "piege-de-mortimer",
+  "ordre": 11,
+  "nom": "Le piège de Mortimer",
+  "accroche": "Le faux pion gratuit",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 2,
+  "ouverture": "Partie espagnole",
+  "idee": "Un coup bizarre, ...Ce7, fait croire que le pion e5 est gratuit. En fait une fourchette de dame attend le cavalier blanc.",
+  "coups": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "Nf6",
+    "d3",
+    "Ne7",
+    "Nxe5",
+    "c6",
+    "Ba4",
+    "Qa5+",
+    "c3",
+    "Qxe5"
+  ],
+  "erreur": 8,
+  "fin": "gain-piece",
+  "explications": {
+    "7": "Le cavalier recule ! On dirait une erreur : e5 n'est plus protégé.",
+    "8": "Les blancs prennent le pion.",
+    "9": "Le pion attaque le fou.",
+    "10": "Le fou recule en a4.",
+    "11": "Échec ET attaque du cavalier e5. Fourchette !",
+    "12": "Les blancs doivent parer l'échec.",
+    "13": "La dame prend le cavalier. Les noirs ont une pièce de plus."
+  },
+  "fleches": {
+    "9": [
+      "c6b5"
+    ],
+    "11": [
+      "a5e1",
+      "a5e5"
+    ],
+    "13": [
+      "e5e4"
+    ]
+  },
+  "conclusion": "Une fourchette, c'est une pièce qui attaque deux choses à la fois. Avec un échec, c'est encore plus fort.",
+  "defense": "Ne prends pas e5 : joue Cc3 ou roque."
+}

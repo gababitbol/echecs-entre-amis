@@ -1,0 +1,66 @@
+{
+  "id": "reti-tartakower",
+  "ordre": 20,
+  "nom": "Réti contre Tartakower",
+  "accroche": "Sacrifice de dame et mat des fous",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "niveau": 3,
+  "ouverture": "Défense Caro-Kann",
+  "idee": "Une des parties les plus célèbres de l'histoire (Vienne, 1910) : un sacrifice de dame, puis un mat avec les deux fous.",
+  "coups": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Nf6",
+    "Qd3",
+    "e5",
+    "dxe5",
+    "Qa5+",
+    "Bd2",
+    "Qxe5",
+    "O-O-O",
+    "Nxe4",
+    "Qd8+",
+    "Kxd8",
+    "Bg5+",
+    "Kc7",
+    "Bd8#"
+  ],
+  "erreur": 15,
+  "fin": "mat",
+  "explications": {
+    "8": "La dame sort sur la colonne d.",
+    "9": "Les noirs ouvrent le jeu alors que leur roi est encore au centre.",
+    "11": "Échec, et la dame va reprendre le pion e5.",
+    "13": "Les noirs ont regagné le pion, mais leur dame est loin de leur roi.",
+    "14": "Le grand roque ! Notre tour arrive sur la colonne d, en face du roi noir.",
+    "15": "Erreur : les noirs prennent le cavalier.",
+    "16": "Échec ! On donne la dame !",
+    "17": "Le roi est obligé de la prendre.",
+    "18": "Double échec : le fou g5 ET la tour d1 attaquent le roi en même temps.",
+    "19": "Le roi fuit en c7. (Après ...Re8, Td8 était mat.)",
+    "20": "Le fou en d8 : échec et mat ! Le roi est enfermé par ses propres pièces."
+  },
+  "fleches": {
+    "14": [
+      "d1d8"
+    ],
+    "16": [
+      "d8e8"
+    ],
+    "18": [
+      "g5d8",
+      "d1d8"
+    ],
+    "20": [
+      "d8c7"
+    ]
+  },
+  "conclusion": "Un double échec oblige toujours le roi à bouger : aucune pièce ne peut bloquer deux attaques.",
+  "defense": "Avant d'ouvrir le centre, mets ton roi à l'abri en roquant."
+}

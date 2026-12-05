@@ -1,0 +1,1337 @@
+{
+ "id": "gambit-du-roi-refuse-lent",
+ "tempo": 2,
+ "fps": 30,
+ "durationInFrames": 2497,
+ "meta": {
+  "nom": "Le piège du gambit du roi refusé",
+  "accroche": "La tour h1 tombe en 5 coups",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "ouverture": "Gambit du roi refusé",
+  "fin": "gain-materiel",
+  "conclusion": "Une dame qui donne échec et attaque autre chose en même temps, c'est la fourchette la plus forte.",
+  "defense": "Contre …Fc5, joue d'abord Cf3 : il couvre h4 et prépare le roque."
+ },
+ "scenes": {
+  "boardStart": 406,
+  "outroStart": 2017
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "e4",
+   "label": "1. e4",
+   "desc": "Le pion va en e4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 406,
+   "hold": 90
+  },
+  {
+   "san": "e5",
+   "label": "1… e5",
+   "desc": "Le pion va en e5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-e7",
+     "from": "e7",
+     "to": "e5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 496,
+   "hold": 90
+  },
+  {
+   "san": "f4",
+   "label": "2. f4",
+   "desc": "Le pion va en f4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f2",
+     "to": "f4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 586,
+   "hold": 90
+  },
+  {
+   "san": "Bc5",
+   "label": "2… Fc5",
+   "desc": "Le fou va en c5",
+   "color": "b",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bb-f8",
+     "from": "f8",
+     "to": "c5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "c5",
+     "g1"
+    ]
+   ],
+   "mark": null,
+   "start": 676,
+   "hold": 188
+  },
+  {
+   "san": "fxe5",
+   "label": "3. fxe5",
+   "desc": "Le pion prend le pion en e5",
+   "color": "w",
+   "piece": "p",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wp-f2",
+     "from": "f4",
+     "to": "e5"
+    }
+   ],
+   "removed": "bp-e7",
+   "removedSquare": "e5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 864,
+   "hold": 216
+  },
+  {
+   "san": "Qh4+",
+   "label": "3… Dh4+",
+   "desc": "La dame va en h4",
+   "color": "b",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "d8",
+     "to": "h4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [
+    [
+     "h4",
+     "e1"
+    ]
+   ],
+   "mark": "!",
+   "think": 1079,
+   "start": 1226,
+   "hold": 132
+  },
+  {
+   "san": "g3",
+   "label": "4. g3",
+   "desc": "Le pion va en g3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-g2",
+     "from": "g2",
+     "to": "g3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1359,
+   "hold": 129
+  },
+  {
+   "san": "Qxe4+",
+   "label": "4… Dxe4+",
+   "desc": "La dame prend le pion en e4",
+   "color": "b",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "h4",
+     "to": "e4"
+    }
+   ],
+   "removed": "wp-e2",
+   "removedSquare": "e4",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e1",
+   "arrows": [
+    [
+     "e4",
+     "h1"
+    ],
+    [
+     "e4",
+     "e1"
+    ]
+   ],
+   "mark": null,
+   "start": 1487,
+   "hold": 185
+  },
+  {
+   "san": "Qe2",
+   "label": "5. De2",
+   "desc": "La dame va en e2",
+   "color": "w",
+   "piece": "q",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "e2"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1672,
+   "hold": 139
+  },
+  {
+   "san": "Qxh1",
+   "label": "5… Dxh1",
+   "desc": "La dame prend la tour en h1",
+   "color": "b",
+   "piece": "q",
+   "captured": "r",
+   "moves": [
+    {
+     "id": "bq-d8",
+     "from": "e4",
+     "to": "h1"
+    }
+   ],
+   "removed": "wr-h1",
+   "removedSquare": "h1",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1811,
+   "hold": 205
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/gambit-du-roi-refuse/00-intro.mp3",
+   "start": 27,
+   "dur": 380,
+   "text": "La tour h1 tombe en 5 coups. Voici le piège du gambit du roi refusé. Notre fou en c5 empêche le roi blanc de roquer. Si les blancs prennent e5 trop vite, la dame fait un échec qui gagne la tour.",
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "tour",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "h1",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "tombe",
+     "s": 23,
+     "e": 29
+    },
+    {
+     "w": "en",
+     "s": 29,
+     "e": 31
+    },
+    {
+     "w": "5",
+     "s": 32,
+     "e": 47
+    },
+    {
+     "w": "coups.",
+     "s": 70,
+     "e": 82
+    },
+    {
+     "w": "Voici",
+     "s": 83,
+     "e": 94
+    },
+    {
+     "w": "le",
+     "s": 94,
+     "e": 98
+    },
+    {
+     "w": "piège",
+     "s": 98,
+     "e": 107
+    },
+    {
+     "w": "du",
+     "s": 107,
+     "e": 110
+    },
+    {
+     "w": "gambit",
+     "s": 110,
+     "e": 132
+    },
+    {
+     "w": "du",
+     "s": 155,
+     "e": 166
+    },
+    {
+     "w": "roi",
+     "s": 167,
+     "e": 171
+    },
+    {
+     "w": "refusé.",
+     "s": 171,
+     "e": 195
+    },
+    {
+     "w": "Notre",
+     "s": 195,
+     "e": 203
+    },
+    {
+     "w": "fou",
+     "s": 204,
+     "e": 209
+    },
+    {
+     "w": "en",
+     "s": 209,
+     "e": 212
+    },
+    {
+     "w": "c5",
+     "s": 212,
+     "e": 225
+    },
+    {
+     "w": "empêche",
+     "s": 249,
+     "e": 265
+    },
+    {
+     "w": "le",
+     "s": 265,
+     "e": 272
+    },
+    {
+     "w": "roi",
+     "s": 272,
+     "e": 285
+    },
+    {
+     "w": "blanc",
+     "s": 286,
+     "e": 305
+    },
+    {
+     "w": "de",
+     "s": 305,
+     "e": 311
+    },
+    {
+     "w": "roquer.",
+     "s": 312,
+     "e": 318
+    },
+    {
+     "w": "Si",
+     "s": 318,
+     "e": 328
+    },
+    {
+     "w": "les",
+     "s": 329,
+     "e": 332
+    },
+    {
+     "w": "blancs",
+     "s": 333,
+     "e": 342
+    },
+    {
+     "w": "prennent",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "e5",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "trop",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "vite,",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "la",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "dame",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "fait",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "un",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "échec",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "qui",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "gagne",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "la",
+     "s": 342,
+     "e": 356
+    },
+    {
+     "w": "tour.",
+     "s": 342,
+     "e": 356
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/03.mp3",
+   "start": 739,
+   "dur": 111,
+   "text": "On refuse le gambit : le fou c5 vise la case g1.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "refuse",
+     "s": 7,
+     "e": 18
+    },
+    {
+     "w": "le",
+     "s": 18,
+     "e": 21
+    },
+    {
+     "w": "gambit",
+     "s": 21,
+     "e": 31
+    },
+    {
+     "w": ":",
+     "s": 21,
+     "e": 31
+    },
+    {
+     "w": "le",
+     "s": 39,
+     "e": 44
+    },
+    {
+     "w": "fou",
+     "s": 45,
+     "e": 50
+    },
+    {
+     "w": "c5",
+     "s": 50,
+     "e": 61
+    },
+    {
+     "w": "vise",
+     "s": 61,
+     "e": 67
+    },
+    {
+     "w": "la",
+     "s": 67,
+     "e": 70
+    },
+    {
+     "w": "case",
+     "s": 71,
+     "e": 78
+    },
+    {
+     "w": "g1.",
+     "s": 78,
+     "e": 87
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/04.mp3",
+   "start": 927,
+   "dur": 139,
+   "text": "Erreur : les blancs prennent le pion et la diagonale e1-h4 reste ouverte.",
+   "ply": 4,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "les",
+     "s": 25,
+     "e": 29
+    },
+    {
+     "w": "blancs",
+     "s": 29,
+     "e": 35
+    },
+    {
+     "w": "prennent",
+     "s": 36,
+     "e": 42
+    },
+    {
+     "w": "le",
+     "s": 42,
+     "e": 46
+    },
+    {
+     "w": "pion",
+     "s": 46,
+     "e": 53
+    },
+    {
+     "w": "et",
+     "s": 53,
+     "e": 55
+    },
+    {
+     "w": "la",
+     "s": 55,
+     "e": 58
+    },
+    {
+     "w": "diagonale",
+     "s": 58,
+     "e": 71
+    },
+    {
+     "w": "e1-h4",
+     "s": 71,
+     "e": 93
+    },
+    {
+     "w": "reste",
+     "s": 93,
+     "e": 100
+    },
+    {
+     "w": "ouverte.",
+     "s": 101,
+     "e": 115
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/05.mp3",
+   "start": 1289,
+   "dur": 56,
+   "text": "Échec de la dame !",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Échec",
+     "s": 3,
+     "e": 14
+    },
+    {
+     "w": "de",
+     "s": 14,
+     "e": 17
+    },
+    {
+     "w": "la",
+     "s": 17,
+     "e": 20
+    },
+    {
+     "w": "dame",
+     "s": 20,
+     "e": 32
+    },
+    {
+     "w": "!",
+     "s": 20,
+     "e": 32
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/06.mp3",
+   "start": 1422,
+   "dur": 56,
+   "text": "Le pion bloque.",
+   "ply": 6,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "bloque.",
+     "s": 15,
+     "e": 28
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/07.mp3",
+   "start": 1550,
+   "dur": 108,
+   "text": "La dame prend e4 avec échec, et attaque la tour h1.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "dame",
+     "s": 8,
+     "e": 14
+    },
+    {
+     "w": "prend",
+     "s": 14,
+     "e": 20
+    },
+    {
+     "w": "e4",
+     "s": 20,
+     "e": 30
+    },
+    {
+     "w": "avec",
+     "s": 30,
+     "e": 36
+    },
+    {
+     "w": "échec,",
+     "s": 36,
+     "e": 47
+    },
+    {
+     "w": "et",
+     "s": 54,
+     "e": 56
+    },
+    {
+     "w": "attaque",
+     "s": 56,
+     "e": 65
+    },
+    {
+     "w": "la",
+     "s": 65,
+     "e": 68
+    },
+    {
+     "w": "tour",
+     "s": 69,
+     "e": 74
+    },
+    {
+     "w": "h1.",
+     "s": 75,
+     "e": 84
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/08.mp3",
+   "start": 1735,
+   "dur": 63,
+   "text": "Les blancs parent l'échec.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "blancs",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "parent",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "l'échec.",
+     "s": 23,
+     "e": 39
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/09.mp3",
+   "start": 1874,
+   "dur": 129,
+   "text": "La dame mange la tour. Les noirs ont une tour de plus.",
+   "ply": 9,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "dame",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "mange",
+     "s": 15,
+     "e": 22
+    },
+    {
+     "w": "la",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "tour.",
+     "s": 25,
+     "e": 38
+    },
+    {
+     "w": "Les",
+     "s": 62,
+     "e": 66
+    },
+    {
+     "w": "noirs",
+     "s": 66,
+     "e": 73
+    },
+    {
+     "w": "ont",
+     "s": 74,
+     "e": 76
+    },
+    {
+     "w": "une",
+     "s": 76,
+     "e": 80
+    },
+    {
+     "w": "tour",
+     "s": 81,
+     "e": 87
+    },
+    {
+     "w": "de",
+     "s": 87,
+     "e": 90
+    },
+    {
+     "w": "plus.",
+     "s": 91,
+     "e": 105
+    }
+   ]
+  },
+  {
+   "src": "voices/gambit-du-roi-refuse/99-outro.mp3",
+   "start": 2035,
+   "dur": 422,
+   "text": "À retenir : Une dame qui donne échec et attaque autre chose en même temps, c'est la fourchette la plus forte. Et si tu joues les blancs : Contre fou en c5, joue d'abord cavalier en f3 : il couvre h4 et prépare le roque. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 22
+    },
+    {
+     "w": "Une",
+     "s": 29,
+     "e": 32
+    },
+    {
+     "w": "dame",
+     "s": 33,
+     "e": 39
+    },
+    {
+     "w": "qui",
+     "s": 39,
+     "e": 43
+    },
+    {
+     "w": "donne",
+     "s": 43,
+     "e": 49
+    },
+    {
+     "w": "échec",
+     "s": 49,
+     "e": 58
+    },
+    {
+     "w": "et",
+     "s": 58,
+     "e": 60
+    },
+    {
+     "w": "attaque",
+     "s": 60,
+     "e": 69
+    },
+    {
+     "w": "autre",
+     "s": 69,
+     "e": 75
+    },
+    {
+     "w": "chose",
+     "s": 76,
+     "e": 83
+    },
+    {
+     "w": "en",
+     "s": 83,
+     "e": 85
+    },
+    {
+     "w": "même",
+     "s": 86,
+     "e": 91
+    },
+    {
+     "w": "temps,",
+     "s": 92,
+     "e": 98
+    },
+    {
+     "w": "c'est",
+     "s": 107,
+     "e": 110
+    },
+    {
+     "w": "la",
+     "s": 110,
+     "e": 113
+    },
+    {
+     "w": "fourchette",
+     "s": 113,
+     "e": 124
+    },
+    {
+     "w": "la",
+     "s": 125,
+     "e": 127
+    },
+    {
+     "w": "plus",
+     "s": 127,
+     "e": 132
+    },
+    {
+     "w": "forte.",
+     "s": 132,
+     "e": 146
+    },
+    {
+     "w": "Et",
+     "s": 169,
+     "e": 173
+    },
+    {
+     "w": "si",
+     "s": 173,
+     "e": 178
+    },
+    {
+     "w": "tu",
+     "s": 178,
+     "e": 182
+    },
+    {
+     "w": "joues",
+     "s": 183,
+     "e": 186
+    },
+    {
+     "w": "les",
+     "s": 186,
+     "e": 190
+    },
+    {
+     "w": "blancs",
+     "s": 190,
+     "e": 198
+    },
+    {
+     "w": ":",
+     "s": 190,
+     "e": 198
+    },
+    {
+     "w": "Contre",
+     "s": 206,
+     "e": 215
+    },
+    {
+     "w": "fou",
+     "s": 215,
+     "e": 219
+    },
+    {
+     "w": "en",
+     "s": 219,
+     "e": 221
+    },
+    {
+     "w": "c5,",
+     "s": 222,
+     "e": 236
+    },
+    {
+     "w": "joue",
+     "s": 244,
+     "e": 248
+    },
+    {
+     "w": "d'abord",
+     "s": 248,
+     "e": 257
+    },
+    {
+     "w": "cavalier",
+     "s": 258,
+     "e": 270
+    },
+    {
+     "w": "en",
+     "s": 270,
+     "e": 272
+    },
+    {
+     "w": "f3",
+     "s": 272,
+     "e": 286
+    },
+    {
+     "w": ":",
+     "s": 272,
+     "e": 286
+    },
+    {
+     "w": "il",
+     "s": 294,
+     "e": 297
+    },
+    {
+     "w": "couvre",
+     "s": 297,
+     "e": 306
+    },
+    {
+     "w": "h4",
+     "s": 306,
+     "e": 319
+    },
+    {
+     "w": "et",
+     "s": 319,
+     "e": 320
+    },
+    {
+     "w": "prépare",
+     "s": 321,
+     "e": 330
+    },
+    {
+     "w": "le",
+     "s": 330,
+     "e": 333
+    },
+    {
+     "w": "roque.",
+     "s": 333,
+     "e": 345
+    },
+    {
+     "w": "À",
+     "s": 368,
+     "e": 373
+    },
+    {
+     "w": "toi",
+     "s": 373,
+     "e": 379
+    },
+    {
+     "w": "de",
+     "s": 379,
+     "e": 381
+    },
+    {
+     "w": "le",
+     "s": 382,
+     "e": 384
+    },
+    {
+     "w": "rejouer",
+     "s": 385,
+     "e": 398
+    },
+    {
+     "w": "!",
+     "s": 385,
+     "e": 398
+    }
+   ]
+  }
+ ]
+}

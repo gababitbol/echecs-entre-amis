@@ -1,0 +1,68 @@
+{
+  "lesson": "fischer-fine",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Fischer contre Fine, 1963. Voici : Fischer en 17 coups. Bobby Fischer bat un grand maître en 17 coups. Il donne des pions pour sortir ses pièces, puis attaque le roi resté au centre."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Le gambit Evans : Fischer donne un pion."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Encore un pion donné pour sortir les pièces."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "La dame vise f7."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "Le cavalier s'installe en d5."
+    },
+    {
+      "id": "24",
+      "at": 24,
+      "text": "Le fou b2 vise g7 et h8."
+    },
+    {
+      "id": "26",
+      "at": 26,
+      "text": "Le pion h4 chasse la dame noire."
+    },
+    {
+      "id": "27",
+      "at": 27,
+      "text": "Erreur : la dame mange un pion et s'éloigne de son roi."
+    },
+    {
+      "id": "28",
+      "at": 28,
+      "text": "Le fou prend g7 et attaque la tour h8."
+    },
+    {
+      "id": "30",
+      "at": 30,
+      "text": "Échec de la tour sur la colonne e."
+    },
+    {
+      "id": "32",
+      "at": 32,
+      "text": "La dame propose l'échange… mais si les noirs prennent, fou en f6, échec gagne tout. Fine a abandonné."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Des pions de moins, mais toutes les pièces actives et un roi adverse au centre : c'est le style de Fischer. Et si tu joues les noirs : Contre un gambit, rends un pion pour sortir tes pièces et roquer. À toi de le rejouer !"
+    }
+  ]
+}

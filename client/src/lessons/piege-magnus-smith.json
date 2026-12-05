@@ -1,0 +1,57 @@
+{
+  "id": "piege-magnus-smith",
+  "ordre": 33,
+  "nom": "Le piège de Magnus Smith",
+  "accroche": "Fxf7+ et la dame tombe",
+  "categorie": "piege",
+  "couleur": "blancs",
+  "niveau": 2,
+  "ouverture": "Défense sicilienne",
+  "idee": "Dans la sicilienne, un pion pousse en e5. Si les noirs le prennent, la colonne d s'ouvre entre les deux dames, et un échec du fou en f7 gagne la dame.",
+  "coups": [
+    "e4",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "d6",
+    "Bc4",
+    "g6",
+    "Nxc6",
+    "bxc6",
+    "e5",
+    "dxe5",
+    "Bxf7+",
+    "Kxf7",
+    "Qxd8"
+  ],
+  "erreur": 15,
+  "fin": "gain-dame",
+  "explications": {
+    "10": "Le fou vise f7.",
+    "12": "On échange les cavaliers.",
+    "14": "Le pion avance et attaque le cavalier f6.",
+    "15": "Erreur : en prenant, les noirs ouvrent la colonne d entre les deux dames.",
+    "16": "Échec du fou ! Il quitte la diagonale… et la colonne d est libre.",
+    "17": "Le roi prend le fou.",
+    "18": "La dame prend la dame. Les blancs ont une dame contre un fou."
+  },
+  "fleches": {
+    "14": [
+      "e5f6"
+    ],
+    "15": [
+      "d1d8"
+    ],
+    "16": [
+      "f7e8",
+      "d1d8"
+    ]
+  },
+  "conclusion": "Quand deux dames se regardent sur une colonne, un échec ailleurs peut en gagner une.",
+  "defense": "Sur e5, ne prends pas : recule le cavalier (…Cd7). Ta dame ne doit pas rester en face de la dame blanche."
+}

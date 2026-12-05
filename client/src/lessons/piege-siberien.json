@@ -1,0 +1,62 @@
+{
+  "id": "piege-siberien",
+  "ordre": 9,
+  "nom": "Le piège sibérien",
+  "accroche": "Mat en h2 caché",
+  "categorie": "piege",
+  "couleur": "noirs",
+  "niveau": 3,
+  "ouverture": "Gambit Smith-Morra",
+  "idee": "Notre dame en c7 vise discrètement la case h2. Un cavalier vient l'aider, et un coup génial retire le seul défenseur.",
+  "coups": [
+    "e4",
+    "c5",
+    "d4",
+    "cxd4",
+    "c3",
+    "dxc3",
+    "Nxc3",
+    "Nc6",
+    "Nf3",
+    "e6",
+    "Bc4",
+    "Qc7",
+    "O-O",
+    "Nf6",
+    "Qe2",
+    "Ng4",
+    "h3",
+    "Nd4",
+    "Nxd4",
+    "Qh2#"
+  ],
+  "erreur": 16,
+  "fin": "mat",
+  "explications": {
+    "4": "Le gambit Smith-Morra : les blancs donnent un pion pour jouer vite.",
+    "11": "La dame se place sur la diagonale qui mène à h2.",
+    "15": "Le cavalier attaque h2 avec la dame : menace de mat !",
+    "16": "Erreur : les blancs chassent le cavalier sans voir le danger.",
+    "17": "Coup génial : le cavalier saute en d4 et attaque la dame blanche.",
+    "18": "Les blancs prennent le cavalier… et leur cavalier f3 quitte la défense de h2.",
+    "19": "Dame en h2 : échec et mat !"
+  },
+  "fleches": {
+    "11": [
+      "c7h2"
+    ],
+    "15": [
+      "c7h2",
+      "g4h2"
+    ],
+    "17": [
+      "d4e2",
+      "c7h2"
+    ],
+    "19": [
+      "h2g1"
+    ]
+  },
+  "conclusion": "Quand une case n'a qu'un seul défenseur, cherche un coup qui l'oblige à partir.",
+  "defense": "Sur ...Cg4, joue g3 : le pion ferme la diagonale de la dame vers h2."
+}

@@ -1,0 +1,73 @@
+{
+  "lesson": "piege-de-lasker",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "Promouvoir en cavalier !. Voici le piège de Lasker. Un des pièges les plus beaux : un pion traverse le plateau et devient… un cavalier, avec échec. Puis la dame blanche tombe."
+    },
+    {
+      "id": "03",
+      "at": 3,
+      "text": "Le contre-gambit Albin : on donne un pion pour avoir un pion gênant en d4."
+    },
+    {
+      "id": "05",
+      "at": 5,
+      "text": "Le pion d4 coupe le camp blanc en deux."
+    },
+    {
+      "id": "06",
+      "at": 6,
+      "text": "Imprécis : les blancs attaquent notre pion, mais ouvrent la route vers leur roi."
+    },
+    {
+      "id": "07",
+      "at": 7,
+      "text": "Échec !"
+    },
+    {
+      "id": "09",
+      "at": 9,
+      "text": "On ignore le fou et on avance : le pion attaque f2."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Erreur : les blancs prennent le fou."
+    },
+    {
+      "id": "11",
+      "at": 11,
+      "text": "Échec ! Le pion prend f2."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "Le roi doit monter en e2."
+    },
+    {
+      "id": "13",
+      "at": 13,
+      "text": "Le coup magique : le pion prend g1 et devient un CAVALIER, avec échec. Une dame ne ferait pas échec ici !"
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "La tour prend le cavalier."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Échec du fou, et derrière le roi il y a la dame. Les noirs gagnent la dame."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : La promotion n'est pas toujours une dame. Choisis la pièce qui fait le plus mal. Et si tu joues les blancs : Contre l'Albin, joue cavalier en f3 au lieu de e3. À toi de le rejouer !"
+    }
+  ]
+}

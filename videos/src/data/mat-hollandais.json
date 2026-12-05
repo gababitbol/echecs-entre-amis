@@ -1,0 +1,1570 @@
+{
+ "id": "mat-hollandais",
+ "tempo": 1,
+ "fps": 30,
+ "durationInFrames": 2397,
+ "meta": {
+  "nom": "Le mat de la hollandaise",
+  "accroche": "Mat en 8 coups",
+  "categorie": "mat-rapide",
+  "couleur": "blancs",
+  "ouverture": "Défense hollandaise",
+  "fin": "mat",
+  "conclusion": "Chaque pion qui avance devant ton roi ouvre une nouvelle porte vers lui.",
+  "defense": "Ne pousse pas les pions f, g et h en même temps. Sors tes pièces d'abord."
+ },
+ "scenes": {
+  "boardStart": 338,
+  "outroStart": 1967
+ },
+ "pieces": [
+  {
+   "id": "br-a8",
+   "color": "b",
+   "type": "r",
+   "square": "a8"
+  },
+  {
+   "id": "bn-b8",
+   "color": "b",
+   "type": "n",
+   "square": "b8"
+  },
+  {
+   "id": "bb-c8",
+   "color": "b",
+   "type": "b",
+   "square": "c8"
+  },
+  {
+   "id": "bq-d8",
+   "color": "b",
+   "type": "q",
+   "square": "d8"
+  },
+  {
+   "id": "bk-e8",
+   "color": "b",
+   "type": "k",
+   "square": "e8"
+  },
+  {
+   "id": "bb-f8",
+   "color": "b",
+   "type": "b",
+   "square": "f8"
+  },
+  {
+   "id": "bn-g8",
+   "color": "b",
+   "type": "n",
+   "square": "g8"
+  },
+  {
+   "id": "br-h8",
+   "color": "b",
+   "type": "r",
+   "square": "h8"
+  },
+  {
+   "id": "bp-a7",
+   "color": "b",
+   "type": "p",
+   "square": "a7"
+  },
+  {
+   "id": "bp-b7",
+   "color": "b",
+   "type": "p",
+   "square": "b7"
+  },
+  {
+   "id": "bp-c7",
+   "color": "b",
+   "type": "p",
+   "square": "c7"
+  },
+  {
+   "id": "bp-d7",
+   "color": "b",
+   "type": "p",
+   "square": "d7"
+  },
+  {
+   "id": "bp-e7",
+   "color": "b",
+   "type": "p",
+   "square": "e7"
+  },
+  {
+   "id": "bp-f7",
+   "color": "b",
+   "type": "p",
+   "square": "f7"
+  },
+  {
+   "id": "bp-g7",
+   "color": "b",
+   "type": "p",
+   "square": "g7"
+  },
+  {
+   "id": "bp-h7",
+   "color": "b",
+   "type": "p",
+   "square": "h7"
+  },
+  {
+   "id": "wp-a2",
+   "color": "w",
+   "type": "p",
+   "square": "a2"
+  },
+  {
+   "id": "wp-b2",
+   "color": "w",
+   "type": "p",
+   "square": "b2"
+  },
+  {
+   "id": "wp-c2",
+   "color": "w",
+   "type": "p",
+   "square": "c2"
+  },
+  {
+   "id": "wp-d2",
+   "color": "w",
+   "type": "p",
+   "square": "d2"
+  },
+  {
+   "id": "wp-e2",
+   "color": "w",
+   "type": "p",
+   "square": "e2"
+  },
+  {
+   "id": "wp-f2",
+   "color": "w",
+   "type": "p",
+   "square": "f2"
+  },
+  {
+   "id": "wp-g2",
+   "color": "w",
+   "type": "p",
+   "square": "g2"
+  },
+  {
+   "id": "wp-h2",
+   "color": "w",
+   "type": "p",
+   "square": "h2"
+  },
+  {
+   "id": "wr-a1",
+   "color": "w",
+   "type": "r",
+   "square": "a1"
+  },
+  {
+   "id": "wn-b1",
+   "color": "w",
+   "type": "n",
+   "square": "b1"
+  },
+  {
+   "id": "wb-c1",
+   "color": "w",
+   "type": "b",
+   "square": "c1"
+  },
+  {
+   "id": "wq-d1",
+   "color": "w",
+   "type": "q",
+   "square": "d1"
+  },
+  {
+   "id": "wk-e1",
+   "color": "w",
+   "type": "k",
+   "square": "e1"
+  },
+  {
+   "id": "wb-f1",
+   "color": "w",
+   "type": "b",
+   "square": "f1"
+  },
+  {
+   "id": "wn-g1",
+   "color": "w",
+   "type": "n",
+   "square": "g1"
+  },
+  {
+   "id": "wr-h1",
+   "color": "w",
+   "type": "r",
+   "square": "h1"
+  }
+ ],
+ "plies": [
+  {
+   "san": "d4",
+   "label": "1. d4",
+   "desc": "Le pion va en d4",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-d2",
+     "from": "d2",
+     "to": "d4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 338,
+   "hold": 45
+  },
+  {
+   "san": "f5",
+   "label": "1… f5",
+   "desc": "Le pion va en f5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-f7",
+     "from": "f7",
+     "to": "f5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 383,
+   "hold": 139
+  },
+  {
+   "san": "Bg5",
+   "label": "2. Fg5",
+   "desc": "Le fou va en g5",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "c1",
+     "to": "g5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 521,
+   "hold": 45
+  },
+  {
+   "san": "h6",
+   "label": "2… h6",
+   "desc": "Le pion va en h6",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-h7",
+     "from": "h7",
+     "to": "h6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 566,
+   "hold": 88
+  },
+  {
+   "san": "Bh4",
+   "label": "3. Fh4",
+   "desc": "Le fou va en h4",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "g5",
+     "to": "h4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 654,
+   "hold": 45
+  },
+  {
+   "san": "g5",
+   "label": "3… g5",
+   "desc": "Le pion va en g5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-g7",
+     "from": "g7",
+     "to": "g5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 699,
+   "hold": 94
+  },
+  {
+   "san": "Bg3",
+   "label": "4. Fg3",
+   "desc": "Le fou va en g3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-c1",
+     "from": "h4",
+     "to": "g3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 793,
+   "hold": 45
+  },
+  {
+   "san": "f4",
+   "label": "4… f4",
+   "desc": "Le pion va en f4",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-f7",
+     "from": "f5",
+     "to": "f4"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 838,
+   "hold": 93
+  },
+  {
+   "san": "e3",
+   "label": "5. e3",
+   "desc": "Le pion va en e3",
+   "color": "w",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wp-e2",
+     "from": "e2",
+     "to": "e3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d1",
+     "h5"
+    ]
+   ],
+   "mark": null,
+   "start": 932,
+   "hold": 92
+  },
+  {
+   "san": "h5",
+   "label": "5… h5",
+   "desc": "Le pion va en h5",
+   "color": "b",
+   "piece": "p",
+   "captured": null,
+   "moves": [
+    {
+     "id": "bp-h7",
+     "from": "h6",
+     "to": "h5"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1024,
+   "hold": 45
+  },
+  {
+   "san": "Bd3",
+   "label": "6. Fd3",
+   "desc": "Le fou va en d3",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "f1",
+     "to": "d3"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [
+    [
+     "d3",
+     "g6"
+    ]
+   ],
+   "mark": null,
+   "start": 1069,
+   "hold": 90
+  },
+  {
+   "san": "Rh6",
+   "label": "6… Th6",
+   "desc": "La tour va en h6",
+   "color": "b",
+   "piece": "r",
+   "captured": null,
+   "moves": [
+    {
+     "id": "br-h8",
+     "from": "h8",
+     "to": "h6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": "??",
+   "start": 1159,
+   "hold": 209
+  },
+  {
+   "san": "Qxh5+",
+   "label": "7. Dxh5+",
+   "desc": "La dame prend le pion en h5",
+   "color": "w",
+   "piece": "q",
+   "captured": "p",
+   "moves": [
+    {
+     "id": "wq-d1",
+     "from": "d1",
+     "to": "h5"
+    }
+   ],
+   "removed": "bp-h7",
+   "removedSquare": "h5",
+   "promotion": null,
+   "capture": true,
+   "check": true,
+   "mate": false,
+   "king": "e8",
+   "arrows": [
+    [
+     "h5",
+     "e8"
+    ]
+   ],
+   "mark": "!",
+   "think": 1368,
+   "start": 1470,
+   "hold": 191
+  },
+  {
+   "san": "Rxh5",
+   "label": "7… Txh5",
+   "desc": "La tour prend la dame en h5",
+   "color": "b",
+   "piece": "r",
+   "captured": "q",
+   "moves": [
+    {
+     "id": "br-h8",
+     "from": "h6",
+     "to": "h5"
+    }
+   ],
+   "removed": "wq-d1",
+   "removedSquare": "h5",
+   "promotion": null,
+   "capture": true,
+   "check": false,
+   "mate": false,
+   "king": null,
+   "arrows": [],
+   "mark": null,
+   "start": 1661,
+   "hold": 90
+  },
+  {
+   "san": "Bg6#",
+   "label": "8. Fg6#",
+   "desc": "Le fou va en g6",
+   "color": "w",
+   "piece": "b",
+   "captured": null,
+   "moves": [
+    {
+     "id": "wb-f1",
+     "from": "d3",
+     "to": "g6"
+    }
+   ],
+   "removed": null,
+   "removedSquare": null,
+   "promotion": null,
+   "capture": false,
+   "check": true,
+   "mate": true,
+   "king": "e8",
+   "arrows": [
+    [
+     "g6",
+     "e8"
+    ]
+   ],
+   "mark": null,
+   "start": 1751,
+   "hold": 216
+  }
+ ],
+ "voices": [
+  {
+   "src": "voices/mat-hollandais/00-intro.mp3",
+   "start": 27,
+   "dur": 312,
+   "text": "Mat en 8 coups. Voici le mat de la hollandaise. Les noirs avancent tous les pions devant leur roi. La diagonale h5-e8 s'ouvre et un simple fou fait mat.",
+   "words": [
+    {
+     "w": "Mat",
+     "s": 3,
+     "e": 11
+    },
+    {
+     "w": "en",
+     "s": 11,
+     "e": 13
+    },
+    {
+     "w": "8",
+     "s": 13,
+     "e": 25
+    },
+    {
+     "w": "coups.",
+     "s": 49,
+     "e": 61
+    },
+    {
+     "w": "Voici",
+     "s": 61,
+     "e": 69
+    },
+    {
+     "w": "le",
+     "s": 69,
+     "e": 72
+    },
+    {
+     "w": "mat",
+     "s": 73,
+     "e": 93
+    },
+    {
+     "w": "de",
+     "s": 116,
+     "e": 121
+    },
+    {
+     "w": "la",
+     "s": 122,
+     "e": 128
+    },
+    {
+     "w": "hollandaise.",
+     "s": 128,
+     "e": 142
+    },
+    {
+     "w": "Les",
+     "s": 142,
+     "e": 145
+    },
+    {
+     "w": "noirs",
+     "s": 146,
+     "e": 150
+    },
+    {
+     "w": "avancent",
+     "s": 151,
+     "e": 162
+    },
+    {
+     "w": "tous",
+     "s": 162,
+     "e": 202
+    },
+    {
+     "w": "les",
+     "s": 203,
+     "e": 216
+    },
+    {
+     "w": "pions",
+     "s": 217,
+     "e": 250
+    },
+    {
+     "w": "devant",
+     "s": 250,
+     "e": 266
+    },
+    {
+     "w": "leur",
+     "s": 266,
+     "e": 275
+    },
+    {
+     "w": "roi.",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "La",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "diagonale",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "h5-e8",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "s'ouvre",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "et",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "un",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "simple",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "fou",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "fait",
+     "s": 275,
+     "e": 288
+    },
+    {
+     "w": "mat.",
+     "s": 275,
+     "e": 288
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/01.mp3",
+   "start": 414,
+   "dur": 110,
+   "text": "La défense hollandaise : le pion f s'avance tout de suite.",
+   "ply": 1,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "défense",
+     "s": 9,
+     "e": 20
+    },
+    {
+     "w": "hollandaise",
+     "s": 20,
+     "e": 35
+    },
+    {
+     "w": ":",
+     "s": 20,
+     "e": 35
+    },
+    {
+     "w": "le",
+     "s": 43,
+     "e": 45
+    },
+    {
+     "w": "pion",
+     "s": 46,
+     "e": 52
+    },
+    {
+     "w": "f",
+     "s": 52,
+     "e": 56
+    },
+    {
+     "w": "s'avance",
+     "s": 56,
+     "e": 66
+    },
+    {
+     "w": "tout",
+     "s": 67,
+     "e": 70
+    },
+    {
+     "w": "de",
+     "s": 70,
+     "e": 73
+    },
+    {
+     "w": "suite.",
+     "s": 73,
+     "e": 86
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/03.mp3",
+   "start": 598,
+   "dur": 59,
+   "text": "Les noirs chassent le fou.",
+   "ply": 3,
+   "words": [
+    {
+     "w": "Les",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "noirs",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "chassent",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 27
+    },
+    {
+     "w": "fou.",
+     "s": 27,
+     "e": 35
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/05.mp3",
+   "start": 731,
+   "dur": 66,
+   "text": "Encore un pion devant le roi.",
+   "ply": 5,
+   "words": [
+    {
+     "w": "Encore",
+     "s": 3,
+     "e": 13
+    },
+    {
+     "w": "un",
+     "s": 13,
+     "e": 15
+    },
+    {
+     "w": "pion",
+     "s": 15,
+     "e": 21
+    },
+    {
+     "w": "devant",
+     "s": 21,
+     "e": 28
+    },
+    {
+     "w": "le",
+     "s": 28,
+     "e": 31
+    },
+    {
+     "w": "roi.",
+     "s": 32,
+     "e": 42
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/07.mp3",
+   "start": 870,
+   "dur": 65,
+   "text": "Le pion attaque notre fou.",
+   "ply": 7,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "pion",
+     "s": 9,
+     "e": 15
+    },
+    {
+     "w": "attaque",
+     "s": 15,
+     "e": 23
+    },
+    {
+     "w": "notre",
+     "s": 24,
+     "e": 32
+    },
+    {
+     "w": "fou.",
+     "s": 32,
+     "e": 41
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/08.mp3",
+   "start": 963,
+   "dur": 63,
+   "text": "On ouvre la route à la dame.",
+   "ply": 8,
+   "words": [
+    {
+     "w": "On",
+     "s": 3,
+     "e": 7
+    },
+    {
+     "w": "ouvre",
+     "s": 7,
+     "e": 14
+    },
+    {
+     "w": "la",
+     "s": 15,
+     "e": 17
+    },
+    {
+     "w": "route",
+     "s": 18,
+     "e": 23
+    },
+    {
+     "w": "à",
+     "s": 24,
+     "e": 24
+    },
+    {
+     "w": "la",
+     "s": 25,
+     "e": 27
+    },
+    {
+     "w": "dame.",
+     "s": 28,
+     "e": 40
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/10.mp3",
+   "start": 1100,
+   "dur": 62,
+   "text": "Le fou vise g6.",
+   "ply": 10,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "vise",
+     "s": 15,
+     "e": 20
+    },
+    {
+     "w": "g6.",
+     "s": 20,
+     "e": 38
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/11.mp3",
+   "start": 1191,
+   "dur": 180,
+   "text": "Erreur : la tour défend h5 et la case g6 en même temps. Elle ne pourra pas faire les deux.",
+   "ply": 11,
+   "words": [
+    {
+     "w": "Erreur",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": ":",
+     "s": 3,
+     "e": 16
+    },
+    {
+     "w": "la",
+     "s": 25,
+     "e": 28
+    },
+    {
+     "w": "tour",
+     "s": 28,
+     "e": 35
+    },
+    {
+     "w": "défend",
+     "s": 35,
+     "e": 44
+    },
+    {
+     "w": "h5",
+     "s": 44,
+     "e": 57
+    },
+    {
+     "w": "et",
+     "s": 57,
+     "e": 58
+    },
+    {
+     "w": "la",
+     "s": 58,
+     "e": 61
+    },
+    {
+     "w": "case",
+     "s": 62,
+     "e": 69
+    },
+    {
+     "w": "g6",
+     "s": 70,
+     "e": 81
+    },
+    {
+     "w": "en",
+     "s": 82,
+     "e": 84
+    },
+    {
+     "w": "même",
+     "s": 84,
+     "e": 89
+    },
+    {
+     "w": "temps.",
+     "s": 90,
+     "e": 97
+    },
+    {
+     "w": "Elle",
+     "s": 121,
+     "e": 125
+    },
+    {
+     "w": "ne",
+     "s": 125,
+     "e": 128
+    },
+    {
+     "w": "pourra",
+     "s": 129,
+     "e": 135
+    },
+    {
+     "w": "pas",
+     "s": 136,
+     "e": 139
+    },
+    {
+     "w": "faire",
+     "s": 140,
+     "e": 146
+    },
+    {
+     "w": "les",
+     "s": 146,
+     "e": 149
+    },
+    {
+     "w": "deux.",
+     "s": 149,
+     "e": 156
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/12.mp3",
+   "start": 1501,
+   "dur": 163,
+   "text": "Sacrifice de dame ! Si la tour la prend, elle abandonne la case g6.",
+   "ply": 12,
+   "words": [
+    {
+     "w": "Sacrifice",
+     "s": 3,
+     "e": 21
+    },
+    {
+     "w": "de",
+     "s": 21,
+     "e": 24
+    },
+    {
+     "w": "dame",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "!",
+     "s": 25,
+     "e": 37
+    },
+    {
+     "w": "Si",
+     "s": 60,
+     "e": 66
+    },
+    {
+     "w": "la",
+     "s": 66,
+     "e": 69
+    },
+    {
+     "w": "tour",
+     "s": 70,
+     "e": 75
+    },
+    {
+     "w": "la",
+     "s": 75,
+     "e": 78
+    },
+    {
+     "w": "prend,",
+     "s": 79,
+     "e": 87
+    },
+    {
+     "w": "elle",
+     "s": 96,
+     "e": 99
+    },
+    {
+     "w": "abandonne",
+     "s": 99,
+     "e": 110
+    },
+    {
+     "w": "la",
+     "s": 110,
+     "e": 113
+    },
+    {
+     "w": "case",
+     "s": 114,
+     "e": 120
+    },
+    {
+     "w": "g6.",
+     "s": 120,
+     "e": 139
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/13.mp3",
+   "start": 1693,
+   "dur": 61,
+   "text": "La tour prend la dame.",
+   "ply": 13,
+   "words": [
+    {
+     "w": "La",
+     "s": 3,
+     "e": 8
+    },
+    {
+     "w": "tour",
+     "s": 9,
+     "e": 16
+    },
+    {
+     "w": "prend",
+     "s": 16,
+     "e": 22
+    },
+    {
+     "w": "la",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "dame.",
+     "s": 25,
+     "e": 37
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/14.mp3",
+   "start": 1782,
+   "dur": 150,
+   "text": "Le fou en g6 : échec et mat ! Tous les pions du roi sont partis.",
+   "ply": 14,
+   "words": [
+    {
+     "w": "Le",
+     "s": 3,
+     "e": 9
+    },
+    {
+     "w": "fou",
+     "s": 9,
+     "e": 14
+    },
+    {
+     "w": "en",
+     "s": 14,
+     "e": 16
+    },
+    {
+     "w": "g6",
+     "s": 17,
+     "e": 33
+    },
+    {
+     "w": ":",
+     "s": 17,
+     "e": 33
+    },
+    {
+     "w": "échec",
+     "s": 37,
+     "e": 48
+    },
+    {
+     "w": "et",
+     "s": 48,
+     "e": 49
+    },
+    {
+     "w": "mat",
+     "s": 50,
+     "e": 63
+    },
+    {
+     "w": "!",
+     "s": 50,
+     "e": 63
+    },
+    {
+     "w": "Tous",
+     "s": 86,
+     "e": 90
+    },
+    {
+     "w": "les",
+     "s": 90,
+     "e": 93
+    },
+    {
+     "w": "pions",
+     "s": 94,
+     "e": 99
+    },
+    {
+     "w": "du",
+     "s": 100,
+     "e": 103
+    },
+    {
+     "w": "roi",
+     "s": 103,
+     "e": 108
+    },
+    {
+     "w": "sont",
+     "s": 108,
+     "e": 112
+    },
+    {
+     "w": "partis.",
+     "s": 112,
+     "e": 126
+    }
+   ]
+  },
+  {
+   "src": "voices/mat-hollandais/99-outro.mp3",
+   "start": 1985,
+   "dur": 372,
+   "text": "À retenir : Chaque pion qui avance devant ton roi ouvre une nouvelle porte vers lui. Et si tu joues les noirs : Ne pousse pas les pions f, g et h en même temps. Sors tes pièces d'abord. À toi de le rejouer !",
+   "words": [
+    {
+     "w": "À",
+     "s": 3,
+     "e": 6
+    },
+    {
+     "w": "retenir",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": 7,
+     "e": 23
+    },
+    {
+     "w": "Chaque",
+     "s": 30,
+     "e": 37
+    },
+    {
+     "w": "pion",
+     "s": 38,
+     "e": 43
+    },
+    {
+     "w": "qui",
+     "s": 44,
+     "e": 48
+    },
+    {
+     "w": "avance",
+     "s": 49,
+     "e": 56
+    },
+    {
+     "w": "devant",
+     "s": 57,
+     "e": 63
+    },
+    {
+     "w": "ton",
+     "s": 64,
+     "e": 68
+    },
+    {
+     "w": "roi",
+     "s": 68,
+     "e": 73
+    },
+    {
+     "w": "ouvre",
+     "s": 74,
+     "e": 79
+    },
+    {
+     "w": "une",
+     "s": 80,
+     "e": 82
+    },
+    {
+     "w": "nouvelle",
+     "s": 82,
+     "e": 90
+    },
+    {
+     "w": "porte",
+     "s": 91,
+     "e": 99
+    },
+    {
+     "w": "vers",
+     "s": 99,
+     "e": 104
+    },
+    {
+     "w": "lui.",
+     "s": 104,
+     "e": 111
+    },
+    {
+     "w": "Et",
+     "s": 135,
+     "e": 138
+    },
+    {
+     "w": "si",
+     "s": 139,
+     "e": 143
+    },
+    {
+     "w": "tu",
+     "s": 143,
+     "e": 147
+    },
+    {
+     "w": "joues",
+     "s": 147,
+     "e": 151
+    },
+    {
+     "w": "les",
+     "s": 151,
+     "e": 153
+    },
+    {
+     "w": "noirs",
+     "s": 154,
+     "e": 164
+    },
+    {
+     "w": ":",
+     "s": 154,
+     "e": 164
+    },
+    {
+     "w": "Ne",
+     "s": 171,
+     "e": 174
+    },
+    {
+     "w": "pousse",
+     "s": 174,
+     "e": 180
+    },
+    {
+     "w": "pas",
+     "s": 180,
+     "e": 184
+    },
+    {
+     "w": "les",
+     "s": 184,
+     "e": 187
+    },
+    {
+     "w": "pions",
+     "s": 187,
+     "e": 194
+    },
+    {
+     "w": "f,",
+     "s": 194,
+     "e": 201
+    },
+    {
+     "w": "g",
+     "s": 208,
+     "e": 214
+    },
+    {
+     "w": "et",
+     "s": 214,
+     "e": 216
+    },
+    {
+     "w": "h",
+     "s": 216,
+     "e": 221
+    },
+    {
+     "w": "en",
+     "s": 221,
+     "e": 223
+    },
+    {
+     "w": "même",
+     "s": 224,
+     "e": 229
+    },
+    {
+     "w": "temps.",
+     "s": 229,
+     "e": 237
+    },
+    {
+     "w": "Sors",
+     "s": 260,
+     "e": 267
+    },
+    {
+     "w": "tes",
+     "s": 268,
+     "e": 271
+    },
+    {
+     "w": "pièces",
+     "s": 271,
+     "e": 278
+    },
+    {
+     "w": "d'abord.",
+     "s": 279,
+     "e": 294
+    },
+    {
+     "w": "À",
+     "s": 318,
+     "e": 322
+    },
+    {
+     "w": "toi",
+     "s": 323,
+     "e": 329
+    },
+    {
+     "w": "de",
+     "s": 329,
+     "e": 331
+    },
+    {
+     "w": "le",
+     "s": 331,
+     "e": 334
+    },
+    {
+     "w": "rejouer",
+     "s": 334,
+     "e": 347
+    },
+    {
+     "w": "!",
+     "s": 334,
+     "e": 347
+    }
+   ]
+  }
+ ]
+}

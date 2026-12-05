@@ -1,0 +1,53 @@
+{
+  "lesson": "piege-magnus-smith",
+  "engine": "edge-tts",
+  "edgeVoice": "fr-FR-RemyMultilingualNeural",
+  "rate": "+10%",
+  "segments": [
+    {
+      "id": "00-intro",
+      "at": "intro",
+      "text": "fou prend f7, échec et la dame tombe. Voici le piège de Magnus Smith. Dans la sicilienne, un pion pousse en e5. Si les noirs le prennent, la colonne d s'ouvre entre les deux dames, et un échec du fou en f7 gagne la dame."
+    },
+    {
+      "id": "10",
+      "at": 10,
+      "text": "Le fou vise f7."
+    },
+    {
+      "id": "12",
+      "at": 12,
+      "text": "On échange les cavaliers."
+    },
+    {
+      "id": "14",
+      "at": 14,
+      "text": "Le pion avance et attaque le cavalier f6."
+    },
+    {
+      "id": "15",
+      "at": 15,
+      "text": "Erreur : en prenant, les noirs ouvrent la colonne d entre les deux dames."
+    },
+    {
+      "id": "16",
+      "at": 16,
+      "text": "Échec du fou ! Il quitte la diagonale… et la colonne d est libre."
+    },
+    {
+      "id": "17",
+      "at": 17,
+      "text": "Le roi prend le fou."
+    },
+    {
+      "id": "18",
+      "at": 18,
+      "text": "La dame prend la dame. Les blancs ont une dame contre un fou."
+    },
+    {
+      "id": "99-outro",
+      "at": "outro",
+      "text": "À retenir : Quand deux dames se regardent sur une colonne, un échec ailleurs peut en gagner une. Et si tu joues les noirs : Sur e5, ne prends pas : recule le cavalier (cavalier en d7). Ta dame ne doit pas rester en face de la dame blanche. À toi de le rejouer !"
+    }
+  ]
+}
