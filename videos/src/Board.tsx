@@ -284,6 +284,9 @@ export const Board: React.FC<{ data: LessonVideoData; size: number }> = ({ data,
 
   // ---- étiquettes sur le plateau : « ÉCHEC » au-dessus du roi, « ?? » / « ! » sur le coup
   const tags: React.ReactNode[] = [];
+  // pendant la pause « À toi de jouer », l'étiquette s'efface pour laisser voir toutes les pièces
+  const nextThink = current >= 0 ? data.plies[current + 1]?.think : undefined;
+  const tagFade = nextThink !== undefined ? interpolate(frame, [nextThink, nextThink + 10], [1, 0], clamp) : 1;
   const tag = (sq: string, text: string, bg: string, delay: number, key: string, rot: number) => {
     const { x, y } = squareXY(sq, flipped);
     const s = spring({ frame: local - delay, fps, config: { damping: 9, stiffness: 180 } });
@@ -306,6 +309,7 @@ export const Board: React.FC<{ data: LessonVideoData; size: number }> = ({ data,
           scale: String(s),
           rotate: `${rot}deg`,
           boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
+          opacity: tagFade,
           zIndex: 9,
         }}
       >
