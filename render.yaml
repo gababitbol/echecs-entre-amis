@@ -2,7 +2,7 @@
 # qui sert le site construit ET gère les salles (socket.io).
 services:
   - type: web
-    name: fou-du-roi-salles
+    name: echecs-entre-amis
     runtime: node
     plan: free
     buildCommand: npm run build
