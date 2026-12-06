@@ -119,6 +119,12 @@ export default function Feed() {
     setSoundOn(true)
   }
 
+  useEffect(() => {
+    const onUnlock = () => unlockSound()
+    window.addEventListener("feed:unlock", onUnlock)
+    return () => window.removeEventListener("feed:unlock", onUnlock)
+  })
+
   function togglePlay() {
     const v = current()
     if (!v || asking) return

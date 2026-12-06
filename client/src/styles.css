@@ -993,3 +993,63 @@ h1, h2, h3, .page-title, strong.brand { font-family: var(--font-brand); letter-s
   .feed { height: 100dvh; width: min(100%, calc(100dvh * 9 / 16)); margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .feed-sound, .feed-swipe-hint, .next-count { animation: none; } }
+
+/* ---------- Première visite ---------- */
+.welcome { position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column; background: #000; padding: env(safe-area-inset-top) 0 calc(18px + env(safe-area-inset-bottom)); animation: page-in 0.3s ease-out; }
+.welcome-skip { align-self: flex-end; margin: 10px 12px 0; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 700; cursor: pointer; }
+.welcome-track { flex: 1; overflow: hidden; touch-action: pan-y; }
+.welcome-rail { display: flex; height: 100%; transition: transform 0.35s cubic-bezier(.2,.9,.3,1); }
+.welcome-slide { flex: 0 0 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 28px; text-align: center; }
+.welcome-slide h2 { margin: 0; font-size: 2.2rem; font-weight: 800; }
+.welcome-slide p { margin: 0; max-width: 30ch; color: var(--muted); font-size: 1.08rem; line-height: 1.45; }
+.welcome-step { color: var(--accent); font-weight: 800; letter-spacing: 0.1em; }
+.welcome-art { height: 260px; display: grid; place-items: center; margin-bottom: 18px; }
+.welcome-foot { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 20px; }
+.welcome-dots { display: flex; gap: 8px; }
+.welcome-dots span { width: 8px; height: 8px; border-radius: 4px; background: #333; transition: width 0.2s, background 0.2s; }
+.welcome-dots span.on { width: 24px; background: var(--accent); }
+.welcome-next { width: 100%; max-width: 420px; margin: 0; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 1.08rem; }
+.w-phone { position: relative; width: 130px; height: 230px; border-radius: 24px; border: 3px solid #333; background: #111; display: grid; place-items: center; }
+.w-play { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: #1a1400; display: grid; place-items: center; }
+.w-swipe { position: absolute; bottom: 14px; color: var(--muted); }
+.welcome-slide.on .w-swipe { animation: hint-bob 1.2s ease-in-out infinite; }
+.w-board { display: grid; grid-template-columns: repeat(8, 1fr); width: 260px; border-radius: 10px; overflow: hidden; }
+.w-board span { aspect-ratio: 1; display: grid; place-items: center; background: var(--sq-light); }
+.w-board span.d { background: var(--sq-dark); }
+.w-board span.hl { background: #f5c542; }
+.w-board i { font-style: normal; font-size: 26px; line-height: 1; color: #111; }
+.w-board i.w { color: #fff; -webkit-text-stroke: 1.2px #111; }
+.welcome-slide.on .w-board span.hl { animation: hl-pulse 1.2s ease-in-out infinite; }
+@keyframes hl-pulse { 50% { background: #ffe08a; } }
+.w-belts { display: flex; flex-direction: column; gap: 8px; width: 220px; }
+.w-belts span { height: 18px; border-radius: 4px; border: 1px solid #333; }
+.welcome-slide.on .w-belts span { animation: belt-in 0.4s ease-out backwards; }
+@keyframes belt-in { from { opacity: 0; transform: translateX(-30px); } }
+@media (prefers-reduced-motion: reduce) { .welcome-slide.on .w-swipe, .welcome-slide.on .w-board span.hl, .welcome-slide.on .w-belts span { animation: none; } }
+
+/* ---------- Jouer contre le Fou ---------- */
+.levels-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 16px; }
+.level-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 10px 14px; border-radius: 18px; border: 2px solid transparent; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: transform 0.1s, border-color 0.15s; }
+.level-row:active { transform: scale(0.985); }
+.level-row.on { border-color: var(--accent); background: #17140a; }
+.level-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.level-text small { color: var(--muted); }
+.beaten { font-style: normal; font-size: 0.75rem; color: var(--accent); margin-left: 6px; }
+.level-dots { display: flex; gap: 3px; }
+.level-dots span { width: 6px; height: 14px; border-radius: 3px; background: #333; }
+.level-dots span.on { background: var(--accent); }
+.fou-face { position: relative; flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--surface-2); }
+.fou-face.small { width: 40px; height: 40px; border-radius: 10px; }
+.fou-face i { position: absolute; right: -4px; top: -6px; font-style: normal; font-size: 0.72rem; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: #fff; color: #000; }
+.fou-face.lv1 img { filter: grayscale(0.6) brightness(0.8); transform: rotate(-12deg); }
+.fou-face.lv2 img { filter: grayscale(0.3); }
+.fou-face.lv4 img { filter: saturate(1.4); }
+.fou-face.lv5 { background: #2a0d0d; }
+.fou-face.lv5 img { filter: hue-rotate(-40deg) saturate(2); }
+.fou-face.lv5 i { background: #ff3b3b; color: #fff; }
+.color-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.color-pick button { min-height: 48px; border-radius: 999px; border: 2px solid transparent; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.color-pick button.on { border-color: var(--accent); color: var(--accent); }
+.robot-go { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 1.08rem; margin: 0; }
+.resume-card { margin-top: 12px; }
+.game-bar:has(> :nth-child(5)) { grid-template-columns: repeat(5, 1fr); }

@@ -1,0 +1,334 @@
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Chess } from "chess.js"
+import GameBoard from "./GameBoard.jsx"
+import { MovesStrip, Sheet } from "./RoomGame.jsx"
+import { navigate } from "../router.jsx"
+import { bestMove, warmEngine } from "../engine.js"
+import { getGameStatus } from "../gameStatus.js"
+import { sounds } from "../sounds.js"
+import { markActive } from "../progress.js"
+
+// Jouer contre le Fou : 5 niveaux, du Fou endormi au Fou diabolique.
+// Les petits niveaux jouent parfois un coup au hasard, pour rester battables.
+export const LEVELS = [
+  { id: 1, name: "Endormi", mood: "zzz", text: "Il bâille entre chaque coup. Parfait pour débuter.", skill: 0, depth: 1, random: 0.5 },
+  { id: 2, name: "Distrait", mood: "?", text: "Il oublie souvent de protéger ses pièces.", skill: 0, depth: 2, random: 0.2 },
+  { id: 3, name: "Malin", mood: "!", text: "Il voit les pièges simples. Méfie-toi.", skill: 4, depth: 5, random: 0 },
+  { id: 4, name: "Rusé", mood: "!!", text: "Un vrai joueur de club.", skill: 11, depth: 10, movetime: 700, random: 0 },
+  { id: 5, name: "Diabolique", mood: "🔥", text: "Le Fou à pleine puissance. Bonne chance…", skill: 20, depth: 18, movetime: 1200, random: 0 },
+]
+
+const SAVE = "robotGame"
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* rien */ } }
+
+export function bestBeaten() {
+  return read("robotBest", 0)
+}
+
+// ---------- Choix du niveau ----------
+export function RobotSetup() {
+  const best = bestBeaten()
+  const [level, setLevel] = useState(() => read("robotLevel", Math.min(5, best + 1)))
+  const [color, setColor] = useState("random")
+  const saved = read(SAVE, null)
+  useEffect(() => { warmEngine() }, [])
+
+  function start() {
+    const me = color === "random" ? (Math.random() < 0.5 ? "w" : "b") : color
+    write("robotLevel", level)
+    write(SAVE, { level, me, moves: [] })
+    navigate("/robot/partie")
+  }
+
+  return (
+    <main className="page tab-page robot-setup">
+      <button className="back-btn" onClick={() => navigate("/jouer")}>← Jouer</button>
+      <h1 className="page-title">Jouer contre le Fou</h1>
+      <p className="page-sub">Choisis son humeur. Bats-le pour débloquer le niveau suivant.</p>
+
+      {saved && saved.moves?.length > 0 && !saved.over && (
+        <button className="play-card primary resume-card" onClick={() => navigate("/robot/partie")}>
+          <span className="play-icon" aria-hidden="true">♟</span>
+          <span><strong>Reprendre ta partie</strong><small>Contre le Fou {LEVELS[saved.level - 1].name.toLowerCase()}, coup {Math.ceil(saved.moves.length / 2)}.</small></span>
+        </button>
+      )}
+
+      <div className="levels-list" role="radiogroup" aria-label="Niveau du Fou">
+        {LEVELS.map((l) => (
+          <button key={l.id} role="radio" aria-checked={level === l.id} className={`level-row ${level === l.id ? "on" : ""}`} onClick={() => setLevel(l.id)}>
+            <span className={`fou-face lv${l.id}`} aria-hidden="true">
+              <img src="/brand/mark.svg" alt="" width="40" height="40" />
+              <i>{l.mood}</i>
+            </span>
+            <span className="level-text">
+              <strong>Le Fou {l.name.toLowerCase()} {best >= l.id && <em className="beaten">battu ✓</em>}</strong>
+              <small>{l.text}</small>
+            </span>
+            <span className="level-dots" aria-label={`Niveau ${l.id} sur 5`}>
+              {[1, 2, 3, 4, 5].map((n) => <span key={n} className={n <= l.id ? "on" : ""} />)}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div className="color-pick" role="radiogroup" aria-label="Ta couleur">
+        {[["w", "♔ Blancs"], ["random", "Au hasard"], ["b", "♚ Noirs"]].map(([c, label]) => (
+          <button key={c} role="radio" aria-checked={color === c} className={color === c ? "on" : ""} onClick={() => setColor(c)}>{label}</button>
+        ))}
+      </div>
+
+      <button className="cta-friend robot-go" onClick={start}>Jouer contre le Fou {LEVELS[level - 1].name.toLowerCase()}</button>
+    </main>
+  )
+}
+
+// ---------- La partie ----------
+export function RobotGame() {
+  const saved = read(SAVE, null)
+  if (!saved) {
+    navigate("/robot", { replace: true })
+    return null
+  }
+  return <Game key={saved.level + saved.me} initial={saved} />
+}
+
+function Game({ initial }) {
+  const level = LEVELS[initial.level - 1]
+  const me = initial.me
+  const bot = me === "w" ? "b" : "w"
+  const [moves, setMoves] = useState(initial.moves) // coups en SAN
+  const [thinking, setThinking] = useState(false)
+  const [hint, setHint] = useState(null) // { from, to }
+  const [view, setView] = useState(null)
+  const [sheet, setSheet] = useState(null)
+  const [resigned, setResigned] = useState(!!initial.resigned)
+  const [endClosed, setEndClosed] = useState(false)
+  const [toast, setToast] = useState(null)
+  const movesRef = useRef(moves)
+  movesRef.current = moves
+
+  // Rejoue la liste des coups pour obtenir la position et les infos utiles
+  const game = useMemo(() => {
+    const g = new Chess()
+    const steps = moves.map((san) => {
+      const m = g.move(san)
+      return { from: m.from, to: m.to, fen: g.fen() }
+    })
+    return { g, steps, fen: g.fen() }
+  }, [moves])
+  const status = getGameStatus(game.g)
+  const over = status.over || resigned
+  const n = moves.length
+
+  useEffect(() => {
+    write(SAVE, { level: initial.level, me, moves, resigned, over })
+  }, [moves, resigned, over, initial.level, me])
+
+  // Fin de partie : on retient le plus haut niveau battu
+  useEffect(() => {
+    if (!over) return
+    sounds.end()
+    markActive()
+    if (!resigned && status.winner === me && bestBeaten() < level.id) write("robotBest", level.id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [over])
+
+  // Au tour du Fou : il réfléchit (au moins 0,6 s, pour que ce soit naturel), puis joue.
+  useEffect(() => {
+    if (over || game.g.turn() !== bot) return
+    let cancelled = false
+    setThinking(true)
+    const fen = game.fen
+    const started = Date.now()
+    ;(async () => {
+      let uci
+      const legal = game.g.moves({ verbose: true })
+      if (Math.random() < level.random) {
+        const m = legal[Math.floor(Math.random() * legal.length)]
+        uci = m.from + m.to + (m.promotion ?? "")
+      } else {
+        uci = await bestMove(fen, level)
+      }
+      const wait = Math.max(0, 600 + Math.random() * 500 - (Date.now() - started))
+      setTimeout(() => {
+        if (cancelled || movesRef.current.length !== n) return
+        const g = new Chess(fen)
+        const m = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })
+        playSound(m.san)
+        setThinking(false)
+        setView(null)
+        setMoves((ms) => [...ms, m.san])
+      }, wait)
+    })()
+    return () => { cancelled = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n, over])
+
+  function onMove({ from, to, promotion }) {
+    if (over || game.g.turn() !== me) return false
+    const g = new Chess(game.fen)
+    let m
+    try { m = g.move({ from, to, promotion }) } catch { return false }
+    playSound(m.san)
+    setHint(null)
+    setView(null)
+    setMoves([...moves, m.san])
+    return true
+  }
+
+  async function askHint() {
+    if (over || game.g.turn() !== me || thinking) return
+    setSheet(null)
+    flash("Le Fou réfléchit pour toi…")
+    const uci = await bestMove(game.fen, { skill: 20, depth: 12 })
+    if (movesRef.current.length !== n) return
+    setHint({ from: uci.slice(0, 2), to: uci.slice(2, 4) })
+    setToast(null)
+  }
+
+  // Annuler : on retire ton dernier coup (et la réponse du Fou s'il a déjà joué)
+  function takeBack() {
+    if (thinking || n === 0) return
+    // on revient à la dernière position (avant maintenant) où c'était à toi de jouer
+    let fixed = n - 1
+    while (fixed >= 0 && (fixed % 2 === 0) !== (me === "w")) fixed--
+    if (fixed < 0) return
+    setMoves(moves.slice(0, fixed))
+    setResigned(false)
+    setEndClosed(false)
+    setHint(null)
+    setView(null)
+    setSheet(null)
+  }
+
+  function flash(text) {
+    setToast(text)
+    setTimeout(() => setToast((t) => (t === text ? null : t)), 1800)
+  }
+
+  function newGame() {
+    write(SAVE, { level: initial.level, me, moves: [] })
+    navigate("/robot")
+  }
+
+  const live = view === null
+  const current = live ? n - 1 : view
+  const shownFen = live ? game.fen : current < 0 ? new Chess().fen() : game.steps[current].fen
+  const last = live ? game.steps[n - 1] : current >= 0 ? game.steps[current] : null
+  const step = (d) => setView(Math.max(-1, Math.min(n - 1, current + d)))
+
+  let endTitle = null
+  if (over) {
+    if (resigned) endTitle = "Tu as abandonné"
+    else if (status.winner === me) endTitle = `Tu as battu le Fou ${level.name.toLowerCase()} ! 🎉`
+    else if (status.winner === bot) endTitle = "Le Fou a gagné"
+    else endTitle = "Partie nulle"
+  }
+  const endText = over && !resigned
+    ? status.reason === "checkmate" ? "Échec et mat." : status.reason === "stalemate" ? "Pat : plus aucun coup possible." : "Match nul."
+    : ""
+  const nextLevel = !resigned && status.winner === me && level.id < 5 ? LEVELS[level.id] : null
+
+  return (
+    <main className="game-screen">
+      <MovesStrip history={moves} current={current} onPick={(i) => setView(i)} />
+
+      <div className="player-row">
+        <span className={`fou-face small lv${level.id}`} aria-hidden="true"><img src="/brand/mark.svg" alt="" width="30" height="30" /><i>{level.mood}</i></span>
+        <span className="player-info">
+          <strong>Le Fou {level.name.toLowerCase()}</strong>
+          <small className={thinking ? "your-turn" : ""}>{thinking ? <>réfléchit<span className="dots"><i>.</i><i>.</i><i>.</i></span></> : `joue les ${bot === "w" ? "blancs" : "noirs"}`}</small>
+        </span>
+      </div>
+
+      <div className="game-board">
+        <GameBoard
+          fen={shownFen}
+          orientation={me === "w" ? "white" : "black"}
+          lastMove={last ? { from: last.from, to: last.to } : null}
+          movableColor={live && !over && !thinking ? me : "none"}
+          onMove={onMove}
+          arrows={hint && live ? [{ from: hint.from, to: hint.to, color: "rgba(245, 197, 66, 0.9)" }] : null}
+        />
+        {toast && <div className="game-toast">{toast}</div>}
+        {status.check && live && !over && !toast && <div className="game-toast">Échec !</div>}
+        {!live && <button className="back-live" onClick={() => setView(null)}>Revenir à la partie ▶▶</button>}
+      </div>
+
+      <div className="player-row">
+        <span className={`avatar ${me}`} aria-hidden="true">{me === "w" ? "♔" : "♚"}</span>
+        <span className="player-info">
+          <strong>Toi</strong>
+          <small className={!over && !thinking && game.g.turn() === me ? "your-turn" : ""}>
+            {over ? "Partie terminée" : game.g.turn() === me ? "À toi de jouer" : "Attends le Fou…"}
+          </small>
+        </span>
+      </div>
+
+      <div className="game-notes">
+        {over && endClosed && (
+          <div className="game-banner">
+            <span>{endTitle}</span>
+            <button className="btn primary small" onClick={newGame}>Nouvelle partie</button>
+          </div>
+        )}
+      </div>
+
+      <nav className="game-bar">
+        <button onClick={() => setSheet("options")}><BarIcon d="M4 6h16M4 12h16M4 18h16" /><span>Options</span></button>
+        <button onClick={askHint} disabled={over || thinking || game.g.turn() !== me}><BarIcon d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /><span>Indice</span></button>
+        <button onClick={takeBack} disabled={thinking || n === 0}><BarIcon d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /><span>Annuler</span></button>
+        <button onClick={() => step(-1)} disabled={current < 0}><BarIcon d="M15 5l-7 7 7 7" /><span>Précédent</span></button>
+        <button onClick={() => (current + 1 >= n - 1 ? setView(null) : step(1))} disabled={live}><BarIcon d="M9 5l7 7-7 7" /><span>Suivant</span></button>
+      </nav>
+
+      {sheet === "options" && (
+        <Sheet onClose={() => setSheet(null)}>
+          {!over && <button className="sheet-item danger" onClick={() => setSheet("resign")}><span>🏳️</span>Abandonner</button>}
+          <button className="sheet-item" onClick={newGame}><span>♟</span>Nouvelle partie (changer de niveau)</button>
+          <button className="sheet-item" onClick={() => navigate("/jouer")}><span>🚪</span>Quitter</button>
+        </Sheet>
+      )}
+      {sheet === "resign" && (
+        <Sheet onClose={() => setSheet(null)}>
+          <p className="sheet-title">Abandonner la partie ?</p>
+          <button className="sheet-item danger" onClick={() => { setResigned(true); setSheet(null) }}><span>🏳️</span>Oui, j'abandonne</button>
+          <button className="sheet-item" onClick={() => setSheet(null)}><span>↩️</span>Non, je continue</button>
+        </Sheet>
+      )}
+
+      {over && !endClosed && (
+        <div className="end-card-wrap">
+          <div className="end-card">
+            <p className="end-title">{endTitle}</p>
+            {endText && <p className="end-text">{endText}</p>}
+            {nextLevel && (
+              <button className="btn primary wide" onClick={() => { write(SAVE, { level: nextLevel.id, me, moves: [] }); write("robotLevel", nextLevel.id); navigate("/robot/partie"); location.reload() }}>
+                Affronter le Fou {nextLevel.name.toLowerCase()}
+              </button>
+            )}
+            {!resigned && status.winner === bot && (
+              <button className="btn primary wide" onClick={takeBack}>Annuler mon dernier coup</button>
+            )}
+            <button className={`btn wide ${nextLevel ? "" : "primary"}`} onClick={() => { write(SAVE, { level: initial.level, me, moves: [] }); location.reload() }}>Rejouer</button>
+            <button className="btn ghost wide" onClick={() => setEndClosed(true)}>Voir l'échiquier</button>
+          </div>
+        </div>
+      )}
+    </main>
+  )
+}
+
+function BarIcon({ d }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+  )
+}
+
+function playSound(san) {
+  if (san.includes("#")) return
+  if (san.includes("+")) sounds.check()
+  else if (san.includes("x")) sounds.capture()
+  else sounds.move()
+}

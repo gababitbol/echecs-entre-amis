@@ -205,8 +205,8 @@ export function playMove(room, token, { from, to, promotion } = {}) {
     if (room.turnStartedAt !== null) {
       room.clocks[color] = Math.max(0, room.clocks[color] - (now - room.turnStartedAt)) + room.clock.increment
     }
-    // L'horloge démarre après le premier coup de chaque joueur
-    room.turnStartedAt = room.chess.history().length >= 2 ? now : null
+    // L'horloge démarre dès le premier coup des blancs (celle des noirs part tout de suite)
+    room.turnStartedAt = room.chess.history().length >= 1 ? now : null
   }
 
   const status = getGameStatus(room.chess)

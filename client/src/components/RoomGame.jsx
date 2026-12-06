@@ -191,7 +191,7 @@ export default function RoomGame({ roomKey }) {
       <div className="game-notes">
         {!connected && <div className="game-banner warn">Connexion perdue, reconnexion…</div>}
         {playing && state.clocks && !state.clocks.running && (
-          <p className="game-hint">L'horloge démarre quand chacun a joué son premier coup.</p>
+          <p className="game-hint">Les blancs jouent le premier coup : l'horloge démarre à ce moment-là.</p>
         )}
         {playing && <AwayBanner seat={state.players[opp]} abandonMs={state.abandonMs} receivedAt={receivedAt} />}
         {playing && state.drawOffer === opp && (
@@ -290,7 +290,7 @@ function ShareItem({ roomKey, onDone }) {
   return <button className="sheet-item" onClick={share}><span>📤</span>Partager la partie</button>
 }
 
-function Sheet({ children, onClose }) {
+export function Sheet({ children, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose()
     window.addEventListener("keydown", onKey)
@@ -307,7 +307,7 @@ function Sheet({ children, onClose }) {
 }
 
 // Les coups en haut, sur une ligne qui défile : « 1. e4 e5 2. Dh5 … »
-function MovesStrip({ history, current, onPick }) {
+export function MovesStrip({ history, current, onPick }) {
   const ref = useRef(null)
   useEffect(() => {
     ref.current?.querySelector(".mv.on")?.scrollIntoView({ inline: "nearest", block: "nearest" })

@@ -18,7 +18,7 @@ export const TABS = [
 ]
 
 export function tabOf(path) {
-  if (/^\/(jouer|creer|rejoindre|partie|salle|local)/.test(path)) return "jouer"
+  if (/^\/(jouer|creer|rejoindre|partie|salle|local|robot)/.test(path)) return "jouer"
   if (path.startsWith("/ceintures")) return "ceintures"
   if (path.startsWith("/analyse")) return "analyse"
   if (/^\/(moi|carnet)/.test(path)) return "moi"
@@ -160,10 +160,10 @@ export function PlayPage() {
           <span><strong>À deux sur ce téléphone</strong><small>Vous jouez chacun votre tour sur le même écran.</small></span>
         </button>
 
-        <div className="play-card soon" aria-disabled="true">
+        <button className="play-card" onClick={() => navigate("/robot")}>
           <span className="play-icon" aria-hidden="true"><Icon name="robot" size={28} /></span>
-          <span><strong>Jouer contre le Fou</strong><small>Entraîne-toi contre le robot, à ton niveau. Bientôt.</small></span>
-        </div>
+          <span><strong>Jouer contre le Fou</strong><small>Entraîne-toi contre le robot, du Fou endormi au Fou diabolique.</small></span>
+        </button>
       </div>
     </main>
   )
