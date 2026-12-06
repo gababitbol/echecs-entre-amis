@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/((?!assets/|brand/|.*\\..*).*)",
-      "destination": "/app.html"
+      "destination": "/app"
     }
   ],
   "headers": [
