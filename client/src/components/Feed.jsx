@@ -265,7 +265,7 @@ export default function Feed() {
 
       {list.map((l, i) => (
         <section key={l.id} className="feed-slide" aria-label={l.nom}>
-          {Math.abs(i - active) <= 2 && posters[l.id] && <img className={`feed-poster ${i === active && locked ? "locked" : ""}`} src={posters[l.id]} alt="" />}
+          {Math.abs(i - active) <= 2 && posters[l.id] && <img className={`feed-poster ${i === active && locked ? "locked" : ""}`} src={posters[l.id]} alt="" fetchPriority={i === active ? "high" : "low"} decoding="async" />}
           {i === active && locked && <div className="feed-lock"><Paywall onLater={() => (i > 0 ? goTo(i - 1) : navigate("/jouer"))} /></div>}
           {i === active && !locked && (
             <>

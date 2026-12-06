@@ -1,3 +1,8 @@
+/* Polices de secours aux mêmes mesures que Inter et Fraunces : le texte ne bouge plus
+   quand les vraies polices arrivent (CLS). Valeurs de next/font pour Inter ; Fraunces ≈ Georgia. */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"); ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
+@font-face { font-family: "Fraunces Fallback"; src: local("Georgia"), local("Times New Roman"); ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; size-adjust: 103%; }
+
 /* =====================================================================
    Fou du Roi — tokens de design (seule source de vérité du look).
    C'est le SEUL fichier CSS où une couleur peut être écrite en dur.
@@ -203,8 +208,8 @@
 
 :root {
   /* Typographie : 2 polices, 5 tailles */
-  --font-brand: "Fraunces", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-brand: "Fraunces", "Fraunces Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text-giant: 2.5rem;
   --text-title: 1.75rem;
   --text-subtitle: 1.25rem;

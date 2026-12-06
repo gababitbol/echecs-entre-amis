@@ -31,7 +31,7 @@ const cut = (s, n) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$
 const fr = (san) => san.replace(/[KQRBN]/g, (p) => ({ K: "R", Q: "D", R: "T", B: "F", N: "C" })[p])
 const iso = (sec) => `PT${Math.floor(sec / 60)}M${Math.round(sec % 60)}S`
 
-function page({ route, title, description, image, body, jsonld = [], noindex = false }) {
+function page({ route, title, description, image, body, jsonld = [], noindex = false, preload }) {
   const url = `${SITE}${route}`
   const img = image ? `${SITE}${image}` : `${SITE}/brand/og.png`
   let html = template
@@ -44,6 +44,7 @@ function page({ route, title, description, image, body, jsonld = [], noindex = f
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     noindex ? `<meta name="robots" content="noindex" />` : "",
+    preload ? `<link rel="preload" as="image" href="${esc(preload)}" fetchpriority="high" />` : "",
     ...jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`),
   ].join("\n    ")
   html = html.replace("</head>", `    ${head}\n  </head>`)
@@ -58,8 +59,11 @@ const lessonLinks = (list) => `<ul>${list.map((l) => `<li><a href="/ecole/${l.id
 const org = { "@type": "Organization", name: "Fou du Roi", url: SITE, logo: `${SITE}/brand/icon-512.png`, sameAs: ["https://www.tiktok.com/@fouduroi.echecs", "https://www.instagram.com/fouduroi.echecs"] }
 
 // Accueil
+// La 1re vidéo du fil (nouveau visiteur) : son affiche arrive avant tout le reste (LCP).
+const firstFeed = lessons.find((l) => videos[l.id] && posters[l.id])
 page({
   route: "/",
+  preload: firstFeed && posters[firstFeed.id],
   title: "Fou du Roi · Apprendre les échecs en vidéo, 1 minute par jour",
   description: "Apprends les échecs en vidéos d'une minute : pièges d'ouverture, mats rapides et parties de légende, puis rejoue le coup toi-même. Gratuit. Joue aussi avec tes amis ou contre l'ordinateur.",
   body: `<h1>Apprendre les échecs en vidéo, 1 minute par jour</h1>
