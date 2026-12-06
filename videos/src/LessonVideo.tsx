@@ -4,6 +4,7 @@ import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/Fraunces";
 import { Board, T, sideColor, squareXY } from "./Board";
 import { C, LessonVideoData } from "./types";
+import { Accroche, Fin, FouCoin, PhaseBackground, phases, respiration } from "./Vivant";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "700", "800"], subsets: ["latin", "latin-ext"] });
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -22,8 +23,8 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: C.bg, fontFamily, color: C.text }}>
-      <Background />
-      <Title data={data} />
+      {data.vivant ? <PhaseBackground data={data} /> : <Background />}
+      {!(data.vivant && data.short) && <Title data={data} />}
       <BoardStage data={data} />
       <PlayerBar data={data} color={data.meta.couleur === "blancs" ? "b" : "w"} top={334} />
       <PlayerBar data={data} color={data.meta.couleur === "blancs" ? "w" : "b"} top={1394} />
@@ -32,9 +33,11 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       <ThinkPrompt data={data} />
       <CaptureFly data={data} />
       <FinalStamp data={data} />
-      <Outro data={data} />
+      {data.vivant && !data.short ? <Fin data={data} /> : <Outro data={data} />}
       <ProgressBar data={data} />
-      {data.short && <HookBanner data={data} />}
+      {data.short && !data.vivant && <HookBanner data={data} />}
+      {data.vivant && <Accroche data={data} />}
+      {data.vivant && <FouCoin data={data} />}
       <Watermark />
 
       {/* Musique de fond (faite maison, libre de droits), discrète sous la voix */}
@@ -82,6 +85,16 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       <Sequence from={data.scenes.outroStart} durationInFrames={fps} layout="none">
         <Audio src={staticFile("sfx/whoosh.wav")} volume={0.45} />
       </Sequence>
+      {data.vivant?.reactions?.map((r) => (
+        <Sequence key={`fou-${r.at}`} from={r.at} durationInFrames={fps} layout="none">
+          <Audio src={staticFile("sfx/ding.wav")} volume={0.3} playbackRate={1.5} />
+        </Sequence>
+      ))}
+      {data.vivant && (
+        <Sequence from={phases(data).climax} durationInFrames={fps} layout="none">
+          <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />
+        </Sequence>
+      )}
     </AbsoluteFill>
   );
 };
@@ -172,14 +185,16 @@ const BoardStage: React.FC<{ data: LessonVideoData }> = ({ data }) => {
     push = Math.max(push, interpolate(frame, [a, a + 16, c, c + 16], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.cubic) }));
   }
   const out = interpolate(frame, [data.scenes.outroStart, data.scenes.outroStart + 24], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const vie = data.vivant ? respiration(data, frame) : { scale: 1, rotate: 0, x: 0 };
   return (
     <div
       style={{
         position: "absolute",
-        left: (1080 - BOARD) / 2,
+        left: (1080 - BOARD) / 2 + vie.x,
         top: BOARD_TOP,
+        rotate: `${vie.rotate}deg`,
         opacity: appear * interpolate(out, [0, 1], [1, 0.18]),
-        scale: String(interpolate(appear, [0, 1], [0.92, 1]) * (1 + push * 0.045) * interpolate(out, [0, 1], [1, 0.9])),
+        scale: String(interpolate(appear, [0, 1], [0.92, 1]) * (1 + push * 0.045) * interpolate(out, [0, 1], [1, 0.9]) * vie.scale),
         filter: out > 0 ? `blur(${out * 10}px)` : undefined,
       }}
     >

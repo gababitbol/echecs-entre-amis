@@ -130,9 +130,12 @@ const scenes = {}
 const voiceTrack = []
 // voix isolée (accroche, phrases communes) → même forme que les voix de la leçon
 // En vidéo courte, la voix ElevenLabs (Hugo) dans public/voices-hugo/ si elle existe
+const VIVANT = script.vivant
 function line(rel) {
+  // vidéo vivante : ses propres phrases (« -vivant »), et la même voix partout
+  if (VIVANT && fs.existsSync(path.join(ROOT, "public", `${rel}-vivant.mp3`))) rel = `${rel}-vivant`
   const hugo = rel.replace(/^voices\//, "voices-hugo/")
-  if (SHORT && fs.existsSync(path.join(ROOT, "public", `${hugo}.mp3`))) rel = hugo
+  if (SHORT && !VIVANT?.voixEdge && fs.existsSync(path.join(ROOT, "public", `${hugo}.mp3`))) rel = hugo
   const file = path.join(ROOT, "public", `${rel}.mp3`)
   const text = fs.readFileSync(path.join(ROOT, "public", `${rel}.txt`), "utf8")
   const words = align(text, JSON.parse(fs.readFileSync(path.join(ROOT, "public", `${rel}.words.json`), "utf8")))
@@ -145,7 +148,7 @@ if (SHORT) {
     const v = voices[String(i)]
     if (!v) return null
     const h = path.join(ROOT, "public/voices-hugo", id, `${v.id}.mp3`)
-    return fs.existsSync(h) ? line(`voices/${id}/${v.id}`) : v
+    return fs.existsSync(h) && !VIVANT?.voixEdge ? line(`voices/${id}/${v.id}`) : v
   }
   const E = lesson.erreur
   const hook = line(`voices/${id}/hook`)
@@ -238,6 +241,17 @@ const data = {
   pieces,
   plies: plies.map((p) => ({ ...p, start: f(p.start), hold: f(p.hold), think: p.think === undefined ? undefined : f(p.think) })),
   voices: voiceTrack.map((v) => ({ ...v, start: f(v.start), dur: f(v.dur), words: v.words?.map((w) => ({ w: w.w, s: f(w.s), e: f(w.e) })) })),
+}
+if (VIVANT) {
+  data.vivant = {
+    accroche: { ...(SHORT ? VIVANT.accrocheShort : VIVANT.accroche), fin: f(SHORT ? 2.4 : 2.6) },
+    fin: VIVANT.fin,
+    etapes: VIVANT.etapes,
+    question: VIVANT.question,
+    defi: VIVANT.defi,
+    // le Fou réagit un peu après l'arrivée de la pièce
+    reactions: Object.entries(VIVANT.reactions ?? {}).filter(([i]) => !SHORT || Number(i) >= lesson.erreur).map(([i, texte]) => ({ at: data.plies[Number(i)].start + 26, texte })),
+  }
 }
 fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })
 fs.writeFileSync(path.join(ROOT, "src/data", `${outId}.json`), JSON.stringify(data, null, 1))

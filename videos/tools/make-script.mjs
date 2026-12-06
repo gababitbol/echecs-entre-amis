@@ -28,6 +28,21 @@ export function spoken(text) {
     .trim()
 }
 
+const FINS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/fins.json"), "utf8"))
+const tout = () => fs.readdirSync(LESSONS).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort()
+
+// Vidéo vivante : la fin et l'accroche tournent d'une leçon à l'autre (jamais deux fois la même d'affilée).
+export function vivant(id, l) {
+  const i = tout().indexOf(id)
+  const fin = FINS.fins[i % FINS.fins.length]
+  const cam = l.couleur === "blancs" ? "les noirs" : "les blancs"
+  const styles = ["slam", "question", "stop", "compte"]
+  const style = styles[i % styles.length]
+  const texte = style === "stop" ? "Ne tombe pas dans ce piège" : style === "question" ? `${l.accroche} ?` : style === "compte" ? "Trois coups. Un piège." : l.accroche
+  const outro = spoken(fin.voix.replace("{conclusion}", l.conclusion).replace("{defense}", l.defense).replace("{cam}", cam))
+  return { vivant: { accroche: { style, texte }, accrocheShort: { style: styles[(i + 2) % 4], texte: "Ne tombe pas dans ce piège" }, fin: fin.id, voixEdge: true, reactions: {} }, outro }
+}
+
 function make(id) {
   const l = JSON.parse(fs.readFileSync(path.join(LESSONS, `${id}.json`), "utf8"))
   const nom = l.nom.charAt(0).toLowerCase() + l.nom.slice(1)
@@ -42,7 +57,13 @@ function make(id) {
     text: spoken(`À retenir : ${l.conclusion} Et si tu joues ${cam} : ${l.defense} À toi de le rejouer !`),
   })
   const file = path.join(ROOT, "scripts", `${id}.json`)
-  fs.writeFileSync(file, JSON.stringify({ lesson: id, engine: "edge-tts", edgeVoice: "fr-FR-RemyMultilingualNeural", rate: "+10%", segments }, null, 2))
+  const extra = {}
+  if (process.argv.includes("--vivant")) {
+    const v = vivant(id, l)
+    segments[segments.length - 1].text = v.outro
+    extra.vivant = v.vivant
+  }
+  fs.writeFileSync(file, JSON.stringify({ lesson: id, engine: "edge-tts", edgeVoice: "fr-FR-RemyMultilingualNeural", rate: "+10%", segments, ...extra }, null, 2))
   return segments
 }
 

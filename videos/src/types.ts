@@ -41,6 +41,15 @@ export type LessonVideoData = {
   scenes: { boardStart: number; outroStart: number };
   tempo?: number;
   short?: boolean;
+  // Vidéos vivantes (accroche, réactions du Fou, fin variée)
+  vivant?: {
+    accroche: { style: "slam" | "question" | "stop" | "compte"; texte: string; fin?: number };
+    reactions?: { at: number; texte: string }[];
+    fin: string;
+    etapes?: string[];
+    question?: string;
+    defi?: string;
+  };
   pieces: Piece[];
   plies: Ply[];
   voices: Voice[];

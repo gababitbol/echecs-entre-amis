@@ -1,0 +1,26 @@
+{
+  "_": "15 fins de vidéo (au lieu de « À retenir »). make-script choisit la fin n° (rang de la leçon) % 15 : jamais deux fois la même d'affilée. {conclusion} {defense} {cam} sont remplacés.",
+  "fins": [
+    { "id": "defi", "mise": "defi", "titre": "TON DÉFI", "voix": "Ton défi : tends ce piège dans ta prochaine partie. Et si tu as {cam} ? {defense}" },
+    { "id": "mission", "mise": "defi", "titre": "MISSION DU JOUR", "voix": "Mission du jour : place ce piège une fois. Une seule. Et raconte-moi. Avec {cam} : {defense}" },
+    { "id": "a-toi", "mise": "defi", "titre": "À TOI DE JOUER", "voix": "À toi de jouer. Rejoue-le trois fois, et il est à toi pour toujours." },
+    { "id": "question", "mise": "quiz", "titre": "QUESTION PIÈGE", "voix": "Question piège : avec {cam}, tu fais quoi ? Réponse : {defense}" },
+    { "id": "aurais-vu", "mise": "quiz", "titre": "TU L'AURAIS VU ?", "voix": "Sois honnête : tu l'aurais vu ? Moi oui. Bon, la deuxième fois." },
+    { "id": "vrai-faux", "mise": "quiz", "titre": "VRAI OU FAUX ?", "voix": "Vrai ou faux ? {conclusion} Vrai. Évidemment." },
+    { "id": "fou-resume", "mise": "fou", "titre": "LE FOU RÉSUME", "voix": "Je résume, parce que je suis gentil : {conclusion}" },
+    { "id": "conseil", "mise": "fou", "titre": "LE CONSEIL DU FOU", "voix": "Mon conseil, gratuit en plus : {conclusion}" },
+    { "id": "secret", "mise": "fou", "titre": "LE SECRET DU FOU", "voix": "Petit secret entre nous : {conclusion} Ne le dis à personne." },
+    { "id": "etapes", "mise": "etapes", "titre": "EN 3 ÉTAPES", "voix": "En trois étapes : tu prépares, tu attends l'erreur, tu frappes." },
+    { "id": "recette", "mise": "etapes", "titre": "LA RECETTE", "voix": "La recette : un peu de patience, une erreur adverse, et boum." },
+    { "id": "plan", "mise": "etapes", "titre": "LE PLAN", "voix": "Le plan est simple. Le plus dur, c'est de rester calme." },
+    { "id": "appris", "mise": "tampon", "titre": "PIÈGE APPRIS", "voix": "Piège appris. Tu es officiellement dangereux." },
+    { "id": "carte", "mise": "tampon", "titre": "CARTE GAGNÉE", "voix": "Rejoue-le dans l'appli, et il devient un joker dans ton carnet." },
+    { "id": "niveau", "mise": "tampon", "titre": "NIVEAU +1", "voix": "Niveau plus un. Le Fou est fier de toi. Un peu." }
+  ],
+  "accroches": [
+    { "id": "slam", "voix": "{accroche}" },
+    { "id": "question", "voix": "{question}" },
+    { "id": "stop", "voix": "Stop. {stop}" },
+    { "id": "compte", "voix": "Trois coups. Deux erreurs. Un mat." }
+  ]
+}

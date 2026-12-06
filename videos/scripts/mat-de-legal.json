@@ -4,55 +4,75 @@
     {
       "id": "00-intro",
       "at": "intro",
-      "text": "Et si je te disais qu'on peut donner sa dame… et mater quand même ? Voici le mat de Légal. Un piège qui a plus de deux cent cinquante ans."
+      "text": "Tu peux donner ta dame… et gagner quand même ? Si, si. Voici le mat de Légal. Deux cent cinquante ans, et il piège encore tout le monde."
     },
     {
       "id": "03",
       "at": 3,
-      "text": "Les noirs choisissent la défense Philidor. Solide… mais passive."
+      "text": "Les noirs jouent la Philidor. Solide. Un peu mou, aussi."
     },
     {
       "id": "04",
       "at": 4,
-      "text": "Notre fou vise déjà la case f7. Retiens bien cette case."
+      "text": "Notre fou vise f7. Retiens cette case. Elle va souffrir."
     },
     {
       "id": "05",
       "at": 5,
-      "text": "Le fou noir cloue notre cavalier. S'il bouge, notre dame peut être prise."
+      "text": "Le fou noir cloue notre cavalier. Les noirs sont très fiers d'eux."
     },
     {
       "id": "07",
       "at": 7,
-      "text": "Et là, les noirs perdent un temps. Au lieu de sortir une pièce, ils jouent g6."
+      "text": "Et là, g6. Personne ne sait pourquoi. Même pas eux."
     },
     {
       "id": "08",
       "at": 8,
-      "text": "C'est le moment. Le cavalier prend en e5… et ignore complètement le clouage. Notre dame est offerte !"
+      "text": "Maintenant, le coup fou. Le cavalier prend e5… et on laisse la dame en prise. Exprès !"
     },
     {
       "id": "09",
       "at": 9,
-      "text": "Les noirs ne résistent pas. Ils prennent la dame. Grosse erreur."
+      "text": "Les noirs prennent la dame. Ils sont ravis. Profitez, ça ne va pas durer."
     },
     {
       "id": "10",
       "at": 10,
-      "text": "Échec ! Le fou prend f7, protégé par le cavalier. Le roi n'a qu'une seule case : e7."
+      "text": "Échec ! Le fou prend f7. Le roi n'a qu'une case : e7."
     },
     {
       "id": "12",
       "at": 12,
-      "text": "Et le deuxième cavalier saute en d5. Échec et mat ! Trois petites pièces… et pas de dame."
+      "text": "Cavalier d5. Échec et mat ! Trois petites pièces, zéro dame. Par mes grelots !"
     },
     {
       "id": "99-outro",
       "at": "outro",
-      "text": "Retiens bien ça : un clouage sur la dame n'est pas un vrai clouage. Et si tu joues les noirs, après cavalier prend e5, ne prends surtout pas la dame. À toi de le rejouer !"
+      "text": "Question piège : tu as les noirs, et on t'offre la dame. Tu la prends ? Surtout pas ! Tu reprends le cavalier, et tu ne perds qu'un pion."
     }
   ],
   "engine": "edge-tts",
   "edgeVoice": "fr-FR-RemyMultilingualNeural",
-  "rate": "+10%"
+  "rate": "+10%",
+  "vivant": {
+    "accroche": {
+      "style": "question",
+      "texte": "Donner sa dame… et gagner ?"
+    },
+    "accrocheShort": {
+      "style": "stop",
+      "texte": "Ne prends PAS cette dame"
+    },
+    "hookShort": "Stop ! Si on t'offre la dame comme ça… ne la prends pas. Regarde.",
+    "voixEdge": true,
+    "reactions": {
+      "7": "g6 ? Vraiment ?",
+      "8": "Il lâche sa dame ?!",
+      "9": "Gourmand…",
+      "12": "Rideau !"
+    },
+    "fin": "question",
+    "question": "Tu as les noirs. On t'offre la dame. Tu la prends ?"
+  }
 }
