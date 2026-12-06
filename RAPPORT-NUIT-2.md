@@ -82,6 +82,7 @@ Rien n'a été fusionné dans `main`. Le site public et `videos-v1` n'ont pas ch
 **34 tests sur 34 passent** : parcours, droits, jokers, salle à deux, détecteurs, analyse et ceintures.
 - Les 2 anciens tests des ceintures ont été réécrits pour le nouveau modèle à examen.
 - Le build passe, et le contrôle des couleurs et espacements est à 0 / 0 / 0.
+- Accessibilité (axe) : **0 violation sur 15 écrans**, en thème sombre et en thème clair. L’examen et le diplôme public sont inclus.
 
 ## Aperçu (pas en production)
 https://fou-du-ank9urek7-namespark-baby.vercel.app (connexion Vercel demandée : c'est un aperçu protégé).
