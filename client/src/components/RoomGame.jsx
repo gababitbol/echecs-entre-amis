@@ -3,7 +3,7 @@ import { Chess } from "chess.js"
 import GameBoard from "./GameBoard.jsx"
 import MoveList from "./MoveList.jsx"
 import Chat from "./Chat.jsx"
-import { socket, getPlayerToken } from "../net.js"
+import { socket, getPlayerToken, connectSocket } from "../net.js"
 import { Link } from "../router.jsx"
 import { sounds } from "../sounds.js"
 import { t } from "../i18n/index.js"
@@ -31,6 +31,7 @@ export default function RoomGame({ code }) {
   }
 
   useEffect(() => {
+    connectSocket()
     const join = () => socket.emit("room:join", { code, playerToken: getPlayerToken() })
 
     const onState = (s) => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { socket, getPlayerToken } from "../net.js"
+import { socket, getPlayerToken, connectSocket } from "../net.js"
 import { navigate } from "../router.jsx"
 import { t } from "../i18n/index.js"
 
@@ -24,6 +24,7 @@ export default function CreateRoom() {
   const timer = useRef(null)
 
   useEffect(() => {
+    connectSocket()
     const onCreated = ({ code }) => {
       clearTimeout(timer.current)
       navigate(`/salle/${code}`, { replace: true })
