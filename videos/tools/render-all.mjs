@@ -36,6 +36,8 @@ for (const id of ids) {
     crf: site ? 21 : 20,
     x264Preset: "slow",
     outputLocation: out + ".part.mp4",
+    // RENDER_CONCURRENCY=2 : rendu plus lent mais qui laisse l'ordinateur tranquille
+    ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}),
   })
   // +faststart : la vidéo démarre avant d'être entièrement téléchargée
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", out + ".part.mp4", "-c", "copy", "-movflags", "+faststart", out])
