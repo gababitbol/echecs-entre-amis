@@ -4,7 +4,7 @@ import { io } from "socket.io-client"
 // sur Vercel (site statique), VITE_SOCKET_URL pointe vers le serveur des salles.
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || undefined
 // Connexion ouverte seulement sur les pages de jeu en ligne (voir useSocket).
-export const socket = io(SOCKET_URL, { autoConnect: false })
+export const socket = io(SOCKET_URL, { autoConnect: false, transports: SOCKET_URL ? ["websocket"] : undefined })
 export const connectSocket = () => { if (!socket.connected) socket.connect() }
 
 // Jeton anonyme du joueur, créé à la première visite. Il permet de
