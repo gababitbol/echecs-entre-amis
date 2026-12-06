@@ -1,21 +1,50 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, navigate } from "../router.jsx"
-import { OFFRES, FAMILLE, ESSAI_JOURS } from "../abonnements.config.js"
-import { getAbonnement, choisirOffreTest, arreterAbonnement, prix, parMoisSurAn } from "../abonnement.js"
+import { OFFRES, FAMILLE, ESSAI_JOURS, COLONNES, COMPARAISON } from "../abonnements.config.js"
+import { getAbonnement, choisirOffreTest, arreterAbonnement, offreActuelle, prix, parMoisSurAn } from "../abonnement.js"
 import { niceDay } from "../club.js"
-import Icon from "./Icons.jsx"
 
-const CARTES = ["eleve", "club", "maitre"]
 const economie = (o) => Math.round((1 - OFFRES[o].an / (OFFRES[o].mois * 12)) * 100)
+const formule = (id) => (id === "famille" ? FAMILLE : OFFRES[id])
 
-// Page Tarifs : interrupteur Mensuel / Annuel, 3 offres (Club au centre), bande Famille,
-// « Annulable en 1 clic », 3 questions fréquentes. (PLAN-abonnements.md §3)
+// Une case du tableau : ✓, ✗ ou la limite écrite en toutes lettres.
+export function Case({ v }) {
+  if (v === true) return <span className="cmp-yes" role="img" aria-label="Oui">✓</span>
+  if (!v) return <span className="cmp-no" role="img" aria-label="Non">✗</span>
+  return <span className="cmp-txt">{v}</span>
+}
+
+// Page Tarifs (style « Fou-du-Roi-Abonnements ») : les formules en cercles (Club au centre, plus gros),
+// puis le tableau de comparaison. Tout vient de abonnements.config.js (COLONNES, COMPARAISON, OFFRES).
 export function ClubPage() {
   const params = new URLSearchParams(location.search)
   const [cycle, setCycle] = useState(params.get("cycle") === "mois" ? "mois" : "an")
   const voulue = params.get("offre")
   const abo = getAbonnement()
-  if (abo && !voulue) return <ClubMember abo={abo} />
+  const actuelle = offreActuelle()
+  const [choisie, setChoisie] = useState(COLONNES.includes(voulue) && voulue !== "gratuit" ? voulue : "club")
+  const scroller = useRef(null)
+  const table = useRef(null)
+  const vue = useRef(false)
+
+  // Toucher un cercle : on descend au tableau et on fait défiler jusqu'à sa colonne.
+  function montrer(id, defiler = true) {
+    setChoisie(id)
+    const box = scroller.current
+    const th = box?.querySelector(`[data-col="${id}"]`)
+    if (!th) return
+    const fixe = box.querySelector("th.cmp-label")?.offsetWidth ?? 0
+    const left = th.offsetLeft - fixe - (box.clientWidth - fixe - th.offsetWidth) / 2
+    box.scrollTo({ left: Math.max(0, left), behavior: reduceMotion() ? "auto" : "smooth" })
+    if (defiler) table.current?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" })
+  }
+  useEffect(() => { if (!vue.current) { vue.current = true; montrer(choisie, false) } }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (abo && !voulue && !params.has("comparer")) return <ClubMember abo={abo} />
+  const montant = (id) => (id === "gratuit" ? 0 : id === "famille" || cycle === "an" ? formule(id).an : formule(id).mois)
+  const periode = (id) => (id === "gratuit" ? "pour toujours" : id === "famille" || cycle === "an" ? "par an" : "par mois")
+  const o = formule(choisie)
+
   return (
     <main className="page tab-page pricing">
       <button className="back-btn" onClick={() => (history.length > 1 ? history.back() : navigate("/"))}>← Retour</button>
@@ -29,43 +58,67 @@ export function ClubPage() {
         </button>
       </div>
 
-      <div className="offers">
-        {CARTES.map((id) => {
-          const o = OFFRES[id]
-          const montant = cycle === "an" ? o.an : o.mois
+      <div className="formules" role="list">
+        {COLONNES.map((id) => {
+          const f = formule(id)
           return (
-            <section key={id} className={`offer ${o.vedette ? "star" : ""} ${voulue === id ? "wanted" : ""}`} aria-label={`Offre ${o.nom}`}>
-              {o.vedette && <span className="offer-badge"><Icon name="star" size={14} /> Le plus choisi</span>}
-              <h2>{o.nom}</h2>
-              <p className="offer-price"><strong>{prix(montant)}</strong> <small>{cycle === "an" ? "par an" : "par mois"}</small></p>
-              <p className="offer-sub">
-                {cycle === "an" ? `soit ${parMoisSurAn(id)} par mois · −${economie(id)} %` : `ou ${prix(o.an)} par an`}
-              </p>
-              <ul>
-                {o.avantages.map((a) => <li key={a}>{a}</li>)}
-              </ul>
-              <button className={`btn wide ${o.vedette ? "primary" : ""}`} onClick={() => navigate(`/club/paiement?offre=${id}&cycle=${cycle}`)}>
-                {o.essai ? `Essayer ${ESSAI_JOURS} jours gratuits` : `Choisir ${o.nom}`}
+            <div role="listitem" key={id} className={`formule ${f.vedette ? "star" : ""} ${choisie === id ? "sel" : ""}`}>
+              {f.vedette && <span className="formule-badge">Le plus choisi</span>}
+              <button className="formule-rond" aria-pressed={choisie === id} onClick={() => montrer(id)}
+                aria-label={`${f.nom} : ${prix(montant(id))} ${periode(id)}. Voir dans le tableau`}>
+                <strong>{prix(montant(id))}</strong>
+                <small>{id === "gratuit" ? "" : periode(id) === "par an" ? "/an" : "/mois"}</small>
               </button>
-            </section>
+              <span className="formule-nom">{f.nom}</span>
+              {actuelle === id && <span className="formule-moi">Ta formule</span>}
+            </div>
           )
         })}
       </div>
 
-      <section className="family-band">
+      <section className="formule-choix" aria-live="polite">
         <div>
-          <strong>Pour toute la famille</strong>
-          <small>{prix(FAMILLE.an)} par an pour {FAMILLE.enfants} enfants, avec tout le Club et un tableau de bord parent.</small>
+          <strong>{o.nom} · {prix(montant(choisie))} {periode(choisie)}</strong>
+          <small>
+            {choisie === "famille" ? `${FAMILLE.enfants} enfants, tout le Club, et l'espace parents.`
+              : cycle === "an" ? `soit ${parMoisSurAn(choisie)} par mois · −${economie(choisie)} %` : `ou ${prix(o.an)} par an`}
+          </small>
         </div>
-        <button className="btn" disabled title="Bientôt">Bientôt</button>
+        <ChoixBouton id={choisie} cycle={cycle} actuelle={actuelle} />
       </section>
+
+      <h2 className="cmp-title" ref={table}>Tout comparer</h2>
+      <div className="cmp-scroll" ref={scroller} tabIndex={0} aria-label="Tableau de comparaison, défile sur le côté">
+        <table className="cmp">
+          <thead>
+            <tr>
+              <th className="cmp-label" scope="col"><span className="sr-only">Avantage</span></th>
+              {COLONNES.map((id) => (
+                <th key={id} scope="col" data-col={id} className={`${formule(id).vedette ? "star" : ""} ${choisie === id ? "sel" : ""}`}>
+                  <button onClick={() => montrer(id, false)} aria-pressed={choisie === id}>{formule(id).nom}</button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARAISON.map((r) => (
+              <tr key={r.id}>
+                <th className="cmp-label" scope="row">{r.label}</th>
+                {COLONNES.map((id) => (
+                  <td key={id} className={`${formule(id).vedette ? "star" : ""} ${choisie === id ? "sel" : ""}`}><Case v={r.valeur(id)} /></td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <p className="pricing-fine">Annulable en 1 clic, à tout moment.</p>
 
       <section className="faq" aria-label="Questions fréquentes">
         <details>
           <summary>Comment annuler ?</summary>
-          <p>Dans Moi → Abonnement → Gérer mon abonnement, un seul bouton. Tu gardes l'accès jusqu'à la fin de la période payée, et ta progression reste à toi.</p>
+          <p>Dans Moi → Mon abonnement → Gérer mon abonnement, un seul bouton. Tu gardes l'accès jusqu'à la fin de la période payée, et ta progression reste à toi.</p>
         </details>
         <details>
           <summary>Ça marche sur téléphone ?</summary>
@@ -84,6 +137,20 @@ export function ClubPage() {
     </main>
   )
 }
+
+function ChoixBouton({ id, cycle, actuelle }) {
+  if (id === actuelle) return <button className="btn" disabled>Ta formule</button>
+  if (id === "gratuit") return <button className="btn" onClick={() => navigate("/")}>Rester en gratuit</button>
+  if (id === "famille") return <button className="btn" disabled title="Bientôt">Bientôt</button>
+  const o = OFFRES[id]
+  return (
+    <button className={`btn ${o.vedette ? "primary" : ""}`} onClick={() => navigate(`/club/paiement?offre=${id}&cycle=${cycle}`)}>
+      {o.essai ? `Essayer ${ESSAI_JOURS} jours gratuits` : `Choisir ${o.nom}`}
+    </button>
+  )
+}
+
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 // Paiement : en « mode test » tant que Stripe n'est pas branché.
 // Aucune carte demandée, aucun argent prélevé : le bouton active simplement l'offre.
@@ -142,7 +209,7 @@ function ClubMember({ abo }) {
         {abo.trialEnds && <div className="checkout-line"><span>Essai gratuit jusqu'au</span><span>{niceDay(abo.trialEnds)}</span></div>}
         {abo.test && <div className="checkout-line"><span>Mode</span><span>test (sans paiement)</span></div>}
       </div>
-      <Link to="/club?offre=club" className="btn wide">Changer de formule</Link>
+      <Link to={`/club?offre=${abo.id}&comparer`} className="btn wide">Comparer les formules</Link>
       <Link to="/" className="cta-friend">Regarder les vidéos</Link>
       {!confirm ? (
         <button className="btn ghost wide" onClick={() => setConfirm(true)}>Arrêter mon abonnement</button>

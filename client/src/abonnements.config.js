@@ -26,7 +26,7 @@ export const OFFRES = {
 export const ORDRE = ["gratuit", "eleve", "club", "maitre"]
 
 // Offre Famille : 4 profils enfants avec tout le Club, à l'année seulement.
-export const FAMILLE = { id: "famille", nom: "Famille", an: 99, enfants: 4, comme: "club" }
+export const FAMILLE = { id: "famille", nom: "Famille", an: 99, enfants: 4, comme: "club", bientot: true }
 
 const TOUT = Infinity
 
@@ -47,7 +47,30 @@ export const DROITS = {
   prepareAdversaire: { gratuit: false,        eleve: false, club: false, maitre: true },
   partieEnVideoParMois: { gratuit: 0,         eleve: 0,    club: 0,    maitre: 4 },
   secondeChance:     { gratuit: false,        eleve: false, club: false, maitre: true },
+  espaceParents:     { gratuit: false,        eleve: false, club: false, maitre: false, famille: true },
 }
+// Famille = tout le Club (FAMILLE.comme), sauf ce qui est écrit dans la colonne famille ci-dessus.
+export const droitDe = (cle, offre) => (offre === "famille" ? DROITS[cle].famille ?? DROITS[cle][FAMILLE.comme] : DROITS[cle][offre])
+
+// ---------------------------------------------------------------------
+// TABLEAU DE COMPARAISON (page Tarifs + « Mon abonnement » dans Moi).
+// Une ligne par avantage. valeur(offre) rend : true (✓), false (✗) ou un petit texte (la limite).
+// Il lit DROITS : changer un droit plus haut change le tableau tout seul.
+// ---------------------------------------------------------------------
+export const COLONNES = ["gratuit", "eleve", "club", "maitre", "famille"]
+const oui = (n, texte) => (n === TOUT ? true : n ? texte(n) : false)
+export const COMPARAISON = [
+  { id: "videos", label: "Vidéos", valeur: (o) => (droitDe("videosParJour", o) === "freePerDay" ? `${VIDEOS_GRATUITES.parJour} par jour` : "Illimitées") },
+  { id: "lecons", label: "Leçons", valeur: (o) => (droitDe("toutesLesLecons", o) ? "Toutes" : "1 par jour") },
+  { id: "carnet", label: "Carnet de pièges", valeur: (o) => oui(droitDe("cartesCarnet", o), (n) => `${n} cartes`) },
+  { id: "bots", label: "Jouer contre le Fou", valeur: (o) => `Niveaux 1 à ${droitDe("niveauFouMax", o)}` },
+  { id: "ceintures", label: "Ceintures", valeur: (o) => (droitDe("examensCeinture", o) ? "Toutes, avec examens" : `Les ${droitDe("ceinturesMax", o)} premières`) },
+  { id: "analyse", label: "Analyse de tes parties", valeur: (o) => `${droitDe("partiesAnalysees", o)} parties${droitDe("rapportComplet", o) ? ", rapport complet" : ""}` },
+  { id: "ia", label: "Le Fou t'explique tes coups", valeur: (o) => oui(droitDe("explicationsIAParJour", o), (n) => `${n} par jour`) },
+  { id: "secondeChance", label: "Seconde chance", valeur: (o) => droitDe("secondeChance", o) },
+  { id: "partieVideo", label: "Ta partie en vidéo", valeur: (o) => oui(droitDe("partieEnVideoParMois", o), (n) => `${n} par mois`) },
+  { id: "parents", label: "Espace parents", valeur: (o) => droitDe("espaceParents", o) },
+]
 
 // Vidéos gratuites : 5 le tout premier jour (pour découvrir), puis 2 par jour.
 export const VIDEOS_GRATUITES = { premierJour: 5, parJour: 2 }

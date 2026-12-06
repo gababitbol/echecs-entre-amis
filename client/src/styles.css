@@ -1184,24 +1184,55 @@ button.me-row:active { background: var(--surface-2); }
 .cycle-save { padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font-size: var(--text-small); font-weight: 800; }
 .pricing { container-type: inline-size; }
 @media (min-width: 900px) { .page.pricing { max-width: 960px; } .pricing .page-title, .pricing .page-sub { text-align: center; } }
-.offers { display: grid; gap: var(--space-4); grid-template-columns: 1fr; align-items: start; }
-@container (min-width: 760px) { .offers { grid-template-columns: repeat(3, 1fr); align-items: stretch; padding-top: var(--space-3); } }
-.offer { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-1); border: 1px solid var(--border); }
-.offer h2 { margin: 0; font-family: var(--font-brand); font-size: var(--text-subtitle); }
-.offer.star { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface-1)); box-shadow: var(--shadow-2); }
-@container (max-width: 759px) { .offer.star { order: -1; } }
-.offer.wanted:not(.star) { border-color: var(--border-strong); }
-.offer-badge { position: absolute; top: calc(-1 * var(--space-3)); left: var(--space-5); display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font-size: var(--text-small); font-weight: 800; }
-.offer-price { margin: var(--space-1) 0 0; display: flex; align-items: baseline; gap: var(--space-2); }
-.offer-price strong { font-size: var(--text-giant); line-height: 1; font-weight: 800; }
-.offer-price small { color: var(--text-2); }
-.offer-sub { margin: 0; color: var(--text-2); font-size: var(--text-small); }
-.offer ul { list-style: none; margin: var(--space-2) 0 var(--space-3); padding: 0; display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
-.offer li { position: relative; padding-left: var(--space-5); line-height: 1.35; }
-.offer li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
-.family-band { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin: var(--space-5) 0 var(--space-3); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--surface-1); border: 1px dashed var(--border-strong); }
-.family-band div { display: flex; flex-direction: column; gap: var(--space-1); }
-.family-band small { color: var(--text-2); }
+/* Tarifs : les formules en cercles, le Club au centre et plus gros */
+.formules { display: flex; justify-content: center; align-items: flex-end; gap: clamp(var(--space-1), 1.6vw, var(--space-4)); margin: var(--space-5) 0 var(--space-4); padding-top: var(--space-5); }
+.formule { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-width: 0; }
+.formule-rond { --d: clamp(58px, 15.5cqi, 120px); width: var(--d); height: var(--d); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; cursor: pointer;
+  background: var(--surface-1); color: var(--text); border: 2px solid var(--border); font: inherit; transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.formule-rond strong { font-family: var(--font-brand); font-weight: 800; font-size: clamp(0.82rem, 3.6cqi, 1.6rem); line-height: 1.05; white-space: nowrap; }
+.formule-rond small { color: var(--text-2); font-size: clamp(0.66rem, 2.6cqi, 0.9rem); }
+.formule.star .formule-rond { --d: clamp(92px, 25cqi, 176px); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-1)); box-shadow: var(--shadow-2); }
+.formule.star .formule-rond strong { font-size: clamp(1.15rem, 5.6cqi, 2.3rem); }
+.formule.sel .formule-rond { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); transform: translateY(-3px); }
+.formule-rond:active { transform: scale(0.96); }
+.formule-nom { font-weight: 800; font-size: clamp(0.78rem, 3.2cqi, 1.05rem); }
+.formule.star .formule-nom { color: var(--accent); }
+.formule-badge { position: absolute; top: calc(-1 * var(--space-5)); white-space: nowrap; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent); font-size: 0.7rem; font-weight: 800; }
+.formule-moi { font-size: 0.7rem; color: var(--text-2); }
+.formule-choix { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); border: 1px solid var(--border); margin-bottom: var(--space-5); }
+.formule-choix div { display: flex; flex-direction: column; gap: var(--space-1); }
+.formule-choix small { color: var(--text-2); }
+
+/* Tableau de comparaison : défile sur le côté, la 1re colonne reste fixe, colonne Club surlignée */
+.cmp-title { font-size: var(--text-subtitle); margin: 0 0 var(--space-3); scroll-margin-top: var(--space-4); }
+.cmp-scroll { overflow-x: auto; overscroll-behavior-x: contain; scroll-behavior: smooth; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-1); margin-bottom: var(--space-4); }
+.cmp-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmp { border-collapse: separate; border-spacing: 0; width: max(100%, 640px); font-size: var(--text-small); }
+.cmp th, .cmp td { padding: var(--space-3) var(--space-2); text-align: center; border-bottom: 1px solid var(--border); min-width: 92px; line-height: 1.3; }
+.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp .cmp-label { position: sticky; left: 0; z-index: 1; text-align: left; min-width: 128px; max-width: 150px; font-weight: 700; background: var(--surface-1); box-shadow: 1px 0 0 var(--border); }
+.cmp thead th { font-family: var(--font-brand); font-size: var(--text-body); }
+.cmp thead th button { font: inherit; font-weight: 800; color: inherit; background: none; border: 0; padding: var(--space-1) var(--space-2); min-height: 36px; cursor: pointer; border-radius: var(--radius-sm); }
+.cmp .star { background: color-mix(in srgb, var(--accent) 12%, var(--surface-1)); }
+.cmp thead th.star { color: var(--accent); }
+.cmp .sel { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent); }
+.cmp thead th.sel { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent), inset 0 2px 0 var(--accent); }
+.cmp tbody tr:last-child td.sel { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.cmp-yes { color: var(--accent); font-weight: 800; font-size: 1.1rem; }
+.cmp-no { color: var(--text-2); }
+.cmp-txt { font-weight: 600; }
+
+/* Moi → Mon abonnement */
+.mon-abo { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.mon-abo-nom { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.mon-abo-nom strong { font-family: var(--font-brand); font-size: var(--text-title); }
+.mon-abo-nom small { color: var(--text-2); }
+.mon-abo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.mon-abo li { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-small); }
+.mon-abo li span:first-child { color: var(--text-2); }
+.mon-abo li.non span:first-child { text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.test-mode summary { min-height: 48px; display: flex; align-items: center; padding: 0 var(--space-4); cursor: pointer; color: var(--text-2); font-size: var(--text-small); }
+.test-mode .me-theme { padding-top: 0; }
 .pricing-fine { text-align: center; color: var(--text-2); font-size: var(--text-small); margin: 0 0 var(--space-5); }
 .faq { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
 .faq details { border-radius: var(--radius-sm); background: var(--surface-1); padding: 0 var(--space-4); }

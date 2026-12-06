@@ -118,9 +118,13 @@ test("P7 · mur payant → comprendre les offres (< 15 s)", { timeout: 30000 }, 
   assert.ok(await page.$(".feed-poster.locked, .feed-video.locked"), "la vidéo n'est pas floutée")
   await page.click(".paywall-cta")
   await page.waitForURL(/\/club/)
-  await page.waitForSelector(".offer.star") // la page Tarifs se charge à la demande
-  assert.equal(await page.locator(".offer").count(), 3)
-  assert.ok(await page.locator(".offer.star").isVisible())
+  await page.waitForSelector(".formule.star") // la page Tarifs se charge à la demande
+  assert.equal(await page.locator(".formule").count(), 5, "5 formules en cercles")
+  assert.ok(await page.locator(".formule.star .formule-badge").isVisible(), "Club marqué « Le plus choisi »")
+  assert.equal(await page.locator("table.cmp tbody tr").count(), 10, "10 lignes d'avantages")
+  // toucher un cercle met sa colonne en avant
+  await page.locator(".formule").nth(3).locator("button").click()
+  await page.waitForSelector('table.cmp th.sel[data-col="maitre"]')
   const ms = Date.now() - t
   await ctx.close()
   assert.ok(ms < 15000, `offres comprises en ${ms} ms`)

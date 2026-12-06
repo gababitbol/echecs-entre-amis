@@ -4,9 +4,10 @@ import { navigate } from "../router.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress, getStreak } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
-import { getClub, freeLeft, freePerDay, FREE_PER_DAY, niceDay } from "../club.js"
-import { OFFRES } from "../abonnements.config.js"
-import { choisirOffreTest, offreActuelle, prix, parMoisSurAn } from "../abonnement.js"
+import { getClub, freeLeft, freePerDay, niceDay } from "../club.js"
+import { OFFRES, COMPARAISON } from "../abonnements.config.js"
+import { Case } from "./Club.jsx"
+import { choisirOffreTest, offreActuelle, prix } from "../abonnement.js"
 import { accountsReady, signInWithGoogle, signOut } from "../account.js"
 import { isMuted, setMuted } from "../sounds.js"
 import Tabs from "../ui/Tabs.jsx"
@@ -79,40 +80,16 @@ export default function MeSpace() {
         <Stat n={best ? LEVELS[best - 1].name : "—"} label="Fou battu" small />
       </section>
 
-      <Group title="Abonnement">
-        <Row icon="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" label="Formule"
-          value={club ? `${club.nom} · ${prix(club.plan === "an" ? OFFRES[club.id].an : OFFRES[club.id].mois)} ${club.plan === "an" ? "par an" : "par mois"}` : "Gratuite"} />
+      <Group title="Mon abonnement">
+        <MonAbonnement club={club} />
         {club ? (
-          club.trialEnds && <Row icon="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" label="Fin de l'essai" value={niceDay(club.trialEnds)} />
+          <>
+            {club.trialEnds && <Row icon="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" label="Fin de l'essai" value={niceDay(club.trialEnds)} />}
+            <Row icon="M4 6h16M4 12h16M4 18h10" label="Gérer mon abonnement" onClick={() => navigate("/club")} chevron />
+          </>
         ) : (
           <Row icon="M8 5v14l11-7z" label="Vidéos gratuites aujourd'hui" value={`${freeLeft()} sur ${freePerDay()}`} />
         )}
-        {club ? (
-          <Row icon="M4 6h16M4 12h16M4 18h10" label="Gérer mon abonnement" onClick={() => navigate("/club")} chevron />
-        ) : (
-          <div className="club-pitch">
-            <strong className="club-pitch-title">Passe au Club</strong>
-            <div className="club-compare">
-              <div><small>GRATUIT</small><p>{FREE_PER_DAY} vidéos par jour</p></div>
-              <div className="on"><small>CLUB</small><p>Vidéos illimitées + toutes les leçons</p></div>
-            </div>
-            <ol className="club-steps">
-              <li>Tu choisis ta formule</li>
-              <li>7 jours gratuits, rien à payer aujourd'hui</li>
-              <li>Tu peux arrêter en 1 clic avant la fin</li>
-            </ol>
-            <button className="club-cta" onClick={() => navigate("/club?offre=club")}>Voir les formules · 7 jours gratuits</button>
-            <small className="club-fine">Ensuite {parMoisSurAn("club")} par mois avec l'année ({prix(OFFRES.club.an)}), ou {prix(OFFRES.club.mois)} au mois. Élève dès {prix(OFFRES.eleve.mois)} par mois.</small>
-          </div>
-        )}
-      </Group>
-
-      <Group title="Mode test des abonnements">
-        <div className="me-theme">
-          <span className="me-row-label">Simuler une formule (aucun paiement)</span>
-          <Tabs label="Formule simulée" value={offreActuelle()} onChange={(id) => { choisirOffreTest(id, club?.plan ?? "mois") }}
-            items={["gratuit", "eleve", "club", "maitre"].map((id) => ({ id, label: OFFRES[id].nom }))} />
-        </div>
       </Group>
 
       <Group title="Paiement">
@@ -136,6 +113,14 @@ export default function MeSpace() {
           toggle={!muted} onClick={() => { setMuted(!muted); setMutedState(!muted) }} />
         <Row icon="M4 4v6h6M20 20v-6h-6M5 14a7 7 0 0 0 12 3M19 10A7 7 0 0 0 7 7" label="Revoir la présentation"
           onClick={() => { try { sessionStorage.setItem("welcomeAgain", "1") } catch { /* rien */ } location.href = "/" }} chevron />
+        <details className="test-mode">
+          <summary>Mode test des abonnements</summary>
+          <div className="me-theme">
+            <span className="me-row-label">Simuler une formule (aucun paiement)</span>
+            <Tabs label="Formule simulée" value={offreActuelle()} onChange={(id) => { choisirOffreTest(id, club?.plan ?? "mois") }}
+              items={["gratuit", "eleve", "club", "maitre"].map((id) => ({ id, label: OFFRES[id].nom }))} />
+          </div>
+        </details>
       </Group>
 
       {user && (
@@ -165,6 +150,25 @@ export function PaymentsPage() {
       )}
       {club?.test && <p className="test-banner">Mode test : aucun paiement réel n'a eu lieu. Les vraies factures apparaîtront ici dès que le paiement sera branché.</p>}
     </main>
+  )
+}
+
+// Ma formule actuelle, ce qu'elle contient (lu dans COMPARAISON), et « Comparer les formules ».
+function MonAbonnement({ club }) {
+  const id = offreActuelle()
+  const o = OFFRES[id]
+  const tarif = club ? `${prix(club.plan === "an" ? o.an : o.mois)} ${club.plan === "an" ? "par an" : "par mois"}` : "0 €"
+  return (
+    <div className="mon-abo">
+      <div className="mon-abo-nom"><strong>{o.nom}</strong><small>{tarif}</small></div>
+      <ul aria-label={`Ce que contient ${o.nom}`}>
+        {COMPARAISON.map((r) => {
+          const v = r.valeur(id)
+          return <li key={r.id} className={v ? "" : "non"}><span>{r.label}</span><Case v={v} /></li>
+        })}
+      </ul>
+      <button className={`btn wide ${club ? "" : "primary"}`} onClick={() => navigate(`/club?offre=${id === "gratuit" ? "club" : id}&comparer`)}>Comparer les formules</button>
+    </div>
   )
 }
 

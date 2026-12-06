@@ -24,7 +24,7 @@ const PAGES = [
   ["ceintures", "/ceintures", ".belt-hero", {}],
   ["analyse", "/analyse", "main", {}],
   ["moi", "/moi", ".me-head", {}],
-  ["tarifs", "/club", ".offer.star", {}],
+  ["tarifs", "/club", ".formule.star", {}],
   ["carnet", "/carnet", ".card", {}],
 ]
 const extra = process.env.PAGES ? JSON.parse(process.env.PAGES) : []
