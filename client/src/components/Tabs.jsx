@@ -7,7 +7,6 @@ import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
 import LessonTile from "./LessonTile.jsx"
 import Icon from "./Icons.jsx"
-import posters from "../posters.json"
 
 // Les 5 onglets du site (barre en bas sur téléphone, à gauche sur ordinateur).
 export const TABS = [
@@ -58,35 +57,20 @@ export function FouEmpty({ title, text, action }) {
   )
 }
 
-// 🎬 Accueil : la leçon du jour, jouer avec un ami, puis toutes les leçons.
-// (En attendant le fil en swipe, étape 3.)
+// Toutes les leçons en grille (depuis le fil : bouton « Toutes »)
 export function VideosPage() {
   const progress = getProgress()
-  const todayLesson = lessons.find((l) => !progress[l.id]?.vu) ?? lessons[new Date().getDate() % lessons.length]
-  const poster = posters[todayLesson.id]
   const due = dueIds().length
   const book = getBook()
   const earned = lessons.filter((l) => cardState(book[l.id]).earned).length
   return (
     <main className="page tab-page wide">
-      <div className="home-top"><span className="glyph" aria-hidden="true">♝</span><strong>Fou du Roi</strong></div>
-      <p className="hello">Ta leçon du jour t'attend. 1 minute, c'est parti.</p>
-      <Link to={`/ecole/${todayLesson.id}`} className="today">
-        <span className="today-art" style={poster ? { backgroundImage: `url(${poster})` } : undefined}>
-          <span className="today-play"><Icon name="play" size={26} /></span>
-        </span>
-        <span className="today-body">
-          <small>LEÇON DU JOUR · 1 MIN</small>
-          <strong>{todayLesson.nom}</strong>
-          <span>{todayLesson.accroche}</span>
-        </span>
-      </Link>
-      <Link to="/jouer" className="cta-friend">Jouer avec un ami</Link>
+      <Link to="/" className="back-btn">← Retour au fil</Link>
+      <h1 className="page-title">Toutes les leçons</h1>
       <div className="home-stats">
         <Link to="/carnet"><strong>{due}</strong><small>{due > 1 ? "cartes à réviser" : "carte à réviser"}</small></Link>
         <Link to="/carnet"><strong>{earned}</strong><small>{earned > 1 ? "cartes gagnées" : "carte gagnée"}</small></Link>
       </div>
-      <h2 className="section-title">Toutes les leçons</h2>
       <div className="tile-grid">
         {lessons.map((l) => <LessonTile key={l.id} lesson={l} state={progress[l.id]} />)}
       </div>

@@ -29,10 +29,10 @@ for (const f of fs.readdirSync(path.join(ROOT, "src/data"))) {
   out[id] = entry
   // vignette : l'image du tampon final (« ÉCHEC ET MAT », « DAME GAGNÉE »…)
   const jpg = path.join(VID, "posters", `${id}.jpg`)
-  if (!fs.existsSync(jpg)) {
+  if (!fs.existsSync(jpg) || process.argv.includes("--posters")) {
     const last = d.plies[d.plies.length - 1]
     const at = (last.start + 32 + 70) / d.fps
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(at), "-i", path.join(VID, `${id}.mp4`), "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", jpg])
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(at), "-i", path.join(VID, `${id}.mp4`), "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "3", jpg])
   }
   posters[id] = `/videos/posters/${id}.jpg`
 }

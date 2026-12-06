@@ -48,15 +48,15 @@ export type LessonVideoData = {
 
 // Couleurs de la marque (mêmes que le site)
 export const C = {
-  bg: "#0f1116",
-  bg2: "#1a1e27",
-  text: "#f3f4f6",
-  muted: "#9aa3b2",
-  me: "#f0b44c", // couleur de « toi »
-  them: "#60a5fa", // couleur de l'adversaire
-  accent: "#f0b44c",
+  bg: "#000000",
+  bg2: "#111111",
+  text: "#ffffff",
+  muted: "#a3a3a3",
+  me: "#f5c542", // couleur de « toi » (or)
+  them: "#d4d4d4", // couleur de l'adversaire (argent)
+  accent: "#f5c542",
   danger: "#ef4444",
   good: "#22c55e",
-  light: "#e7dcc7",
-  dark: "#7c8ca3",
+  light: "#e9e4da",
+  dark: "#8a7b62",
 };

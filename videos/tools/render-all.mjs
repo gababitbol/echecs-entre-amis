@@ -1,11 +1,12 @@
 // Rend les vidéos (un seul bundle) : node tools/render-all.mjs [--site] [id ...]
 //   par défaut : 1080×1920 dans out/videos (pour TikTok, Instagram…)
-//   --site     : 720×1280, plus léger, dans client/public/videos (pour le site)
+//   --site     : 1080×1920 net (CRF 21, démarrage rapide), dans client/public/videos (pour le site)
 // Les vidéos déjà rendues sont sautées (supprime le fichier pour la refaire).
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { bundle } from "@remotion/bundler"
+import { execFileSync } from "node:child_process"
 import { renderMedia, selectComposition } from "@remotion/renderer"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
@@ -32,10 +33,12 @@ for (const id of ids) {
     composition,
     serveUrl,
     codec: "h264",
-    crf: site ? 27 : 20,
-    scale: site ? 2 / 3 : 1,
+    crf: site ? 21 : 20,
+    x264Preset: "slow",
     outputLocation: out + ".part.mp4",
   })
-  fs.renameSync(out + ".part.mp4", out)
+  // +faststart : la vidéo démarre avant d'être entièrement téléchargée
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", out + ".part.mp4", "-c", "copy", "-movflags", "+faststart", out])
+  fs.rmSync(out + ".part.mp4")
   console.log(`ok ${id} (${Math.round((Date.now() - t) / 1000)} s)`)
 }

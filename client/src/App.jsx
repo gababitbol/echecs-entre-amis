@@ -7,6 +7,7 @@ import Carnet, { Review } from "./components/Carnet.jsx"
 import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage, MePage } from "./components/Tabs.jsx"
 import { useEffect } from "react"
 import Intro from "./components/Intro.jsx"
+import Feed from "./components/Feed.jsx"
 import { usePath } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
 
@@ -28,7 +29,8 @@ export default function App() {
   else if (path === "/local") page = <LocalGame />
   else if (path === "/creer") page = <CreateRoom />
   else if (path === "/rejoindre") page = <JoinRoom />
-  else page = <VideosPage />
+  else if (path === "/lecons") page = <VideosPage />
+  else page = <Feed />
 
   // Titre de l'onglet (et de la page pour Google) selon la page
   useEffect(() => {
@@ -43,11 +45,12 @@ export default function App() {
           : path === "/ceintures" ? `Ceintures | ${base}`
           : path === "/analyse" ? `Analyse | ${base}`
           : path === "/moi" ? `Moi | ${base}`
+          : path === "/lecons" ? `Toutes les leçons | ${base}`
           : `${base} · Les échecs en vidéo, 1 minute par jour`
   }, [path])
 
   return (
-    <div className={`app tabbed ${roomMatch ? "in-game" : ""}`}>
+    <div className={`app tabbed ${roomMatch ? "in-game" : ""} ${page.type === Feed ? "on-feed" : ""}`}>
       {!roomMatch && <Intro />}
       {!roomMatch && <TabBar path={path} />}
       <div className="app-main" key={path}>{page}</div>

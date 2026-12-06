@@ -24,7 +24,7 @@ export default function Lesson({ id }) {
     return (
       <main className="page form-page">
         <p className="error">{t("school.notFound")}</p>
-        <Link to="/ecole" className="btn wide">{t("school.back")}</Link>
+        <Link to="/lecons" className="btn wide">{t("school.back")}</Link>
       </main>
     )
   }
@@ -53,7 +53,7 @@ function LessonPlayer({ lesson }) {
     <main className="game-layout lesson-layout">
       <div className="board-column lesson">
         <div className="lesson-head">
-          <Link to="/ecole" className="back-link">← {t("school.title")}</Link>
+          <Link to="/lecons" className="back-link">← {t("school.title")}</Link>
           <h1>{lesson.nom}</h1>
           <p className="lesson-meta">
             <span className={`side-chip ${hero}`}>{t(hero === "w" ? "school.playWhite" : "school.playBlack")}</span>

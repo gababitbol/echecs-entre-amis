@@ -1,0 +1,308 @@
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Link, navigate } from "../router.jsx"
+import { lessons } from "../lessons/index.js"
+import { getProgress, saveProgress } from "../progress.js"
+import videos from "../videos.json"
+import posters from "../posters.json"
+import { videoUrl } from "../media.js"
+import QuizBoard from "./QuizBoard.jsx"
+import Icon from "./Icons.jsx"
+
+// Le fil vidéo, comme TikTok : une leçon par écran, swipe vers le haut pour la suivante.
+// Trois lecteurs vidéo seulement, recyclés (précédente / actuelle / suivante) :
+// la suivante est déjà chargée quand on swipe, et une fois le son activé par un tap,
+// il reste activé (le téléphone accepte le son sur ces 3 lecteurs « débloqués »).
+const CATEGORY = { "mat-rapide": "Mat rapide", piege: "Piège", "partie-celebre": "Partie célèbre" }
+
+function readLikes() {
+  try { return new Set(JSON.parse(localStorage.getItem("likes")) ?? []) } catch { return new Set() }
+}
+
+export default function Feed() {
+  // Les leçons pas encore vues d'abord : on tombe toujours sur du nouveau.
+  const list = useMemo(() => {
+    const p = getProgress()
+    const all = lessons.filter((l) => videos[l.id])
+    return [...all.filter((l) => !p[l.id]?.vu), ...all.filter((l) => p[l.id]?.vu)]
+  }, [])
+
+  const scroller = useRef(null)
+  const vids = [useRef(null), useRef(null), useRef(null)]
+  const [active, setActive] = useState(0)
+  const [ready, setReady] = useState({}) // slot -> index affiché et prêt
+  const [paused, setPaused] = useState(false)
+  const [soundOn, setSoundOn] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [asking, setAsking] = useState(null) // [demi-coup, réflexion, coup]
+  const [ended, setEnded] = useState(false)
+  const [swiped, setSwiped] = useState(() => sessionStorage.getItem("swiped") === "1")
+  const [likes, setLikes] = useState(readLikes)
+  const [burst, setBurst] = useState(0)
+  const answered = useRef(new Set())
+  const tapTimer = useRef(null)
+  const lastTap = useRef(0)
+  const nextTimer = useRef(null)
+  const resumeTimer = useRef(null)
+  useEffect(() => () => { clearTimeout(nextTimer.current); clearTimeout(resumeTimer.current); clearTimeout(tapTimer.current) }, [])
+
+  const lesson = list[active]
+  const marks = lesson && videos[lesson.id]
+  const slotOf = (i) => ((i % 3) + 3) % 3
+  const current = () => vids[slotOf(active)].current
+
+  // Quelle leçon chaque lecteur affiche : précédente, actuelle, suivante.
+  const slots = [0, 1, 2].map((s) => [active - 1, active, active + 1].find((i) => slotOf(i) === s))
+
+  // Changement de vidéo : on lance la nouvelle, on remet les autres au début.
+  useEffect(() => {
+    clearTimeout(resumeTimer.current)
+    setAsking(null)
+    setEnded(false)
+    setPaused(false)
+    setProgress(0)
+    answered.current = new Set()
+    clearTimeout(nextTimer.current)
+    vids.forEach((r, s) => {
+      const v = r.current
+      if (!v) return
+      if (s === slotOf(active)) {
+        v.currentTime = 0
+        v.muted = !soundOn
+        v.play().catch(() => {
+          // le téléphone refuse le son sans tap : on relance en muet
+          v.muted = true
+          setSoundOn(false)
+          v.play().catch(() => setPaused(true))
+        })
+      } else {
+        v.pause()
+      }
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active])
+
+  function onScroll() {
+    const el = scroller.current
+    const i = Math.round(el.scrollTop / el.clientHeight)
+    if (i !== active && i >= 0 && i < list.length) {
+      setActive(i)
+      if (!swiped) { setSwiped(true); sessionStorage.setItem("swiped", "1") }
+    }
+  }
+
+  function goTo(i) {
+    const el = scroller.current
+    if (!el || i < 0 || i >= list.length) return
+    el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" })
+  }
+
+  // Clavier sur ordinateur : flèches pour changer, espace pour pause.
+  useEffect(() => {
+    function onKey(e) {
+      if (asking || e.target.closest?.("input, textarea")) return
+      if (e.key === "ArrowDown") { e.preventDefault(); goTo(active + 1) }
+      else if (e.key === "ArrowUp") { e.preventDefault(); goTo(active - 1) }
+      else if (e.key === " ") { e.preventDefault(); togglePlay() }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  })
+
+  // Premier tap : active le son sur les 3 lecteurs (dans le geste, sinon le téléphone refuse).
+  function unlockSound() {
+    vids.forEach((r, s) => {
+      const v = r.current
+      if (!v) return
+      v.muted = false
+      if (s !== slotOf(active)) v.play().then(() => v.pause()).catch(() => {})
+    })
+    setSoundOn(true)
+  }
+
+  function togglePlay() {
+    const v = current()
+    if (!v || asking) return
+    if (ended) { v.currentTime = 0; setEnded(false) }
+    if (v.paused) { v.play().catch(() => {}); setPaused(false) } else { v.pause(); setPaused(true) }
+  }
+
+  function like(on = true) {
+    const next = new Set(likes)
+    if (on) next.add(lesson.id); else next.delete(lesson.id)
+    setLikes(next)
+    try { localStorage.setItem("likes", JSON.stringify([...next])) } catch { /* rien */ }
+  }
+
+  // Tap = pause/lecture, double tap = j'aime (avec un gros cœur).
+  function onTap() {
+    if (!soundOn) { unlockSound(); return }
+    const now = Date.now()
+    if (now - lastTap.current < 280) {
+      clearTimeout(tapTimer.current)
+      lastTap.current = 0
+      like(true)
+      setBurst((b) => b + 1)
+      return
+    }
+    lastTap.current = now
+    tapTimer.current = setTimeout(togglePlay, 280)
+  }
+
+  function onTime(slot) {
+    const v = vids[slot].current
+    if (!v || slot !== slotOf(active)) return
+    setProgress(v.duration ? v.currentTime / v.duration : 0)
+    if (asking || !marks) return
+    for (const q of marks.q ?? []) {
+      const [ply, think, start] = q
+      if (v.currentTime < think - 0.5) answered.current.delete(ply)
+      else if (!answered.current.has(ply) && v.currentTime >= think + 0.4 && v.currentTime < start) {
+        v.pause()
+        setAsking(q)
+        return
+      }
+    }
+  }
+
+  function continueVideo() {
+    clearTimeout(resumeTimer.current)
+    const v = current()
+    const q = asking
+    setAsking(null)
+    if (!v || !q) return
+    answered.current.add(q[0])
+    v.currentTime = q[2]
+    v.play().catch(() => {})
+    setPaused(false)
+  }
+
+  function onEnded(slot) {
+    if (slot !== slotOf(active)) return
+    saveProgress(lesson.id, { vu: true })
+    setEnded(true)
+    if (active < list.length - 1) nextTimer.current = setTimeout(() => goTo(active + 1), 6000)
+  }
+
+  function seek(e) {
+    const v = current()
+    if (!v || !v.duration || asking) return
+    const r = e.currentTarget.getBoundingClientRect()
+    v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * v.duration
+    setEnded(false)
+  }
+
+  async function share() {
+    const url = `${location.origin}/ecole/${lesson.id}`
+    try {
+      if (navigator.share) await navigator.share({ title: lesson.nom, text: `${lesson.nom} : ${lesson.accroche}`, url })
+      else await navigator.clipboard.writeText(url)
+    } catch { /* partage annulé */ }
+  }
+
+  if (!list.length) return null
+
+  return (
+    <div className="feed" ref={scroller} onScroll={onScroll}>
+      {/* Les 3 lecteurs, posés à la hauteur de la leçon qu'ils affichent */}
+      {slots.map((i, s) => {
+        const l = list[i]
+        return (
+          <video
+            key={s}
+            ref={vids[s]}
+            className={`feed-video ${l && ready[s] === i ? "on" : ""} ${s === slotOf(active) && asking ? "dim" : ""}`}
+            style={{ top: `${(i ?? 0) * 100}%` }}
+            src={l ? videoUrl(l.id) : undefined}
+            poster={l ? posters[l.id] : undefined}
+            muted={!soundOn}
+            playsInline
+            preload="auto"
+            controlsList="nodownload noplaybackrate"
+            disablePictureInPicture
+            disableRemotePlayback
+            onContextMenu={(e) => e.preventDefault()}
+            onLoadedData={() => l && setReady((r) => ({ ...r, [s]: i }))}
+            onTimeUpdate={() => onTime(s)}
+            onEnded={() => onEnded(s)}
+          />
+        )
+      })}
+
+      {list.map((l, i) => (
+        <section key={l.id} className="feed-slide" aria-label={l.nom}>
+          {Math.abs(i - active) <= 2 && posters[l.id] && <img className="feed-poster" src={posters[l.id]} alt="" />}
+          {i === active && (
+            <>
+              <button className="feed-tap" onClick={onTap} aria-label={paused ? "Lecture" : "Pause"} />
+
+              {!soundOn && !asking && (
+                <button className="feed-sound" onClick={unlockSound}>
+                  <Icon name="muted" size={18} /> Touche pour le son
+                </button>
+              )}
+
+              {paused && !asking && !ended && <span className="feed-paused" aria-hidden="true"><Icon name="play" size={44} /></span>}
+              {burst > 0 && <span key={burst} className="feed-heart" aria-hidden="true"><Icon name="heartFill" size={110} /></span>}
+
+              <div className="feed-rail">
+                <button className={`rail-btn ${likes.has(l.id) ? "liked" : ""}`} onClick={() => like(!likes.has(l.id))} aria-pressed={likes.has(l.id)}>
+                  <Icon name={likes.has(l.id) ? "heartFill" : "heart"} size={30} /><small>J'aime</small>
+                </button>
+                <button className="rail-btn" onClick={() => navigate(`/ecole/${l.id}`)}>
+                  <Icon name="jouer" size={30} /><small>Rejouer</small>
+                </button>
+                <button className="rail-btn" onClick={share}>
+                  <Icon name="share" size={30} /><small>Partager</small>
+                </button>
+                <Link to="/lecons" className="rail-btn">
+                  <Icon name="grid" size={30} /><small>Toutes</small>
+                </Link>
+              </div>
+
+              <div className="feed-info">
+                <small className="feed-cat">{CATEGORY[l.categorie] ?? "Leçon"} · tu joues les {l.couleur}</small>
+                <strong>{l.nom}</strong>
+                <span>{l.accroche}</span>
+              </div>
+
+              <div className="feed-bar" onClick={seek} role="presentation">
+                <span style={{ transform: `scaleX(${progress})` }} />
+              </div>
+
+              {i === 0 && !swiped && !asking && (
+                <button className="feed-swipe-hint" onClick={() => goTo(1)}>
+                  <Icon name="up" size={22} /> Glisse vers le haut
+                </button>
+              )}
+
+              {asking && (
+                <div className="feed-quiz" role="dialog" aria-label="À toi de jouer">
+                  <QuizBoard
+                    key={`${l.id}-${asking[0]}`}
+                    lesson={l}
+                    ply={asking[0]}
+                    title="À toi de jouer !"
+                    onDone={() => { resumeTimer.current = setTimeout(continueVideo, 2200) }}
+                    actions={(r) => r && <button className="btn primary small" onClick={continueVideo}>Voir la suite</button>}
+                  />
+                </div>
+              )}
+
+              {ended && (
+                <div className="feed-end">
+                  <strong>Bien joué !</strong>
+                  <button className="btn primary" onClick={() => navigate(`/ecole/${l.id}`)}>Rejoue-le toi-même</button>
+                  {i < list.length - 1 && (
+                    <button className="btn ghost" onClick={() => goTo(i + 1)}>
+                      Leçon suivante <span className="next-count" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      ))}
+    </div>
+  )
+}
