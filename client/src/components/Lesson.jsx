@@ -11,6 +11,8 @@ import { t } from "../i18n/index.js"
 import videos from "../videos.json"
 import posters from "../posters.json"
 import { videoUrl } from "../media.js"
+import QuizBoard from "./QuizBoard.jsx"
+import { recordAttempt } from "../trapbook.js"
 
 const GREEN = "rgba(34, 197, 94, 0.9)"
 
@@ -89,6 +91,38 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   const resume = useRef(null) // { time, play } à appliquer quand l'autre vidéo est prête
   const src = videoUrl(`${lesson.id}${slow ? "-lent" : ""}`)
 
+  // « À toi de jouer » : la vidéo s'arrête et l'échiquier s'ouvre. [demi-coup, réflexion, coup] en s.
+  const quiz = (slow ? marks.ql : marks.q) ?? []
+  const [asking, setAsking] = useState(null)
+  const answered = useRef(new Set())
+  const resumeTimer = useRef(null)
+  useEffect(() => () => clearTimeout(resumeTimer.current), [])
+
+  function onTime() {
+    const v = ref.current
+    if (!v || asking) return
+    for (const q of quiz) {
+      const [ply, think, start] = q
+      if (v.currentTime < think - 0.5) answered.current.delete(ply)
+      else if (!answered.current.has(ply) && v.currentTime >= think + 0.4 && v.currentTime < start) {
+        v.pause()
+        setAsking(q)
+        return
+      }
+    }
+  }
+
+  function continueVideo() {
+    clearTimeout(resumeTimer.current)
+    const v = ref.current
+    const q = asking
+    setAsking(null)
+    if (!v || !q) return
+    answered.current.add(q[0])
+    v.currentTime = q[2]
+    v.play().catch(() => {})
+  }
+
   function changeSpeed(toSlow) {
     if (toSlow === slow || (toSlow && !marks.l)) return
     const v = ref.current
@@ -117,19 +151,32 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
           ref={ref}
           key={src}
           src={src}
-          controls
+          className={asking ? "under-quiz" : undefined}
+          controls={!asking}
           playsInline
           preload="metadata"
           onLoadedMetadata={onLoaded}
+          onTimeUpdate={onTime}
           onPlay={() => setEnded(false)}
           onEnded={() => {
             setEnded(true)
             saveProgress(lesson.id, { vu: true })
           }}
         />
+        {asking && (
+          <div className="quiz-overlay">
+            <QuizBoard
+              key={asking[0]}
+              lesson={lesson}
+              ply={asking[0]}
+              onDone={() => { resumeTimer.current = setTimeout(continueVideo, 4000) }}
+              actions={(r) => r && <button className="btn primary small" onClick={continueVideo}>▶ {t("quiz.continue")}</button>}
+            />
+          </div>
+        )}
       </div>
 
-      {marks.l && (
+      {marks.l && !asking && (
         <div className="segmented two speed-switch" role="group" aria-label={t("lesson.speed")}>
           <button className={!slow ? "active" : ""} onClick={() => changeSpeed(false)}>×1 {t("lesson.speedNormal")}</button>
           <button className={slow ? "active" : ""} onClick={() => changeSpeed(true)}>×0,5 {t("lesson.speedSlow")}</button>
@@ -394,6 +441,7 @@ function PracticeMode({ lesson, line, hero, next, onWatch }) {
     if (!done || saved) return
     setSaved(true)
     saveProgress(lesson.id, { vu: true, ...(mistakes === 0 ? { reussi: true } : {}) })
+    if (mistakes === 0) recordAttempt(lesson.id, true)
   }, [done, saved, mistakes, lesson.id])
 
   function onMove({ from, to, promotion }) {

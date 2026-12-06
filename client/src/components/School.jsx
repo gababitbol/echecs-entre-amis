@@ -31,6 +31,7 @@ export default function School() {
         <div className="bar"><span style={{ width: `${(mastered / lessons.length) * 100}%` }} /></div>
         <small>{t("school.stats", { seen, mastered, total: lessons.length })}</small>
       </div>
+      <Link to="/carnet" className="book-link">🃏 {t("school.bookLink")}</Link>
 
       <div className="chips">
         {FILTERS.map((f) => (

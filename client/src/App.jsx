@@ -5,6 +5,8 @@ import JoinRoom from "./components/JoinRoom.jsx"
 import RoomGame from "./components/RoomGame.jsx"
 import School from "./components/School.jsx"
 import Lesson from "./components/Lesson.jsx"
+import Carnet, { Review } from "./components/Carnet.jsx"
+import { dueIds } from "./trapbook.js"
 import { useEffect } from "react"
 import { Link, usePath } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
@@ -14,11 +16,15 @@ export default function App() {
   const path = usePath()
   const roomMatch = path.match(/^\/salle\/(\d{4})\/?$/)
   const lessonMatch = path.match(/^\/ecole\/([a-z0-9-]+)\/?$/)
+  const reviewMatch = path.match(/^\/carnet\/([a-z0-9-]+)\/?$/)
 
+  const due = dueIds().length
   let page
   if (roomMatch) page = <RoomGame key={roomMatch[1]} code={roomMatch[1]} />
   else if (lessonMatch) page = <Lesson key={lessonMatch[1]} id={lessonMatch[1]} />
   else if (path === "/ecole" || path === "/ecole/") page = <School />
+  else if (reviewMatch) page = <Review key={reviewMatch[1]} id={reviewMatch[1]} />
+  else if (path === "/carnet" || path === "/carnet/") page = <Carnet />
   else if (path === "/local") page = <LocalGame />
   else if (path === "/creer") page = <CreateRoom />
   else if (path === "/rejoindre") page = <JoinRoom />
@@ -30,6 +36,8 @@ export default function App() {
     const l = lessonMatch && lessons.find((x) => x.id === lessonMatch[1])
     document.title = l
       ? `${l.nom} · ${l.accroche} | ${base}`
+      : path.startsWith("/carnet")
+        ? `Mon carnet de pièges | ${base}`
       : path.startsWith("/ecole")
         ? `Les 42 leçons en vidéo | ${base}`
         : path === "/creer" || path === "/rejoindre" || roomMatch
@@ -47,6 +55,9 @@ export default function App() {
         <nav className="topnav">
           <Link to="/" className={path === "/" ? "active" : ""}>{t("nav.home")}</Link>
           <Link to="/ecole" className={path.startsWith("/ecole") ? "active" : ""}>{t("nav.school")}</Link>
+          <Link to="/carnet" className={path.startsWith("/carnet") ? "active" : ""}>
+            {t("nav.book")}{due > 0 && <span className="nav-badge">{due}</span>}
+          </Link>
           <Link to="/creer" className={path === "/creer" || path === "/rejoindre" || path.startsWith("/salle") ? "active" : ""}>{t("nav.play")}</Link>
         </nav>
       </header>
