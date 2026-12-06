@@ -76,3 +76,6 @@ Dispositions : en attente de l'accord de l'utilisateur.
 - REV-012 : shots.mjs pose l'état de chaque écran (partie en cours, leçon ouverte, murs), vérifie l'élément attendu et la route, échoue sur erreur ; a révélé 3 problèmes réels, corrigés (pièces sans nom, repères dans le curseur, contraste du bouton vitesse).
 - REV-013 : /design complété (tous les jetons de couleur, rayons, ombres, mouvement, matrice d'états des boutons, murs payants).
 Preuves : npm test (13 tests) vert deux fois de suite ; audit sombre + clair 0 erreur sur 13 écrans ; /design 0 erreur.
+
+## Inspection n° 2 — Codex — ÉCHEC (quota)
+Lancée sur bed4c34 (base 26a185f) : « usage limit », de nouveau possible vers 23 h 18. Pas une approbation ; relance prévue après 23 h 20, sans autre modèle.
