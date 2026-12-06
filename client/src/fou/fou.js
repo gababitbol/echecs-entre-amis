@@ -106,3 +106,8 @@ export function saluer() {
   if (jours >= 3) dire("retour")
   else if (new Date().getHours() < 12) dire("matin")
 }
+
+// Une phrase précise (jokers…) : toujours dite, même en Muet, car c'est le joueur qui l'a demandée.
+export function direTexte(texte) {
+  dispatchEvent(new CustomEvent("fou:dire", { detail: { texte, situation: "joker" } }))
+}

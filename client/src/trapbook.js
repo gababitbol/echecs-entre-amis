@@ -1,6 +1,7 @@
-// Carnet de pièges : chaque leçon est une carte à collectionner.
-// Une carte est gagnée après 3 réussites du coup clé, à quelques jours d'écart
-// (révision espacée : 1 jour, puis 3 jours, puis 7). Ensuite, révisions d'entretien.
+// Carnet de pièges : chaque leçon est une carte à collectionner… et un joker à utiliser en partie.
+// La carte est gagnée dès la 1re réussite du coup clé (après la leçon). Sa maîtrise monte
+// ensuite de 1 à 3 étoiles, une par réussite, un autre jour (révision espacée : 1, 3, 7 jours…).
+// Si un joker a servi sur la carte, la réussite suivante ne donne pas d'étoile.
 // Gardé dans le navigateur : { "mat-du-berger": { wins: 2, next: "2026-12-09", fails: 1 } }
 import { markActive, today } from "./progress.js"
 import videos from "./videos.json"
@@ -39,8 +40,10 @@ export function cardState(entry) {
   const wins = entry?.wins ?? 0
   return {
     wins: Math.min(wins, NEEDED),
+    etoiles: Math.min(wins, NEEDED),
     started: !!entry,
-    earned: wins >= NEEDED,
+    earned: wins >= 1,
+    maitrisee: wins >= NEEDED,
     due: !!entry && wins > 0 && entry.next <= today(),
     next: entry?.next ?? null,
   }
@@ -61,14 +64,19 @@ export function recordAttempt(id, ok) {
   if (!ok) {
     e.fails++
     if (!e.next || e.next > today()) e.next = today()
+  } else if (e.aide && e.wins > 0) {
+    // un joker a aidé sur cette carte : pas d'étoile cette fois, on revoit demain
+    e.aide = false
+    e.next = addDays(today(), 1)
   } else if (!e.next || e.next <= today() || e.wins === 0) {
+    e.aide = false
     e.wins++
     e.next = addDays(today(), GAPS[Math.min(e.wins - 1, GAPS.length - 1)])
     counted = true
   }
   book[id] = e
   saveBook(book)
-  return { ok, counted, wins: Math.min(e.wins, NEEDED), earned: e.wins >= NEEDED, justEarned: counted && e.wins === NEEDED, next: e.next }
+  return { ok, counted, wins: Math.min(e.wins, NEEDED), earned: e.wins >= 1, maitrisee: e.wins >= NEEDED, justEarned: counted && e.wins === 1, next: e.next }
 }
 
 export function dueIds() {

@@ -186,7 +186,7 @@ export function beltProgress() {
   const progress = getProgress()
   const book = getBook()
   const seen = lessons.filter((l) => progress[l.id]?.vu).length
-  const cards = lessons.filter((l) => cardState(book[l.id]).earned).length
+  const cards = lessons.filter((l) => cardState(book[l.id]).maitrisee).length // ceintures : cartes maîtrisées (3 étoiles)
   let current = BELTS[0]
   // au-delà de ce que l'offre ouvre (Gratuit/Élève : jaune), la ceinture se passe en examen (Club)
   for (const b of BELTS) if (seen >= b.lessons && cards >= b.cards && peutAcceder("ceinturesMax", { niveau: b.n })) current = b

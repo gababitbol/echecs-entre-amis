@@ -5,7 +5,8 @@ import { sounds } from "../sounds.js"
 import { recordAttempt, niceDate, NEEDED } from "../trapbook.js"
 import Paywall from "../ui/Paywall.jsx"
 import { t } from "../i18n/index.js"
-import { dire } from "../fou/fou.js"
+import { dire, direTexte } from "../fou/fou.js"
+import { jokersDuJour, utiliserJoker, marquerAide, mesCartes } from "../jokers.js"
 
 const GREEN = "--sq-good-strong"
 
@@ -31,6 +32,8 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
   const [missed, setMissed] = useState(false)
   const [result, setResult] = useState(null)
   const [wallClosed, setWallClosed] = useState(false)
+  const [joker, setJoker] = useState(false) // un joker est engagé sur cette position
+  const [sansJoker, setSansJoker] = useState(false)
 
   function finish(ok) {
     // Gratuit : le carnet garde 3 cartes (règle dans recordAttempt → peutAcceder)
@@ -90,15 +93,27 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
         <Paywall compact fonctionnalite="cartesCarnet" onLater={() => { setWallClosed(true); onDone?.(result) }} laterLabel="Continuer sans carte" />
       ) : result ? (
         <ResultLine result={result} />
+      ) : sansJoker ? (
+        <Paywall compact fonctionnalite="jokersParJour" contexte={{ nombre: jokersDuJour().used }} onLater={() => setSansJoker(false)} laterLabel="Je cherche seul" />
       ) : (
         <p className={`quiz-msg ${missed ? "bad" : ""}`}>
           {missed ? (hint >= 2 ? t("quiz.wrong2") : t("quiz.wrong1")) : t("quiz.find")}
         </p>
       )}
       <div className="quiz-actions">
-        {!result && hint < 2 && (
-          <button className="btn small" onClick={() => { setHint((h) => h + 1); setMissed(true) }}>💡 {t("quiz.hint")}</button>
-        )}
+        {!result && hint < 2 && <JokerQuiz lesson={lesson} joue={joker} onJoker={() => {
+          // 1 joker = toute l'aide sur cette position : la phrase du Fou, puis la pièce, puis la flèche
+          if (!joker) {
+            if (!utiliserJoker()) { dire("jokers"); setSansJoker(true); return }
+            setJoker(true)
+            const carte = mesCartes().find((c) => c.id === lesson.id)
+            if (carte) marquerAide(carte.id)
+            direTexte(carte ? `Psst… ça me rappelle ta carte « ${carte.nom} ».` : "Psst… regarde bien la pièce qui va s'allumer.")
+            setMissed(true)
+            return
+          }
+          setHint((h) => h + 1)
+        }} />}
         {!result && (
           <button className="btn small ghost" onClick={() => finish(false)}>{t("quiz.show")}</button>
         )}
@@ -109,11 +124,11 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
 }
 
 export function ResultLine({ result }) {
-  const pips = Array.from({ length: NEEDED }, (_, i) => <span key={i} className={i < result.wins ? "on" : ""} />)
+  const pips = Array.from({ length: NEEDED }, (_, i) => <span key={i} className={`star ${i < result.wins ? "on" : ""}`}>★</span>)
   let text
   if (!result.ok) text = t("quiz.res.missed", { date: niceDate(result.next) })
   else if (result.justEarned) text = t("quiz.res.earned")
-  else if (result.earned) text = t("quiz.res.kept", { date: niceDate(result.next) })
+  else if (result.maitrisee) text = t("quiz.res.kept", { date: niceDate(result.next) })
   else if (result.counted) text = t("quiz.res.progress", { n: result.wins, total: NEEDED, date: niceDate(result.next) })
   else text = t("quiz.res.early", { date: niceDate(result.next) })
   return (
@@ -122,5 +137,14 @@ export function ResultLine({ result }) {
       <span className="pips">{pips}</span>
       <small>{text}</small>
     </div>
+  )
+}
+
+function JokerQuiz({ joue, onJoker }) {
+  const j = jokersDuJour()
+  return (
+    <button className="btn small joker-quiz" onClick={onJoker}>
+      🃏 {joue ? "Joker : aide suivante" : `Joker${j.restants === Infinity ? "" : ` (${j.restants})`}`}
+    </button>
   )
 }

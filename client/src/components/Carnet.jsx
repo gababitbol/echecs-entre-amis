@@ -6,17 +6,21 @@ import Paywall from "../ui/Paywall.jsx"
 import posters from "../posters.json"
 import QuizBoard from "./QuizBoard.jsx"
 import { t } from "../i18n/index.js"
+import { jokersDuJour, PHRASE_CARNET } from "../jokers.js"
+import { replique } from "../fou/fou.js"
 
 // Le carnet de pièges : toutes les cartes, celles à réviser aujourd'hui en premier.
 export default function Carnet() {
   const book = getBook()
   const due = dueIds().map(getLesson).filter(Boolean)
   const earned = lessons.filter((l) => cardState(book[l.id]).earned).length
+  const [vide] = useState(() => replique("vide"))
 
   return (
     <main className="page carnet wide">
       <h1>{t("book.title")}</h1>
-      <p className="home-tagline">{t("book.tagline")}</p>
+      <JokersDuJour />
+      <p className="home-tagline">{PHRASE_CARNET}</p>
 
       <div className="school-progress">
         <div className="bar"><span style={{ width: `${(earned / lessons.length) * 100}%` }} /></div>
@@ -31,7 +35,7 @@ export default function Carnet() {
           </button>
         </section>
       ) : (
-        <p className="book-empty">{Object.keys(book).length ? t("book.nothingDue") : t("book.howTo")}</p>
+        <p className="book-empty">{Object.keys(book).length ? t("book.nothingDue") : <>« {vide} » {t("book.howTo")}</>}</p>
       )}
 
       <div className="card-grid">
@@ -57,14 +61,25 @@ function Card({ lesson, state, paid }) {
       <span className="card-body">
         <small className="card-rarity">{t(`book.rarity.${rarity}`)}</small>
         <strong>{lesson.nom}</strong>
-        <span className="pips">
-          {Array.from({ length: NEEDED }, (_, i) => <span key={i} className={i < state.wins ? "on" : ""} />)}
+        <span className="pips" role="img" aria-label={`Maîtrise : ${state.etoiles} étoile${state.etoiles > 1 ? "s" : ""} sur ${NEEDED}`}>
+          {Array.from({ length: NEEDED }, (_, i) => <span key={i} className={`star ${i < state.etoiles ? "on" : ""}`}>★</span>)}
         </span>
         {state.started && !state.due && state.next && (
           <small className="card-next">{state.earned ? t("book.nextKeep", { date: niceDate(state.next) }) : t("book.next", { date: niceDate(state.next) })}</small>
         )}
       </span>
     </Link>
+  )
+}
+
+// « Tes jokers aujourd'hui : 2 / 3 »
+function JokersDuJour() {
+  const j = jokersDuJour()
+  return (
+    <div className="jokers-jour">
+      <span className="jokers-ico" aria-hidden="true">🃏</span>
+      <strong>Tes jokers aujourd'hui : {j.max === Infinity ? "illimités" : `${j.restants} / ${j.max}`}</strong>
+    </div>
   )
 }
 

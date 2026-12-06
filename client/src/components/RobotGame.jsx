@@ -7,6 +7,8 @@ import { navigate } from "../router.jsx"
 import { bestMove, warmEngine } from "../engine.js"
 import { getGameStatus } from "../gameStatus.js"
 import { useFouPartie } from "../fou/useFouPartie.js"
+import { dire, direTexte } from "../fou/fou.js"
+import { jokersDuJour, utiliserJoker, carteDuPiege, carteDuMotif, motifDuGain, marquerAide } from "../jokers.js"
 import { sounds } from "../sounds.js"
 import { markActive } from "../progress.js"
 import { peutAcceder } from "../abonnement.js"
@@ -133,7 +135,17 @@ function Game({ initial }) {
   const status = getGameStatus(game.g)
   const over = status.over || resigned
   const n = moves.length
-  useFouPartie({ moves, me, over, winner: status.winner, resigned, mate: status.reason === "checkmate" })
+  // Jokers : une de mes cartes colle à la position ? (piège du carnet, ou occasion tactique vue par Stockfish)
+  const [chance, setChance] = useState(null) // { fen, carte, best }
+  const [joker, setJoker] = useState(null) // { fen, niveau 1-3, from, to, carte }
+  const [, setJ] = useState(0)
+  useEffect(() => { const on = () => setJ((x) => x + 1); addEventListener("jokers:change", on); return () => removeEventListener("jokers:change", on) }, [])
+  function onMonTour(fen, note, avant) {
+    let carte = carteDuPiege(fen, me)
+    if (!carte && note && avant && (note.mat || note.cp - avant.cp >= 200)) carte = carteDuMotif(motifDuGain(note.cp - avant.cp, note.mat))
+    setChance(carte ? { fen, carte, best: note?.best } : { fen, carte: null, best: note?.best })
+  }
+  useFouPartie({ moves, me, over, winner: status.winner, resigned, mate: status.reason === "checkmate", onMonTour })
 
   useEffect(() => {
     write(SAVE, { level: initial.level, me, moves, resigned, over })
@@ -186,19 +198,29 @@ function Game({ initial }) {
     try { m = g.move({ from, to, promotion }) } catch { return false }
     playSound(m.san)
     setHint(null)
+    setJoker(null)
     setView(null)
     setMoves([...moves, m.san])
     return true
   }
 
-  async function askHint() {
+  // Joker : 3 niveaux d'aide, un par toucher. 1 joker = l'aide complète sur cette position.
+  async function jouerJoker() {
     if (over || game.g.turn() !== me || thinking) return
     setSheet(null)
-    flash("Le Fou réfléchit pour toi…")
-    const uci = await bestMove(game.fen, { skill: 20, depth: 12 })
+    const fen = game.fen
+    if (joker?.fen === fen) {
+      if (joker.niveau < 3) setJoker({ ...joker, niveau: joker.niveau + 1 })
+      return
+    }
+    if (!utiliserJoker()) { dire("jokers"); setSheet("jokers"); return }
+    const carte = chance?.fen === fen ? chance.carte : carteDuPiege(fen, me)
+    let uci = chance?.fen === fen ? chance.best : null
+    if (!uci) uci = await bestMove(fen, { skill: 20, depth: 12 })
     if (movesRef.current.length !== n) return
-    setHint({ from: uci.slice(0, 2), to: uci.slice(2, 4) })
-    setToast(null)
+    if (carte) marquerAide(carte.id)
+    direTexte(carte ? `Psst… ça me rappelle ta carte « ${carte.nom} ».` : "Psst… il y a un coup à trouver ici. Regarde bien.")
+    setJoker({ fen, niveau: 1, from: uci.slice(0, 2), to: uci.slice(2, 4), carte })
   }
 
   // Annuler : on retire ton dernier coup (et la réponse du Fou s'il a déjà joué)
@@ -227,6 +249,9 @@ function Game({ initial }) {
   }
 
   const live = view === null
+  const jokerVu = live && joker?.fen === game.fen ? joker : null
+  const jd = jokersDuJour()
+  const brille = live && !over && game.g.turn() === me && chance?.fen === game.fen && !!chance.carte && !jokerVu
   const current = live ? n - 1 : view
   const shownFen = live ? game.fen : current < 0 ? new Chess().fen() : game.steps[current].fen
   const last = live ? game.steps[n - 1] : current >= 0 ? game.steps[current] : null
@@ -265,7 +290,8 @@ function Game({ initial }) {
           lastMove={last ? { from: last.from, to: last.to } : null}
           movableColor={live && !over && !thinking ? me : "none"}
           onMove={onMove}
-          arrows={hint && live ? [{ from: hint.from, to: hint.to, color: "--arrow-hint" }] : null}
+          arrows={jokerVu?.niveau >= 3 ? [{ from: jokerVu.from, to: jokerVu.to, color: "--arrow-hint" }] : null}
+          highlights={jokerVu?.niveau >= 2 ? { [jokerVu.from]: "good" } : null}
         />
         {toast && <div className="game-toast">{toast}</div>}
         {status.check && live && !over && !toast && <div className="game-toast">Échec !</div>}
@@ -293,7 +319,11 @@ function Game({ initial }) {
 
       <nav className="game-bar">
         <button onClick={() => setSheet("options")}><BarIcon d="M4 6h16M4 12h16M4 18h16" /><span>Options</span></button>
-        <button onClick={askHint} disabled={over || thinking || game.g.turn() !== me}><BarIcon d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" /><span>Indice</span></button>
+        <button className={`joker-btn ${brille ? "glow" : ""}`} onClick={jouerJoker} disabled={over || thinking || game.g.turn() !== me}
+          aria-label={`Joker, ${jd.restants === Infinity ? "illimités" : `${jd.restants} restant${jd.restants > 1 ? "s" : ""} aujourd'hui`}${brille ? ", une de tes cartes peut servir ici" : ""}`}>
+          <BarIcon d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" />
+          <span>Joker{jd.restants !== Infinity && <b className="joker-n">{jd.restants}</b>}</span>
+        </button>
         <button onClick={takeBack} disabled={thinking || n === 0}><BarIcon d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /><span>Annuler</span></button>
         <button onClick={() => step(-1)} disabled={current < 0}><BarIcon d="M15 5l-7 7 7 7" /><span>Précédent</span></button>
         <button onClick={() => (current + 1 >= n - 1 ? setView(null) : step(1))} disabled={live}><BarIcon d="M9 5l7 7-7 7" /><span>Suivant</span></button>
@@ -304,6 +334,11 @@ function Game({ initial }) {
           {!over && <button className="sheet-item danger" onClick={() => setSheet("resign")}><span aria-hidden="true"><Icon name="flag" size={22} /></span>Abandonner</button>}
           <button className="sheet-item" onClick={newGame}><span aria-hidden="true"><Icon name="pawn" size={22} /></span>Nouvelle partie (changer de niveau)</button>
           <button className="sheet-item" onClick={() => navigate("/jouer")}><span aria-hidden="true"><Icon name="exit" size={22} /></span>Quitter</button>
+        </Sheet>
+      )}
+      {sheet === "jokers" && (
+        <Sheet onClose={() => setSheet(null)}>
+          <Paywall compact fonctionnalite="jokersParJour" contexte={{ nombre: jd.used }} onLater={() => setSheet(null)} laterLabel="Je me débrouille" />
         </Sheet>
       )}
       {sheet === "resign" && (

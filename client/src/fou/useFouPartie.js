@@ -5,7 +5,7 @@ import { analyse } from "../engine.js"
 import { dire, nouvellePartie, defaitesDaffilee, noterResultat } from "./fou.js"
 import { remarquer, enCp } from "./commentaire.js"
 
-export function useFouPartie({ moves, me, over, winner, resigned, mate }) {
+export function useFouPartie({ moves, me, over, winner, resigned, mate, onMonTour }) {
   const notes = useRef({}) // fen → { cp, mat, best } vu par le joueur
   const deja = useRef(new Set())
   const finDejaLa = useRef(over)
@@ -23,7 +23,15 @@ export function useFouPartie({ moves, me, over, winner, resigned, mate }) {
     analyse(fen, { depth: 9 }).then((r) => {
       const cp = monTour ? enCp(r) : -enCp(r)
       notes.current[fen] = { cp, mat: monTour && r.mate > 0 ? r.mate : null, best: r.move }
-      if (fini || monTour || moves.length === 0) return
+      if (fini) return
+      if (monTour) {
+        // position d'avant le coup adverse (après mon coup précédent) : pour mesurer ce qu'il vient de laisser
+        const prev = new Chess()
+        for (const san of moves.slice(0, -1)) prev.move(san)
+        onMonTour?.(fen, notes.current[fen], moves.length ? notes.current[prev.fen()] : null)
+        return
+      }
+      if (moves.length === 0) return
       // la position vient de mon coup : on compare avec la position d'avant
       const avantG = new Chess()
       for (const san of moves.slice(0, -1)) avantG.move(san)

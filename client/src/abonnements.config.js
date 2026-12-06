@@ -47,6 +47,7 @@ export const DROITS = {
   prepareAdversaire: { gratuit: false,        eleve: false, club: false, maitre: true },
   partieEnVideoParMois: { gratuit: 0,         eleve: 0,    club: 0,    maitre: 4 },
   secondeChance:     { gratuit: false,        eleve: false, club: false, maitre: true },
+  jokersParJour:     { gratuit: 3,            eleve: 5,    club: 10,   maitre: TOUT },
   espaceParents:     { gratuit: false,        eleve: false, club: false, maitre: false, famille: true },
 }
 // Famille = tout le Club (FAMILLE.comme), sauf ce qui est écrit dans la colonne famille ci-dessus.
@@ -63,6 +64,7 @@ export const COMPARAISON = [
   { id: "videos", label: "Vidéos", valeur: (o) => (droitDe("videosParJour", o) === "freePerDay" ? `${VIDEOS_GRATUITES.parJour} par jour` : "Illimitées") },
   { id: "lecons", label: "Leçons", valeur: (o) => (droitDe("toutesLesLecons", o) ? "Toutes" : "1 par jour") },
   { id: "carnet", label: "Carnet de pièges", valeur: (o) => oui(droitDe("cartesCarnet", o), (n) => `${n} cartes`) },
+  { id: "jokers", label: "Jokers par jour", aide: "jokers", valeur: (o) => (droitDe("jokersParJour", o) === TOUT ? "Illimités" : `${droitDe("jokersParJour", o)} par jour`) },
   { id: "bots", label: "Jouer contre le Fou", valeur: (o) => `Niveaux 1 à ${droitDe("niveauFouMax", o)}` },
   { id: "ceintures", label: "Ceintures", valeur: (o) => (droitDe("examensCeinture", o) ? "Toutes, avec examens" : `Les ${droitDe("ceinturesMax", o)} premières`) },
   { id: "analyse", label: "Analyse de tes parties", valeur: (o) => `${droitDe("partiesAnalysees", o)} parties${droitDe("rapportComplet", o) ? ", rapport complet" : ""}` },
@@ -82,5 +84,6 @@ export const MURS = {
   cartesCarnet: { titre: "Ton carnet est plein", texte: "En gratuit, le carnet garde 3 cartes. Élève débloque les 42." },
   niveauFouMax: { titre: "Le Fou rusé t'attend", texte: "Les niveaux 4 et 5 du Fou sont dans le Club." },
   ceinturesMax: { titre: "La ceinture orange se passe en examen", texte: "Le programme est visible. L'examen et le diplôme sont dans le Club." },
+  jokersParJour: { titre: "Plus de jokers aujourd'hui", texte: "Ils reviennent à minuit. Avec une formule au-dessus, tu en as plus chaque jour." },
   examensCeinture: { titre: "Passe ton examen", texte: "Les examens et les diplômes sont dans le Club." },
 }

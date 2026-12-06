@@ -1271,3 +1271,15 @@ button.me-row:active { background: var(--surface-2); }
 .pricing .offre-tabs-badge, .pricing .offre-carte-badge, .pricing .cycle-save, .pricing .pricing-fine { font-size: 1rem; }
 .pricing .offre-tabs-badge { top: calc(-1 * var(--space-5)); }
 .pricing .offre-tabs { margin-top: var(--space-6); }
+
+/* Jokers */
+.joker-btn { position: relative; }
+.joker-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: var(--space-1); padding: 0 var(--space-1); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text); font-size: 0.72rem; font-weight: 800; }
+.joker-btn.glow { color: var(--gold); }
+.joker-btn.glow svg { filter: drop-shadow(0 0 6px var(--gold)); animation: joker-glow 1.2s ease-in-out infinite; }
+@keyframes joker-glow { 50% { transform: scale(1.18) rotate(-6deg); } }
+.jokers-jour { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); margin: var(--space-2) 0 var(--space-3); border-radius: var(--radius-md); background: color-mix(in srgb, var(--gold) 14%, var(--surface-1)); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); font-size: 1rem; }
+.jokers-ico { font-size: 1.4rem; }
+.pips .star { width: auto; height: auto; background: none; color: var(--border-strong); font-size: 1rem; line-height: 1; }
+.pips .star.on { color: var(--gold); }
+.joker-quiz { border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
