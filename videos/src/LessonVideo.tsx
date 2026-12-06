@@ -378,11 +378,18 @@ const PlayerBar: React.FC<{ data: LessonVideoData; color: "w" | "b"; top: number
   );
 };
 
-// Sous-titres : chaque mot s'allume au moment exact où Rémy le prononce
+// Sous-titres : chaque mot s'allume au moment exact où Rémy le prononce.
+// Fluides : 2 lignes max, boîte fixe (rien ne bouge), fondu croisé entre les « pages »,
+// mots qui s'éclairent en douceur (pas de saut de couleur ni de taille).
+const CAP_TOP = 1600;
+const CAP_SIZE = 54;
+const CAP_LINE = 1.3;
+const CAP_CHARS = 52; // ≈ 2 lignes de 26 caractères à 54 px sur 920 px
+const FADE = 5;
 const Captions: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const frame = useCurrentFrame();
   const end = (x: (typeof data.voices)[number]) => x.start + (x.words?.length ? x.words[x.words.length - 1].e + 12 : x.dur);
-  const v = data.voices.find((x) => frame >= x.start - 4 && frame < end(x) + 6);
+  const v = data.voices.find((x) => frame >= x.start - FADE && frame < end(x) + FADE + 1);
   if (!v) return null;
   // pendant « À toi de jouer », la carte suffit : pas de sous-titres par-dessus
   if (data.plies.some((p) => p.think !== undefined && frame >= p.think && frame < p.start)) return null;
@@ -398,46 +405,55 @@ const Captions: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       return { w, s, e: (acc / total) * v.dur };
     });
   }
-  // découpage en « pages » de 9 mots max, coupées à la ponctuation
+  // « pages » de 2 lignes max : coupées à la ponctuation ou avant de dépasser CAP_CHARS
   const pages: number[][] = [];
   let cur: number[] = [];
+  let len = 0;
   words.forEach((w, i) => {
+    if (cur.length && len + w.w.length > CAP_CHARS) { pages.push(cur); cur = []; len = 0; }
     cur.push(i);
-    if (cur.length >= 9 || /[.!?…:]$/.test(w.w)) {
-      pages.push(cur);
-      cur = [];
-    }
+    len += w.w.length + 1;
+    if (/[.!?…]$/.test(w.w) && len > 12) { pages.push(cur); cur = []; len = 0; }
   });
   if (cur.length) pages.push(cur);
   const local = frame - v.start;
-  let page = 0;
-  for (let i = 0; i < pages.length; i++) if (local >= words[pages[i][0]].s - 3) page = i;
-  const pageStart = page === 0 ? -4 : words[pages[page][0]].s - 3;
-  const fade = interpolate(local, [pageStart, pageStart + 6], [0, 1], clamp) * interpolate(frame, [end(v), end(v) + 6], [1, 0], clamp);
-  const outro = frame >= data.scenes.outroStart;
+  const startOf = (i: number) => (i === 0 ? -FADE : words![pages[i][0]].s - 2);
+  const stopOf = (i: number) => (i === pages.length - 1 ? end(v) - v.start : startOf(i + 1));
+  // la boîte remonte un peu pendant la fin (bouton d'abonnement), en glissant, sans saut
+  const top = interpolate(frame, [data.scenes.outroStart - 8, data.scenes.outroStart + 8], [CAP_TOP, CAP_TOP - 100], clamp);
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: 80,
-        right: 80,
-        top: outro ? 1500 : 1600,
-        textAlign: "center",
-        fontSize: 54,
-        fontWeight: 700,
-        lineHeight: 1.3,
-        opacity: fade,
-        translate: `0px ${interpolate(fade, [0, 1], [16, 0])}px`,
-        textShadow: "0 4px 18px rgba(0,0,0,0.6)",
-      }}
-    >
-      {pages[page].map((i) => {
-        const w = words![i];
-        const k = interpolate(local, [w.s, w.s + 3], [0, 1], clamp);
+    <div style={{ position: "absolute", left: 80, right: 80, top, height: CAP_SIZE * CAP_LINE * 2 }}>
+      {pages.map((pg, i) => {
+        const op = interpolate(local, [startOf(i), startOf(i) + FADE], [0, 1], clamp) * interpolate(local, [stopOf(i), stopOf(i) + FADE], [1, 0], clamp);
+        if (op <= 0) return null;
         return (
-          <span key={i} style={{ color: k > 0.5 ? C.text : "rgba(255,255,255,0.38)", display: "inline-block", scale: String(1 + 0.08 * Math.sin(k * Math.PI)), marginRight: 14 }}>
-            {w.w}
-          </span>
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              alignContent: "center",
+              columnGap: 14,
+              fontSize: CAP_SIZE,
+              fontWeight: 700,
+              lineHeight: CAP_LINE,
+              opacity: op,
+              textShadow: "0 4px 18px rgba(0,0,0,0.6)",
+            }}
+          >
+            {pg.map((k) => {
+              const w = words![k];
+              const lit = interpolate(local, [w.s - 1, w.s + 3], [0.42, 1], clamp);
+              return (
+                <span key={k} style={{ color: `rgba(255,255,255,${lit})` }}>
+                  {w.w}
+                </span>
+              );
+            })}
+          </div>
         );
       })}
     </div>
