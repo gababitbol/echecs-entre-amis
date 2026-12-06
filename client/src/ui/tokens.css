@@ -226,6 +226,7 @@
   --space-7: 48px;
 
   /* Arrondis */
+  --radius-xs: 4px; /* pastilles, barres fines */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -234,6 +235,7 @@
   /* Élévation */
   --shadow-1: 0 2px 8px color-mix(in srgb, var(--black) 25%, transparent);
   --shadow-2: 0 6px 20px color-mix(in srgb, var(--black) 40%, transparent);
+  --shadow-up: 0 -10px 40px color-mix(in srgb, var(--black) 60%, transparent); /* panneaux qui montent du bas */
   --shadow-3: 0 16px 48px color-mix(in srgb, var(--black) 55%, transparent);
 
   /* Mouvement */

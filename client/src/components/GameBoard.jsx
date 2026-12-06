@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Chessboard } from "react-chessboard"
 import { Chess } from "chess.js"
 import PromotionPicker from "./PromotionPicker.jsx"
@@ -16,6 +16,9 @@ import { cssVar } from "../ui/cssVar.js"
 //   onMove       ({ from, to, promotion }) => boolean (true = coup accepté)
 //   arrows       [{ from, to, color? }] flèches imposées (leçons)
 //   highlights   { e4: "good" | "bad" } cases colorées en plus (leçons)
+// « Réduire les animations » du téléphone : pièces posées sans glisser, pas de pulsation
+const reduceMotion = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+
 export default function GameBoard({
   fen, orientation = "white", lastMove = null, movableColor = "both", onMove, arrows = null, highlights = null,
 }) {
@@ -80,7 +83,7 @@ export default function GameBoard({
       squareStyles[king] = {
         background: "radial-gradient(circle, var(--sq-check-1) 0%, var(--sq-check-2) 45%, var(--sq-check-3) 80%)",
         boxShadow: "inset 0 0 0 3px var(--sq-check-ring)",
-        animation: "check-pulse 1s ease-in-out 3",
+        animation: reduceMotion() ? "none" : "check-pulse 1s ease-in-out 3",
       }
     }
   }
@@ -97,8 +100,30 @@ export default function GameBoard({
     }
   }
 
+  // Les pièces de react-chessboard sont des « boutons » sans nom : on leur en donne un
+  // (« Cavalier blanc en g1 ») pour les lecteurs d'écran, et on le tient à jour.
+  const shell = useRef(null)
+  useEffect(() => {
+    const el = shell.current
+    if (!el) return
+    const NAMES = { p: "Pion", n: "Cavalier", b: "Fou", r: "Tour", q: "Dame", k: "Roi" }
+    const label = () => {
+      const pos = new Chess(fen)
+      for (const btn of el.querySelectorAll('[data-square] [role="button"]')) {
+        const sq = btn.closest("[data-square]").dataset.square
+        const pc = pos.get(sq)
+        const name = pc ? `${NAMES[pc.type]} ${pc.color === "w" ? "blanc" : "noir"} en ${sq}` : `Case ${sq}`
+        if (btn.getAttribute("aria-label") !== name) btn.setAttribute("aria-label", name)
+      }
+    }
+    label()
+    const mo = new MutationObserver(label)
+    mo.observe(el, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [fen])
+
   return (
-    <div className="board-shell">
+    <div className="board-shell" ref={shell}>
       <Chessboard
         options={{
           position: fen,
@@ -108,7 +133,7 @@ export default function GameBoard({
           onPieceDrag: ({ square }) => square && ownPiece(square) && setSelected(square),
           canDragPiece: ({ piece }) => canPlay && piece.pieceType[0] === turn,
           squareStyles,
-          animationDurationInMs: 160,
+          animationDurationInMs: reduceMotion() ? 0 : 160,
           allowDrawingArrows: !arrows,
           ...(arrows && {
             arrows: arrows.map((a) => ({ startSquare: a.from, endSquare: a.to, color: cssVar(a.color ?? "--arrow") })),

@@ -17,8 +17,9 @@ const clean = (p) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p)
 
 export function usePath() {
   const [path, setPath] = useState(() => clean(location.pathname))
+  const [, setSearch] = useState(() => location.search) // « /club?offre=… » : même chemin, la page se redessine
   useEffect(() => {
-    const onPop = () => setPath(clean(location.pathname))
+    const onPop = () => { setPath(clean(location.pathname)); setSearch(location.search) }
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
   }, [])

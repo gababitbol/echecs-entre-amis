@@ -87,3 +87,16 @@ test("Ceintures · en Club, la même progression donne bien l'orange", { timeout
   assert.equal(await page.locator(".belt-hero strong").textContent(), "Orange")
   await ctx.close()
 })
+
+test("Hors ligne · ouvrir une page jamais visitée affiche « Tu es hors ligne » + Réessayer (pas de plantage)", { timeout: 30000 }, async () => {
+  const { ctx, page } = await visitor()
+  await page.goto(BASE + "/jouer")
+  await page.waitForSelector("button.play-card.primary")
+  await ctx.setOffline(true)
+  // navigation dans l'appli vers « Moi », dont le morceau n'a jamais été téléchargé
+  await page.evaluate(() => { history.pushState(null, "", "/moi"); dispatchEvent(new PopStateEvent("popstate")) })
+  await page.getByText("Tu es hors ligne").waitFor({ timeout: 10000 })
+  assert.ok(await page.getByRole("button", { name: "Réessayer" }).isVisible())
+  assert.ok(await page.locator("nav").first().isVisible(), "la barre de navigation doit rester là")
+  await ctx.close()
+})

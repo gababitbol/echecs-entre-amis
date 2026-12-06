@@ -61,3 +61,18 @@ REV-002 VideoControls suit l'ancienne <video> après changement de version ; REV
 REV-004/005 limite du carnet contournable (Lesson.jsx:503, cartes existantes) ; REV-006 victoire niveau 3 → niveau 4 sans Club ; REV-007 ceinture orange+ attribuée sans Club ;
 REV-009 Sheet : touch-action pan-y ; REV-010 rayons/ombres pas tous migrés ; REV-011 animations hors reduced-motion ; REV-012 captures robot/leçon incomplètes ; REV-013 galerie /design incomplète.
 Dispositions : en attente de l'accord de l'utilisateur.
+
+### Dispositions du coordinateur (Claude) — toutes acceptées et corrigées (commits 6f7220a et suivant)
+- REV-001 : ui/RouteBoundary.jsx autour des pages chargées à la demande → « Tu es hors ligne » + Réessayer. Test : droits.test.mjs « Hors ligne ».
+- REV-008 : .paywall sur --surface-1 / --text / --text-2 (contraste vérifié par axe en clair : 0 erreur, écrans mur-fil et lecon-mur).
+- REV-004/005 : règle unique peutAcceder("cartesCarnet", { id, ids }) appelée par trapbook.recordAttempt / dueIds / carteOuverte ; cartes au-delà de 3 visibles mais verrouillées. Tests : 2.
+- REV-006 : RobotGame refuse une partie enregistrée sur un niveau fermé ; la victoire ne propose le niveau suivant que s'il est ouvert. Test : 1.
+- REV-007 : beltProgress plafonné par peutAcceder("ceinturesMax"). Tests : 2 (Gratuit reste jaune, Club passe orange).
+- REV-002 : <VideoControls key={src}> → se rattache à la nouvelle vidéo et réapplique son + vitesse.
+- REV-003 : le routeur suit aussi location.search.
+- REV-009 : poignée (zone agrandie) et fenêtre sans défilement en touch-action: none ; pointercancel ne ferme plus.
+- REV-010 : rayons → --radius-xs/sm/md/lg/pill (nouveau --radius-xs 4px) ; ombres d'élévation → --shadow-1/2/3/up. Anneaux, lueurs et insets gardés (ce sont des contours, pas de l'élévation).
+- REV-011 : filet global prefers-reduced-motion + GameBoard (animation des pièces 0 ms, pas de pulsation d'échec).
+- REV-012 : shots.mjs pose l'état de chaque écran (partie en cours, leçon ouverte, murs), vérifie l'élément attendu et la route, échoue sur erreur ; a révélé 3 problèmes réels, corrigés (pièces sans nom, repères dans le curseur, contraste du bouton vitesse).
+- REV-013 : /design complété (tous les jetons de couleur, rayons, ombres, mouvement, matrice d'états des boutons, murs payants).
+Preuves : npm test (13 tests) vert deux fois de suite ; audit sombre + clair 0 erreur sur 13 écrans ; /design 0 erreur.

@@ -144,37 +144,39 @@ export default function VideoControls({ videoRef, markers = [], onMarker, hidden
         <button className="vc-btn vc-speed" onClick={cycleSpeed} aria-label={`Vitesse ${speedLabel(speed)}, changer`}>{speedLabel(speed)}</button>
       </div>
 
-      <div
-        ref={bar}
-        className={`vc-bar ${drag !== null ? "drag" : ""}`}
-        role="slider"
-        tabIndex={0}
-        aria-label="Position dans la vidéo"
-        aria-valuemin={0}
-        aria-valuemax={Math.round(dur)}
-        aria-valuenow={Math.round(time)}
-        aria-valuetext={`${fmt(time)} sur ${fmt(dur)}`}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") jump("left")
-          if (e.key === "ArrowRight") jump("right")
-        }}
-        onPointerDown={onBarDown}
-        onPointerMove={onBarMove}
-        onPointerUp={onBarUp}
-        onPointerCancel={() => setDrag(null)}
-      >
-        <span className="vc-track"><span className="vc-fill" style={{ transform: `scaleX(${ratio})` }} /></span>
+      <div className="vc-bottom">
+        <div
+          ref={bar}
+          className={`vc-bar ${drag !== null ? "drag" : ""}`}
+          role="slider"
+          tabIndex={0}
+          aria-label="Position dans la vidéo"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(dur)}
+          aria-valuenow={Math.round(time)}
+          aria-valuetext={`${fmt(time)} sur ${fmt(dur)}`}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") jump("left")
+            if (e.key === "ArrowRight") jump("right")
+          }}
+          onPointerDown={onBarDown}
+          onPointerMove={onBarMove}
+          onPointerUp={onBarUp}
+          onPointerCancel={() => setDrag(null)}
+        >
+          <span className="vc-track"><span className="vc-fill" style={{ transform: `scaleX(${ratio})` }} /></span>
+          {drag !== null && <span className="vc-time" style={{ left: `${drag * 100}%` }}>{fmt(drag * dur)} / {fmt(dur)}</span>}
+        </div>
+        {/* repères à côté de la barre (pas dedans : un curseur ne doit pas contenir de boutons) */}
         {dur > 0 && markers.map((m) => (
           <button
             key={m}
             className="vc-mark"
             style={{ left: `${(m / dur) * 100}%` }}
             aria-label={`Aller au moment « À toi de jouer » (${fmt(m)})`}
-            onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => { e.stopPropagation(); onMarker?.(m) }}
           />
         ))}
-        {drag !== null && <span className="vc-time" style={{ left: `${drag * 100}%` }}>{fmt(drag * dur)} / {fmt(dur)}</span>}
       </div>
     </div>
   )

@@ -9,15 +9,15 @@
   font: 700 var(--text-body) var(--font-body); text-decoration: none; cursor: pointer;
   transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast), border-color var(--dur-fast), opacity var(--dur-fast);
 }
-.ui-btn:hover:not(:disabled) { border-color: var(--accent); }
-.ui-btn:active:not(:disabled) { transform: scale(0.97); }
-.ui-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ui-btn:hover:not(:disabled), .ui-btn.is-hover { border-color: var(--accent); }
+.ui-btn:active:not(:disabled), .ui-btn.is-active { transform: scale(0.97); }
+.ui-btn:focus-visible, .ui-btn.is-focus { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ui-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 800; }
-.ui-btn-primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); }
+.ui-btn-primary:hover:not(:disabled), .ui-btn-primary.is-hover, .ui-btn-primary.is-active { background: var(--accent-strong); border-color: var(--accent-strong); }
 .ui-btn-secondary { background: var(--surface-2); }
 .ui-btn-ghost { background: transparent; border-color: transparent; color: var(--accent); }
-.ui-btn-ghost:hover:not(:disabled) { border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ui-btn-ghost:hover:not(:disabled), .ui-btn-ghost.is-hover, .ui-btn-ghost.is-active { border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .ui-btn-danger { background: var(--error); border-color: var(--error); color: var(--white); }
 .ui-btn-danger:hover:not(:disabled) { border-color: var(--error-strong); background: var(--error-strong); }
 .ui-btn-wide { display: flex; width: 100%; }
@@ -54,6 +54,9 @@
 
 /* ---------- Sheet (classes .sheet* déjà dans styles.css) ---------- */
 .sheet { touch-action: pan-y; }
+.sheet-grip, .sheet-head, .sheet.fits { touch-action: none; }
+.sheet-grip { position: relative; }
+.sheet-grip::before { content: ""; position: absolute; inset: calc(-1 * var(--space-4)) calc(-1 * var(--space-6)); } /* zone de prise bien plus grande que le trait */
 .sheet:focus { outline: none; }
 .sheet.is-dragging { transition: none; animation: none; }
 .sheet-grip { cursor: grab; }
@@ -180,3 +183,10 @@ input, textarea, select { font-size: max(16px, 1em); } /* pas de zoom automatiqu
 .app-main, .sheet, .ui-modal, .moves-strip { overscroll-behavior: contain; }
 .page-skeleton { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-5); }
 .quiz-skeleton { width: 100%; aspect-ratio: 1; border-radius: var(--radius-sm); background: var(--surface-2); animation: ui-pulse 1.4s ease-in-out infinite; }
+
+/* ---------- « Réduire les animations » : filet général ----------
+   Toutes les animations décoratives s'arrêtent (spinner, squelettes, pulsations…).
+   Les minuteries fonctionnelles (vidéo suivante, horloges) sont en JavaScript et ne changent pas. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

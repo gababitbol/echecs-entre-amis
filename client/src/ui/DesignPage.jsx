@@ -4,6 +4,7 @@ import {
   ProgressBar, ProgressRing, Sheet, Skeleton, Tabs, toast,
 } from "./index.js"
 import Icon from "../components/Icons.jsx"
+import Paywall from "../components/Paywall.jsx"
 import { getThemeChoice, setThemeChoice } from "./theme.js"
 import "./design.css"
 
@@ -15,12 +16,18 @@ const COLORS = [
   "--text", "--text-2", "--text-3", "--text-strong",
   "--accent", "--accent-strong", "--on-accent",
   "--success", "--success-text", "--error", "--error-text", "--warning", "--info", "--gold",
-  "--sq-light", "--sq-dark", "--sq-last", "--sq-selected", "--sq-good", "--sq-bad",
+  "--sq-light", "--sq-dark", "--sq-last", "--sq-selected", "--sq-good", "--sq-good-strong", "--sq-bad", "--sq-hint",
+  "--sq-check-1", "--sq-check-ring", "--arrow", "--arrow-hint", "--piece-white", "--piece-black",
+  "--overlay", "--tabbar-bg", "--clock-bg", "--clock-on-bg",
+  "--belt-1", "--belt-2", "--belt-3", "--belt-4", "--belt-5", "--belt-6", "--belt-7",
 ]
+// Mouvement : chaque durée anime une barre au survol (désactivé si « réduire les animations »)
+const MOTION = [["--dur-fast", "Rapide (appui, survol)"], ["--dur-normal", "Normal (fenêtres)"], ["--dur-slow", "Lent (grands changements)"], ["--dur-autonext", "Vidéo suivante"]]
+const EASES = ["--ease-out", "--ease-spring"]
 const TEXT = [["--text-giant", "Géant"], ["--text-title", "Titre"], ["--text-subtitle", "Sous-titre"], ["--text-body", "Texte courant"], ["--text-small", "Étiquette, aide"]]
 const SPACES = [1, 2, 3, 4, 5, 6, 7]
-const RADII = ["--radius-sm", "--radius-md", "--radius-lg", "--radius-pill"]
-const SHADOWS = ["--shadow-1", "--shadow-2", "--shadow-3"]
+const RADII = ["--radius-xs", "--radius-sm", "--radius-md", "--radius-lg", "--radius-pill"]
+const SHADOWS = ["--shadow-1", "--shadow-2", "--shadow-3", "--shadow-up"]
 
 function Section({ title, children }) {
   return (
@@ -88,6 +95,40 @@ export default function DesignPage() {
         <div className="ds-boxes">
           {RADII.map((r) => <div key={r} className="ds-box" style={{ borderRadius: `var(${r})` }}><code>{r}</code></div>)}
           {SHADOWS.map((s) => <div key={s} className="ds-box" style={{ boxShadow: `var(${s})` }}><code>{s}</code></div>)}
+        </div>
+      </Section>
+
+      <Section title="Mouvement">
+        <p className="ds-muted">Survole une ligne : la barre se remplit à la durée du jeton.</p>
+        <div className="ds-stack">
+          {MOTION.map(([v, label]) => (
+            <div key={v} className="ds-motion" style={{ "--d": `var(${v})` }}><code>{v}</code><small>{label}</small><span /></div>
+          ))}
+          {EASES.map((e) => <div key={e} className="ds-motion" style={{ "--d": "var(--dur-slow)", "--e": `var(${e})` }}><code>{e}</code><small>courbe</small><span /></div>)}
+        </div>
+      </Section>
+
+      <Section title="États des composants">
+        <p className="ds-muted">Repos · survol · appuyé · focus clavier · désactivé · chargement. (Survol et appui : forcés ici par une classe.)</p>
+        <div className="ds-states">
+          {["primary", "secondary", "ghost"].map((v) => (
+            <div key={v} className="ds-row">
+              <code className="ds-state-name">{v}</code>
+              <Button variant={v}>Repos</Button>
+              <Button variant={v} className="is-hover">Survol</Button>
+              <Button variant={v} className="is-active">Appuyé</Button>
+              <Button variant={v} className="is-focus">Focus</Button>
+              <Button variant={v} disabled>Désactivé</Button>
+              <Button variant={v} loading>Chargement</Button>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Mur payant">
+        <div className="ds-row" style={{ alignItems: "flex-start" }}>
+          <Paywall fonctionnalite="videosParJour" onLater={() => {}} />
+          <Paywall compact fonctionnalite="niveauFouMax" contexte={{ niveau: 4 }} onLater={() => {}} />
         </div>
       </Section>
 

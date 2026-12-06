@@ -222,7 +222,7 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
             <button className="btn primary" onClick={() => { setBroken(false); ref.current?.load() }}>Réessayer</button>
           </div>
         )}
-        <VideoControls videoRef={ref} markers={quiz.map((q) => q[1])} onMarker={goToMarker} hidden={!!asking || broken} started={started} />
+        <VideoControls key={src} videoRef={ref} markers={quiz.map((q) => q[1])} onMarker={goToMarker} hidden={!!asking || broken} started={started} />
         {asking && (
           <div className="quiz-overlay">
             <QuizBoard
