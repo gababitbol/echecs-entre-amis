@@ -1,0 +1,119 @@
+{
+  "axe": {
+    "accueil": [],
+    "lecons": [],
+    "jouer": [
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "n": 1,
+        "help": "Interactive controls must not be nested",
+        "ex": ".join"
+      }
+    ],
+    "robot": [],
+    "partie-robot": [],
+    "lecon": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "n": 1,
+        "help": "Elements must only use permitted ARIA attributes",
+        "ex": ".level"
+      }
+    ],
+    "ceintures": [],
+    "analyse": [],
+    "moi": [],
+    "tarifs": [],
+    "carnet": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "n": 27,
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "ex": "a[href$=\"mat-du-berger\"] > .card-body > .card-rarity"
+      }
+    ]
+  },
+  "journeys": {
+    "P1": {
+      "appMontee_ms": 19,
+      "ecranBienvenue_ms": 1320,
+      "videoJoueDerriere_ms": 2445,
+      "videoVisibleApresPasser_ms": 7582,
+      "taps": 1
+    },
+    "P2": [
+      {
+        "swipe": 1,
+        "avantScroll": 0,
+        "idx": 1,
+        "ready": 3,
+        "poster": true,
+        "paywall": false,
+        "tempsAvantLecture_ms": 742,
+        "mur": false
+      },
+      {
+        "swipe": 2,
+        "avantScroll": 780,
+        "idx": 2,
+        "ready": -1,
+        "poster": false,
+        "paywall": true,
+        "tempsAvantLecture_ms": 715,
+        "mur": true
+      }
+    ],
+    "P7": {
+      "taps": 1,
+      "tempsAffichageOffres_ms": 821,
+      "texte": "← Retour\nLe Club Fou du Roi\n\nDeviens imbattable sur les pièges, 1 minute par jour.\n\n∞\nToutes les vidéos, sans limite\nPlus de « 2 vidéos par jour ». Swipe autant que tu veux.\n♟\nToutes les leçons à rejouer\nPièges, mats rapides, parties de légende.\n★\nLes nouvelles leçons en avant-première\nDe nouvelles vidéos chaque semaine.\n✓\nSans pub, jamais\nEt tu peux arrêter quand tu veux.\nMensuel\n4,99 €\npar mois\n−35 %\nAnnuel\n39 €\nsoit 3,25 € par mois\nEssayer 7 jours gratuits\n\nPuis 39 € par an. Annulable à tout moment."
+    },
+    "P3": {
+      "taps": 2,
+      "tempsJusquaWhatsApp_ms": null,
+      "url": "https://fou-du-roi.vercel.app/jouer"
+    },
+    "P4": {
+      "taps": 1,
+      "tempsJusquaPlateau_ms": null,
+      "introAffichee": false,
+      "texte": "Jouer\nCréer une salle\nJoue avec un ami. Tu reçois un code à lui envoyer.\nRéglages\nRejoindre une salle\nTon ami t'a donné un code ?\nÀ deux sur ce téléphone\nVous jouez chacun votre tour sur le même écran.\nJouer contre le Fou\nEntraîne-toi contre le robot, du Fou endormi au Fou diabolique."
+    },
+    "P5": {
+      "couleur": "blancs",
+      "toucherDeuxCases": true,
+      "glisser": true,
+      "reponseFou_ms": 3719
+    },
+    "P6": {
+      "videoPresente_ms": 2410,
+      "dureeVideo_s": null,
+      "boutons": [
+        "▶ Regarder",
+        "♟ À toi",
+        "×1 Normal",
+        "×0,5 Lent (voix normale)"
+      ],
+      "texte": "← Coups de maître\nL'attaque Fried Liver\n\nTu joues les blancs\nDéfense des deux cavaliers\n\n▶ Regarder\n♟ À toi\n×1 Normal\n×0,5 Lent (voix normale)"
+    },
+    "P3P4": [
+      {
+        "essai": 1,
+        "P3_ms": -1
+      },
+      {
+        "essai": 2,
+        "P3_ms": 1280,
+        "P4_ms": 8094,
+        "amiTexte": "Les blancs commencent / ♚ / Ton ami / en ligne / 5:00 / 8 / 7 / 6 / 5 / 4 / 3 / 2 / a / 1 / b / c / d / e / f / g / h / ♔ / Toi / À toi de jouer / 5:00 /  / Les blancs jouent le premier coup : l'horloge démarre à"
+      },
+      {
+        "essai": 3,
+        "P3_ms": -1
+      }
+    ]
+  }
+}
