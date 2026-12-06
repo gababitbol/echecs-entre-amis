@@ -2,8 +2,7 @@ import { useMemo, useState } from "react"
 import { Chess } from "chess.js"
 import GameBoard from "./GameBoard.jsx"
 import { sounds } from "../sounds.js"
-import { recordAttempt, niceDate, NEEDED, getBook } from "../trapbook.js"
-import { peutAcceder } from "../abonnement.js"
+import { recordAttempt, niceDate, NEEDED } from "../trapbook.js"
 import Paywall from "../ui/Paywall.jsx"
 import { t } from "../i18n/index.js"
 
@@ -33,10 +32,9 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
   const [wallClosed, setWallClosed] = useState(false)
 
   function finish(ok) {
-    // Gratuit : le carnet garde 3 cartes. Une nouvelle carte au-delà → mur payant (rien n'est enregistré).
-    const book = getBook()
-    const plein = !book[lesson.id] && !peutAcceder("cartesCarnet", { nombre: Object.keys(book).length })
-    const r = plein ? { ok, full: true, wins: 0 } : recordAttempt(lesson.id, ok)
+    // Gratuit : le carnet garde 3 cartes (règle dans recordAttempt → peutAcceder)
+    const r = recordAttempt(lesson.id, ok)
+    const plein = !!r.full
     setResult(r)
     if (!plein) onDone?.(r) // mur payant : la suite attend que l'élève ferme le mur
   }

@@ -188,7 +188,8 @@ export function beltProgress() {
   const seen = lessons.filter((l) => progress[l.id]?.vu).length
   const cards = lessons.filter((l) => cardState(book[l.id]).earned).length
   let current = BELTS[0]
-  for (const b of BELTS) if (seen >= b.lessons && cards >= b.cards) current = b
+  // au-delà de ce que l'offre ouvre (Gratuit/Élève : jaune), la ceinture se passe en examen (Club)
+  for (const b of BELTS) if (seen >= b.lessons && cards >= b.cards && peutAcceder("ceinturesMax", { niveau: b.n })) current = b
   const next = BELTS.find((b) => b.n === current.n + 1)
   const ratio = next
     ? Math.min(1, (Math.min(seen, next.lessons) / Math.max(1, next.lessons) + Math.min(cards, next.cards) / Math.max(1, next.cards)) / 2)

@@ -97,7 +97,8 @@ export function RobotSetup() {
 // ---------- La partie ----------
 export function RobotGame() {
   const saved = read(SAVE, null)
-  if (!saved) {
+  // partie enregistrée sur un niveau que l'offre actuelle n'ouvre pas → retour au choix du niveau
+  if (!saved || !peutAcceder("niveauFouMax", { niveau: saved.level })) {
     navigate("/robot", { replace: true })
     return null
   }
@@ -239,7 +240,9 @@ function Game({ initial }) {
   const endText = over && !resigned
     ? status.reason === "checkmate" ? "Échec et mat." : status.reason === "stalemate" ? "Pat : plus aucun coup possible." : "Match nul."
     : ""
-  const nextLevel = !resigned && status.winner === me && level.id < 5 ? LEVELS[level.id] : null
+  const won = !resigned && status.winner === me && level.id < 5
+  const nextLevel = won && peutAcceder("niveauFouMax", { niveau: level.id + 1 }) ? LEVELS[level.id] : null
+  const nextLocked = won && !nextLevel ? LEVELS[level.id] : null
 
   return (
     <main className="game-screen">
@@ -314,6 +317,11 @@ function Game({ initial }) {
           <div className="end-card">
             <p className="end-title">{endTitle}</p>
             {endText && <p className="end-text">{endText}</p>}
+            {nextLocked && (
+              <button className="btn primary wide" onClick={() => navigate("/club?offre=club")}>
+                Le Fou {nextLocked.name.toLowerCase()} t'attend dans le Club
+              </button>
+            )}
             {nextLevel && (
               <button className="btn primary wide" onClick={() => { write(SAVE, { level: nextLevel.id, me, moves: [] }); write("robotLevel", nextLevel.id); navigate("/robot/partie"); location.reload() }}>
                 Affronter le Fou {nextLevel.name.toLowerCase()}
@@ -322,7 +330,7 @@ function Game({ initial }) {
             {!resigned && status.winner === bot && (
               <button className="btn primary wide" onClick={takeBack}>Annuler mon dernier coup</button>
             )}
-            <button className={`btn wide ${nextLevel ? "" : "primary"}`} onClick={() => { write(SAVE, { level: initial.level, me, moves: [] }); location.reload() }}>Rejouer</button>
+            <button className={`btn wide ${nextLevel || nextLocked ? "" : "primary"}`} onClick={() => { write(SAVE, { level: initial.level, me, moves: [] }); location.reload() }}>Rejouer</button>
             <button className="btn ghost wide" onClick={() => setEndClosed(true)}>Voir l'échiquier</button>
           </div>
         </div>

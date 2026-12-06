@@ -5,6 +5,7 @@ import Welcome, { shouldWelcome } from "./components/Welcome.jsx"
 import { usePath, useScrollRestore } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
 import OfflineBanner from "./ui/OfflineBanner.jsx"
+import RouteBoundary from "./ui/RouteBoundary.jsx"
 import ToastHost from "./ui/Toast.jsx"
 import InstallHint from "./ui/InstallHint.jsx"
 import Skeleton from "./ui/Skeleton.jsx"
@@ -95,7 +96,7 @@ export default function App() {
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
       {!fullGame && page.type !== Feed && <InstallHint />}
       {!fullGame && <TabBar path={path} />}
-      <div className="app-main" key={path}><Suspense fallback={<PageSkeleton />}>{page}</Suspense></div>
+      <div className="app-main" key={path}><RouteBoundary><Suspense fallback={<PageSkeleton />}>{page}</Suspense></RouteBoundary></div>
     </div>
   )
 }

@@ -7,7 +7,7 @@
     "shots": "node shots.mjs",
     "journeys": "node journeys.mjs",
     "diff": "node diff.mjs",
-    "test": "node --test --test-concurrency=1 tests/parcours.test.mjs"
+    "test": "node --test --test-concurrency=1 tests/parcours.test.mjs tests/droits.test.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",

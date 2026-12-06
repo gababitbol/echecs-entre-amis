@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { Link, navigate } from "../router.jsx"
 import { lessons, getLesson } from "../lessons/index.js"
-import { getBook, cardState, dueIds, keyPly, niceDate, RARITY, NEEDED } from "../trapbook.js"
+import { getBook, cardState, dueIds, keyPly, niceDate, RARITY, NEEDED, carteOuverte } from "../trapbook.js"
+import Paywall from "../ui/Paywall.jsx"
 import posters from "../posters.json"
 import QuizBoard from "./QuizBoard.jsx"
 import { t } from "../i18n/index.js"
@@ -34,20 +35,22 @@ export default function Carnet() {
       )}
 
       <div className="card-grid">
-        {lessons.map((l) => <Card key={l.id} lesson={l} state={cardState(book[l.id])} />)}
+        {lessons.map((l) => <Card key={l.id} lesson={l} state={cardState(book[l.id])} paid={!!book[l.id] && !carteOuverte(l.id, book)} />)}
       </div>
     </main>
   )
 }
 
-function Card({ lesson, state }) {
+function Card({ lesson, state, paid }) {
   const rarity = RARITY[lesson.niveau] ?? "commun"
   const poster = posters[lesson.id]
-  const to = state.due ? `/carnet/${lesson.id}` : `/ecole/${lesson.id}`
+  // carte gagnée pendant un abonnement, puis retour en Gratuit : visible mais verrouillée
+  const to = paid ? "/club?offre=eleve" : state.due ? `/carnet/${lesson.id}` : `/ecole/${lesson.id}`
   const cls = state.earned ? "earned" : state.started ? "started" : "locked"
   return (
-    <Link to={to} className={`card ${rarity} ${cls}`}>
+    <Link to={to} className={`card ${rarity} ${cls} ${paid ? "paid" : ""}`} aria-label={paid ? `${lesson.nom} : carte verrouillée, à rouvrir avec Élève` : undefined}>
       <span className="card-art" style={poster ? { backgroundImage: `url(${poster})` } : undefined}>
+        {paid && <span className="card-due">Élève</span>}
         {!state.started && <span className="card-q">?</span>}
         {state.due && <span className="card-due">{t("book.toReview")}</span>}
       </span>
@@ -70,6 +73,9 @@ export function Review({ id }) {
   const lesson = getLesson(id)
   const [done, setDone] = useState(false)
   if (!lesson) return <Carnet />
+  if (getBook()[id] && !carteOuverte(id)) {
+    return <main className="page review"><Paywall fonctionnalite="cartesCarnet" onLater={() => navigate("/carnet")} laterLabel="Retour au carnet" /></main>
+  }
   const nextDue = () => dueIds().filter((x) => x !== id)[0]
 
   return (

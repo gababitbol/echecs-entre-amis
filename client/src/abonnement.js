@@ -92,8 +92,16 @@ export function peutAcceder(fonctionnalite, contexte = {}, offre = offreActuelle
     case "niveauFouMax":
     case "ceinturesMax":
       return (contexte.niveau ?? 1) <= v
-    case "cartesCarnet":
+    case "cartesCarnet": {
+      if (v === Infinity) return true
+      // { id, ids } : les cartes gardent leur ordre d'arrivée ; seules les v premières restent ouvertes
+      // (les autres, gagnées pendant un abonnement, restent visibles mais verrouillées)
+      if (contexte.id && contexte.ids) {
+        const i = contexte.ids.indexOf(contexte.id)
+        return i >= 0 ? i < v : contexte.ids.length < v
+      }
       return (contexte.nombre ?? 0) < v
+    }
     default:
       if (typeof v === "number") return (contexte.nombre ?? 0) < v
       return !!v

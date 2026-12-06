@@ -4,6 +4,7 @@
 // Gardé dans le navigateur : { "mat-du-berger": { wins: 2, next: "2026-12-09", fails: 1 } }
 import { markActive, today } from "./progress.js"
 import videos from "./videos.json"
+import { peutAcceder } from "./abonnement.js"
 
 const KEY = "trapBook"
 export const NEEDED = 3
@@ -47,8 +48,13 @@ export function cardState(entry) {
 
 // Une tentative sur le coup clé. ok = trouvé du premier coup, sans indice.
 // Renvoie ce qui s'est passé, pour le message affiché au joueur.
+// La carte est-elle utilisable avec l'offre actuelle ? (Gratuit : les 3 premières du carnet)
+export const carteOuverte = (id, book = getBook()) => peutAcceder("cartesCarnet", { id, ids: Object.keys(book) })
+
 export function recordAttempt(id, ok) {
   const book = getBook()
+  // Carnet plein (ou carte verrouillée) : rien n'est enregistré, l'écran montre le mur payant
+  if (!carteOuverte(id, book)) return { ok, full: true, wins: 0 }
   const e = { wins: 0, fails: 0, ...book[id] }
   markActive()
   let counted = false
@@ -67,7 +73,7 @@ export function recordAttempt(id, ok) {
 
 export function dueIds() {
   const book = getBook()
-  return Object.keys(book).filter((id) => cardState(book[id]).due)
+  return Object.keys(book).filter((id) => cardState(book[id]).due && carteOuverte(id, book))
 }
 
 // Le demi-coup du « À toi de jouer » de la vidéo (sinon : le coup qui suit l'erreur)
