@@ -15,7 +15,9 @@ const DIST = path.join(__dirname, "../client/dist")
 
 const app = express()
 const server = createServer(app)
-const io = new Server(server)
+// Si le site est servi ailleurs (Vercel), autoriser ces adresses (séparées par des virgules)
+const ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean)
+const io = new Server(server, ORIGINS.length ? { cors: { origin: ORIGINS } } : {})
 
 // Pour l'hébergeur : « le serveur est vivant »
 app.get("/healthz", (_req, res) => res.send("ok"))
