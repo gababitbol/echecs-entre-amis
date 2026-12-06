@@ -5,7 +5,7 @@ import { getProgress, saveProgress } from "../progress.js"
 import videos from "../videos.json"
 import posters from "../posters.json"
 import { useSoundOn, setSoundOn } from "../ui/VideoControls.jsx"
-import { videoUrl, videoFailed } from "../media.js"
+import { videoUrl, videoFailed, passerEn720 } from "../media.js"
 import Icon from "./Icons.jsx"
 import Paywall from "../ui/Paywall.jsx"
 import { canWatch, countView } from "../club.js"
@@ -264,6 +264,9 @@ export default function Feed() {
             disableRemotePlayback
             onContextMenu={(e) => e.preventDefault()}
             onLoadedData={() => l && setReady((r) => ({ ...r, [s]: i }))}
+            // connexion lente (la vidéo cale plus de 2,5 s) : les vidéos suivantes passent en 720p
+            onWaiting={(e) => { const v = e.currentTarget; clearTimeout(v._cale); v._cale = setTimeout(() => { if (v.readyState < 3) passerEn720() }, 2500) }}
+            onPlaying={(e) => clearTimeout(e.currentTarget._cale)}
             onTimeUpdate={() => onTime(s)}
             onEnded={() => onEnded(s)}
           />

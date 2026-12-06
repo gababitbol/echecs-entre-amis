@@ -152,17 +152,27 @@ if (SHORT) {
   }
   const E = lesson.erreur
   const hook = line(`voices/${id}/hook`)
-  say(hook, 0.25)
-  scenes.boardStart = 0.4
-  t = 0.7
-  // avance rapide jusqu'à l'erreur (pendant l'accroche)
-  const fast = Math.min(0.6, Math.max(0.22, 5.5 / Math.max(1, E)))
+  if (VIVANT) {
+    // début lent : position immobile + enjeu en gros, la voix pose le contexte, AUCUN coup avant la fin de la phrase
+    say(hook, 0.6)
+    scenes.boardStart = 0
+    t = Math.max(1.6, 0.6 + speech(hook) + 0.5)
+    scenes.introFin = t
+    scenes.voixIntro = { start: 0.6, dur: speech(hook) }
+  } else {
+    say(hook, 0.25)
+    scenes.boardStart = 0.4
+    t = 0.7
+  }
+  // avance rapide jusqu'à l'erreur (pendant l'accroche) ; en vidéo vivante, après le contexte
+  const fast = VIVANT ? 0.55 : Math.min(0.6, Math.max(0.22, 5.5 / Math.max(1, E)))
   for (const [i, p] of plies.entries()) {
     if (i < E) {
       p.start = t
-      p.hold = fast
+      // le coup qui tend le piège : 2,6 s (le temps de lire « PIÈGE ! »)
+      p.hold = VIVANT && i === E - 1 ? 2.6 : fast
     } else if (i === E) {
-      t = Math.max(t, 0.25 + speech(hook) - 0.2)
+      if (!VIVANT) t = Math.max(t, 0.25 + speech(hook) - 0.2)
       p.start = t
       const v = line("voices/_common/erreur")
       say(v, t + 0.9, { ply: i })
@@ -193,11 +203,18 @@ if (SHORT) {
 } else {
   const intro = voices.intro
   t = 0.4
-  if (intro) {
+  if (VIVANT && intro) {
+    // début lent : la position est là dès la 1re image, immobile, pendant que la voix pose le contexte
+    scenes.boardStart = 0
+    voiceTrack.push({ src: intro.src, start: 0.6, dur: intro.dur, text: intro.text, words: intro.words })
+    t = Math.max(1.6, 0.6 + speech(intro) + 0.6)
+    scenes.introFin = t
+    scenes.voixIntro = { start: 0.6, dur: speech(intro) }
+  } else if (intro) {
     voiceTrack.push({ src: intro.src, start: t + 0.5, dur: intro.dur, text: intro.text, words: intro.words })
     t += 0.5 + speech(intro) + 0.6
   }
-  scenes.boardStart = t
+  if (scenes.boardStart === undefined) scenes.boardStart = t
   for (const [i, p] of plies.entries()) {
     if (lesson.erreur !== undefined && i === lesson.erreur + 1) {
       p.think = t
@@ -208,7 +225,7 @@ if (SHORT) {
     if (v) {
       voiceTrack.push({ src: v.src, start: t + VOICE_AT, dur: v.dur, text: v.text, ply: i, words: v.words })
       p.hold = VOICE_AT + speech(v) + 0.55 * TEMPO
-    } else p.hold = 1.5 * TEMPO
+    } else p.hold = (VIVANT && lesson.erreur !== undefined && i >= lesson.erreur - 1 ? 1.9 : 1.5) * TEMPO
     if (p.mate) p.hold = Math.max(p.hold, VOICE_AT + (v ? speech(v) : 0) + 1.8 * TEMPO)
     t += p.hold
   }
@@ -243,14 +260,25 @@ const data = {
   voices: voiceTrack.map((v) => ({ ...v, start: f(v.start), dur: f(v.dur), words: v.words?.map((w) => ({ w: w.w, s: f(w.s), e: f(w.e) })) })),
 }
 if (VIVANT) {
+  const E = lesson.erreur ?? 0
+  const ARR = 26 // la pièce est arrivée ≈ 26 images après le début du coup
+  const ok = (i) => !SHORT || Number(i) >= E - 1
+  const fin = (i) => data.plies[Number(i)].start + Math.min(data.plies[Number(i)].hold, 75)
   data.vivant = {
-    accroche: { ...(SHORT ? VIVANT.accrocheShort : VIVANT.accroche), fin: f(SHORT ? 2.4 : 2.6) },
+    titre: VIVANT.titre,
+    enjeu: SHORT ? VIVANT.enjeuShort ?? VIVANT.enjeu : VIVANT.enjeu,
+    introFin: scenes.introFin !== undefined ? f(scenes.introFin) : undefined,
+    voixIntro: scenes.voixIntro ? { start: f(scenes.voixIntro.start), dur: f(scenes.voixIntro.dur) } : undefined,
+    gros: Object.entries(VIVANT.gros ?? {}).filter(([i]) => ok(i)).map(([i, texte]) => ({ at: data.plies[Number(i)].start + ARR - 4, fin: fin(i), texte })),
     fin: VIVANT.fin,
     etapes: VIVANT.etapes,
     question: VIVANT.question,
     defi: VIVANT.defi,
-    // le Fou réagit un peu après l'arrivée de la pièce
-    reactions: Object.entries(VIVANT.reactions ?? {}).filter(([i]) => !SHORT || Number(i) >= lesson.erreur).map(([i, texte]) => ({ at: data.plies[Number(i)].start + 26, texte })),
+    // le Fou débarque un peu après l'arrivée de la pièce
+    reactions: Object.entries(VIVANT.reactions ?? {}).filter(([i]) => ok(i)).map(([i, r]) => {
+      const x = typeof r === "string" ? { texte: r } : r
+      return { at: data.plies[Number(i)].start + ARR, texte: x.texte, tete: x.tete, cote: x.cote }
+    }),
   }
 }
 fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })

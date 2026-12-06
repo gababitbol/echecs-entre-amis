@@ -4,7 +4,7 @@
     {
       "id": "00-intro",
       "at": "intro",
-      "text": "Tu peux donner ta dame… et gagner quand même ? Si, si. Voici le mat de Légal. Deux cent cinquante ans, et il piège encore tout le monde."
+      "text": "Tu as les blancs. Dans quelques coups, tu vas offrir ta dame. Si les noirs la prennent… ils sont mat en deux coups. Regarde bien."
     },
     {
       "id": "03",
@@ -53,26 +53,42 @@
     }
   ],
   "engine": "edge-tts",
-  "edgeVoice": "fr-FR-RemyMultilingualNeural",
-  "rate": "+10%",
+  "edgeVoice": "fr-FR-VivienneMultilingualNeural",
+  "rate": "+0%",
   "vivant": {
-    "accroche": {
-      "style": "question",
-      "texte": "Donner sa dame… et gagner ?"
-    },
-    "accrocheShort": {
-      "style": "stop",
-      "texte": "Ne prends PAS cette dame"
-    },
-    "hookShort": "Stop ! Si on t'offre la dame comme ça… ne la prends pas. Regarde.",
-    "voixEdge": true,
+    "hookShort": "On t'offre la dame. Si tu la prends… tu es mat en deux coups. Regarde bien.",
+    "voixEdge": false,
     "reactions": {
-      "7": "g6 ? Vraiment ?",
-      "8": "Il lâche sa dame ?!",
-      "9": "Gourmand…",
-      "12": "Rideau !"
+      "8": {
+        "texte": "Il lâche sa dame ?!",
+        "tete": "choque"
+      },
+      "9": {
+        "texte": "Gourmand…",
+        "tete": "moqueur"
+      },
+      "12": {
+        "texte": "Rideau ! Ha ha !",
+        "tete": "mdr"
+      }
     },
     "fin": "question",
-    "question": "Tu as les noirs. On t'offre la dame. Tu la prends ?"
-  }
+    "question": "Tu as les noirs. On t'offre la dame. Tu la prends ?",
+    "titre": "LE MAT DE LÉGAL",
+    "enjeu": [
+      "Tu offres ta dame…",
+      "S'ils la prennent :",
+      "MAT EN 2 COUPS"
+    ],
+    "enjeuShort": [
+      "On t'offre la dame…",
+      "Si tu la prends :",
+      "MAT EN 2 COUPS"
+    ],
+    "gros": {
+      "8": "PIÈGE !",
+      "9": "LA DAME EST EMPOISONNÉE"
+    }
+  },
+  "pause": 0.45
 }

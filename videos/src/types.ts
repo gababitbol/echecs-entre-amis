@@ -43,8 +43,16 @@ export type LessonVideoData = {
   short?: boolean;
   // Vidéos vivantes (accroche, réactions du Fou, fin variée)
   vivant?: {
-    accroche: { style: "slam" | "question" | "stop" | "compte"; texte: string; fin?: number };
-    reactions?: { at: number; texte: string }[];
+    accroche?: { style: "slam" | "question" | "stop" | "compte"; texte: string; fin?: number };
+    // début lent : la position reste immobile, le titre et l'enjeu en gros, puis le 1er coup à introFin
+    titre?: string;
+    enjeu?: string[];
+    introFin?: number;
+    voixIntro?: { start: number; dur: number };
+    // gros textes sur les moments forts (« PIÈGE ! »)
+    gros?: { at: number; fin: number; texte: string }[];
+    // le Fou débarque : expression, côté d'entrée
+    reactions?: { at: number; texte: string; tete?: "moqueur" | "choque" | "mdr"; cote?: "g" | "d" }[];
     fin: string;
     etapes?: string[];
     question?: string;

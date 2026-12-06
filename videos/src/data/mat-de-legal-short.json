@@ -3,7 +3,7 @@
  "tempo": 1,
  "short": true,
  "fps": 30,
- "durationInFrames": 1163,
+ "durationInFrames": 1243,
  "meta": {
   "nom": "Le mat de Légal",
   "accroche": "Sacrifier sa dame pour mater",
@@ -15,8 +15,8 @@
   "defense": "Après Cxe5, ne prends pas la dame : joue ...dxe5. Tu perds juste un pion. Et plus tôt, développe une pièce au lieu de jouer ...g6."
  },
  "scenes": {
-  "boardStart": 12,
-  "outroStart": 969
+  "boardStart": 0,
+  "outroStart": 1070
  },
  "pieces": [
   {
@@ -236,8 +236,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 21,
-   "hold": 18
+   "start": 177,
+   "hold": 17
   },
   {
    "san": "e5",
@@ -262,8 +262,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 39,
-   "hold": 18
+   "start": 194,
+   "hold": 17
   },
   {
    "san": "Nf3",
@@ -288,8 +288,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 57,
-   "hold": 18
+   "start": 210,
+   "hold": 17
   },
   {
    "san": "d6",
@@ -314,8 +314,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 75,
-   "hold": 18
+   "start": 227,
+   "hold": 17
   },
   {
    "san": "Bc4",
@@ -340,8 +340,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 93,
-   "hold": 18
+   "start": 243,
+   "hold": 17
   },
   {
    "san": "Bg4",
@@ -371,8 +371,8 @@
     ]
    ],
    "mark": null,
-   "start": 111,
-   "hold": 18
+   "start": 260,
+   "hold": 17
   },
   {
    "san": "Nc3",
@@ -397,8 +397,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 129,
-   "hold": 18
+   "start": 276,
+   "hold": 17
   },
   {
    "san": "g6",
@@ -423,8 +423,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 147,
-   "hold": 18
+   "start": 293,
+   "hold": 17
   },
   {
    "san": "Nxe5",
@@ -458,8 +458,8 @@
     ]
    ],
    "mark": null,
-   "start": 165,
-   "hold": 18
+   "start": 309,
+   "hold": 78
   },
   {
    "san": "Bxd1",
@@ -484,7 +484,7 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 183,
+   "start": 387,
    "hold": 88
   },
   {
@@ -515,9 +515,9 @@
     ]
    ],
    "mark": "!",
-   "think": 271,
-   "start": 448,
-   "hold": 204
+   "think": 475,
+   "start": 613,
+   "hold": 185
   },
   {
    "san": "Ke7",
@@ -542,7 +542,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 652,
+   "start": 798,
    "hold": 27
   },
   {
@@ -577,363 +577,373 @@
     ]
    ],
    "mark": null,
-   "start": 679,
-   "hold": 290
+   "start": 825,
+   "hold": 245
   }
  ],
  "voices": [
   {
-   "src": "voices/mat-de-legal/hook-vivant.mp3",
-   "start": 8,
-   "dur": 143,
-   "text": "Stop ! Si on t'offre la dame comme ça… ne la prends pas. Regarde.",
+   "src": "voices-hugo/mat-de-legal/hook-vivant.mp3",
+   "start": 18,
+   "dur": 150,
+   "text": "On t'offre la dame. Si tu la prends… tu es mat en deux coups. Regarde bien.",
    "words": [
     {
-     "w": "Stop",
-     "s": 3,
-     "e": 19
-    },
-    {
-     "w": "!",
-     "s": 3,
-     "e": 19
-    },
-    {
-     "w": "Si",
-     "s": 43,
-     "e": 49
-    },
-    {
-     "w": "on",
-     "s": 49,
-     "e": 51
+     "w": "On",
+     "s": -1,
+     "e": 3
     },
     {
      "w": "t'offre",
-     "s": 51,
-     "e": 59
+     "s": 3,
+     "e": 14
     },
     {
      "w": "la",
-     "s": 59,
-     "e": 62
+     "s": 14,
+     "e": 18
     },
     {
-     "w": "dame",
-     "s": 62,
-     "e": 69
+     "w": "dame.",
+     "s": 18,
+     "e": 27
     },
     {
-     "w": "comme",
-     "s": 69,
-     "e": 75
+     "w": "Si",
+     "s": 39,
+     "e": 44
     },
     {
-     "w": "ça…",
+     "w": "tu",
+     "s": 44,
+     "e": 47
+    },
+    {
+     "w": "la",
+     "s": 47,
+     "e": 52
+    },
+    {
+     "w": "prends…",
+     "s": 52,
+     "e": 71
+    },
+    {
+     "w": "tu",
+     "s": 71,
+     "e": 72
+    },
+    {
+     "w": "es",
+     "s": 72,
+     "e": 76
+    },
+    {
+     "w": "mat",
      "s": 76,
-     "e": 82
+     "e": 83
     },
     {
-     "w": "ne",
-     "s": 89,
-     "e": 91
+     "w": "en",
+     "s": 83,
+     "e": 96
     },
     {
-     "w": "la",
-     "s": 91,
-     "e": 94
+     "w": "deux",
+     "s": 96,
+     "e": 105
     },
     {
-     "w": "prends",
-     "s": 94,
-     "e": 100
+     "w": "coups.",
+     "s": 105,
+     "e": 121
     },
     {
-     "w": "pas.",
-     "s": 100,
-     "e": 104
+     "w": "Regarde",
+     "s": 121,
+     "e": 132
     },
     {
-     "w": "Regarde.",
-     "s": 104,
-     "e": 120
+     "w": "bien.",
+     "s": 132,
+     "e": 140
     }
    ]
   },
   {
-   "src": "voices/_common/erreur-vivant.mp3",
-   "start": 210,
-   "dur": 66,
+   "src": "voices-hugo/_common/erreur-vivant.mp3",
+   "start": 414,
+   "dur": 51,
    "text": "Et là… le coup de trop.",
    "words": [
     {
      "w": "Et",
-     "s": 3,
+     "s": 4,
      "e": 7
     },
     {
      "w": "là…",
      "s": 7,
-     "e": 12
+     "e": 20
     },
     {
      "w": "le",
-     "s": 19,
+     "s": 20,
      "e": 24
     },
     {
      "w": "coup",
      "s": 24,
-     "e": 28
+     "e": 30
     },
     {
      "w": "de",
-     "s": 28,
-     "e": 31
+     "s": 30,
+     "e": 34
     },
     {
      "w": "trop.",
-     "s": 32,
+     "s": 34,
      "e": 41
     }
    ],
    "ply": 9
   },
   {
-   "src": "voices/_common/think.mp3",
-   "start": 277,
-   "dur": 155,
+   "src": "voices-hugo/_common/think.mp3",
+   "start": 481,
+   "dur": 102,
    "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
    "words": [
     {
      "w": "À",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 8
     },
     {
      "w": "toi",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "!",
-     "s": 7,
-     "e": 17
+     "s": 8,
+     "e": 14
     },
     {
      "w": "Trouve",
-     "s": 41,
-     "e": 49
+     "s": 26,
+     "e": 35
     },
     {
      "w": "le",
-     "s": 49,
-     "e": 52
+     "s": 35,
+     "e": 39
     },
     {
      "w": "coup",
-     "s": 53,
-     "e": 57
+     "s": 39,
+     "e": 43
     },
     {
      "w": "gagnant.",
-     "s": 57,
-     "e": 70
+     "s": 43,
+     "e": 53
     },
     {
      "w": "Écris-le",
-     "s": 93,
-     "e": 107
+     "s": 62,
+     "e": 74
     },
     {
      "w": "en",
-     "s": 107,
-     "e": 110
+     "s": 74,
+     "e": 78
     },
     {
      "w": "commentaire",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     },
     {
      "w": "!",
-     "s": 110,
-     "e": 131
+     "s": 78,
+     "e": 92
     }
    ]
   },
   {
-   "src": "voices/mat-de-legal/10.mp3",
-   "start": 479,
-   "dur": 180,
+   "src": "voices-hugo/mat-de-legal/10.mp3",
+   "start": 645,
+   "dur": 143,
    "text": "Échec ! Le fou prend f7. Le roi n'a qu'une case : e7.",
    "words": [
     {
      "w": "Échec",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 18
     },
     {
      "w": "!",
-     "s": 3,
-     "e": 20
+     "s": 4,
+     "e": 18
     },
     {
      "w": "Le",
-     "s": 44,
-     "e": 50
+     "s": 29,
+     "e": 32
     },
     {
      "w": "fou",
-     "s": 50,
-     "e": 55
+     "s": 32,
+     "e": 41
     },
     {
      "w": "prend",
-     "s": 55,
-     "e": 61
+     "s": 41,
+     "e": 49
     },
     {
      "w": "f7.",
-     "s": 62,
-     "e": 78
+     "s": 49,
+     "e": 70
     },
     {
      "w": "Le",
-     "s": 102,
-     "e": 107
+     "s": 82,
+     "e": 86
     },
     {
      "w": "roi",
-     "s": 107,
-     "e": 112
+     "s": 86,
+     "e": 94
     },
     {
      "w": "n'a",
-     "s": 113,
-     "e": 116
+     "s": 94,
+     "e": 97
     },
     {
      "w": "qu'une",
-     "s": 116,
-     "e": 122
+     "s": 97,
+     "e": 104
     },
     {
      "w": "case",
-     "s": 122,
-     "e": 133
+     "s": 104,
+     "e": 122
     },
     {
      "w": ":",
-     "s": 122,
-     "e": 133
+     "s": 104,
+     "e": 122
     },
     {
      "w": "e7.",
-     "s": 140,
-     "e": 156
+     "s": 122,
+     "e": 137
     }
    ],
    "ply": 10
   },
   {
-   "src": "voices/mat-de-legal/12.mp3",
-   "start": 711,
-   "dur": 230,
+   "src": "voices-hugo/mat-de-legal/12.mp3",
+   "start": 857,
+   "dur": 168,
    "text": "Cavalier d5. Échec et mat ! Trois petites pièces, zéro dame. Par mes grelots !",
    "words": [
     {
      "w": "Cavalier",
-     "s": 3,
-     "e": 15
+     "s": 4,
+     "e": 19
     },
     {
      "w": "d5.",
-     "s": 16,
-     "e": 32
+     "s": 19,
+     "e": 29
     },
     {
      "w": "Échec",
-     "s": 56,
-     "e": 67
+     "s": 40,
+     "e": 53
     },
     {
      "w": "et",
-     "s": 68,
-     "e": 69
+     "s": 53,
+     "e": 56
     },
     {
      "w": "mat",
-     "s": 70,
-     "e": 82
+     "s": 56,
+     "e": 61
     },
     {
      "w": "!",
-     "s": 70,
-     "e": 82
+     "s": 56,
+     "e": 61
     },
     {
      "w": "Trois",
-     "s": 106,
-     "e": 113
+     "s": 70,
+     "e": 81
     },
     {
      "w": "petites",
-     "s": 113,
-     "e": 122
+     "s": 81,
+     "e": 87
     },
     {
      "w": "pièces,",
-     "s": 122,
-     "e": 134
+     "s": 87,
+     "e": 102
     },
     {
      "w": "zéro",
-     "s": 140,
-     "e": 148
+     "s": 110,
+     "e": 120
     },
     {
      "w": "dame.",
+     "s": 120,
+     "e": 130
+    },
+    {
+     "w": "Par",
+     "s": 140,
+     "e": 143
+    },
+    {
+     "w": "mes",
+     "s": 143,
+     "e": 149
+    },
+    {
+     "w": "grelots",
      "s": 149,
      "e": 161
     },
     {
-     "w": "Par",
-     "s": 184,
-     "e": 190
-    },
-    {
-     "w": "mes",
-     "s": 191,
-     "e": 193
-    },
-    {
-     "w": "grelots",
-     "s": 194,
-     "e": 206
-    },
-    {
      "w": "!",
-     "s": 194,
-     "e": 206
+     "s": 149,
+     "e": 161
     }
    ],
    "ply": 12
   },
   {
-   "src": "voices/_common/outro-vivant.mp3",
-   "start": 984,
-   "dur": 156,
+   "src": "voices-hugo/_common/outro-vivant.mp3",
+   "start": 1085,
+   "dur": 116,
    "text": "Un piège par jour, et c'est toi qui fais peur. Abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
-     "s": 3,
-     "e": 7
+     "s": 4,
+     "e": 6
     },
     {
      "w": "piège",
-     "s": 8,
+     "s": 6,
      "e": 15
     },
     {
@@ -943,88 +953,113 @@
     },
     {
      "w": "jour,",
-     "s": 21,
-     "e": 30
+     "s": 20,
+     "e": 29
     },
     {
      "w": "et",
-     "s": 39,
+     "s": 38,
      "e": 40
     },
     {
      "w": "c'est",
      "s": 40,
-     "e": 44
+     "e": 45
     },
     {
      "w": "toi",
-     "s": 44,
-     "e": 50
+     "s": 45,
+     "e": 49
     },
     {
      "w": "qui",
-     "s": 50,
+     "s": 49,
      "e": 54
     },
     {
      "w": "fais",
      "s": 54,
-     "e": 58
+     "e": 59
     },
     {
      "w": "peur.",
-     "s": 58,
-     "e": 70
+     "s": 59,
+     "e": 67
     },
     {
      "w": "Abonne-toi",
-     "s": 93,
-     "e": 110
+     "s": 77,
+     "e": 94
     },
     {
      "w": "à",
-     "s": 110,
-     "e": 112
+     "s": 94,
+     "e": 98
     },
     {
      "w": "Fou",
-     "s": 113,
-     "e": 118
+     "s": 98,
+     "e": 104
     },
     {
      "w": "du",
-     "s": 118,
-     "e": 121
+     "s": 104,
+     "e": 108
     },
     {
      "w": "Roi",
-     "s": 122,
-     "e": 132
+     "s": 108,
+     "e": 116
     },
     {
      "w": "!",
-     "s": 122,
-     "e": 132
+     "s": 108,
+     "e": 116
     }
    ]
   }
  ],
  "vivant": {
-  "accroche": {
-   "style": "stop",
-   "texte": "Ne prends PAS cette dame",
-   "fin": 72
+  "titre": "LE MAT DE LÉGAL",
+  "enjeu": [
+   "On t'offre la dame…",
+   "Si tu la prends :",
+   "MAT EN 2 COUPS"
+  ],
+  "introFin": 177,
+  "voixIntro": {
+   "start": 18,
+   "dur": 144
   },
+  "gros": [
+   {
+    "at": 331,
+    "fin": 384,
+    "texte": "PIÈGE !"
+   },
+   {
+    "at": 409,
+    "fin": 462,
+    "texte": "LA DAME EST EMPOISONNÉE"
+   }
+  ],
   "fin": "question",
   "question": "Tu as les noirs. On t'offre la dame. Tu la prends ?",
   "reactions": [
    {
-    "at": 209,
-    "texte": "Gourmand…"
+    "at": 335,
+    "texte": "Il lâche sa dame ?!",
+    "tete": "choque"
    },
    {
-    "at": 705,
-    "texte": "Rideau !"
+    "at": 413,
+    "texte": "Gourmand…",
+    "tete": "moqueur"
+   },
+   {
+    "at": 851,
+    "texte": "Rideau ! Ha ha !",
+    "tete": "mdr"
    }
   ]
  }

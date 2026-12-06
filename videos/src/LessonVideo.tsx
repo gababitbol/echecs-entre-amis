@@ -4,12 +4,12 @@ import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/Fraunces";
 import { Board, T, sideColor, squareXY } from "./Board";
 import { C, LessonVideoData } from "./types";
-import { Accroche, Fin, FouCoin, PhaseBackground, phases, respiration } from "./Vivant";
+import { FOU_DUREE, Fin, FouDebarque, GrosTexte, Intro, PhaseBackground, TitreBande, phases, respiration } from "./Vivant";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "700", "800"], subsets: ["latin", "latin-ext"] });
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const BOARD = 960;
-const BOARD_TOP = 418;
+const BOARD = 1040; // plateau plus grand : moins de vide en haut et en bas
+const BOARD_TOP = 340;
 const CATEGORY: Record<string, string> = { "mat-rapide": "MAT RAPIDE", piege: "PIÈGE", "partie-celebre": "PARTIE CÉLÈBRE" };
 const END: Record<string, string> = {
   mat: "ÉCHEC ET MAT",
@@ -24,10 +24,10 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   return (
     <AbsoluteFill style={{ background: C.bg, fontFamily, color: C.text }}>
       {data.vivant ? <PhaseBackground data={data} /> : <Background />}
-      {!(data.vivant && data.short) && <Title data={data} />}
+      {data.vivant ? <TitreBande data={data} /> : <Title data={data} />}
       <BoardStage data={data} />
-      <PlayerBar data={data} color={data.meta.couleur === "blancs" ? "b" : "w"} top={334} />
-      <PlayerBar data={data} color={data.meta.couleur === "blancs" ? "w" : "b"} top={1394} />
+      <PlayerBar data={data} color={data.meta.couleur === "blancs" ? "b" : "w"} top={264} />
+      <PlayerBar data={data} color={data.meta.couleur === "blancs" ? "w" : "b"} top={1392} />
       <MovePill data={data} />
       <Captions data={data} />
       <ThinkPrompt data={data} />
@@ -36,8 +36,9 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       {data.vivant && !data.short ? <Fin data={data} /> : <Outro data={data} />}
       <ProgressBar data={data} />
       {data.short && !data.vivant && <HookBanner data={data} />}
-      {data.vivant && <Accroche data={data} />}
-      {data.vivant && <FouCoin data={data} />}
+      {data.vivant && <Intro data={data} />}
+      {data.vivant && <GrosTexte data={data} />}
+      {data.vivant && <FouDebarque data={data} />}
       <Watermark />
 
       {/* Musique de fond (faite maison, libre de droits), discrète sous la voix */}
@@ -87,7 +88,17 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       </Sequence>
       {data.vivant?.reactions?.map((r) => (
         <Sequence key={`fou-${r.at}`} from={r.at} durationInFrames={fps} layout="none">
-          <Audio src={staticFile("sfx/ding.wav")} volume={0.3} playbackRate={1.5} />
+          <Audio src={staticFile("sfx/whoosh.wav")} volume={0.5} playbackRate={1.4} />
+        </Sequence>
+      ))}
+      {data.vivant?.reactions?.map((r) => (
+        <Sequence key={`fou-sort-${r.at}`} from={r.at + FOU_DUREE - 11} durationInFrames={fps} layout="none">
+          <Audio src={staticFile("sfx/whoosh.wav")} volume={0.3} playbackRate={1.7} />
+        </Sequence>
+      ))}
+      {data.vivant?.gros?.map((g) => (
+        <Sequence key={`gros-${g.at}`} from={g.at} durationInFrames={fps} layout="none">
+          <Audio src={staticFile("sfx/impact.wav")} volume={0.5} />
         </Sequence>
       ))}
       {data.vivant && (
@@ -149,7 +160,7 @@ const Title: React.FC<{ data: LessonVideoData }> = ({ data }) => {
         position: "absolute",
         left: 80,
         right: 80,
-        top: interpolate(shrink, [0, 1], [640, 120]),
+        top: interpolate(shrink, [0, 1], [640, 96]),
         textAlign: "center",
         opacity: enter * hide,
         translate: `0px ${interpolate(enter, [0, 1], [60, 0])}px`,
@@ -161,7 +172,7 @@ const Title: React.FC<{ data: LessonVideoData }> = ({ data }) => {
         </span>
         <span style={{ color: C.muted, fontWeight: 600, fontSize: interpolate(shrink, [0, 1], [32, 24]), letterSpacing: 1.5 }}>{data.meta.ouverture.toUpperCase()}</span>
       </div>
-      <div style={{ fontSize: interpolate(shrink, [0, 1], [118, 70]), fontWeight: 800, lineHeight: 1.05, letterSpacing: -1 }}>{data.meta.nom}</div>
+      <div style={{ fontSize: interpolate(shrink, [0, 1], [118, 64]), fontWeight: 800, lineHeight: 1.05, letterSpacing: -1 }}>{data.meta.nom}</div>
       <div style={{ fontSize: interpolate(shrink, [0, 1], [54, 0]), fontWeight: 600, color: C.accent, marginTop: interpolate(shrink, [0, 1], [26, 0]), opacity: 1 - shrink }}>
         {data.meta.accroche}
       </div>
@@ -217,7 +228,7 @@ const ThinkPrompt: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const tick = ((total - f) / total) * 3;
   const beat = spring({ frame: Math.round((1 - (tick % 1)) * (total / 3)), fps, config: { damping: 10, stiffness: 200 } });
   return (
-    <div style={{ position: "absolute", top: 1462, left: 60, right: 60, display: "flex", justifyContent: "center", opacity: enter * leave, zIndex: 20 }}>
+    <div style={{ position: "absolute", top: 1474, left: 60, right: 60, display: "flex", justifyContent: "center", opacity: enter * leave, zIndex: 20 }}>
       <div
         style={{
           display: "flex",
@@ -318,7 +329,7 @@ const MovePill: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const mine = side === C.me;
   const bg = p.mark === "??" ? C.danger : p.mark === "!" ? C.good : "rgba(15,31,25,0.94)";
   return (
-    <div style={{ position: "absolute", top: 1478, left: 40, right: 40, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: 1474, left: 40, right: 40, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           display: "flex",
@@ -367,8 +378,8 @@ const PlayerBar: React.FC<{ data: LessonVideoData; color: "w" | "b"; top: number
       style={{
         position: "absolute",
         top,
-        left: 60,
-        right: 60,
+        left: 20,
+        right: 20,
         height: 64,
         display: "flex",
         alignItems: "center",
@@ -396,16 +407,18 @@ const PlayerBar: React.FC<{ data: LessonVideoData; color: "w" | "b"; top: number
 // Sous-titres : chaque mot s'allume au moment exact où Rémy le prononce.
 // Fluides : 2 lignes max, boîte fixe (rien ne bouge), fondu croisé entre les « pages »,
 // mots qui s'éclairent en douceur (pas de saut de couleur ni de taille).
-const CAP_TOP = 1600;
-const CAP_SIZE = 54;
+const CAP_TOP = 1580;
+const CAP_SIZE = 58;
 const CAP_LINE = 1.3;
-const CAP_CHARS = 52; // ≈ 2 lignes de 26 caractères à 54 px sur 920 px
+const CAP_CHARS = 48; // ≈ 2 lignes de 24 caractères à 58 px sur 920 px
 const FADE = 5;
 const Captions: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const frame = useCurrentFrame();
   const end = (x: (typeof data.voices)[number]) => x.start + (x.words?.length ? x.words[x.words.length - 1].e + 12 : x.dur);
   const v = data.voices.find((x) => frame >= x.start - FADE && frame < end(x) + FADE + 1);
   if (!v) return null;
+  // vidéo vivante : pendant l'intro, l'enjeu est déjà écrit en gros
+  if (data.vivant?.introFin && frame < data.vivant.introFin + 6) return null;
   // pendant « À toi de jouer », la carte suffit : pas de sous-titres par-dessus
   if (data.plies.some((p) => p.think !== undefined && frame >= p.think && frame < p.start)) return null;
   // minutage des mots : exact s'il existe, sinon estimé sur la longueur
