@@ -5,6 +5,7 @@ import { sounds } from "../sounds.js"
 import { recordAttempt, niceDate, NEEDED } from "../trapbook.js"
 import Paywall from "../ui/Paywall.jsx"
 import { t } from "../i18n/index.js"
+import { dire } from "../fou/fou.js"
 
 const GREEN = "--sq-good-strong"
 
@@ -47,10 +48,12 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
       else if (expected.san.includes("+")) sounds.check()
       else if (expected.captured) sounds.capture()
       else sounds.move()
+      if (!missed && hint === 0) dire(expected.san.includes("#") ? "mat" : "beauCoup")
       finish(!missed && hint === 0)
       return true
     }
     sounds.capture()
+    if (!missed) dire("rate")
     setMissed(true)
     setHint((h) => Math.min(2, h + 1))
     return false

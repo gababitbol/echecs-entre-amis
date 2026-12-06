@@ -10,6 +10,7 @@ import { Case } from "./Club.jsx"
 import { choisirOffreTest, offreActuelle, prix } from "../abonnement.js"
 import { accountsReady, signInWithGoogle, signOut } from "../account.js"
 import { isMuted, setMuted } from "../sounds.js"
+import { MODES, getFouMode, setFouMode } from "../fou/fou.js"
 import Tabs from "../ui/Tabs.jsx"
 import { getThemeChoice, setThemeChoice } from "../ui/theme.js"
 import { useUser } from "./Account.jsx"
@@ -31,6 +32,7 @@ export default function MeSpace() {
   const club = useClub()
   const [muted, setMutedState] = useState(isMuted)
   const [theme, setTheme] = useState(getThemeChoice)
+  const [fouMode, setFouModeState] = useState(getFouMode)
   const [error, setError] = useState(null)
 
   const book = getBook()
@@ -108,6 +110,10 @@ export default function MeSpace() {
           <span className="me-row-label">Apparence</span>
           <Tabs label="Apparence" value={theme} onChange={(t) => { setTheme(t); setThemeChoice(t) }}
             items={[{ id: "dark", label: "Sombre" }, { id: "light", label: "Clair" }, { id: "system", label: "Téléphone" }]} />
+        </div>
+        <div className="me-theme">
+          <span className="me-row-label">Le Fou</span>
+          <Tabs label="Le Fou commente tes parties" value={fouMode} onChange={(m) => { setFouModeState(m); setFouMode(m) }} items={MODES} />
         </div>
         <Row icon="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6" label="Sons du jeu"
           toggle={!muted} onClick={() => { setMuted(!muted); setMutedState(!muted) }} />

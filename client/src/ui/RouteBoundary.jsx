@@ -1,5 +1,6 @@
 import { Component } from "react"
 import ErrorState from "./ErrorState.jsx"
+import { replique } from "../fou/fou.js"
 
 // Filet de sécurité des pages chargées à la demande : si le morceau de page ne
 // se télécharge pas (hors ligne, mise à jour du site…), on n'écrase pas l'appli :
@@ -15,7 +16,7 @@ export default class RouteBoundary extends Component {
       <main className="page form-page">
         <ErrorState
           title={offline ? "Tu es hors ligne" : "Cette page n'a pas voulu s'ouvrir"}
-          text={offline ? "Même un Fou a besoin d'Internet pour aller chercher cette page. Reconnecte-toi, puis réessaie." : "Le Fou a trébuché sur sa robe. Réessaie, ça devrait passer."}
+          text={offline ? "Même un Fou a besoin d'Internet pour aller chercher cette page. Reconnecte-toi, puis réessaie." : `« ${replique("erreur")} » Réessaie, ça devrait passer.`}
           onRetry={() => location.reload()}
         />
       </main>

@@ -6,6 +6,8 @@ import { usePath, useScrollRestore } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
 import OfflineBanner from "./ui/OfflineBanner.jsx"
 import RouteBoundary from "./ui/RouteBoundary.jsx"
+import FouBulle from "./fou/FouBulle.jsx"
+import { saluer } from "./fou/fou.js"
 import ToastHost from "./ui/Toast.jsx"
 import InstallHint from "./ui/InstallHint.jsx"
 import Skeleton from "./ui/Skeleton.jsx"
@@ -64,6 +66,9 @@ export default function App() {
   else if (path === "/design") page = <DesignPage />
   else page = <Feed />
 
+  // Le Fou salue : retour après une absence, ou bonjour le matin (pas pendant la présentation)
+  useEffect(() => { if (welcome) return; const t = setTimeout(saluer, 1500); return () => clearTimeout(t) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
   // Titre de l'onglet (et de la page pour Google) selon la page
   useEffect(() => {
     const base = "Fou du Roi"
@@ -93,6 +98,7 @@ export default function App() {
     >
       <OfflineBanner />
       <ToastHost />
+      <FouBulle />
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
       {!fullGame && page.type !== Feed && <InstallHint />}
       {!fullGame && <TabBar path={path} />}

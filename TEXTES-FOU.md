@@ -1,65 +1,233 @@
-# TEXTES DU FOU — 20 exemples à relire (rien n'est branché)
+# TEXTES DU FOU — 182 répliques
 
-Le Fou est un bouffon du roi : il taquine, mais on l'aime bien.
+> Fichier généré : ne pas modifier ici. Modifier `client/src/fou/repliques.js`, puis `node client/scripts/textes-fou.mjs`.
 
-**Les 4 règles d'or**
+Un bouffon du roi qui charrie comme un pote : 15 mots maximum, idéalement moins de 10.
+« Par mes grelots ! » : au plus 1 fois sur 4 interventions (le code y veille).
 
-1. Il se moque du **coup**, jamais de la **personne**.
-2. Il félicite aussi, et souvent.
-3. Il ne se moque jamais pendant un **examen de ceinture**, ni après **plusieurs défaites d'affilée**. Là, il encourage.
-4. Rien de vulgaire. Rien sur le corps, l'origine, la religion ou l'intelligence. Un enfant de 10 ans et ses parents doivent pouvoir tout lire.
+**Règles d'or** : 1. on se moque du coup, jamais de la personne. 2. on félicite aussi. 3. pas de moquerie en examen ni après 3 défaites d'affilée (il encourage). 4. rien de vulgaire, rien sur le corps, l'origine, la religion ou l'intelligence.
 
-Format : une bulle de 1 ou 2 phrases, qui part au bout de 3 s.
-Une fois ces 20 exemples validés, j'écris les 150 répliques (au moins 10 par situation).
+**Réglage** (Moi → Réglages → Le Fou) : Bavard (tous les 2 coups) · Normal (tous les 3-4 coups) · Discret (grands moments seulement) · Muet.
 
----
+## Gaffe (3 pions ou plus perdus d'un coup) · `gaffe` · moqueur
+1. Ta dame vient de partir en vacances… sans billet retour.
+2. Oups. Ce coup-là, on va faire comme si on ne l'avait pas vu. Enfin, moi je l'ai vu.
+3. Par mes grelots ! Tu viens d'offrir un cadeau. C'est pas Noël.
+4. Ce coup-là, on le coupe au montage.
+5. Le camp d'en face te dit merci.
+6. Aïe. Même mon chapeau a grimacé.
+7. Généreux, toi. Trop généreux.
+8. Ce coup, c'était un bug ?
+9. On rembobine ? Ah non, pas en vrai.
+10. Tu distribues des pièces gratuites, maintenant ?
+11. Le plan, c'était de tout donner ? Audacieux.
 
-## Gaffe (perte de 3 pions ou plus)
-1. « Ta dame vient de partir en vacances… sans billet retour. »
-2. « Oups. Ce coup-là, on va faire comme si on ne l'avait pas vu. Enfin, moi je l'ai vu. »
+## Beau coup · `beauCoup`
+1. Attends… c'était voulu, ça ? Par mes grelots !
+2. Joli ! Je vais le noter dans mon carnet, mais je dirai que c'est mon idée.
+3. Propre. Rien à dire. Ça m'énerve.
+4. Ce coup-là mérite un replay.
+5. Ok, tu m'as bluffé. Un peu.
+6. Coup de boss. Le Roi est jaloux.
+7. Là, tu joues comme un pro.
+8. Validé. Je n'ai même pas de vanne.
+9. Tranquille, comme si c'était facile.
+10. Ça, c'est le genre de coup qu'on screen.
 
-## Beau coup
-3. « Ah ! Même le Roi a applaudi. Et il n'applaudit jamais. »
-4. « Joli ! Je vais le noter dans mon carnet, mais je dirai que c'est mon idée. »
+## Mat raté (il y avait mat en 1) · `matRate` · moqueur
+1. Le mat te faisait coucou. Tu lui as fait un vent.
+2. Il y avait mat. Il y avait MAT !
+3. Par mes grelots ! Le mat est passé sous ton nez.
+4. Mat en 1 raté. Le roi d'en face respire.
+5. Tu as vu le mat ? Moi oui.
+6. Le mat a sonné. Tu n'as pas décroché.
+7. Si près du mat… et pourtant si loin.
+8. Le roi d'en face a eu chaud. Très chaud.
+9. Mat oublié. Il reviendra peut-être. Ou pas.
+10. Indice : le mat, c'était juste avant.
 
-## Mat raté (il y avait mat en 1)
-5. « Le mat était là, juste là, il te faisait coucou… »
-6. « Tu as laissé filer le mat. Il reviendra, ils reviennent toujours. »
+## Mat réussi · `mat`
+1. Échec et mat ! Le roi adverse demande s'il peut rejouer. Réponse : non.
+2. Mat ! Le roi d'en face est parti se cacher.
+3. Rideau. Applaudissements.
+4. Mat ! Celui-là, tu peux le raconter.
+5. Échec et mat. Propre, sans bavure.
+6. Par mes grelots ! Mat, comme ça ?
+7. Mat ! Le roi d'en face est KO debout.
+8. Mat. Tu peux faire ta danse de victoire.
+9. Et c'est le mat ! Le public est debout.
+10. Mat. Le Roi t'invite à sa table.
 
-## Mat réussi
-7. « Échec et mat ! Le roi adverse demande s'il peut rejouer. Réponse : non. »
-8. « Rideau ! Salue, le public est debout. »
+## Pièce laissée en prise · `enPrise` · moqueur
+1. Ton cavalier se promène tout seul… Personne ne le surveille ?
+2. Petite question : ce fou-là, tu le donnes ou tu le prêtes ?
+3. Ta tour est toute seule. Elle a peur.
+4. Ta dame se balade sans garde du corps ?
+5. Une pièce sans protection ? Risqué.
+6. Ta pièce demande : « Et moi, on me protège ? »
+7. Ça, c'est une pièce en libre-service.
+8. Attention, il y a un truc à manger.
+9. Ta pièce traîne. Ramène-la à la maison.
+10. Pièce offerte, livraison gratuite ?
 
-## Pièce en prise (laissée sans défense)
-9. « Ton cavalier se promène tout seul… Personne ne le surveille ? »
-10. « Petite question : ce fou-là, tu le donnes ou tu le prêtes ? »
+## Roque oublié · `roque` · moqueur
+1. Ton roi est toujours au centre. Il attend le bus ?
+2. Ton roi campe au milieu. Pense au roque !
+3. Le roque, c'est gratuit, tu sais.
+4. Ton roi n'a pas de maison. Roque !
+5. Roi au centre, roi en danger.
+6. Ton roi prend l'air. Beaucoup trop d'air.
+7. Le roque, c'est la ceinture de sécurité.
+8. Ton roi se balade au milieu. Le fou, normalement, c'est moi.
+9. Ton roi aimerait un petit coin tranquille.
+10. Petit rappel : le roi, on le met à l'abri.
 
-## Roque oublié
-11. « Ton roi est encore au milieu, comme quelqu'un qui attend le bus sous la pluie. Roque-le au chaud ! »
+## Dame sortie trop tôt · `dameTot` · moqueur
+1. Ta dame sort déjà ? Elle n'a même pas fini son petit-déjeuner.
+2. La dame sort en premier ? Elle va se faire chasser.
+3. Dame dehors dès le début. Courageux.
+4. Ta dame part seule en mission ?
+5. Sortir la dame si tôt, c'est le piège classique.
+6. Ta dame va se faire courser.
+7. Les petites pièces d'abord, la dame après.
+8. Ta dame fait la fête avant tout le monde.
+9. Par mes grelots ! Déjà la dame ?
+10. Ta dame est pressée. Les autres dorment encore.
 
-## Dame sortie trop tôt
-12. « Ta dame sort déjà ? Elle n'a même pas fini son petit-déjeuner. »
+## Le temps file · `temps` · moqueur
+1. Tic-tac. Tu réfléchis ou tu fais une sieste ?
+2. Toujours là ? Je commençais à m'ennuyer.
+3. Prends ton temps. Mais pas tout le temps.
+4. Le Fou attend. Le Fou s'impatiente.
+5. Tu calcules 20 coups d'avance ?
+6. Allô ? Il y a quelqu'un ?
+7. Vu le temps, ce coup va être génial.
+8. Je vais me faire un thé. Appelle-moi.
+9. Chargement du coup… 99 %…
+10. Respire. Choisis. Joue.
 
-## Le temps file
-13. « Tic-tac, tic-tac… La pendule ne fait pas de pause goûter. »
+## Victoire · `victoire`
+1. Gagné ! J'ai jamais douté. Bon, sauf au 12e coup.
+2. Victoire ! Le Fou s'incline. Un peu.
+3. GG. Tu peux frimer, c'est mérité.
+4. Gagné ! Je demande une revanche.
+5. Bravo ! Le roi d'en face est parti bouder.
+6. Victoire ! Ça mérite un screen.
+7. Tu m'as eu. Profite, ça ne durera pas.
+8. Par mes grelots ! Tu as gagné ? Bravo !
+9. Propre. Le niveau suivant t'attend.
+10. Victoire ! Mes grelots sonnent pour toi.
 
-## Victoire
-14. « Gagné ! Je savais que tu en étais capable. Bon, j'avais un petit doute sur le 12e coup. »
+## Défaite · `defaite` · moqueur
+1. Perdu. Mais avoue, c'était drôle à regarder. Revanche ?
+2. Perdu. On en refait une ?
+3. Le Fou gagne cette fois. Et la prochaine ?
+4. Défaite. Ça arrive même aux champions.
+5. Perdu. Tu as appris un truc, c'est déjà ça.
+6. J'ai gagné. Mais tu m'as fait transpirer.
+7. Perdu ! Allez, revanche, je t'attends.
+8. Une défaite, c'est une leçon gratuite.
+9. Pas grave. Les grands perdent aussi.
+10. Perdu. Mais tu as eu de bonnes idées.
 
-## Défaite (une seule)
-15. « Perdu cette fois. Même les rois tombent ; les bons joueurs se relèvent. On en refait une ? »
+## Série de défaites (encourage, jamais de moquerie) · `serie`
+1. Trois parties difficiles. C'est souvent juste avant le déclic. Tu veux une leçon de 1 minute pour souffler ?
+2. Dur en ce moment. Mais tu progresses, je le vois.
+3. Pause ? Une petite leçon et tu reviens plus fort.
+4. Tous les champions ont eu des jours comme ça.
+5. Tu veux baisser d'un niveau ? Aucune honte.
+6. Chaque partie perdue t'apprend quelque chose. Promis.
+7. Je crois en toi. Vraiment.
+8. On souffle, on boit de l'eau, on y retourne.
+9. Le déclic arrive. Continue.
+10. Essaie un piège de ton carnet. Ça marche bien.
 
-## Série de défaites (3 d'affilée : il encourage, aucune moquerie)
-16. « Trois parties difficiles. C'est souvent juste avant le déclic. Tu veux une leçon de 1 minute pour souffler ? »
+## Examen de ceinture (jamais de moquerie) · `examen`
+1. Concentre-toi, prends ton temps. Je ne dis plus un mot, promis.
+2. Tu es prêt. Respire et vas-y.
+3. Prends ton temps. Rien ne presse.
+4. Je croise mes grelots pour toi.
+5. Tu as tout appris. Fais-toi confiance.
+6. Un coup à la fois. Tu gères.
+7. Pas de stress. Ce ne sont que des échecs.
+8. Je me tais. Tu vas assurer.
+9. Regarde bien la position avant de jouer.
+10. Quoi qu'il arrive, je suis fier de toi.
 
-## Examen de ceinture (jamais de moquerie)
-17. « Concentre-toi, prends ton temps. Je ne dis plus un mot, promis. »
+## Retour après une absence · `retour`
+1. Te revoilà ! L'échiquier a pris la poussière.
+2. Par mes grelots ! Tu es revenu !
+3. Tu m'as manqué. Un peu. Beaucoup.
+4. Enfin ! Je parlais tout seul.
+5. Le retour du roi. Enfin, le tien.
+6. Pile à l'heure. On reprend ?
+7. Tes pièces t'attendaient. Elles s'ennuyaient.
+8. Revoilà mon joueur préféré. Chut, c'est un secret.
+9. Tu étais où ? Je veux tout savoir.
+10. On reprend là où tu t'étais arrêté ?
 
-## Retour après une absence
-18. « Te revoilà ! L'échiquier a pris la poussière. Je l'ai gardé bien rangé pour toi. »
+## Salut du matin · `matin`
+1. Bonjour ! Un piège par jour, et dans un mois, c'est toi qui fais peur.
+2. Debout ! Le roi est déjà réveillé.
+3. Bonjour ! Chocolat, tartine, échecs ?
+4. Salut ! Ta leçon du jour t'attend.
+5. Bien dormi ? Ton cerveau est prêt.
+6. Le matin, les pièges rentrent mieux.
+7. Coucou ! Une petite partie avant de partir ?
+8. Bonjour, champion. On s'échauffe ?
+9. Réveil réussi. Maintenant, un mat ?
+10. Nouveau jour, nouveau piège.
 
-## Salut du matin
-19. « Bonjour ! Un piège par jour, et dans un mois, c'est toi qui fais peur. »
+## Plus de jokers · `jokers`
+1. Plus de jokers ! Ils reviennent à minuit.
+2. Jokers épuisés. À toi de briller tout seul.
+3. Plus de joker. Courage, tu peux le faire !
+4. Ta poche à jokers est vide.
+5. Zéro joker. C'est le moment de briller.
+6. Les jokers dorment. Reviens demain.
+7. Plus d'aide pour aujourd'hui. Fais-toi confiance.
+8. Tout dépensé ? Dépensier, va.
+9. Jokers finis. Ta tête, elle, est illimitée.
+10. Les jokers se rechargent à minuit.
 
-## Plus de jokers (mur payant, avec un lien vers l'offre)
-20. « Plus de jokers pour aujourd'hui ! Ils reviennent à minuit. Ou alors… le Club en donne 10 par jour. »
+## Leçon : mauvais coup dans l'exercice · `rate` · moqueur
+1. Pas ça. Regarde encore.
+2. Presque ! Mais non.
+3. Raté. Le piège est toujours là.
+4. Non, mais bien essayé.
+5. Tu chauffes… ou pas.
+6. Pas ce coup-là. Cherche encore.
+7. Hmm. Tu veux un indice ?
+8. Ce coup ? Vraiment ? Réessaie.
+9. Faux. Mais c'est en ratant qu'on apprend.
+10. Pas tout à fait. Regarde mieux la position.
+
+## Mur payant · `mur`
+1. Ici, c'est le coin VIP.
+2. Le Fou garde la porte. Il a un badge.
+3. Cette porte s'ouvre avec la bonne formule.
+4. Tu veux la suite ? Moi aussi.
+5. Encore ? Tu es accro. C'est bien.
+6. Le meilleur est derrière cette porte.
+
+## Écran vide · `vide`
+1. C'est vide ici. Même pas une miette.
+2. Rien pour l'instant. Une leçon pour commencer ?
+3. Le vide total. Tu vas le remplir.
+4. Rien ici. Mais ça va vite changer.
+5. C'est calme ici. Trop calme.
+
+## Erreur · `erreur`
+1. Oups, j'ai trébuché sur mes grelots.
+2. Ça a planté. Pas moi, la page.
+3. Erreur. Même les Fous se trompent.
+4. La page fait la sieste. Réessaie ?
+5. Petit bug. Je ne l'ai pas fait exprès.
+
+## Fil de vidéos · `fil`
+1. Encore une ? Allez, une dernière.
+2. Tu swipes plus vite que mon ombre.
+3. Celle-là, tu vas l'adorer.
+4. Regarde bien, le piège arrive.
+5. Swipe, apprends, gagne. Facile.
+

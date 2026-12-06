@@ -6,6 +6,7 @@ import { MovesStrip, Sheet } from "./RoomGame.jsx"
 import { navigate } from "../router.jsx"
 import { bestMove, warmEngine } from "../engine.js"
 import { getGameStatus } from "../gameStatus.js"
+import { useFouPartie } from "../fou/useFouPartie.js"
 import { sounds } from "../sounds.js"
 import { markActive } from "../progress.js"
 import { peutAcceder } from "../abonnement.js"
@@ -132,6 +133,7 @@ function Game({ initial }) {
   const status = getGameStatus(game.g)
   const over = status.over || resigned
   const n = moves.length
+  useFouPartie({ moves, me, over, winner: status.winner, resigned, mate: status.reason === "checkmate" })
 
   useEffect(() => {
     write(SAVE, { level: initial.level, me, moves, resigned, over })
