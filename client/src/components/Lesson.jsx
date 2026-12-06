@@ -16,6 +16,7 @@ import { recordAttempt } from "../trapbook.js"
 import { canWatch, countView } from "../club.js"
 import Paywall from "../ui/Paywall.jsx"
 import Level from "./Level.jsx"
+import Icon from "./Icons.jsx"
 
 const GREEN = "--sq-good-strong"
 
@@ -67,10 +68,10 @@ function LessonPlayer({ lesson }) {
           </p>
         </div>
 
-        <div className="segmented two">
-          <button className={mode === "video" ? "active" : ""} onClick={() => setMode("video")}>▶ {t("lesson.watch")}</button>
-          <button className={mode === "practice" ? "active" : ""} onClick={() => setMode("practice")}>♟ {t("lesson.practice")}</button>
-        </div>
+        {/* Une seule action : la vidéo. « À toi » arrive à la fin (audit U7). */}
+        {mode === "practice" && (
+          <button className="link-back" onClick={() => setMode("video")}>← {t("lesson.watch")} la vidéo</button>
+        )}
 
         {mode === "video" && videos[lesson.id] && !allowed ? (
           <Paywall compact onLater={() => navigate("/lecons")} />
@@ -96,6 +97,8 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   const [slow, setSlow] = useState(() => readPref("lessonSlow", false) && !!marks.l)
   const [, setRetry] = useState(0)
   const [ended, setEnded] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [progress, setProgress] = useState(0)
   const resume = useRef(null) // { time, play } à appliquer quand l'autre vidéo est prête
   const src = videoUrl(`${lesson.id}${slow ? "-lent" : ""}`)
 
@@ -106,8 +109,23 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   const resumeTimer = useRef(null)
   useEffect(() => () => clearTimeout(resumeTimer.current), [])
 
+  function togglePlay() {
+    const v = ref.current
+    if (!v || asking) return
+    if (v.paused) v.play().catch(() => {})
+    else v.pause()
+  }
+
+  function seek(e) {
+    const v = ref.current
+    if (!v || !v.duration) return
+    const r = e.currentTarget.getBoundingClientRect()
+    v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * v.duration
+  }
+
   function onTime() {
     const v = ref.current
+    if (v && v.duration) setProgress(v.currentTime / v.duration)
     if (!v || asking) return
     for (const q of quiz) {
       const [ply, think, start] = q
@@ -155,24 +173,40 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   return (
     <>
       <div className="motion-video">
+        {/* Lecteur maison : pas de menu natif (téléchargement), un grand bouton lecture (audit U5) */}
         <video
           ref={ref}
           key={src}
           src={src}
           poster={posters[lesson.id]}
           className={asking ? "under-quiz" : undefined}
-          controls={!asking}
           playsInline
           preload="metadata"
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          disableRemotePlayback
+          onContextMenu={(e) => e.preventDefault()}
           onLoadedMetadata={onLoaded}
           onError={() => videoFailed(`${lesson.id}${slow ? "-lent" : ""}`) && setRetry((n) => n + 1)}
           onTimeUpdate={onTime}
-          onPlay={() => setEnded(false)}
+          onPlay={() => { setEnded(false); setPlaying(true) }}
+          onPause={() => setPlaying(false)}
           onEnded={() => {
             setEnded(true)
+            setPlaying(false)
             saveProgress(lesson.id, { vu: true })
           }}
         />
+        {!asking && (
+          <button className="mv-tap" onClick={togglePlay} aria-label={playing ? "Pause" : t("lesson.watch")}>
+            {!playing && <span className="mv-play" aria-hidden="true"><Icon name="play" size={44} /></span>}
+          </button>
+        )}
+        {!asking && (
+          <div className="mv-progress" onClick={seek} role="presentation">
+            <span style={{ transform: `scaleX(${progress})` }} />
+          </div>
+        )}
         {asking && (
           <div className="quiz-overlay">
             <QuizBoard
@@ -187,10 +221,9 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
       </div>
 
       {marks.l && !asking && (
-        <div className="segmented two speed-switch" role="group" aria-label={t("lesson.speed")}>
-          <button className={!slow ? "active" : ""} onClick={() => changeSpeed(false)}>×1 {t("lesson.speedNormal")}</button>
-          <button className={slow ? "active" : ""} onClick={() => changeSpeed(true)}>×0,5 {t("lesson.speedSlow")}</button>
-        </div>
+        <button className={`speed-pill ${slow ? "on" : ""}`} aria-pressed={slow} onClick={() => changeSpeed(!slow)} title={t("lesson.speed")}>
+          ×0,5 · {t("lesson.speedSlow")}
+        </button>
       )}
 
       {ended && (

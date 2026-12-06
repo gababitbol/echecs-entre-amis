@@ -9,6 +9,10 @@ import { applyTheme } from "./ui/theme.js"
 
 applyTheme()
 
+// Lien de partie reçu d'un ami : on lance la connexion au serveur tout de suite,
+// en même temps que le chargement de la page de partie (audit U11).
+if (/^\/partie\//.test(location.pathname)) import("./net.js").then((m) => m.connectSocket())
+
 initAccount().catch(() => {})
 
 createRoot(document.getElementById("root")).render(

@@ -88,12 +88,12 @@
 
   /* Ceintures (illustration de bienvenue) */
   --belt-1: #ffffff;
-  --belt-2: #7fd06a;
+  --belt-2: #f2cf3c;
   --belt-3: #f08a24;
   --belt-4: #2fa84f;
   --belt-5: #2f6fe0;
   --belt-6: #7a4b2a;
-  --belt-7: #1b3328;
+  --belt-7: #14161b;
 
   /* Barre d'onglets */
   --tabbar-bg: color-mix(in srgb, var(--bg-deep) 94%, transparent);
@@ -175,12 +175,12 @@
   --clock-on-text: #ffffff;
 
   --belt-1: #ffffff;
-  --belt-2: #7fd06a;
+  --belt-2: #f2cf3c;
   --belt-3: #f08a24;
   --belt-4: #2fa84f;
   --belt-5: #2f6fe0;
   --belt-6: #7a4b2a;
-  --belt-7: #1b3328;
+  --belt-7: #14161b;
 
   --tabbar-bg: color-mix(in srgb, var(--surface-1) 94%, transparent);
 

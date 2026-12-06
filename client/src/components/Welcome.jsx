@@ -1,12 +1,14 @@
 import { useRef, useState } from "react"
 import Icon from "./Icons.jsx"
 
-// Première visite : 3 écrans (Regarde, Joue, Gagne ta ceinture), qu'on peut passer.
-// Ensuite, direct sur le fil vidéo. Ne revient plus jamais.
+// Présentation en 3 écrans (Regarde, Joue, Gagne ta ceinture).
+// Plus montrée à l'arrivée : la 1re vidéo démarre tout de suite, avec une bulle
+// « Glisse vers le haut » (audit U1). On la revoit seulement depuis Moi → Réglages.
 const KEY = "welcomed"
+const AGAIN = "welcomeAgain"
 
 export function shouldWelcome() {
-  try { return !localStorage.getItem(KEY) } catch { return false }
+  try { return sessionStorage.getItem(AGAIN) === "1" } catch { return false }
 }
 
 const MINI = ["r", "", "", "q", "k", "", "", "r", "p", "p", "", "", "", "p", "p", "p", "", "", "n", "", "", "", "", "", "", "", "b", "", "p", "", "", "Q"]
@@ -54,7 +56,7 @@ export default function Welcome({ onDone }) {
   const track = useRef(null)
 
   function finish() {
-    try { localStorage.setItem(KEY, "1") } catch { /* rien */ }
+    try { localStorage.setItem(KEY, "1"); sessionStorage.removeItem(AGAIN) } catch { /* rien */ }
     // Le tap compte comme geste : le fil peut activer le son tout de suite.
     window.dispatchEvent(new Event("feed:unlock"))
     onDone()

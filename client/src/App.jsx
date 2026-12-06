@@ -1,6 +1,5 @@
-import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage } from "./components/Tabs.jsx"
+import { TabBar } from "./components/Tabs.jsx"
 import { lazy, Suspense, useEffect, useState } from "react"
-import Intro from "./components/Intro.jsx"
 import Feed from "./components/Feed.jsx"
 import Welcome, { shouldWelcome } from "./components/Welcome.jsx"
 import { usePath } from "./router.jsx"
@@ -10,6 +9,10 @@ import ToastHost from "./ui/Toast.jsx"
 
 // Pages chargées à la demande : le fil vidéo (accueil) ne charge que ce qu'il lui faut.
 const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
+const VideosPage = named(() => import("./components/Tabs.jsx"), "VideosPage")
+const PlayPage = named(() => import("./components/Tabs.jsx"), "PlayPage")
+const BeltsPage = named(() => import("./components/Tabs.jsx"), "BeltsPage")
+const AnalysisPage = named(() => import("./components/Tabs.jsx"), "AnalysisPage")
 const LocalGame = lazy(() => import("./components/LocalGame.jsx"))
 const CreateRoom = lazy(() => import("./components/CreateRoom.jsx"))
 const JoinRoom = lazy(() => import("./components/JoinRoom.jsx"))
@@ -86,7 +89,6 @@ export default function App() {
     >
       <OfflineBanner />
       <ToastHost />
-      {!roomMatch && <Intro />}
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
       {!fullGame && <TabBar path={path} />}
       <div className="app-main" key={path}><Suspense fallback={<div className="page-loading" aria-busy="true"><span className="spinner big" /></div>}>{page}</Suspense></div>

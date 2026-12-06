@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Link, navigate } from "../router.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress, saveProgress } from "../progress.js"
 import videos from "../videos.json"
 import posters from "../posters.json"
 import { videoUrl, videoFailed } from "../media.js"
-import QuizBoard from "./QuizBoard.jsx"
 import Icon from "./Icons.jsx"
 import Paywall from "../ui/Paywall.jsx"
 import { canWatch, countView } from "../club.js"
+
+// L'échiquier (chess.js + react-chessboard) n'est chargé qu'au moment de « À toi de jouer ».
+const QuizBoard = lazy(() => import("./QuizBoard.jsx"))
 
 // Durée avant la leçon suivante : la barre .next-count lit la même valeur (--dur-autonext).
 const AUTO_NEXT_MS = 6000
@@ -40,12 +42,14 @@ export default function Feed() {
   const [progress, setProgress] = useState(0)
   const [asking, setAsking] = useState(null) // [demi-coup, réflexion, coup]
   const [ended, setEnded] = useState(false)
-  const [swiped, setSwiped] = useState(() => sessionStorage.getItem("swiped") === "1")
+  const [swiped, setSwiped] = useState(() => { try { return localStorage.getItem("swiped") === "1" } catch { return true } })
   const [likes, setLikes] = useState(readLikes)
   const [burst, setBurst] = useState(0)
   const [locked, setLocked] = useState(false)
   const [clubTick, setClubTick] = useState(0)
   const [warm, setWarm] = useState(false) // la vidéo en cours joue bien : on peut charger la suivante
+  // Dès que la vidéo joue bien, on prépare l'échiquier de « À toi de jouer » en arrière-plan.
+  useEffect(() => { if (warm) import("./QuizBoard.jsx") }, [warm])
   const [, setRetry] = useState(0)
   useEffect(() => {
     const on = () => setClubTick((n) => n + 1)
@@ -105,7 +109,7 @@ export default function Feed() {
     if (i !== active && i >= 0 && i < list.length) {
       setActive(i)
       setWarm(false)
-      if (!swiped) { setSwiped(true); sessionStorage.setItem("swiped", "1") }
+      if (!swiped) { setSwiped(true); try { localStorage.setItem("swiped", "1") } catch { /* rien */ } }
     }
   }
 
@@ -276,20 +280,21 @@ export default function Feed() {
 
               <div className="feed-rail">
                 <button className={`rail-btn ${likes.has(l.id) ? "liked" : ""}`} onClick={() => like(!likes.has(l.id))} aria-pressed={likes.has(l.id)}>
-                  <Icon name={likes.has(l.id) ? "heartFill" : "heart"} size={30} /><small>J'aime</small>
+                  <Icon name={likes.has(l.id) ? "heartFill" : "heart"} size={26} /><small className="sr-only">J'aime</small>
                 </button>
                 <button className="rail-btn" onClick={() => navigate(`/ecole/${l.id}`)}>
-                  <Icon name="jouer" size={30} /><small>Rejouer</small>
+                  <Icon name="jouer" size={26} /><small className="sr-only">Rejouer sur l'échiquier</small>
                 </button>
                 <button className="rail-btn" onClick={share}>
-                  <Icon name="share" size={30} /><small>Partager</small>
+                  <Icon name="share" size={26} /><small className="sr-only">Partager</small>
                 </button>
                 <Link to="/lecons" className="rail-btn">
-                  <Icon name="grid" size={30} /><small>Toutes</small>
+                  <Icon name="grid" size={26} /><small className="sr-only">Toutes les leçons</small>
                 </Link>
               </div>
 
-              <div className="feed-info">
+              {/* Le titre est déjà dans la vidéo : ici, seulement pour les lecteurs d'écran */}
+              <div className="feed-info sr-only">
                 <small className="feed-cat">{CATEGORY[l.categorie] ?? "Leçon"} · tu joues les {l.couleur}</small>
                 <strong>{l.nom}</strong>
                 <span>{l.accroche}</span>
@@ -307,6 +312,7 @@ export default function Feed() {
 
               {asking && (
                 <div className="feed-quiz" role="dialog" aria-label="À toi de jouer">
+                  <Suspense fallback={<div className="page-loading"><span className="spinner big" /></div>}>
                   <QuizBoard
                     key={`${l.id}-${asking[0]}`}
                     lesson={l}
@@ -315,6 +321,7 @@ export default function Feed() {
                     onDone={() => { resumeTimer.current = setTimeout(continueVideo, 2200) }}
                     actions={(r) => r && <button className="btn primary small" onClick={continueVideo}>Voir la suite</button>}
                   />
+                  </Suspense>
                 </div>
               )}
 

@@ -8,6 +8,7 @@ import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
 import LessonTile from "./LessonTile.jsx"
 import Icon from "./Icons.jsx"
+import { ProgressBar } from "../ui/Progress.jsx"
 import { useUser, AccountCard } from "./Account.jsx"
 import { accountsReady } from "../account.js"
 import { getClub, freeLeft, freePerDay } from "../club.js"
@@ -17,15 +18,15 @@ export const TABS = [
   { id: "videos", to: "/", label: "Vidéos" },
   { id: "jouer", to: "/jouer", label: "Jouer" },
   { id: "ceintures", to: "/ceintures", label: "Ceintures" },
-  { id: "analyse", to: "/analyse", label: "Analyse" },
+  { id: "carnet", to: "/carnet", label: "Carnet" },
   { id: "moi", to: "/moi", label: "Moi" },
 ]
 
 export function tabOf(path) {
   if (/^\/(jouer|creer|rejoindre|partie|salle|local|robot)/.test(path)) return "jouer"
   if (path.startsWith("/ceintures")) return "ceintures"
-  if (path.startsWith("/analyse")) return "analyse"
-  if (/^\/(moi|carnet|club|compte)/.test(path)) return "moi"
+  if (path.startsWith("/carnet")) return "carnet"
+  if (/^\/(moi|club|compte|analyse)/.test(path)) return "moi"
   return "videos"
 }
 
@@ -40,9 +41,9 @@ export function TabBar({ path }) {
       </Link>
       {TABS.map((tab) => (
         <Link key={tab.id} to={tab.to} className={`tab ${active === tab.id ? "active" : ""}`}>
-          <span className="tab-icon" aria-hidden="true"><Icon name={tab.id} /></span>
+          <span className="tab-icon" aria-hidden="true"><Icon name={tab.id === "carnet" ? "cards" : tab.id} /></span>
           <span className="tab-label">{tab.label}</span>
-          {tab.id === "moi" && due > 0 && <span className="tab-badge" aria-label={`${due} à réviser`}>{due}</span>}
+          {tab.id === "carnet" && due > 0 && <span className="tab-badge" aria-label={`${due} à réviser`}>{due}</span>}
         </Link>
       ))}
     </nav>
@@ -167,15 +168,70 @@ export function PlayPage() {
   )
 }
 
+// Les ceintures, comme au judo. En attendant les examens, la ceinture suit ta vraie
+// progression : leçons regardées et cartes du carnet gagnées (audit U6).
+export const BELTS = [
+  { n: 1, name: "Blanche", lessons: 0, cards: 0 },
+  { n: 2, name: "Jaune", lessons: 5, cards: 1 },
+  { n: 3, name: "Orange", lessons: 10, cards: 3 },
+  { n: 4, name: "Verte", lessons: 18, cards: 7 },
+  { n: 5, name: "Bleue", lessons: 26, cards: 12 },
+  { n: 6, name: "Marron", lessons: 34, cards: 20 },
+  { n: 7, name: "Noire", lessons: lessons.length, cards: 30 },
+]
+
+export function beltProgress() {
+  const progress = getProgress()
+  const book = getBook()
+  const seen = lessons.filter((l) => progress[l.id]?.vu).length
+  const cards = lessons.filter((l) => cardState(book[l.id]).earned).length
+  let current = BELTS[0]
+  for (const b of BELTS) if (seen >= b.lessons && cards >= b.cards) current = b
+  const next = BELTS.find((b) => b.n === current.n + 1)
+  const ratio = next
+    ? Math.min(1, (Math.min(seen, next.lessons) / Math.max(1, next.lessons) + Math.min(cards, next.cards) / Math.max(1, next.cards)) / 2)
+    : 1
+  return { seen, cards, current, next, ratio }
+}
+
 export function BeltsPage() {
+  const { seen, cards, current, next, ratio } = beltProgress()
+  const nextLesson = lessons.find((l) => !getProgress()[l.id]?.vu) ?? lessons[0]
   return (
-    <main className="page tab-page">
+    <main className="page tab-page belts">
       <h1 className="page-title">Ceintures</h1>
-      <FouEmpty
-        title="Ta première ceinture arrive bientôt"
-        text="Comme au judo : blanche, jaune, orange… Chaque leçon réussie te rapproche de l'examen. En attendant, commence par une vidéo."
-        action={<Link to="/" className="btn primary wide">Regarder une vidéo</Link>}
-      />
+      <section className="belt-hero" style={{ "--belt": `var(--belt-${current.n})` }}>
+        <span className="belt-knot" aria-hidden="true" />
+        <div>
+          <small>Ta ceinture</small>
+          <strong>{current.name}</strong>
+        </div>
+      </section>
+
+      {next ? (
+        <section className="belt-next">
+          <p>Prochaine : <strong>ceinture {next.name.toLowerCase()}</strong></p>
+          <ProgressBar value={ratio} label={`Progression vers la ceinture ${next.name.toLowerCase()}`} />
+          <ul className="belt-goals">
+            <li className={seen >= next.lessons ? "done" : ""}>{Math.min(seen, next.lessons)}/{next.lessons} leçons regardées</li>
+            <li className={cards >= next.cards ? "done" : ""}>{Math.min(cards, next.cards)}/{next.cards} carte{next.cards > 1 ? "s" : ""} du carnet gagnée{next.cards > 1 ? "s" : ""}</li>
+          </ul>
+          <Link to={`/ecole/${nextLesson.id}`} className="btn primary wide">Prochaine leçon : {nextLesson.nom}</Link>
+        </section>
+      ) : (
+        <p className="belt-next">Ceinture noire : tu as tout vu. Bravo !</p>
+      )}
+
+      <ol className="belt-list">
+        {BELTS.map((b) => (
+          <li key={b.n} className={b.n <= current.n ? "got" : ""} style={{ "--belt": `var(--belt-${b.n})` }}>
+            <span className="belt-swatch" aria-hidden="true" />
+            <span className="belt-name">{b.name}</span>
+            <small>{b.n === 1 ? "Au départ" : `${b.lessons} leçons · ${b.cards} carte${b.cards > 1 ? "s" : ""}`}</small>
+          </li>
+        ))}
+      </ol>
+      <p className="belt-note">Bientôt : un examen pour chaque ceinture, et un diplôme à la clé.</p>
     </main>
   )
 }
@@ -189,54 +245,6 @@ export function AnalysisPage() {
         text="Bientôt, le Fou lira tes parties Lichess ou Chess.com et te montrera tes erreurs qui reviennent."
         action={<Link to="/" className="btn primary wide">En attendant, une vidéo</Link>}
       />
-    </main>
-  )
-}
-
-export function MePage() {
-  const user = useUser()
-  const [, setTick] = useState(0)
-  useEffect(() => {
-    const on = () => setTick((n) => n + 1)
-    window.addEventListener("club:change", on)
-    return () => window.removeEventListener("club:change", on)
-  }, [])
-  const book = getBook()
-  const earned = lessons.filter((l) => cardState(book[l.id]).earned).length
-  const due = dueIds().length
-  const seen = Object.values(getProgress()).filter((p) => p.vu).length
-  const club = getClub()
-  return (
-    <main className="page tab-page">
-      <h1 className="page-title">Moi</h1>
-
-      {user ? (
-        <AccountCard user={user} onClick={() => navigate("/compte")} />
-      ) : accountsReady ? (
-        <div className="account-card">
-          <span className="avatar-big" aria-hidden="true">?</span>
-          <span><strong>Crée ton compte</strong><small>Pour garder tes cartes sur tous tes appareils.</small></span>
-          <button className="btn primary small" onClick={() => navigate("/compte?mode=creer")}>Créer</button>
-        </div>
-      ) : null}
-      {!user && accountsReady && <button className="link-btn" onClick={() => navigate("/compte")}>J'ai déjà un compte : me connecter</button>}
-
-      <div className="me-stats">
-        <div><strong>{seen}</strong><small>vidéos vues</small></div>
-        <div><strong>{earned}</strong><small>cartes gagnées</small></div>
-        <div><strong>{due}</strong><small>à réviser</small></div>
-      </div>
-      <Link to="/carnet" className="play-card primary">
-        <span className="play-icon" aria-hidden="true"><Icon name="cards" size={28} /></span>
-        <span><strong>Mon carnet de pièges</strong><small>{due ? `${due} carte${due > 1 ? "s" : ""} à réviser aujourd'hui.` : "Tes cartes à gagner et à réviser."}</small></span>
-      </Link>
-      <Link to="/club" className="play-card">
-        <span className="play-icon" aria-hidden="true"><Icon name="star" size={28} /></span>
-        <span>
-          <strong>{club ? "Membre du Club ✓" : "Club Fou du Roi"}</strong>
-          <small>{club ? `Toutes les vidéos sans limite${club.test ? " (mode test)" : ""}. Gérer mon abonnement.` : `${freeLeft()} vidéo${freeLeft() > 1 ? "s" : ""} gratuite${freeLeft() > 1 ? "s" : ""} sur ${freePerDay()} aujourd'hui. Le Club débloque tout.`}</small>
-        </span>
-      </Link>
     </main>
   )
 }

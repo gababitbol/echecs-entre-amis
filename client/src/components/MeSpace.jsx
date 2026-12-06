@@ -125,7 +125,7 @@ export default function MeSpace() {
         <Row icon="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6" label="Sons du jeu"
           toggle={!muted} onClick={() => { setMuted(!muted); setMutedState(!muted) }} />
         <Row icon="M4 4v6h6M20 20v-6h-6M5 14a7 7 0 0 0 12 3M19 10A7 7 0 0 0 7 7" label="Revoir la présentation"
-          onClick={() => { try { localStorage.removeItem("welcomed"); sessionStorage.removeItem("introSeen") } catch { /* rien */ } location.href = "/" }} chevron />
+          onClick={() => { try { sessionStorage.setItem("welcomeAgain", "1") } catch { /* rien */ } location.href = "/" }} chevron />
       </Group>
 
       {user && (

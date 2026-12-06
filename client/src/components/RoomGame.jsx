@@ -120,9 +120,9 @@ export default function RoomGame({ roomKey }) {
   }
   if (!state) {
     return (
-      <main className="page tab-page center">
-        <div className="spinner big" />
-        <p className="muted">{connected ? "Connexion à la partie…" : "Le serveur se réveille…"}</p>
+      <main className="game-screen game-loading" aria-busy="true">
+        <div className="game-loading-board" aria-hidden="true" />
+        <p className="muted center" role="status">{connected ? "Connexion à la partie…" : "Le serveur se réveille…"}</p>
       </main>
     )
   }
