@@ -17,7 +17,10 @@ import Skeleton from "./ui/Skeleton.jsx"
 const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
 const VideosPage = named(() => import("./components/Tabs.jsx"), "VideosPage")
 const PlayPage = named(() => import("./components/Tabs.jsx"), "PlayPage")
-const BeltsPage = named(() => import("./components/Tabs.jsx"), "BeltsPage")
+const BeltsPage = lazy(() => import("./ceintures/CeinturesPage.jsx"))
+const Examen = lazy(() => import("./ceintures/Examen.jsx"))
+const MonDiplome = named(() => import("./ceintures/Diplome.jsx"), "MonDiplome")
+const DiplomePublic = named(() => import("./ceintures/Diplome.jsx"), "DiplomePublic")
 const AnalysisPage = lazy(() => import("./components/AnalyseFou.jsx"))
 const LocalGame = lazy(() => import("./components/LocalGame.jsx"))
 const CreateRoom = lazy(() => import("./components/CreateRoom.jsx"))
@@ -43,6 +46,9 @@ export default function App() {
   const roomMatch = path.match(/^\/partie\/([A-Za-z0-9_-]{8,40})\/?$/)
   const lessonMatch = path.match(/^\/ecole\/([a-z0-9-]+)\/?$/)
   const reviewMatch = path.match(/^\/carnet\/([a-z0-9-]+)\/?$/)
+  const examenMatch = path.match(/^\/ceintures\/examen\/([1-7])\/?$/)
+  const monDiplomeMatch = path.match(/^\/ceintures\/diplome\/([1-7])\/?$/)
+  const diplomeMatch = path.match(/^\/diplome\/([A-Za-z0-9_-]{10,400})\/?$/)
 
   const fullGame = !!roomMatch || path === "/robot/partie"
   let page
@@ -55,6 +61,9 @@ export default function App() {
   else if (path === "/compte") page = <AccountPage />
   else if (path === "/robot/partie") page = <RobotGame />
   else if (path === "/ceintures") page = <BeltsPage />
+  else if (examenMatch) page = <Examen n={Number(examenMatch[1])} />
+  else if (monDiplomeMatch) page = <MonDiplome n={Number(monDiplomeMatch[1])} />
+  else if (diplomeMatch) page = <DiplomePublic code={diplomeMatch[1]} />
   else if (path === "/analyse") page = <AnalysisPage />
   else if (path === "/moi") page = <MeSpace />
   else if (path === "/moi/paiements") page = <PaymentsPage />
@@ -83,7 +92,8 @@ export default function App() {
           ? `Jouer contre le Fou | ${base}`
         : /^\/(jouer|creer|rejoindre|partie)/.test(path)
           ? `Jouer avec un ami | ${base}`
-          : path === "/ceintures" ? `Ceintures | ${base}`
+          : path.startsWith("/ceintures") ? `Ceintures | ${base}`
+          : path.startsWith("/diplome/") ? `Diplôme | ${base}`
           : path === "/analyse" ? `Analyse | ${base}`
           : path === "/moi" ? `Moi | ${base}`
           : path === "/lecons" ? `Toutes les leçons | ${base}`

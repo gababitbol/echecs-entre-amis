@@ -66,25 +66,29 @@ test("Fou · en Gratuit, une partie enregistrée au niveau 4 renvoie au choix du
   await ctx.close()
 })
 
-test("Ceintures · en Gratuit, assez de leçons pour l'orange : on reste jaune, l'orange demande le Club", { timeout: 30000 }, async () => {
-  const progress = Object.fromEntries(IDS.map((id) => [id, { vu: true }]))
-  const book = Object.fromEntries(IDS.slice(0, 3).map((id) => [id, earned]))
-  const { ctx, page } = await visitor({ lessonProgress: progress, trapBook: book })
+// Ceintures (PLAN-ceintures) : on les gagne à l'examen ; l'examen orange et au-delà demande le Club.
+const ORANGE = ["fried-liver", "piege-de-lasker", "piege-de-mortimer", "piege-cambridge-springs", "piege-fajarowicz", "piege-magnus-smith", "arche-de-noe", "piege-de-l-elephant"]
+const jaune = { obtenues: { 1: { n: 1, date: "2026-12-01", numero: "FDR-1-261201-AAAA" }, 2: { n: 2, date: "2026-12-02", numero: "FDR-2-261202-BBBB" } }, tentatives: [] }
+const orangePret = { lessonProgress: Object.fromEntries(ORANGE.map((id) => [id, { vu: true }])), trapBook: Object.fromEntries(ORANGE.map((id) => [id, earned])), ceintures: jaune }
+
+test("Ceintures · en Gratuit, 4 barrettes orange : on reste jaune, l'examen orange demande le Club", { timeout: 30000 }, async () => {
+  const { ctx, page } = await visitor(orangePret)
   await page.goto(BASE + "/ceintures")
   await page.waitForSelector(".belt-hero strong")
-  assert.equal(await page.locator(".belt-hero strong").textContent(), "Jaune")
-  assert.ok(await page.locator(".belt-next .paywall").isVisible(), "le mur Club doit être visible")
+  assert.match(await page.locator(".belt-hero strong").textContent(), /^Jaune/)
+  assert.equal(await page.locator(".belt-barrettes li.done").count(), 4)
+  await page.getByRole("button", { name: /Examen de la ceinture orange · Club/ }).click()
+  await page.locator(".paywall").waitFor()
   await ctx.close()
 })
 
-test("Ceintures · en Club, la même progression donne bien l'orange", { timeout: 30000 }, async () => {
-  const progress = Object.fromEntries(IDS.map((id) => [id, { vu: true }]))
-  const book = Object.fromEntries(IDS.slice(0, 3).map((id) => [id, earned]))
+test("Ceintures · en Club, la même progression ouvre l'examen orange", { timeout: 30000 }, async () => {
   const club = { id: "club", cycle: "mois", since: "2026-12-06", test: true }
-  const { ctx, page } = await visitor({ lessonProgress: progress, trapBook: book, abonnement: club })
+  const { ctx, page } = await visitor({ ...orangePret, abonnement: club })
   await page.goto(BASE + "/ceintures")
-  await page.waitForSelector(".belt-hero strong")
-  assert.equal(await page.locator(".belt-hero strong").textContent(), "Orange")
+  await page.getByRole("button", { name: "Passer l'examen de la ceinture orange" }).click()
+  await page.waitForURL("**/ceintures/examen/3")
+  await page.getByRole("button", { name: "Commencer l'examen" }).waitFor()
   await ctx.close()
 })
 

@@ -207,6 +207,19 @@
 }
 
 :root {
+  /* Diplôme de ceinture (image partagée : mêmes couleurs dans les deux thèmes) */
+  --diplome-fond-haut: #1d4d2b;
+  --diplome-fond-bas: #0c1a10;
+  --diplome-or: #e0b15a;
+  --diplome-texte: #ffffff;
+  --diplome-texte-2: #e8e6e1;
+  --diplome-ceinture-1: #ffffff;
+  --diplome-ceinture-2: #f2cf3c;
+  --diplome-ceinture-3: #f08a24;
+  --diplome-ceinture-4: #2fa84f;
+  --diplome-ceinture-5: #2f6fe0;
+  --diplome-ceinture-6: #7a4b2a;
+  --diplome-ceinture-7: #14161b;
   /* Typographie : 2 polices, 5 tailles */
   --font-brand: "Fraunces", "Fraunces Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

@@ -1351,3 +1351,25 @@ body:has(.game-screen) .fou-bulle-zone { top: auto; bottom: calc(env(safe-area-i
 .analyse-coups .bad, .analyse-verdict.bad { color: var(--error-text); }
 .analyse-coups .good, .analyse-verdict.good { color: var(--success-text); }
 .analyse-verdict { font-size: 1rem; font-weight: 800; text-align: center; }
+
+/* ---------- Ceintures : barrettes, examen, diplôme ---------- */
+.belt-themes { color: var(--text-2); font-size: var(--text-small); }
+.belt-conseil { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--gold); font-weight: 700; }
+.belt-barrettes { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.belt-barrettes li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--surface-1); }
+.belt-barrettes b { display: block; }
+.belt-barrettes small { color: var(--text-2); font-size: var(--text-small); line-height: 1.6; }
+.belt-barrettes small a { color: inherit; text-underline-offset: 3px; }
+.barrette { width: 10px; height: 32px; border-radius: var(--radius-xs); border: 2px solid var(--border-strong); }
+.belt-barrettes li.done .barrette { background: var(--gold); border-color: var(--gold); }
+.belt-list li.locked .belt-name { color: var(--text-2); }
+.belt-diplomes, .examen-exos { display: grid; gap: var(--space-2); }
+.belt-knot.aucune { background: transparent; box-shadow: inset 0 0 0 2px var(--border-strong); }
+.belt-knot.aucune::before, .belt-knot.aucune::after { display: none; }
+.examen { display: flex; flex-direction: column; gap: var(--space-3); }
+.examen-epreuves { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); text-align: left; }
+.examen-tete { display: flex; justify-content: space-between; align-items: center; margin: 0; font-weight: 700; color: var(--text-2); }
+.examen-chrono { font-variant-numeric: tabular-nums; color: var(--text); }
+.examen-consigne { margin: 0; font-weight: 800; font-size: var(--text-body); }
+.diplome { display: flex; flex-direction: column; gap: var(--space-3); }
+.diplome-canvas { width: 100%; max-width: 420px; aspect-ratio: 1080 / 1350; height: auto; margin: 0 auto; border-radius: var(--radius-md); box-shadow: var(--shadow-2); }

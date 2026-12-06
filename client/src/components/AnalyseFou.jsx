@@ -11,6 +11,7 @@ import { replique } from "../fou/fou.js"
 import { rapport as faireRapport } from "../analyse/calcul.js"
 import { analyserParties, lire, ecrire } from "../analyse/moteur.js"
 import { lessons } from "../lessons/index.js"
+import { CEINTURES, ceintureConseillee, conseillerCeinture } from "../ceintures/programme.js"
 
 const fr = (x) => Number(x).toLocaleString("fr-FR")
 const SITES = [{ id: "chesscom", nom: "chess.com" }, { id: "lichess", nom: "Lichess" }]
@@ -123,6 +124,23 @@ export default function AnalyseFou() {
   )
 }
 
+// Avec le classement moyen et la précision, le Fou conseille une ceinture de départ (examens sans les leçons)
+function CeintureConseillee({ rap }) {
+  const n = rap.elo ? ceintureConseillee(rap.elo, rap.precision) : 1
+  useEffect(() => { if (n > 1) conseillerCeinture(n) }, [n])
+  if (n <= 1) return null
+  const c = CEINTURES.find((x) => x.n === n)
+  return (
+    <div className="analyse-fou">
+      <img src="/brand/mark.svg" alt="" width="48" height="48" />
+      <div>
+        <p>Classement moyen {fr(rap.elo)} : avec ton niveau, tu peux enchaîner les examens jusqu'à la ceinture {c.nom.toLowerCase()} {c.emoji}, sans faire les leçons.</p>
+        <Link to="/ceintures" className="btn small">Voir mes ceintures</Link>
+      </div>
+    </div>
+  )
+}
+
 function Rapport({ rap, onExos, onNouveau, sheet, setSheet }) {
   const complet = !!limite("rapportComplet")
   const n = rap.parties
@@ -147,6 +165,7 @@ function Rapport({ rap, onExos, onNouveau, sheet, setSheet }) {
         <div><b>{fr(rap.parPartie.erreurs)}</b><span>erreurs par partie</span></div>
         <div><b>{fr(rap.parPartie.imprecisions)}</b><span>imprécisions par partie</span></div>
       </div>
+      <CeintureConseillee rap={rap} />
 
       <h2 className="section-title">Tes 3 erreurs qui reviennent</h2>
       {!rap.erreurs.length && <p className="game-hint">Rien qui revient souvent. Joue encore quelques parties et reviens me voir.</p>}

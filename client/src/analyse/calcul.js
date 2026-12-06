@@ -250,8 +250,10 @@ export function rapport(analyses) {
     ouv.set(k, o)
   }
   const ouvertures = [...ouv.values()].map((o) => ({ ...o, victoires: Math.round((o.gagnees / o.parties) * 100), perteMoyenne: o.coups ? Math.round(o.perte / o.coups) : 0 })).sort((a, b) => b.parties - a.parties)
+  const elos = analyses.map((a) => a.partie.elo).filter((e) => Number.isFinite(e))
   return {
     parties: analyses.length,
+    elo: elos.length ? Math.round(elos.reduce((s, e) => s + e, 0) / elos.length) : null,
     resume: top.length ? RESUME[top[0].id](top[0].nombre, analyses.length) : "Rien de grave à signaler. Tu es sûr que c'est bien toi qui as joué ?",
     precision,
     parPartie: { gaffes: compte("gaffe"), erreurs: compte("erreur"), imprecisions: compte("imprecision") },
