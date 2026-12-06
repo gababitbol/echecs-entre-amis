@@ -67,8 +67,8 @@ function ask(event, payload, okEvent, onSlow) {
 }
 
 // Crée une salle et renvoie son code. Réglages par défaut : 5 minutes, couleurs au hasard.
-export function createRoom({ color = "random", time = 5, increment = 0 } = {}, onSlow) {
-  return ask("room:create", { color, time, increment, playerToken: getPlayerToken() }, "room:created", onSlow)
+export function createRoom({ color = "random", time = 5, increment = 0, fou = false, jokers = false } = {}, onSlow) {
+  return ask("room:create", { color, time, increment, fou, jokers, playerToken: getPlayerToken() }, "room:created", onSlow)
 }
 
 // Code à 4 chiffres → clé secrète de la partie

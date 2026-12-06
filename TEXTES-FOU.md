@@ -1,4 +1,4 @@
-# TEXTES DU FOU — 182 répliques
+# TEXTES DU FOU — 252 répliques
 
 > Fichier généré : ne pas modifier ici. Modifier `client/src/fou/repliques.js`, puis `node client/scripts/textes-fou.mjs`.
 
@@ -230,4 +230,88 @@ Un bouffon du roi qui charrie comme un pote : 15 mots maximum, idéalement moins
 3. Celle-là, tu vas l'adorer.
 4. Regarde bien, le piège arrive.
 5. Swipe, apprends, gagne. Facile.
+
+## Match entre amis : une gaffe · `matchGaffe` · moqueur
+1. Oh là là, les {camp} viennent d'offrir un cadeau d'anniversaire.
+2. Les {camp} distribuent des pièces. C'est la fête !
+3. Aïe ! Les {camp} vont regretter ce coup.
+4. Les {camp} ont glissé sur une peau de banane.
+5. Par mes grelots ! Les {camp} donnent tout.
+6. Énorme cadeau des {camp}. Le public n'en revient pas.
+7. Les {camp} jouent… et le match bascule.
+8. Ça, c'est le genre de coup qu'on revoit au ralenti.
+9. Les {camp} viennent de changer le score. Dans le mauvais sens.
+10. Oups. Les {camp} vont l'entendre pendant des semaines.
+
+## Match entre amis : pièce laissée en prise · `matchEnPrise` · moqueur
+1. Une pièce des {camp} se balade toute seule…
+2. Les {camp} laissent traîner une pièce. Quelqu'un va la voir ?
+3. Pièce en libre-service chez les {camp}.
+4. Les {camp} ont oublié de protéger quelqu'un.
+5. Attention, chez les {camp}, ça sent le cadeau.
+6. Une pièce des {camp} attend qu'on la mange.
+7. Les {camp} prennent des risques. Beaucoup de risques.
+8. Petit trou dans la défense des {camp}.
+9. Les {camp} ont laissé la porte ouverte.
+10. Qui va remarquer la pièce des {camp} ?
+
+## Match entre amis : mat raté · `matchMatRate` · moqueur
+1. Les {camp} avaient mat. Ils ne l'ont pas vu !
+2. Mat en 1 raté par les {camp}. Le roi d'en face respire.
+3. Il y avait MAT pour les {camp} !
+4. Les {camp} sont passés à côté du mat. Ouille.
+5. Le mat faisait coucou aux {camp}. Raté.
+6. Par mes grelots ! Les {camp} ont raté le mat.
+7. Le roi d'en face a eu très chaud.
+8. Les {camp} laissent filer le mat. Le match continue !
+9. Mat oublié par les {camp}. Le public hurle.
+10. Si près du mat… les {camp} sont passés à côté.
+
+## Match entre amis : beau coup · `matchBeau`
+1. Superbe coup des {camp} ! Le public est debout.
+2. Les {camp} sortent le grand jeu.
+3. Ça, c'est un coup de champion des {camp}.
+4. Les {camp} ont vu un truc. Joli !
+5. Coup de maître des {camp}. Je suis jaloux.
+6. Les {camp} frappent fort. Très fort.
+7. Propre ! Les {camp} prennent l'avantage.
+8. Les {camp} viennent de jouer le coup du match.
+9. Par mes grelots ! Quel coup des {camp} !
+10. Les {camp} ont mis le turbo.
+
+## Match entre amis : roque oublié · `matchRoque` · moqueur
+1. Le roi des {camp} campe au milieu. Risqué.
+2. Les {camp} n'ont toujours pas roqué…
+3. Le roi des {camp} attend le bus au centre.
+4. Roi au centre chez les {camp}. On surveille ça.
+5. Les {camp} ont oublié le roque, on dirait.
+6. Le roi des {camp} prend beaucoup l'air.
+7. Pas de roque chez les {camp}. Audacieux.
+8. Le roi des {camp} n'a pas de maison.
+9. Les {camp} jouent sans ceinture de sécurité.
+10. Petit conseil aux {camp} : le roque, c'est gratuit.
+
+## Match entre amis : dame sortie trop tôt · `matchDameTot` · moqueur
+1. La dame des {camp} sort déjà ! Pressée, la dame.
+2. Les {camp} envoient la dame en mission. Seule.
+3. Dame dehors dès le début chez les {camp}.
+4. La dame des {camp} fait la fête avant tout le monde.
+5. Les {camp} sortent l'artillerie lourde. Un peu tôt.
+6. La dame des {camp} va se faire courser.
+7. Les {camp} attaquent tout de suite. Courageux.
+8. Déjà la dame ? Les {camp} sont pressés.
+9. La dame des {camp} part en balade.
+10. Les {camp} jouent la dame. Le match s'emballe.
+
+## Match entre amis : échec et mat · `matchMat`
+1. ÉCHEC ET MAT ! Les {camp} remportent le match !
+2. Mat ! Les {camp} font tomber le roi.
+3. Rideau ! Victoire des {camp}.
+4. Et c'est le mat ! Bravo aux {camp}.
+5. Par mes grelots ! Mat des {camp} !
+6. Les {camp} concluent en beauté. Mat !
+7. Mat ! Les {camp} peuvent faire leur danse de victoire.
+8. Fin du match : les {camp} gagnent par mat.
+9. Le roi est tombé. Les {camp} triomphent.
+10. Mat ! Celui-là, les {camp} vont le raconter.
 

@@ -9,9 +9,9 @@ export const MODES = [
   { id: "muet", label: "Muet" },
 ]
 // En Discret, il ne parle que pour les grands moments.
-const GRANDS = new Set(["mat", "matRate", "gaffe", "victoire", "defaite", "serie", "examen", "jokers"])
+const GRANDS = new Set(["mat", "matRate", "gaffe", "victoire", "defaite", "serie", "examen", "jokers", "matchGaffe", "matchMatRate", "matchMat"])
 // Toujours dits, même si le Fou vient de parler (fin de partie, mat).
-const PRIORITAIRES = new Set(["mat", "victoire", "defaite", "serie", "matRate", "jokers"])
+const PRIORITAIRES = new Set(["mat", "victoire", "defaite", "serie", "matRate", "jokers", "matchMat", "matchMatRate"])
 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* plein */ } }
@@ -76,7 +76,7 @@ export function replique(situation, { piece } = {}) {
 
 // Faire parler le Fou. coup = numéro du coup du joueur (pour l'espacement), optionnel.
 // Renvoie true s'il a parlé.
-export function dire(situation, { coup, piece } = {}) {
+export function dire(situation, { coup, piece, camp } = {}) {
   const mode = getFouMode()
   if (mode === "muet") return false
   if (mode === "discret" && !GRANDS.has(situation)) return false
@@ -85,8 +85,9 @@ export function dire(situation, { coup, piece } = {}) {
     situation = "serie"
   }
   if (coup !== undefined && !PRIORITAIRES.has(situation) && coup - partie.dernierCoup < partie.ecart) return false
-  const texte = replique(situation, { piece })
+  let texte = replique(situation, { piece })
   if (!texte) return false
+  if (camp) texte = texte.replaceAll("{camp}", camp)
   if (coup !== undefined) { partie.dernierCoup = coup; partie.ecart = ecartPour(mode) }
   dispatchEvent(new CustomEvent("fou:dire", { detail: { texte, situation } }))
   return true

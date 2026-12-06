@@ -23,13 +23,16 @@ export default function CreateRoom() {
   const [busy, setBusy] = useState(false)
   const [slow, setSlow] = useState(false)
   const [error, setError] = useState(null)
+  // options qui demandent l'accord des deux joueurs (ton ami confirme en arrivant)
+  const [fou, setFou] = useState(false)
+  const [jokers, setJokers] = useState(false)
 
   async function create() {
     setBusy(true)
     setError(null)
     const tc = TIMES.find((x) => x.id === timeId)
     try {
-      const room = await createRoom({ color, time: tc.time, increment: tc.increment }, () => setSlow(true))
+      const room = await createRoom({ color, time: tc.time, increment: tc.increment, fou, jokers }, () => setSlow(true))
       navigate(`/partie/${room.key}`, { replace: true })
     } catch (e) {
       setBusy(false)
@@ -59,6 +62,18 @@ export default function CreateRoom() {
             {t(c.label)}
           </button>
         ))}
+      </div>
+
+      <p className="label spaced">Options (ton ami doit aussi les cocher)</p>
+      <div className="salle-options">
+        <label className="salle-option">
+          <input type="checkbox" checked={fou} onChange={(e) => setFou(e.target.checked)} />
+          <span className="salle-option-txt"><b>🃏 Fou commentateur</b><small>Le Fou commente le match pour vous deux.</small></span>
+        </label>
+        <label className="salle-option">
+          <input type="checkbox" checked={jokers} onChange={(e) => setJokers(e.target.checked)} />
+          <span className="salle-option-txt"><b>✨ Partie avec jokers</b><small>Chacun peut utiliser ses jokers du jour.</small></span>
+        </label>
       </div>
 
       {error && <p className="error">{error}</p>}

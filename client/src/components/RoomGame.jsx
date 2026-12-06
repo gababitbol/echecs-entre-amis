@@ -9,6 +9,12 @@ import { navigate } from "../router.jsx"
 import { sounds, isMuted, setMuted } from "../sounds.js"
 import { toFrench } from "../notation.js"
 import { t } from "../i18n/index.js"
+import OptionsSalle from "./OptionsSalle.jsx"
+import Paywall from "./Paywall.jsx"
+import { useSalleFou } from "../fou/useSalleFou.js"
+import { dire, direTexte } from "../fou/fou.js"
+import { jokersDuJour, utiliserJoker, carteDuPiege, marquerAide } from "../jokers.js"
+import { bestMove } from "../engine.js"
 
 // Partie en ligne, en plein écran (comme une appli d'échecs) :
 // coups en haut, ton ami, l'échiquier, toi, puis la barre Options / Tchat / ◀ / ▶.
@@ -83,7 +89,8 @@ export default function RoomGame({ roomKey }) {
     socket.on("rematch:start", onRematch)
     socket.on("chat:history", onChatHistory)
     socket.on("chat", onChat)
-    if (socket.connected) join()
+    // déjà connecté avant l'affichage (ex. : lien ouvert pendant que le site se chargeait) : sinon on resterait « déconnecté »
+    if (socket.connected) { setConnected(true); join() }
     return () => {
       socket.emit("room:leave")
       socket.off("connect", onConnect)
@@ -98,6 +105,14 @@ export default function RoomGame({ roomKey }) {
       clearTimeout(noticeTimer.current)
     }
   }, [roomKey])
+
+  // Fou commentateur et jokers : seulement si les DEUX joueurs les ont cochés
+  const fouActif = !!state?.options?.fou?.actif
+  const jokersActifs = !!state?.options?.jokers?.actif && (state?.you === "w" || state?.you === "b")
+  const { chance } = useSalleFou({ moves: state?.history, me: state?.you, fou: fouActif, jokers: jokersActifs, over: state?.status === "over", partieId: state?.gameNumber })
+  const [joker, setJoker] = useState(null) // { fen, niveau 1-3, from, to }
+  const [, setJ] = useState(0)
+  useEffect(() => { const on = () => setJ((x) => x + 1); addEventListener("jokers:change", on); return () => removeEventListener("jokers:change", on) }, [])
 
   // Positions après chaque coup, pour revoir la partie avec ◀ ▶
   const positions = useMemo(() => {
@@ -151,8 +166,25 @@ export default function RoomGame({ roomKey }) {
       return false
     }
     setOptimistic({ fen: local.fen(), lastMove: { from, to } })
+    setJoker(null)
     socket.emit("move", { from, to, promotion })
     return true
+  }
+
+  // Joker : 3 niveaux d'aide, un par toucher (1 joker = l'aide complète sur cette position)
+  const jokerVu = jokersActifs && live && joker?.fen === state.fen ? joker : null
+  const jd = jokersDuJour()
+  const brille = jokersActifs && canMove && chance?.fen === state.fen && !!chance.carte && !jokerVu
+  async function jouerJoker() {
+    if (!canMove) return
+    const fenJ = state.fen
+    if (joker?.fen === fenJ) { if (joker.niveau < 3) setJoker({ ...joker, niveau: joker.niveau + 1 }); return }
+    if (!utiliserJoker()) { dire("jokers"); setSheet("jokers"); return }
+    const carte = chance?.fen === fenJ ? chance.carte : carteDuPiege(fenJ, me)
+    const uci = (chance?.fen === fenJ && chance.best) || (await bestMove(fenJ, { skill: 20, depth: 12 }))
+    if (carte) marquerAide(carte.id)
+    direTexte(carte ? `Psst… ça me rappelle ta carte « ${carte.nom} ».` : "Psst… il y a un coup à trouver ici. Regarde bien.")
+    setJoker({ fen: fenJ, niveau: 1, from: uci.slice(0, 2), to: uci.slice(2, 4) })
   }
 
   const current = live ? n - 1 : view
@@ -180,6 +212,8 @@ export default function RoomGame({ roomKey }) {
           lastMove={lastMove}
           movableColor={canMove ? me : "none"}
           onMove={handleMove}
+          arrows={jokerVu?.niveau >= 3 ? [{ from: jokerVu.from, to: jokerVu.to, color: "--arrow-hint" }] : null}
+          highlights={jokerVu?.niveau >= 2 ? { [jokerVu.from]: "good" } : null}
         />
         {notice && <div className="game-toast">{notice}</div>}
         {!live && (
@@ -192,6 +226,15 @@ export default function RoomGame({ roomKey }) {
 
       <div className="game-notes">
         {!connected && <div className="game-banner warn">Connexion perdue, reconnexion…</div>}
+        <OptionsSalle state={state} me={me} compact />
+        {jokersActifs && playing && (
+          <div className="salle-joker">
+            <button className={`btn joker-btn ${brille ? "glow" : ""}`} onClick={jouerJoker} disabled={!canMove}
+              aria-label={`Joker, ${jd.restants === Infinity ? "illimités" : `${jd.restants} restant${jd.restants > 1 ? "s" : ""} aujourd'hui`}${brille ? ", une de tes cartes peut servir ici" : ""}`}>
+              ✨ Joker{jd.restants !== Infinity && <b className="joker-n">{jd.restants}</b>}
+            </button>
+          </div>
+        )}
         {playing && state.clocks && !state.clocks.running && (
           <p className="game-hint">Les blancs jouent le premier coup : l'horloge démarre à ce moment-là.</p>
         )}
@@ -236,6 +279,11 @@ export default function RoomGame({ roomKey }) {
             <span aria-hidden="true"><MenuIcon name={muted ? "sound" : "muted"} size={22} /></span>{muted ? "Activer les sons" : "Couper les sons"}
           </button>
           <button className="sheet-item" onClick={() => navigate("/jouer")}><span aria-hidden="true"><MenuIcon name="exit" size={22} /></span>Quitter la partie</button>
+        </Sheet>
+      )}
+      {sheet === "jokers" && (
+        <Sheet onClose={() => setSheet(null)}>
+          <Paywall compact fonctionnalite="jokersParJour" contexte={{ nombre: jd.used }} onLater={() => setSheet(null)} laterLabel="Je me débrouille" />
         </Sheet>
       )}
       {sheet === "resign" && (
@@ -394,6 +442,7 @@ function WaitingRoom({ state, me, connected }) {
         <Icon name="whatsapp" /> Envoyer sur WhatsApp
       </a>
       <button className="btn wide copy-code" onClick={copyCode}>{copied ? "✓ Code copié" : "Copier le code"}</button>
+      <OptionsSalle state={state} me={me} />
       <div className="waiting-fou">
         <img src="/brand/mark.svg" alt="" width="64" height="64" />
         <span>En attente de ton ami<span className="dots"><i>.</i><i>.</i><i>.</i></span></span>

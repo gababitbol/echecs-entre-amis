@@ -1303,3 +1303,16 @@ button.me-row:active { background: var(--surface-2); }
 .avantage-q { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: var(--space-2); padding: 0; border-radius: 50%; border: 1px solid var(--border-strong); background: transparent; color: var(--text-2); font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; vertical-align: middle; position: relative; }
 .avantage-q::before { content: ""; position: absolute; inset: -10px; }
 .avantage-texte { display: block; margin-top: var(--space-1); color: var(--text-2); font-size: 1rem; line-height: 1.4; font-weight: 400; }
+
+/* Salle entre amis : options qui demandent l'accord des deux joueurs */
+.salle-options { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0; text-align: left; }
+.salle-option { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 44px; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid transparent; cursor: pointer; }
+.salle-option.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--surface-2)); }
+.salle-option input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.salle-option-txt { display: flex; flex-direction: column; gap: var(--space-1); }
+.salle-option-txt b { font-size: 1rem; color: var(--text-strong); }
+.salle-option-txt small { font-size: 1rem; color: var(--text-dim); }
+.salle-options-actives { margin: 0; font-size: 1rem; font-weight: 700; color: var(--gold); text-align: center; }
+.salle-joker { display: flex; justify-content: center; }
+/* En partie (bot ou salle), la bulle du Fou se met en bas, au-dessus de la barre : jamais sur l'horloge ni l'échiquier */
+body:has(.game-screen) .fou-bulle-zone { top: auto; bottom: calc(env(safe-area-inset-bottom) + var(--space-7) + var(--space-6)); justify-content: center; }

@@ -48,7 +48,10 @@ function freshGame(room) {
   room.turnStartedAt = null // horloge du joueur au trait lancée à cet instant
 }
 
-export function createRoom({ color, time, increment } = {}) {
+// Options qui demandent l'accord des DEUX joueurs : « Fou commentateur » et « Partie avec jokers ».
+export const OPTIONS = ["fou", "jokers"]
+
+export function createRoom({ color, time, increment, fou, jokers } = {}) {
   const code = uniqueCode()
   const creatorColor = color === "w" || color === "b" ? color : Math.random() < 0.5 ? "w" : "b"
   const key = randomBytes(12).toString("base64url")
@@ -63,6 +66,9 @@ export function createRoom({ color, time, increment } = {}) {
     chat: [],
     gameNumber: 1,
     lastActivity: Date.now(),
+    // choix de chaque joueur ; le créateur a choisi en créant la salle
+    options: { fou: { w: false, b: false }, jokers: { w: false, b: false } },
+    creatorOptions: { fou: fou === true, jokers: jokers === true },
   }
   freshGame(room)
   rooms.set(code, room)
@@ -101,7 +107,10 @@ export function seatPlayer(room, token) {
   const preferred = isFirst ? room.creatorColor : room.seats.w ? "b" : "w"
   if (!room.seats[preferred]) {
     room.seats[preferred] = token
-    if (isFirst) room.firstToken = token
+    if (isFirst) {
+      room.firstToken = token
+      for (const o of OPTIONS) room.options[o][preferred] = room.creatorOptions[o]
+    }
     return preferred
   }
   return "spectator"
@@ -300,6 +309,16 @@ export function addChat(room, token, text) {
   return msg
 }
 
+// Un joueur coche / décoche une option. Seulement avant le 1er coup (sinon on changerait les règles en cours).
+export function setOption(room, token, name, value) {
+  const color = colorOf(room, token)
+  if (color === "spectator") return { ok: false, reason: "Tu regardes la partie." }
+  if (!OPTIONS.includes(name)) return { ok: false, reason: "Option inconnue." }
+  if (room.chess.history().length > 0 && !room.result) return { ok: false, reason: "La partie a commencé : les options sont fixées." }
+  room.options[name][color] = value === true
+  return { ok: true }
+}
+
 // ---------- État envoyé aux navigateurs ----------
 
 export function publicState(room, connectedTokens, now = Date.now()) {
@@ -330,6 +349,8 @@ export function publicState(room, connectedTokens, now = Date.now()) {
     status: room.result ? "over" : isPlaying(room) ? "playing" : "waiting",
     result: room.result,
     abandonMs: ABANDON_MS,
+    // ce que chaque joueur a coché, et ce qui est actif (les deux d'accord)
+    options: Object.fromEntries(OPTIONS.map((o) => [o, { w: room.options[o].w, b: room.options[o].b, actif: room.options[o].w && room.options[o].b }])),
   }
 }
 

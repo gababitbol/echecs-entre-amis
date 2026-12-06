@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url"
 import {
   playerId, createRoom, getRoom, getRoomByKey, canEnter, allRooms, seatPlayer, colorOf, playMove, publicState, cleanupIdleRooms, touch,
   checkTimeout, resign, offerDraw, acceptDraw, declineDraw, offerRematch, updatePresence, claimVictory, addChat,
+  setOption,
 } from "./rooms.js"
 
 const PORT = process.env.PORT || 3001
@@ -69,9 +70,9 @@ io.on("connection", (socket) => {
   const currentRoom = () => getRoom(socket.data.code)
   const fail = (reason) => socket.emit("action:rejected", { reason })
 
-  socket.on("room:create", ({ color, time, increment, playerToken } = {}) => {
+  socket.on("room:create", ({ color, time, increment, fou, jokers, playerToken } = {}) => {
     if (!isToken(playerToken)) return socket.emit("room:error", { reason: "Jeton invalide." })
-    const room = createRoom({ color, time, increment })
+    const room = createRoom({ color, time, increment, fou, jokers })
     seatPlayer(room, playerToken)
     socket.emit("room:created", { code: room.code, key: room.key })
   })
@@ -185,6 +186,15 @@ io.on("connection", (socket) => {
     lastChat = now
     const msg = addChat(room, socket.data.token, text)
     if (msg) io.to(room.code).emit("chat", msg)
+  })
+
+  socket.on("room:option", ({ name, value } = {}) => {
+    const room = currentRoom()
+    if (!room) return fail("Pas de salle.")
+    const res = setOption(room, socket.data.token, name, value)
+    if (!res.ok) return fail(res.reason)
+    touch(room)
+    broadcastState(room)
   })
 
   socket.on("room:leave", () => leaveCurrentRoom(socket))
