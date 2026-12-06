@@ -16,8 +16,8 @@ import { recordAttempt } from "../trapbook.js"
 import { countView } from "../club.js"
 import { peutAcceder, leconDuJour } from "../abonnement.js"
 import Paywall from "../ui/Paywall.jsx"
+import VideoControls, { savedPosition, savePosition } from "../ui/VideoControls.jsx"
 import Level from "./Level.jsx"
-import Icon from "./Icons.jsx"
 import EmptyState from "../ui/EmptyState.jsx"
 
 const GREEN = "--sq-good-strong"
@@ -99,10 +99,29 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   const [, setRetry] = useState(0)
   const [broken, setBroken] = useState(false)
   const [ended, setEnded] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [progress, setProgress] = useState(0)
+  const [started, setStarted] = useState(false)
   const resume = useRef(null) // { time, play } à appliquer quand l'autre vidéo est prête
-  const src = videoUrl(`${lesson.id}${slow ? "-lent" : ""}`)
+  const posKey = `${lesson.id}${slow ? "-lent" : ""}`
+  const src = videoUrl(posKey)
+  // Reprendre où on s'était arrêté : on garde la position en quittant la page
+  // (seulement si la vidéo a été lancée : sinon on garderait « 0 » et on perdrait l'ancienne position)
+  const played = useRef(false)
+  useEffect(() => {
+    const v = ref.current
+    played.current = false
+    const keep = () => v && played.current && savePosition(posKey, v.currentTime, v.duration)
+    window.addEventListener("pagehide", keep)
+    // vidéo déjà en cache : ses métadonnées peuvent arriver avant l'écouteur
+    if (v && v.readyState >= 1) restore()
+    return () => { keep(); window.removeEventListener("pagehide", keep) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [posKey])
+
+  function restore() {
+    const v = ref.current
+    const t = savedPosition(posKey)
+    if (v && t > 0 && t < (v.duration || Infinity) - 3 && v.currentTime < 0.5) v.currentTime = t
+  }
 
   // « À toi de jouer » : la vidéo s'arrête et l'échiquier s'ouvre. [demi-coup, réflexion, coup] en s.
   const quiz = (slow ? marks.ql : marks.q) ?? []
@@ -111,23 +130,18 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   const resumeTimer = useRef(null)
   useEffect(() => () => clearTimeout(resumeTimer.current), [])
 
-  function togglePlay() {
+  // Point doré touché : on se place juste avant le moment « À toi de jouer », il se déclenche tout seul.
+  function goToMarker(think) {
     const v = ref.current
-    if (!v || asking) return
-    if (v.paused) v.play().catch(() => {})
-    else v.pause()
-  }
-
-  function seek(e) {
-    const v = ref.current
-    if (!v || !v.duration) return
-    const r = e.currentTarget.getBoundingClientRect()
-    v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * v.duration
+    if (!v) return
+    const q = quiz.find((x) => x[1] === think)
+    if (q) answered.current.delete(q[0])
+    v.currentTime = Math.max(0, think - 1.5)
+    v.play().catch(() => {})
   }
 
   function onTime() {
     const v = ref.current
-    if (v && v.duration) setProgress(v.currentTime / v.duration)
     if (!v || asking) return
     for (const q of quiz) {
       const [ply, think, start] = q
@@ -166,7 +180,8 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   function onLoaded() {
     const v = ref.current
     const r = resume.current
-    if (!v || !r) return
+    if (v && !r) { restore(); return }
+    if (!v) return
     v.currentTime = r.time
     if (r.play) v.play().catch(() => {})
     resume.current = null
@@ -192,11 +207,11 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
           onError={() => { if (videoFailed(`${lesson.id}${slow ? "-lent" : ""}`)) setRetry((n) => n + 1); else setBroken(true) }}
           onCanPlay={() => setBroken(false)}
           onTimeUpdate={onTime}
-          onPlay={() => { setEnded(false); setPlaying(true) }}
-          onPause={() => setPlaying(false)}
+          onPlay={() => { setEnded(false); setStarted(true); played.current = true }}
+          onPause={() => { const v = ref.current; if (v && played.current) savePosition(posKey, v.currentTime, v.duration) }}
           onEnded={() => {
             setEnded(true)
-            setPlaying(false)
+            savePosition(posKey, 0, 0)
             saveProgress(lesson.id, { vu: true })
           }}
         />
@@ -207,16 +222,7 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
             <button className="btn primary" onClick={() => { setBroken(false); ref.current?.load() }}>Réessayer</button>
           </div>
         )}
-        {!asking && !broken && (
-          <button className="mv-tap" onClick={togglePlay} aria-label={playing ? "Pause" : t("lesson.watch")}>
-            {!playing && <span className="mv-play" aria-hidden="true"><Icon name="play" size={44} /></span>}
-          </button>
-        )}
-        {!asking && (
-          <div className="mv-progress" onClick={seek} role="presentation">
-            <span style={{ transform: `scaleX(${progress})` }} />
-          </div>
-        )}
+        <VideoControls videoRef={ref} markers={quiz.map((q) => q[1])} onMarker={goToMarker} hidden={!!asking || broken} started={started} />
         {asking && (
           <div className="quiz-overlay">
             <QuizBoard

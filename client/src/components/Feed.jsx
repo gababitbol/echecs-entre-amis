@@ -4,6 +4,7 @@ import { lessons } from "../lessons/index.js"
 import { getProgress, saveProgress } from "../progress.js"
 import videos from "../videos.json"
 import posters from "../posters.json"
+import { useSoundOn, setSoundOn } from "../ui/VideoControls.jsx"
 import { videoUrl, videoFailed } from "../media.js"
 import Icon from "./Icons.jsx"
 import Paywall from "../ui/Paywall.jsx"
@@ -38,7 +39,12 @@ export default function Feed() {
   const [active, setActive] = useState(0)
   const [ready, setReady] = useState({}) // slot -> index affiché et prêt
   const [paused, setPaused] = useState(false)
-  const [soundOn, setSoundOn] = useState(false)
+  // Son mémorisé pour tout le site ; « blocked » = le téléphone a refusé le son sans tap (on ne l'enregistre pas)
+  const soundPref = useSoundOn()
+  const [blocked, setBlocked] = useState(false)
+  const soundOn = soundPref && !blocked
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { vids.forEach((r) => { if (r.current) r.current.muted = !soundOn }) }, [soundOn])
   const [progress, setProgress] = useState(0)
   const [asking, setAsking] = useState(null) // [demi-coup, réflexion, coup]
   const [ended, setEnded] = useState(false)
@@ -94,7 +100,7 @@ export default function Feed() {
         v.play().catch(() => {
           // le téléphone refuse le son sans tap : on relance en muet
           v.muted = true
-          setSoundOn(false)
+          setBlocked(true)
           v.play().catch(() => setPaused(true))
         })
       } else {
@@ -140,6 +146,7 @@ export default function Feed() {
       v.muted = false
       if (s !== slotOf(active)) v.play().then(() => v.pause()).catch(() => {})
     })
+    setBlocked(false)
     setSoundOn(true)
   }
 
@@ -295,15 +302,20 @@ export default function Feed() {
                 <button className={`rail-btn ${likes.has(l.id) ? "liked" : ""}`} onClick={() => like(!likes.has(l.id))} aria-pressed={likes.has(l.id)}>
                   <Icon name={likes.has(l.id) ? "heartFill" : "heart"} size={26} /><small className="sr-only">J'aime</small>
                 </button>
-                <button className="rail-btn" onClick={() => navigate(`/ecole/${l.id}`)}>
-                  <Icon name="jouer" size={26} /><small className="sr-only">Rejouer sur l'échiquier</small>
-                </button>
+                <Link to="/carnet" className="rail-btn">
+                  <Icon name="cards" size={26} /><small className="sr-only">Carnet de pièges</small>
+                </Link>
                 <button className="rail-btn" onClick={share}>
                   <Icon name="share" size={26} /><small className="sr-only">Partager</small>
                 </button>
-                <Link to="/lecons" className="rail-btn">
-                  <Icon name="grid" size={26} /><small className="sr-only">Toutes les leçons</small>
-                </Link>
+                <button className="rail-btn" onClick={() => navigate(`/ecole/${l.id}`)}>
+                  <Icon name="jouer" size={26} /><small className="sr-only">Jouer la position</small>
+                </button>
+                {soundOn && (
+                  <button className="rail-btn" onClick={() => setSoundOn(false)}>
+                    <Icon name="sound" size={26} /><small className="sr-only">Couper le son</small>
+                  </button>
+                )}
               </div>
 
               {/* Le titre est déjà dans la vidéo : ici, seulement pour les lecteurs d'écran */}
