@@ -52,3 +52,12 @@ Limites signalées par Codex : l'approbation porte sur le plan ; le diff final d
 Lancée sur e5f1d47 (base 26a185f). Codex s'est arrêté après ~50 s : « usage limit », de nouveau disponible vers 18 h 13.
 Ce n'est PAS une approbation : le code de la phase 2 reste non inspecté par Codex. Pas de bascule vers un autre modèle (règle de la skill).
 À relancer après 18 h 13 sur l'ensemble des commits de la branche depuis 26a185f.
+
+## Inspection finale — Codex gpt-6-astra (session neuve, base 26a185f) — REVISE
+Résultat : /private/tmp/claude-501/s/974571102404/scratchpad/claudex/inspect2/claudex-lew_z_pj/result.json
+Statut runner « failed » : le code a changé pendant l'inspection (lecteur, sous-titres, tests ajoutés après) → ces derniers commits ne sont PAS couverts.
+13 remarques (2 hautes, 10 moyennes, 1 basse) : REV-001 pas d'ErrorBoundary sur les routes lazy (hors ligne) ; REV-008 murs payants illisibles en thème clair ;
+REV-002 VideoControls suit l'ancienne <video> après changement de version ; REV-003 /club?offre= ne se met pas à jour (routeur = chemin seulement) ;
+REV-004/005 limite du carnet contournable (Lesson.jsx:503, cartes existantes) ; REV-006 victoire niveau 3 → niveau 4 sans Club ; REV-007 ceinture orange+ attribuée sans Club ;
+REV-009 Sheet : touch-action pan-y ; REV-010 rayons/ombres pas tous migrés ; REV-011 animations hors reduced-motion ; REV-012 captures robot/leçon incomplètes ; REV-013 galerie /design incomplète.
+Dispositions : en attente de l'accord de l'utilisateur.
