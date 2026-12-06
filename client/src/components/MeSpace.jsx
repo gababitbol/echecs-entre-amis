@@ -84,10 +84,20 @@ export default function MeSpace() {
         {club ? (
           <Row icon="M4 6h16M4 12h16M4 18h10" label="Gérer mon abonnement" onClick={() => navigate("/club")} chevron />
         ) : (
-          <button className="me-upgrade" onClick={() => navigate("/club")}>
-            <span><strong>Passer au Club</strong><small>Toutes les vidéos sans limite · 7 jours gratuits</small></span>
-            <Svg d="M9 5l7 7-7 7" />
-          </button>
+          <div className="club-pitch">
+            <strong className="club-pitch-title">Passe au Club</strong>
+            <div className="club-compare">
+              <div><small>GRATUIT</small><p>{FREE_PER_DAY} vidéos par jour</p></div>
+              <div className="on"><small>CLUB</small><p>Vidéos illimitées + toutes les leçons</p></div>
+            </div>
+            <ol className="club-steps">
+              <li>Tu choisis ta formule</li>
+              <li>7 jours gratuits, rien à payer aujourd'hui</li>
+              <li>Tu peux arrêter en 1 clic avant la fin</li>
+            </ol>
+            <button className="club-cta" onClick={() => navigate("/club")}>Essayer 7 jours gratuits</button>
+            <small className="club-fine">Ensuite 3,25 € par mois avec l'année ({PRICES.an.price}), ou {PRICES.mois.price} au mois.</small>
+          </div>
         )}
       </Group>
 

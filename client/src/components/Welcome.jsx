@@ -41,7 +41,7 @@ const SLIDES = [
     text: "Chaque piège trouvé devient une carte dans ton carnet. Blanche, jaune, orange… jusqu'à la noire.",
     art: (
       <span className="w-belts">
-        {["#ffffff", "#f5c542", "#f08a24", "#2fa84f", "#2f6fe0", "#7a4b2a", "#111111"].map((c, i) => (
+        {["#ffffff", "#7fd06a", "#f08a24", "#2fa84f", "#2f6fe0", "#7a4b2a", "#1b3328"].map((c, i) => (
           <span key={c} style={{ background: c, animationDelay: `${i * 0.08}s` }} />
         ))}
       </span>
