@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import { t } from "../i18n/index.js"
+import { toFrench } from "../notation.js"
 
 export default function MoveList({ history }) {
   const endRef = useRef(null)
@@ -22,8 +23,8 @@ export default function MoveList({ history }) {
           {rows.map((r, i) => (
             <li key={r.n} className={i === rows.length - 1 ? "current" : ""}>
               <span className="num">{r.n}.</span>
-              <span>{r.w}</span>
-              <span>{r.b ?? ""}</span>
+              <span>{toFrench(r.w)}</span>
+              <span>{r.b ? toFrench(r.b) : ""}</span>
             </li>
           ))}
           <div ref={endRef} />

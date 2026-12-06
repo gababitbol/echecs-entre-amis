@@ -77,7 +77,9 @@ export default function GameBoard({
     const king = findKing(game, turn)
     if (king) {
       squareStyles[king] = {
-        background: "radial-gradient(circle, rgba(239,68,68,.95) 0%, rgba(239,68,68,.55) 40%, transparent 75%)",
+        background: "radial-gradient(circle, rgba(255,60,60,1) 0%, rgba(239,68,68,.85) 45%, rgba(239,68,68,.5) 80%)",
+        boxShadow: "inset 0 0 0 3px #ff3b3b",
+        animation: "check-pulse 1s ease-in-out 3",
       }
     }
   }

@@ -164,11 +164,12 @@ export default function RoomGame({ code }) {
         {!connected && <div className="banner warn">{t("room.reconnecting")}</div>}
 
         <PlayerBar
-          label={isPlayer ? t("room.opponent") : color("b")}
+          label={isPlayer ? "Ton ami" : color("b")}
           seat={state.players[top]}
           pieceColor={top}
           state={state}
           receivedAt={receivedAt}
+          active={playing && state.turn === top}
         />
 
         <div className="board-wrap">
@@ -190,8 +191,8 @@ export default function RoomGame({ code }) {
                 )}
                 <div className="panel-actions">
                   {rematchButton}
-                  <Link to="/" className="btn">{t("room.home")}</Link>
-                  <button className="btn ghost" onClick={() => setOverlayClosed(true)}>{t("btn.close")}</button>
+                  <Link to="/jouer" className="btn">Nouvelle salle</Link>
+                  <button className="btn ghost" onClick={() => setOverlayClosed(true)}>Voir l'échiquier</button>
                 </div>
               </div>
             </div>
@@ -199,12 +200,20 @@ export default function RoomGame({ code }) {
         </div>
 
         <PlayerBar
-          label={isPlayer ? t("room.you") : color("w")}
+          label={isPlayer ? "Toi" : color("w")}
           seat={state.players[bottom]}
           pieceColor={bottom}
           state={state}
           receivedAt={receivedAt}
+          active={playing && state.turn === bottom}
         />
+
+        <TurnBanner state={state} me={me} isPlayer={isPlayer} inCheck={inCheck} over={over} endText={endText} statusText={statusText} />
+        <LastMove history={state.history} me={me} isPlayer={isPlayer} />
+
+        {playing && state.clocks && !state.clocks.running && (
+          <p className="clock-hint">⏱ Les horloges démarrent quand chacun a joué son premier coup.</p>
+        )}
 
         {isPlayer && playing && (
           <AwayBanner seat={state.players[opp]} abandonMs={state.abandonMs} receivedAt={receivedAt} />
@@ -212,7 +221,7 @@ export default function RoomGame({ code }) {
 
         {isPlayer && playing && state.drawOffer === opp && (
           <div className="banner">
-            <span>{t("room.drawOffered")}</span>
+            <span>Ton ami propose la nulle.</span>
             <div className="banner-actions">
               <button className="btn primary small" onClick={() => socket.emit("draw:accept")}>{t("room.accept")}</button>
               <button className="btn small" onClick={() => socket.emit("draw:decline")}>{t("room.decline")}</button>
@@ -220,38 +229,32 @@ export default function RoomGame({ code }) {
           </div>
         )}
 
-        <div className={`status ${inCheck ? "is-check" : ""} ${over ? "is-over" : ""}`}>
-          {statusText}
-          {inCheck && <span className="badge danger">{t("room.check")}</span>}
-          {!isPlayer && <span className="badge">{t("room.spectator")}</span>}
-          <span className="room-tag">#{code}</span>
-        </div>
-
-        {isPlayer && playing && (
-          <div className="controls">
-            {confirmResign ? (
-              <>
-                <span className="muted">{t("room.resignConfirm")}</span>
-                <button className="btn danger" onClick={() => { setConfirmResign(false); socket.emit("resign") }}>
-                  {t("room.yes")}
-                </button>
-                <button className="btn" onClick={() => setConfirmResign(false)}>{t("room.no")}</button>
-              </>
-            ) : (
-              <>
-                <button className="btn" onClick={() => socket.emit("draw:offer")} disabled={state.drawOffer === me}>
-                  {state.drawOffer === me ? t("room.drawSent") : `½ ${t("room.offerDraw")}`}
-                </button>
-                <button className="btn" onClick={() => setConfirmResign(true)}>⚑ {t("room.resign")}</button>
-              </>
-            )}
-          </div>
-        )}
-
         {over && overlayClosed && isPlayer && (
           <div className="controls">
             {rematchButton}
-            {state.rematch[opp] && !state.rematch[me] && <span className="accent">{t("room.rematchOffered")}</span>}
+            {state.rematch[opp] && !state.rematch[me] && <span className="accent">Ton ami veut une revanche !</span>}
+          </div>
+        )}
+
+        {isPlayer && playing && (
+          <div className="game-actions">
+            {confirmResign ? (
+              <>
+                <span>Vraiment abandonner la partie ?</span>
+                <button className="btn danger small" onClick={() => { setConfirmResign(false); socket.emit("resign") }}>Oui, j'abandonne</button>
+                <button className="btn small" onClick={() => setConfirmResign(false)}>Non</button>
+              </>
+            ) : (
+              <>
+                <button className="link-btn" onClick={() => socket.emit("draw:offer")} disabled={state.drawOffer === me}>
+                  {state.drawOffer === me ? "Nulle proposée…" : "½ Proposer nulle"}
+                </button>
+                <span className="sep">·</span>
+                <button className="link-btn" onClick={() => setConfirmResign(true)}>⚑ Abandonner</button>
+                <span className="sep">·</span>
+                <span className="room-tag">Salle {code}</span>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -275,11 +278,11 @@ function useNow(active, every = 100) {
   return active ? now : performance.now()
 }
 
-function PlayerBar({ label, seat, pieceColor, state, receivedAt }) {
+function PlayerBar({ label, seat, pieceColor, state, receivedAt, active }) {
   let presence = "room.empty"
   if (seat?.taken) presence = seat.connected ? "room.online" : "room.offline"
   return (
-    <div className="player-bar">
+    <div className={`player-bar ${active ? "active" : ""}`}>
       <span className={`turn-dot ${pieceColor}`} />
       <span className="player-name">{label}</span>
       <span className={`presence ${seat?.taken && seat.connected ? "on" : ""}`}>{t(presence)}</span>
@@ -370,5 +373,65 @@ function WaitingRoom({ code, state, me, connected }) {
         <Link to="/creer">Changer les réglages</Link>
       </p>
     </main>
+  )
+}
+
+// Gros bandeau : à qui de jouer, échec, fin de partie.
+function TurnBanner({ state, me, isPlayer, inCheck, over, endText, statusText }) {
+  let kind = "wait"
+  let icon = "⏳"
+  let title = statusText
+  let sub = null
+  if (over) {
+    kind = "over"
+    icon = "🏁"
+    title = endText ?? statusText
+  } else if (!isPlayer) {
+    kind = "wait"
+    icon = "👀"
+  } else if (state.turn === me) {
+    kind = inCheck ? "check" : "mine"
+    icon = inCheck ? "⚠️" : "♟️"
+    title = inCheck ? "Échec ! Ton roi est attaqué" : "À toi de jouer"
+    sub = inCheck ? "Tu dois protéger ton roi : bouge-le, bloque ou prends la pièce qui l'attaque." : "Touche une pièce, puis la case où tu veux l'envoyer."
+  } else {
+    kind = inCheck ? "check-them" : "wait"
+    icon = inCheck ? "🎯" : "⏳"
+    title = inCheck ? "Échec ! Tu attaques son roi" : "Ton ami réfléchit…"
+  }
+  return (
+    <div className={`turn-banner ${kind}`} role="status" aria-live="polite">
+      <span className="turn-icon" aria-hidden="true">{icon}</span>
+      <span>
+        <strong>{title}</strong>
+        {sub && <small>{sub}</small>}
+      </span>
+    </div>
+  )
+}
+
+const PIECE_NAME = { K: "Roi", Q: "Dame", R: "Tour", B: "Fou", N: "Cavalier" }
+function sayMove(san) {
+  if (san.startsWith("O-O-O")) return "Grand roque"
+  if (san.startsWith("O-O")) return "Petit roque"
+  const m = san.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(=([QRBN]))?/)
+  if (!m) return san
+  let s = m[1] ? PIECE_NAME[m[1]] : "Pion"
+  s += m[4] ? ` prend en ${m[5]}` : ` en ${m[5]}`
+  if (m[7]) s += `, devient ${PIECE_NAME[m[7]].toLowerCase()}`
+  return s
+}
+
+// « Ton ami a joué : Cavalier en f3 »
+function LastMove({ history, me, isPlayer }) {
+  if (!history.length) return null
+  const san = history[history.length - 1]
+  const by = history.length % 2 === 1 ? "w" : "b"
+  const who = !isPlayer ? (by === "w" ? "Les blancs ont" : "Les noirs ont") : by === me ? "Tu as" : "Ton ami a"
+  return (
+    <p className="last-move">
+      {who} joué : <strong>{sayMove(san)}</strong>
+      {san.includes("#") ? " — échec et mat !" : san.includes("+") ? " — échec !" : ""}
+    </p>
   )
 }
