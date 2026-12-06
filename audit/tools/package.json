@@ -2,11 +2,12 @@
   "name": "fou-du-roi-audit-tools",
   "private": true,
   "type": "module",
-  "description": "Captures, parcours et comparaisons de l'audit UX (séparés des dépendances du site).",
+  "description": "Captures, parcours et comparaisons de l'audit UX (s\u00e9par\u00e9s des d\u00e9pendances du site).",
   "scripts": {
     "shots": "node shots.mjs",
     "journeys": "node journeys.mjs",
-    "diff": "node diff.mjs"
+    "diff": "node diff.mjs",
+    "test": "node --test --test-concurrency=1 tests/parcours.test.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",
