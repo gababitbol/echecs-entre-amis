@@ -7,6 +7,9 @@ import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
 import LessonTile from "./LessonTile.jsx"
 import Icon from "./Icons.jsx"
+import { useUser, AccountCard } from "./Account.jsx"
+import { accountsReady } from "../account.js"
+import { getClub, freeLeft, FREE_PER_DAY } from "../club.js"
 
 // Les 5 onglets du site (barre en bas sur téléphone, à gauche sur ordinateur).
 export const TABS = [
@@ -21,7 +24,7 @@ export function tabOf(path) {
   if (/^\/(jouer|creer|rejoindre|partie|salle|local|robot)/.test(path)) return "jouer"
   if (path.startsWith("/ceintures")) return "ceintures"
   if (path.startsWith("/analyse")) return "analyse"
-  if (/^\/(moi|carnet)/.test(path)) return "moi"
+  if (/^\/(moi|carnet|club|compte)/.test(path)) return "moi"
   return "videos"
 }
 
@@ -196,13 +199,33 @@ export function AnalysisPage() {
 }
 
 export function MePage() {
+  const user = useUser()
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    const on = () => setTick((n) => n + 1)
+    window.addEventListener("club:change", on)
+    return () => window.removeEventListener("club:change", on)
+  }, [])
   const book = getBook()
   const earned = lessons.filter((l) => cardState(book[l.id]).earned).length
   const due = dueIds().length
   const seen = Object.values(getProgress()).filter((p) => p.vu).length
+  const club = getClub()
   return (
     <main className="page tab-page">
       <h1 className="page-title">Moi</h1>
+
+      {user ? (
+        <AccountCard user={user} onClick={() => navigate("/compte")} />
+      ) : accountsReady ? (
+        <div className="account-card">
+          <span className="avatar-big" aria-hidden="true">?</span>
+          <span><strong>Crée ton compte</strong><small>Pour garder tes cartes sur tous tes appareils.</small></span>
+          <button className="btn primary small" onClick={() => navigate("/compte?mode=creer")}>Créer</button>
+        </div>
+      ) : null}
+      {!user && accountsReady && <button className="link-btn" onClick={() => navigate("/compte")}>J'ai déjà un compte : me connecter</button>}
+
       <div className="me-stats">
         <div><strong>{seen}</strong><small>vidéos vues</small></div>
         <div><strong>{earned}</strong><small>cartes gagnées</small></div>
@@ -212,10 +235,13 @@ export function MePage() {
         <span className="play-icon" aria-hidden="true"><Icon name="cards" size={28} /></span>
         <span><strong>Mon carnet de pièges</strong><small>{due ? `${due} carte${due > 1 ? "s" : ""} à réviser aujourd'hui.` : "Tes cartes à gagner et à réviser."}</small></span>
       </Link>
-      <div className="play-card soon" aria-disabled="true">
+      <Link to="/club" className="play-card">
         <span className="play-icon" aria-hidden="true"><Icon name="star" size={28} /></span>
-        <span><strong>Club Fou du Roi</strong><small>Toutes les vidéos sans limite. Bientôt.</small></span>
-      </div>
+        <span>
+          <strong>{club ? "Membre du Club ✓" : "Club Fou du Roi"}</strong>
+          <small>{club ? `Toutes les vidéos sans limite${club.test ? " (mode test)" : ""}. Gérer mon abonnement.` : `${freeLeft()} vidéo${freeLeft() > 1 ? "s" : ""} gratuite${freeLeft() > 1 ? "s" : ""} sur ${FREE_PER_DAY} aujourd'hui. Le Club débloque tout.`}</small>
+        </span>
+      </Link>
     </main>
   )
 }

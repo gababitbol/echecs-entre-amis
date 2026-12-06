@@ -7,6 +7,8 @@ import posters from "../posters.json"
 import { videoUrl } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import Icon from "./Icons.jsx"
+import Paywall from "./Paywall.jsx"
+import { canWatch, countView } from "../club.js"
 
 // Le fil vidéo, comme TikTok : une leçon par écran, swipe vers le haut pour la suivante.
 // Trois lecteurs vidéo seulement, recyclés (précédente / actuelle / suivante) :
@@ -38,6 +40,13 @@ export default function Feed() {
   const [swiped, setSwiped] = useState(() => sessionStorage.getItem("swiped") === "1")
   const [likes, setLikes] = useState(readLikes)
   const [burst, setBurst] = useState(0)
+  const [locked, setLocked] = useState(false)
+  const [clubTick, setClubTick] = useState(0)
+  useEffect(() => {
+    const on = () => setClubTick((n) => n + 1)
+    window.addEventListener("club:change", on)
+    return () => window.removeEventListener("club:change", on)
+  }, [])
   const answered = useRef(new Set())
   const tapTimer = useRef(null)
   const lastTap = useRef(0)
@@ -62,10 +71,14 @@ export default function Feed() {
     setProgress(0)
     answered.current = new Set()
     clearTimeout(nextTimer.current)
+    // Après les vidéos gratuites du jour : la vidéo reste en pause, floutée, avec la carte Club.
+    const free = canWatch(list[active].id)
+    setLocked(!free)
+    if (free) countView(list[active].id)
     vids.forEach((r, s) => {
       const v = r.current
       if (!v) return
-      if (s === slotOf(active)) {
+      if (s === slotOf(active) && free) {
         v.currentTime = 0
         v.muted = !soundOn
         v.play().catch(() => {
@@ -79,7 +92,7 @@ export default function Feed() {
       }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active])
+  }, [active, clubTick])
 
   function onScroll() {
     const el = scroller.current
@@ -127,7 +140,7 @@ export default function Feed() {
 
   function togglePlay() {
     const v = current()
-    if (!v || asking) return
+    if (!v || asking || locked) return
     if (ended) { v.currentTime = 0; setEnded(false) }
     if (v.paused) { v.play().catch(() => {}); setPaused(false) } else { v.pause(); setPaused(true) }
   }
@@ -216,7 +229,7 @@ export default function Feed() {
           <video
             key={s}
             ref={vids[s]}
-            className={`feed-video ${l && ready[s] === i ? "on" : ""} ${s === slotOf(active) && asking ? "dim" : ""}`}
+            className={`feed-video ${l && ready[s] === i ? "on" : ""} ${s === slotOf(active) && asking ? "dim" : ""} ${s === slotOf(active) && locked ? "locked" : ""}`}
             style={{ top: `${(i ?? 0) * 100}%` }}
             src={l ? videoUrl(l.id) : undefined}
             poster={l ? posters[l.id] : undefined}
@@ -236,8 +249,9 @@ export default function Feed() {
 
       {list.map((l, i) => (
         <section key={l.id} className="feed-slide" aria-label={l.nom}>
-          {Math.abs(i - active) <= 2 && posters[l.id] && <img className="feed-poster" src={posters[l.id]} alt="" />}
-          {i === active && (
+          {Math.abs(i - active) <= 2 && posters[l.id] && <img className={`feed-poster ${i === active && locked ? "locked" : ""}`} src={posters[l.id]} alt="" />}
+          {i === active && locked && <div className="feed-lock"><Paywall onLater={() => (i > 0 ? goTo(i - 1) : navigate("/jouer"))} /></div>}
+          {i === active && !locked && (
             <>
               <button className="feed-tap" onClick={onTap} aria-label={paused ? "Lecture" : "Pause"} />
 

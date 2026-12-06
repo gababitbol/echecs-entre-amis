@@ -13,6 +13,8 @@ import posters from "../posters.json"
 import { videoUrl } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import { recordAttempt } from "../trapbook.js"
+import { canWatch, countView } from "../club.js"
+import Paywall from "./Paywall.jsx"
 
 const GREEN = "rgba(34, 197, 94, 0.9)"
 
@@ -33,6 +35,8 @@ export default function Lesson({ id }) {
 
 function LessonPlayer({ lesson }) {
   const [mode, setMode] = useState("video") // "video" | "practice"
+  const [allowed] = useState(() => canWatch(lesson.id))
+  useEffect(() => { if (allowed) countView(lesson.id) }, [allowed, lesson.id])
 
   // Positions après chaque demi-coup (calculées une seule fois)
   const line = useMemo(() => {
@@ -67,7 +71,9 @@ function LessonPlayer({ lesson }) {
           <button className={mode === "practice" ? "active" : ""} onClick={() => setMode("practice")}>♟ {t("lesson.practice")}</button>
         </div>
 
-        {mode === "video" && videos[lesson.id] ? (
+        {mode === "video" && videos[lesson.id] && !allowed ? (
+          <Paywall compact onLater={() => navigate("/lecons")} />
+        ) : mode === "video" && videos[lesson.id] ? (
           <MotionVideo lesson={lesson} marks={videos[lesson.id]} next={next} onPractice={() => setMode("practice")} />
         ) : mode === "video" ? (
           <VideoMode lesson={lesson} line={line} hero={hero} next={next} onPractice={() => setMode("practice")} />

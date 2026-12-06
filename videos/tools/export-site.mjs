@@ -19,7 +19,7 @@ for (const f of fs.readdirSync(path.join(ROOT, "src/data"))) {
   if (id.endsWith("-lent") || id.endsWith("-short")) continue
   if (!fs.existsSync(path.join(VID, `${id}.mp4`))) continue
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data", f), "utf8"))
-  const entry = { n: marks(d), q: quiz(d) }
+  const entry = { n: marks(d), q: quiz(d), d: +(d.durationInFrames / d.fps).toFixed(1) }
   const slow = path.join(ROOT, "src/data", `${id}-lent.json`)
   if (fs.existsSync(slow) && fs.existsSync(path.join(VID, `${id}-lent.mp4`))) {
     const ds = JSON.parse(fs.readFileSync(slow, "utf8"))

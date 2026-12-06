@@ -1053,3 +1053,46 @@ h1, h2, h3, .page-title, strong.brand { font-family: var(--font-brand); letter-s
 .robot-go { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 1.08rem; margin: 0; }
 .resume-card { margin-top: 12px; }
 .game-bar:has(> :nth-child(5)) { grid-template-columns: repeat(5, 1fr); }
+
+/* ---------- Club : mur payant, page Club, paiement test ---------- */
+.feed-video.locked, .feed-poster.locked { filter: blur(18px) brightness(0.45); opacity: 1; }
+.feed-lock { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; }
+.paywall { width: min(100%, 380px); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 20px; border-radius: 24px; background: rgba(17,17,17,0.94); border: 1px solid #2a2a2a; text-align: center; animation: pop-in 0.25s ease-out; }
+.paywall strong { font-family: var(--font-brand); font-size: 1.6rem; }
+.paywall p { margin: 0 0 6px; color: var(--muted); line-height: 1.4; }
+.paywall-cta { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 800; margin: 0; }
+.club-page .perks { list-style: none; padding: 0; margin: 14px 0 20px; display: flex; flex-direction: column; gap: 10px; }
+.club-page .perks li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: var(--surface); }
+.club-page .perks li b { color: var(--accent); font-size: 1.2rem; line-height: 1.2; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 16px 14px; border-radius: 18px; border: 2px solid #262626; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.plan.on { border-color: var(--accent); background: #17140a; }
+.plan strong { font-family: var(--font-brand); font-size: 1.5rem; }
+.plan small { color: var(--muted); }
+.plan .badge-best { position: absolute; top: -10px; right: 10px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: #1a1400; font-size: 0.72rem; font-weight: 800; }
+.test-banner { padding: 12px 14px; border-radius: 14px; background: #1f1a05; border: 1px dashed var(--accent); color: #f5e3a8; font-size: 0.92rem; margin: 10px 0 16px; }
+.checkout-box { padding: 18px; border-radius: 20px; background: var(--surface); margin: 12px 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.checkout-line { display: flex; justify-content: space-between; color: var(--muted); }
+.checkout-line.total { color: var(--text); font-weight: 800; font-size: 1.1rem; border-top: 1px solid #262626; padding-top: 10px; }
+.club-on { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 30px 10px; }
+.club-on .big-check { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #1a1400; font-size: 2.6rem; font-weight: 800; animation: pop-in 0.3s cubic-bezier(.2,1.5,.4,1); }
+.account-card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 20px; background: var(--surface); margin: 14px 0 12px; }
+.account-card .avatar-big { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; background: var(--accent); color: #1a1400; font-family: var(--font-brand); font-weight: 800; font-size: 1.4rem; }
+.account-card > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.account-card small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 999px; background: var(--surface); margin: 10px 0 18px; }
+.auth-tabs button { min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+.auth-tabs button.on { background: var(--text); color: #000; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.auth-form input { min-height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #2a2a2a; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.auth-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.auth-form .hint { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+.auth-ok { padding: 14px; border-radius: 14px; background: #0f2414; color: #9be8b0; }
+.link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; padding: 10px 0; }
+
+/* Contenu pré-rendu pour Google, visible une fraction de seconde avant l'appli */
+.seo { max-width: 680px; margin: 0 auto; padding: 24px 18px; color: var(--muted); line-height: 1.5; }
+.seo h1 { color: var(--text); font-size: 1.6rem; }
+.seo a { color: var(--accent); }
+.seo img { max-width: 220px; height: auto; border-radius: 12px; }

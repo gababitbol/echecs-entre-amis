@@ -8,6 +8,8 @@ import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage, MePage } from ".
 import { useEffect, useState } from "react"
 import Intro from "./components/Intro.jsx"
 import Feed from "./components/Feed.jsx"
+import { ClubPage, CheckoutPage } from "./components/Club.jsx"
+import AccountPage from "./components/Account.jsx"
 import { RobotSetup, RobotGame } from "./components/RobotGame.jsx"
 import Welcome, { shouldWelcome } from "./components/Welcome.jsx"
 import { usePath } from "./router.jsx"
@@ -26,6 +28,9 @@ export default function App() {
   else if (lessonMatch) page = <Lesson key={lessonMatch[1]} id={lessonMatch[1]} />
   else if (path === "/jouer") page = <PlayPage />
   else if (path === "/robot") page = <RobotSetup />
+  else if (path === "/club") page = <ClubPage />
+  else if (path === "/club/paiement") page = <CheckoutPage />
+  else if (path === "/compte") page = <AccountPage />
   else if (path === "/robot/partie") page = <RobotGame />
   else if (path === "/ceintures") page = <BeltsPage />
   else if (path === "/analyse") page = <AnalysisPage />
@@ -54,6 +59,8 @@ export default function App() {
           : path === "/analyse" ? `Analyse | ${base}`
           : path === "/moi" ? `Moi | ${base}`
           : path === "/lecons" ? `Toutes les leçons | ${base}`
+          : path.startsWith("/club") ? `Le Club | ${base}`
+          : path === "/compte" ? `Mon compte | ${base}`
           : `${base} · Les échecs en vidéo, 1 minute par jour`
   }, [path])
 
