@@ -1,6 +1,10 @@
 # Posts programmés sur Metricool
 
-Instagram (Reel) + TikTok, tous les jours à 18 h (heure d Israël), voix Hugo.
+Deux posts par jour (heure d'Israël), Instagram + TikTok, du 6 décembre au 16 janvier :
+- **10 h : défi en image** (la position au moment « À toi de jouer », `videos/out/puzzles/<id>-defi.jpg`, fait par `videos/tools/make-puzzles.py`). Légende : « la solution arrive en vidéo ce soir à 18 h ».
+- **18 h : la vidéo** (Reel), voix Hugo, qui donne la réponse.
+
+La liste ci-dessous donne le thème de chaque jour (même thème à 10 h et à 18 h).
 Planning : https://app.metricool.com/planner/calendar?blogId=8609484
 
 - 2026-12-06 : Le mat du berger : Mat en 4 coups

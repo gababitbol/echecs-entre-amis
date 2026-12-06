@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit profil Fou du Roi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brand kit card, short and direct, tutoiement
+   IDEA: the profile as it will look on the phone, then the text to paste
+   PICTURE: the round profile photo, large
+   COLOUR and TYPE: Fou du Roi night ground #14161b, gold #e0b15a; Poppins 800 titles
+   LAYOUT: one column, steps in order, copy buttons on every text */
+:root{color-scheme:dark;--bg:#14161b;--card:#1d2027;--ink:#f1ede4;--mute:#a9a49a;--gold:#e0b15a;--gold2:#f0b44c;--line:#2c3039}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:28px max(5vw,16px) 56px}
+h1,h2{font-family:Poppins,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,7vw,42px);font-weight:800}
+h1 b{color:var(--gold)}
+h2{font-size:20px;font-weight:800;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+h2 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#14161b;font-size:15px;flex:none}
+.lead{color:var(--mute);margin:8px 0 24px}
+.hero{display:grid;place-items:center;padding:26px 0 18px;background:radial-gradient(circle at 50% 45%,#3a3220 0,#14161b 65%);border-radius:24px;border:1px solid var(--line)}
+.hero img{width:min(62vw,280px);aspect-ratio:1;border-radius:50%;box-shadow:0 18px 50px #000a,0 0 0 4px #14161b,0 0 0 6px var(--gold)}
+.hero .who{text-align:center;margin-top:16px}
+.hero .who strong{display:block;font-family:Poppins,sans-serif;font-size:20px}
+.hero .who span{color:var(--mute)}
+.hint{font-size:14px;color:var(--mute);text-align:center;margin:10px 16px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.box{display:flex;gap:10px;align-items:flex-start;background:#14161b;border:1px solid var(--line);border-radius:12px;padding:12px}
+.box pre{margin:0;flex:1;white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+button{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--gold);color:#14161b;font:600 15px Poppins,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ok{background:#22c55e}
+.count{font-size:12px;color:var(--mute);margin-top:4px;text-align:right}
+a.dl{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:14px;border-radius:12px;background:var(--gold2);color:#14161b;font:800 16px Poppins,sans-serif;text-decoration:none}
+ol{margin:6px 0 0;padding-left:20px}
+li{margin:6px 0}
+.small{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){button{transition:background .2s}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ton profil <b>Fou du Roi</b></h1>
+  <p class="lead">Tout ce qu'il faut pour Instagram et TikTok. Appuie sur « Copier », puis colle dans l'appli.</p>
+
+  <div class="hero">
+    <img src="profil.png" alt="Photo de profil : fou d'échecs doré avec un bonnet de bouffon, dans un cercle doré">
+    <div class="who"><strong>Fou du Roi · Échecs</strong><span>@fouduroi.echecs</span></div>
+  </div>
+  <p class="hint">Pour l'enregistrer : appui long sur l'image, puis « Enregistrer l'image » (ou ouvre-la avec le bouton plus bas).</p>
+  <a class="dl" href="profil.png" target="_blank" rel="noopener">Ouvrir la photo en grand</a>
+
+  <section>
+    <h2><i>1</i>Nom et pseudo</h2>
+    <div class="field"><label>Nom affiché (Insta et TikTok)</label>
+      <div class="box"><pre id="nom">Fou du Roi · Échecs</pre><button data-c="nom">Copier</button></div></div>
+    <div class="field"><label>Pseudo (déjà pris par toi)</label>
+      <div class="box"><pre id="pseudo">fouduroi.echecs</pre><button data-c="pseudo">Copier</button></div></div>
+  </section>
+
+  <section>
+    <h2><i>2</i>Bio Instagram</h2>
+    <div class="box"><pre id="bioig">♟️ Apprends les échecs en 1 min par jour
+🪤 Pièges, mats rapides, parties de légende
+🧩 Un défi chaque matin, la réponse à 18 h</pre><button data-c="bioig">Copier</button></div>
+    <div class="count">125 / 150 caractères</div>
+  </section>
+
+  <section>
+    <h2><i>3</i>Bio TikTok</h2>
+    <div class="box"><pre id="biotk">♟️ Les échecs en 1 min par jour
+🧩 Défi à 10 h, réponse à 18 h</pre><button data-c="biotk">Copier</button></div>
+    <div class="count">61 / 80 caractères (TikTok coupe à 80)</div>
+  </section>
+
+  <section>
+    <h2><i>4</i>Dans l'appli</h2>
+    <ol>
+      <li><b>Instagram</b> : Profil → Modifier le profil → Modifier la photo → choisis l'image enregistrée. Colle le nom et la bio.</li>
+      <li><b>TikTok</b> : Profil → Modifier le profil → Changer la photo. Colle le nom et la bio.</li>
+      <li>Laisse le lien vide pour l'instant : on mettra l'adresse du site quand il sera en ligne.</li>
+    </ol>
+    <p class="small">Insta et TikTok recadrent la photo en rond : le cercle doré est déjà prévu pour ça.</p>
+  </section>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('button[data-c]')) {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.c).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Copié ✓'; b.classList.add('ok'); }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.c));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Sélectionné';
+      }
+      setTimeout(() => { b.textContent = 'Copier'; b.classList.remove('ok'); }, 2000);
+    });
+  }
+}
+</script>
+</body>
+</html>

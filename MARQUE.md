@@ -35,9 +35,13 @@ fait tomber les grands. C'est exactement le ton des leçons : des coups surprena
 - **Pseudo :** `@fouduroi.echecs` (sinon `@lefouduroi` ou `@fouduroi_echecs`, le même partout)
 - **Nom affiché :** Fou du Roi · Échecs
 - **Photo de profil :** `client/public/brand/profile-1080.png` (faite pour le rond Insta/TikTok)
-- **Bio :**
+- **Bio Instagram :**
   > ♟️ Apprends les échecs en 1 min par jour
   > 🪤 Pièges, mats rapides, parties de légende
-  > 🐢 Version lente + exercice 👇
+  > 🧩 Un défi chaque matin, la réponse à 18 h
+- **Bio TikTok (80 caractères max) :**
+  > ♟️ Les échecs en 1 min par jour
+  > 🧩 Défi à 10 h, réponse à 18 h
+- **Kit à ouvrir sur le téléphone :** https://claude.ai/artifact/X1cyTmGU3wLfez5gtjN7ZR (photo + textes à copier)
 - **Lien en bio :** l'adresse du site une fois en ligne (Render).
-- **Rythme :** 1 à 2 vidéos par jour, ordre conseillé dans `videos/out/posts.json` (champ `rang`).
+- **Rythme :** 2 posts par jour (défi 10 h, vidéo 18 h), ordre conseillé dans `videos/out/posts.json` (champ `rang`).
