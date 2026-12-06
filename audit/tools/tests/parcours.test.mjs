@@ -83,8 +83,9 @@ test("P5 · jouer contre le Fou au toucher (aucun coup raté)", { timeout: 60000
   await page.tap('[data-square="e2"]')
   await page.tap('[data-square="e4"]')
   await page.waitForSelector('[data-square="e4"] [data-piece]', { timeout: 3000 })
-  // le Fou répond (un pion noir a bougé)
-  await page.waitForFunction(() => document.querySelectorAll('[data-square$="7"] [data-piece]').length < 8, null, { timeout: 15000 })
+  // le Fou répond. Au niveau 1, il joue souvent un coup au hasard : un cavalier aussi bien qu'un pion.
+  // On attend donc que N'IMPORTE QUELLE pièce noire quitte les rangées 7-8 (avant : seulement un pion → test instable).
+  await page.waitForFunction(() => document.querySelectorAll('[data-square$="7"] [data-piece], [data-square$="8"] [data-piece]').length < 16, null, { timeout: 15000 })
   await page.tap('[data-square="g1"]')
   await page.tap('[data-square="f3"]')
   await page.waitForSelector('[data-square="f3"] [data-piece]', { timeout: 3000 })

@@ -15,7 +15,7 @@ export const OFFRES = {
     avantages: ["Toutes les vidéos, sans limite", "Toutes les leçons", "Le carnet de pièges complet", "Jamais de pub"],
   },
   club: {
-    id: "club", nom: "Club", mois: 5, an: 49, essai: true, vedette: true,
+    id: "club", nom: "Club", mois: 4.99, an: 49, essai: true, vedette: true,
     avantages: ["Tout ce qu'il y a dans Élève", "Toutes les ceintures, avec examens et diplômes", "Les 5 niveaux du Fou", "Le défi de la semaine et le classement"],
   },
   maitre: {
