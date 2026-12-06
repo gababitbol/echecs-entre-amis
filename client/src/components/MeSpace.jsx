@@ -3,7 +3,7 @@ import { navigate } from "../router.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress, getStreak } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
-import { getClub, PRICES, freeLeft, FREE_PER_DAY, niceDay } from "../club.js"
+import { getClub, PRICES, freeLeft, freePerDay, FREE_PER_DAY, niceDay } from "../club.js"
 import { accountsReady, signInWithGoogle, signOut } from "../account.js"
 import { isMuted, setMuted } from "../sounds.js"
 import { useUser } from "./Account.jsx"
@@ -79,7 +79,7 @@ export default function MeSpace() {
         {club ? (
           <Row icon="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" label="Fin de l'essai" value={niceDay(club.trialEnds)} />
         ) : (
-          <Row icon="M8 5v14l11-7z" label="Vidéos gratuites aujourd'hui" value={`${freeLeft()} sur ${FREE_PER_DAY}`} />
+          <Row icon="M8 5v14l11-7z" label="Vidéos gratuites aujourd'hui" value={`${freeLeft()} sur ${freePerDay()}`} />
         )}
         {club ? (
           <Row icon="M4 6h16M4 12h16M4 18h10" label="Gérer mon abonnement" onClick={() => navigate("/club")} chevron />

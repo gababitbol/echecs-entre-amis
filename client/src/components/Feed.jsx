@@ -4,7 +4,7 @@ import { lessons } from "../lessons/index.js"
 import { getProgress, saveProgress } from "../progress.js"
 import videos from "../videos.json"
 import posters from "../posters.json"
-import { videoUrl } from "../media.js"
+import { videoUrl, videoFailed } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import Icon from "./Icons.jsx"
 import Paywall from "./Paywall.jsx"
@@ -42,6 +42,8 @@ export default function Feed() {
   const [burst, setBurst] = useState(0)
   const [locked, setLocked] = useState(false)
   const [clubTick, setClubTick] = useState(0)
+  const [warm, setWarm] = useState(false) // la vidéo en cours joue bien : on peut charger la suivante
+  const [, setRetry] = useState(0)
   useEffect(() => {
     const on = () => setClubTick((n) => n + 1)
     window.addEventListener("club:change", on)
@@ -99,6 +101,7 @@ export default function Feed() {
     const i = Math.round(el.scrollTop / el.clientHeight)
     if (i !== active && i >= 0 && i < list.length) {
       setActive(i)
+      setWarm(false)
       if (!swiped) { setSwiped(true); sessionStorage.setItem("swiped", "1") }
     }
   }
@@ -170,6 +173,7 @@ export default function Feed() {
   function onTime(slot) {
     const v = vids[slot].current
     if (!v || slot !== slotOf(active)) return
+    if (!warm && v.currentTime > 2) setWarm(true)
     setProgress(v.duration ? v.currentTime / v.duration : 0)
     if (asking || !marks) return
     for (const q of marks.q ?? []) {
@@ -235,7 +239,10 @@ export default function Feed() {
             poster={l ? posters[l.id] : undefined}
             muted={!soundOn}
             playsInline
-            preload="auto"
+            // la vidéo en cours se charge tout de suite ; les voisines attendent
+            // qu'elle joue depuis 2 s (sinon elles lui volent la connexion)
+            preload={s === slotOf(active) || warm ? "auto" : "metadata"}
+            onError={() => l && videoFailed(l.id) && setRetry((n) => n + 1)}
             controlsList="nodownload noplaybackrate"
             disablePictureInPicture
             disableRemotePlayback

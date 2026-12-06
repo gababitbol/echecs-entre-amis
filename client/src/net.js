@@ -5,7 +5,9 @@ import { io } from "socket.io-client"
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || undefined
 // Connexion ouverte seulement sur les pages de jeu en ligne (voir useSocket).
 export const socket = io(SOCKET_URL, { autoConnect: false, transports: SOCKET_URL ? ["websocket"] : undefined })
-export const connectSocket = () => { if (!socket.connected) socket.connect() }
+// « active » = déjà connecté OU en train de se connecter : ne jamais relancer une
+// connexion en cours (sinon le serveur reçoit 2 demandes et la connexion se bloque).
+export const connectSocket = () => { if (!socket.connected && !socket.active) socket.connect() }
 
 // Jeton anonyme du joueur, créé à la première visite. Il permet de
 // retrouver sa place dans une salle après un rechargement.
@@ -26,41 +28,50 @@ export function wakeServer() {
   connectSocket()
 }
 
-// Crée une salle et renvoie son code. Réglages par défaut : 5 minutes, couleurs au hasard.
-export function createRoom({ color = "random", time = 5, increment = 0 } = {}, onSlow) {
+// Envoie une demande au serveur et attend sa réponse. Si rien ne revient
+// (connexion coupée en route), on reconnecte et on renvoie, jusqu'à 3 essais.
+function ask(event, payload, okEvent, onSlow) {
   connectSocket()
   return new Promise((resolve, reject) => {
+    let tries = 0
+    let timer
+    const slow = setTimeout(() => onSlow?.(), 4000) // serveur en train de se réveiller
     const done = () => {
       clearTimeout(slow)
-      clearTimeout(fail)
-      socket.off("room:created", ok)
+      clearTimeout(timer)
+      socket.off(okEvent, ok)
       socket.off("room:error", bad)
     }
-    const ok = (room) => { done(); resolve(room) } // { code, key }
+    const ok = (data) => { done(); resolve(data) }
     const bad = ({ reason }) => { done(); reject(new Error(reason)) }
-    socket.on("room:created", ok)
+    socket.on(okEvent, ok)
     socket.on("room:error", bad)
-    // emit est mis en attente par socket.io tant que la connexion n'est pas prête
-    socket.emit("room:create", { color, time, increment, playerToken: getPlayerToken() })
-    const slow = setTimeout(() => onSlow?.(), 4000) // serveur en train de se réveiller
-    const fail = setTimeout(() => { done(); reject(new Error("Le serveur des salles ne répond pas. Réessaie dans un instant.")) }, 60000)
+    const send = () => {
+      tries++
+      // 1er essai : on laisse 25 s au serveur gratuit pour se réveiller ; ensuite 8 s.
+      timer = setTimeout(retry, tries === 1 ? 25000 : 8000)
+      socket.emit(event, payload)
+    }
+    const retry = () => {
+      if (tries >= 3) {
+        done()
+        return reject(new Error("Le serveur des salles ne répond pas. Vérifie ta connexion et réessaie."))
+      }
+      // repartir sur une connexion propre, puis renvoyer la demande
+      socket.disconnect()
+      socket.connect()
+      send()
+    }
+    send()
   })
+}
+
+// Crée une salle et renvoie son code. Réglages par défaut : 5 minutes, couleurs au hasard.
+export function createRoom({ color = "random", time = 5, increment = 0 } = {}, onSlow) {
+  return ask("room:create", { color, time, increment, playerToken: getPlayerToken() }, "room:created", onSlow)
 }
 
 // Code à 4 chiffres → clé secrète de la partie
 export function findRoom(code) {
-  connectSocket()
-  return new Promise((resolve, reject) => {
-    const done = () => {
-      clearTimeout(fail)
-      socket.off("room:found", ok)
-      socket.off("room:error", bad)
-    }
-    const ok = ({ key }) => { done(); resolve(key) }
-    const bad = ({ reason }) => { done(); reject(new Error(reason)) }
-    socket.on("room:found", ok)
-    socket.on("room:error", bad)
-    socket.emit("room:find", { code, playerToken: getPlayerToken() })
-    const fail = setTimeout(() => { done(); reject(new Error("Le serveur des salles ne répond pas. Réessaie dans un instant.")) }, 60000)
-  })
+  return ask("room:find", { code, playerToken: getPlayerToken() }, "room:found").then(({ key }) => key)
 }

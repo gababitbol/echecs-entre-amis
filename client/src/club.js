@@ -4,6 +4,16 @@
 import { today } from "./progress.js"
 
 export const FREE_PER_DAY = 2
+export const FREE_FIRST_DAY = 5 // le tout premier jour, on en laisse plus pour découvrir
+
+// Jour de la toute première visite (enregistré une seule fois)
+function firstDay() {
+  let d = read("firstDay", null)
+  if (!d) { d = today(); write("firstDay", d) }
+  return d
+}
+// Nombre de vidéos gratuites aujourd'hui : 5 le premier jour, puis 2
+export const freePerDay = () => (firstDay() === today() ? FREE_FIRST_DAY : FREE_PER_DAY)
 export const PRICES = { mois: { label: "Mensuel", price: "4,99 €", per: "par mois" }, an: { label: "Annuel", price: "39 €", per: "par an", note: "soit 3,25 € par mois" } }
 export const TRIAL_DAYS = 7
 
@@ -41,7 +51,7 @@ function views() {
 export function canWatch(id) {
   if (isClub()) return true
   const v = views()
-  return v.ids.includes(id) || v.ids.length < FREE_PER_DAY
+  return v.ids.includes(id) || v.ids.length < freePerDay()
 }
 
 export function countView(id) {
@@ -54,7 +64,7 @@ export function countView(id) {
 }
 
 export function freeLeft() {
-  return Math.max(0, FREE_PER_DAY - views().ids.length)
+  return Math.max(0, freePerDay() - views().ids.length)
 }
 
 export function niceDay(day) {

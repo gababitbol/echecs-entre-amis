@@ -9,7 +9,7 @@ import LessonTile from "./LessonTile.jsx"
 import Icon from "./Icons.jsx"
 import { useUser, AccountCard } from "./Account.jsx"
 import { accountsReady } from "../account.js"
-import { getClub, freeLeft, FREE_PER_DAY } from "../club.js"
+import { getClub, freeLeft, freePerDay } from "../club.js"
 
 // Les 5 onglets du site (barre en bas sur téléphone, à gauche sur ordinateur).
 export const TABS = [
@@ -239,7 +239,7 @@ export function MePage() {
         <span className="play-icon" aria-hidden="true"><Icon name="star" size={28} /></span>
         <span>
           <strong>{club ? "Membre du Club ✓" : "Club Fou du Roi"}</strong>
-          <small>{club ? `Toutes les vidéos sans limite${club.test ? " (mode test)" : ""}. Gérer mon abonnement.` : `${freeLeft()} vidéo${freeLeft() > 1 ? "s" : ""} gratuite${freeLeft() > 1 ? "s" : ""} sur ${FREE_PER_DAY} aujourd'hui. Le Club débloque tout.`}</small>
+          <small>{club ? `Toutes les vidéos sans limite${club.test ? " (mode test)" : ""}. Gérer mon abonnement.` : `${freeLeft()} vidéo${freeLeft() > 1 ? "s" : ""} gratuite${freeLeft() > 1 ? "s" : ""} sur ${freePerDay()} aujourd'hui. Le Club débloque tout.`}</small>
         </span>
       </Link>
     </main>

@@ -10,7 +10,7 @@ import { sounds } from "../sounds.js"
 import { t } from "../i18n/index.js"
 import videos from "../videos.json"
 import posters from "../posters.json"
-import { videoUrl } from "../media.js"
+import { videoUrl, videoFailed } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import { recordAttempt } from "../trapbook.js"
 import { canWatch, countView } from "../club.js"
@@ -93,6 +93,7 @@ function LessonPlayer({ lesson }) {
 function MotionVideo({ lesson, marks, next, onPractice }) {
   const ref = useRef(null)
   const [slow, setSlow] = useState(() => readPref("lessonSlow", false) && !!marks.l)
+  const [, setRetry] = useState(0)
   const [ended, setEnded] = useState(false)
   const resume = useRef(null) // { time, play } à appliquer quand l'autre vidéo est prête
   const src = videoUrl(`${lesson.id}${slow ? "-lent" : ""}`)
@@ -157,11 +158,13 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
           ref={ref}
           key={src}
           src={src}
+          poster={posters[lesson.id]}
           className={asking ? "under-quiz" : undefined}
           controls={!asking}
           playsInline
           preload="metadata"
           onLoadedMetadata={onLoaded}
+          onError={() => videoFailed(`${lesson.id}${slow ? "-lent" : ""}`) && setRetry((n) => n + 1)}
           onTimeUpdate={onTime}
           onPlay={() => setEnded(false)}
           onEnded={() => {
