@@ -1,20 +1,31 @@
-import LocalGame from "./components/LocalGame.jsx"
-import CreateRoom from "./components/CreateRoom.jsx"
-import JoinRoom from "./components/JoinRoom.jsx"
-import RoomGame from "./components/RoomGame.jsx"
-import Lesson from "./components/Lesson.jsx"
-import Carnet, { Review } from "./components/Carnet.jsx"
 import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage } from "./components/Tabs.jsx"
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import Intro from "./components/Intro.jsx"
 import Feed from "./components/Feed.jsx"
-import { ClubPage, CheckoutPage } from "./components/Club.jsx"
-import AccountPage from "./components/Account.jsx"
-import MeSpace, { PaymentsPage } from "./components/MeSpace.jsx"
-import { RobotSetup, RobotGame } from "./components/RobotGame.jsx"
 import Welcome, { shouldWelcome } from "./components/Welcome.jsx"
 import { usePath } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
+import OfflineBanner from "./ui/OfflineBanner.jsx"
+import ToastHost from "./ui/Toast.jsx"
+
+// Pages chargées à la demande : le fil vidéo (accueil) ne charge que ce qu'il lui faut.
+const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
+const LocalGame = lazy(() => import("./components/LocalGame.jsx"))
+const CreateRoom = lazy(() => import("./components/CreateRoom.jsx"))
+const JoinRoom = lazy(() => import("./components/JoinRoom.jsx"))
+const RoomGame = lazy(() => import("./components/RoomGame.jsx"))
+const Lesson = lazy(() => import("./components/Lesson.jsx"))
+const Carnet = lazy(() => import("./components/Carnet.jsx"))
+const Review = named(() => import("./components/Carnet.jsx"), "Review")
+const ClubPage = named(() => import("./components/Club.jsx"), "ClubPage")
+const CheckoutPage = named(() => import("./components/Club.jsx"), "CheckoutPage")
+const AccountPage = lazy(() => import("./components/Account.jsx"))
+const MeSpace = lazy(() => import("./components/MeSpace.jsx"))
+const PaymentsPage = named(() => import("./components/MeSpace.jsx"), "PaymentsPage")
+const RobotSetup = named(() => import("./components/RobotGame.jsx"), "RobotSetup")
+const RobotGame = named(() => import("./components/RobotGame.jsx"), "RobotGame")
+// Page cachée du système de design (noindex).
+const DesignPage = lazy(() => import("./ui/DesignPage.jsx"))
 
 export default function App() {
   const path = usePath()
@@ -43,6 +54,7 @@ export default function App() {
   else if (path === "/creer") page = <CreateRoom />
   else if (path === "/rejoindre") page = <JoinRoom />
   else if (path === "/lecons") page = <VideosPage />
+  else if (path === "/design") page = <DesignPage />
   else page = <Feed />
 
   // Titre de l'onglet (et de la page pour Google) selon la page
@@ -63,15 +75,21 @@ export default function App() {
           : path === "/lecons" ? `Toutes les leçons | ${base}`
           : path.startsWith("/club") ? `Le Club | ${base}`
           : path === "/compte" ? `Mon compte | ${base}`
+          : path === "/design" ? `Design | ${base}`
           : `${base} · Les échecs en vidéo, 1 minute par jour`
   }, [path])
 
   return (
-    <div className={`app tabbed ${fullGame ? "in-game" : ""} ${page.type === Feed ? "on-feed" : ""}`}>
+    <div
+      className={`app tabbed ${fullGame ? "in-game" : ""} ${page.type === Feed ? "on-feed" : ""}`}
+      data-theme={fullGame || page.type === Feed ? "dark" : undefined}
+    >
+      <OfflineBanner />
+      <ToastHost />
       {!roomMatch && <Intro />}
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
       {!fullGame && <TabBar path={path} />}
-      <div className="app-main" key={path}>{page}</div>
+      <div className="app-main" key={path}><Suspense fallback={<div className="page-loading" aria-busy="true"><span className="spinner big" /></div>}>{page}</Suspense></div>
     </div>
   )
 }

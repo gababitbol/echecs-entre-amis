@@ -14,9 +14,10 @@ import { videoUrl, videoFailed } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import { recordAttempt } from "../trapbook.js"
 import { canWatch, countView } from "../club.js"
-import Paywall from "./Paywall.jsx"
+import Paywall from "../ui/Paywall.jsx"
+import Level from "./Level.jsx"
 
-const GREEN = "rgba(34, 197, 94, 0.9)"
+const GREEN = "--sq-good-strong"
 
 // Une leçon : d'abord la « vidéo » (les coups se jouent seuls, avec flèches,
 // sous-titres et voix), puis « À toi » (tu rejoues les coups du camp gagnant).
@@ -534,15 +535,7 @@ function PracticeMode({ lesson, line, hero, next, onWatch }) {
 
 // ---------------- petits morceaux ----------------
 
-export function Level({ value }) {
-  return (
-    <span className="level" aria-label={t("school.level", { n: value })}>
-      {[1, 2, 3].map((i) => (
-        <span key={i} className={i <= value ? "on" : ""} />
-      ))}
-    </span>
-  )
-}
+export { Level }
 
 function playSound(s) {
   if (s.san.includes("#")) sounds.end()

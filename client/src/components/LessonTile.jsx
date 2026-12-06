@@ -1,5 +1,5 @@
 import { Link } from "../router.jsx"
-import { Level } from "./Lesson.jsx"
+import Level from "./Level.jsx"
 import videos from "../videos.json"
 import posters from "../posters.json"
 

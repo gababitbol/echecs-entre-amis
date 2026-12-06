@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, navigate } from "../router.jsx"
-import { createRoom, findRoom, wakeServer } from "../net.js"
-import CodeBoxes from "./CodeBoxes.jsx"
+// Le module des salles (socket.io) est chargé seulement sur la page Jouer.
+const net = () => import("../net.js")
+import CodeBoxes from "../ui/CodeInput.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
@@ -49,16 +50,9 @@ export function TabBar({ path }) {
 }
 
 // Le Fou explique quoi faire quand il n'y a rien à montrer (jamais de page vide).
-export function FouEmpty({ title, text, action }) {
-  return (
-    <div className="fou-empty">
-      <img src="/brand/mark.svg" alt="" width="88" height="88" />
-      <strong>{title}</strong>
-      <p>{text}</p>
-      {action}
-    </div>
-  )
-}
+// Écran vide commun (ui/EmptyState).
+export { default as FouEmpty } from "../ui/EmptyState.jsx"
+import FouEmpty from "../ui/EmptyState.jsx"
 
 // Toutes les leçons en grille (depuis le fil : bouton « Toutes »)
 export function VideosPage() {
@@ -92,14 +86,14 @@ export function PlayPage() {
   const [code, setCode] = useState("")
   const input = useRef(null)
 
-  useEffect(() => { wakeServer() }, [])
+  useEffect(() => { net().then((m) => m.wakeServer()) }, [])
 
   async function create() {
     if (busy) return
     setBusy(true)
     setError(null)
     try {
-      const room = await createRoom({}, () => setSlow(true))
+      const room = await (await net()).createRoom({}, () => setSlow(true))
       navigate(`/partie/${room.key}`)
     } catch (e) {
       setError(e.message)
@@ -112,7 +106,7 @@ export function PlayPage() {
     setSearching(true)
     setJoinError(null)
     try {
-      const key = await findRoom(c)
+      const key = await (await net()).findRoom(c)
       navigate(`/partie/${key}`)
     } catch (e) {
       setJoinError(e.message)
@@ -145,17 +139,18 @@ export function PlayPage() {
         </div>
         {error && <p className="error">{error}</p>}
 
-        <div className={`play-card join ${joining ? "open" : ""}`} onClick={joining ? undefined : openJoin} role={joining ? undefined : "button"} tabIndex={joining ? undefined : 0}
-          onKeyDown={(e) => { if (!joining && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openJoin() } }}>
-          <span className="play-icon" aria-hidden="true">{searching ? <span className="spinner" /> : <Icon name="key" size={28} />}</span>
-          <span className="join-body">
-            <strong>Rejoindre une salle</strong>
-            <small>{searching ? "Recherche de la salle…" : "Ton ami t'a donné un code ?"}</small>
-            <span className="join-boxes">
-              <CodeBoxes ref={input} value={code} onChange={(v) => { setCode(v); setJoinError(null) }} onComplete={join} />
-              {joinError && <span className="error join-error">{joinError}</span>}
+        <div className={`play-card join ${joining ? "open" : ""}`}>
+          <button type="button" className="join-opener" onClick={joining ? undefined : openJoin} aria-expanded={joining}>
+            <span className="play-icon" aria-hidden="true">{searching ? <span className="spinner" /> : <Icon name="key" size={28} />}</span>
+            <span className="join-body">
+              <strong>Rejoindre une salle</strong>
+              <small>{searching ? "Recherche de la salle…" : "Ton ami t'a donné un code ?"}</small>
             </span>
-          </span>
+          </button>
+          <div className="join-boxes">
+            <CodeBoxes ref={input} value={code} onChange={(v) => { setCode(v); setJoinError(null) }} onComplete={join} />
+            {joinError && <span className="error join-error" role="alert">{joinError}</span>}
+          </div>
         </div>
 
         <button className="play-card" onClick={() => navigate("/local")}>

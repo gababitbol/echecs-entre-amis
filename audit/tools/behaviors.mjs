@@ -1,0 +1,31 @@
+// node behaviors.mjs BASE : vérifie les comportements des composants sur /design.
+// Sheet fermé en glissant vers le bas, Toast annoncé (aria-live), CodeInput validé au 4e chiffre,
+// bandeau hors ligne visible quand le réseau est coupé.
+import { chromium } from "playwright"
+const [BASE] = process.argv.slice(2)
+const b = await chromium.launch({ channel: "chrome" })
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
+await c.addInitScript(() => { localStorage.setItem("welcomed", "1"); sessionStorage.setItem("introSeen", "1") })
+const p = await c.newPage()
+await p.goto(BASE + "/design", { waitUntil: "networkidle" })
+const r = {}
+await p.getByRole("button", { name: "Ouvrir le bas" }).click()
+await p.waitForSelector(".sheet")
+const box = await (await p.$(".sheet-grip")).boundingBox()
+await p.mouse.move(box.x + box.width / 2, box.y + 2); await p.mouse.down()
+await p.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 10 }); await p.mouse.up()
+await p.waitForTimeout(300)
+r.sheetGlisser = !(await p.$(".sheet"))
+await p.getByRole("button", { name: "Ouvrir le bas" }).click(); await p.keyboard.press("Escape"); await p.waitForTimeout(200)
+r.sheetEchap = !(await p.$(".sheet"))
+await p.getByRole("button", { name: "Afficher un message" }).click()
+r.toast = await p.$eval('.ui-toasts[aria-live="polite"]', (el) => el.textContent.includes("Lien copié")).catch(() => false)
+await p.locator(".code-boxes-input").fill("1234")
+r.code4 = await p.getByText("Code validé au 4e chiffre : 1234").isVisible()
+await c.setOffline(true); await p.waitForTimeout(300)
+r.horsLigne = await p.locator(".ui-offline").isVisible()
+await c.setOffline(false); await p.waitForTimeout(300)
+r.enLigne = !(await p.locator(".ui-offline").isVisible())
+console.log(JSON.stringify(r))
+await b.close()
+process.exit(Object.values(r).every(Boolean) ? 0 : 1)

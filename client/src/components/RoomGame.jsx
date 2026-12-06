@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Chess } from "chess.js"
 import GameBoard from "./GameBoard.jsx"
+import Sheet from "../ui/Sheet.jsx"
+import MenuIcon from "./Icons.jsx"
 import Chat from "./Chat.jsx"
 import { socket, getPlayerToken, connectSocket } from "../net.js"
 import { navigate } from "../router.jsx"
@@ -222,25 +224,25 @@ export default function RoomGame({ roomKey }) {
         <Sheet onClose={() => setSheet(null)}>
           {playing && (
             <button className="sheet-item" disabled={state.drawOffer === me} onClick={() => { socket.emit("draw:offer"); setSheet(null); flash("Nulle proposée à ton ami.") }}>
-              <span>🤝</span>{state.drawOffer === me ? "Nulle déjà proposée" : "Proposer la nulle"}
+              <span aria-hidden="true"><MenuIcon name="handshake" size={22} /></span>{state.drawOffer === me ? "Nulle déjà proposée" : "Proposer la nulle"}
             </button>
           )}
           {playing && (
-            <button className="sheet-item danger" onClick={() => setSheet("resign")}><span>🏳️</span>Abandonner</button>
+            <button className="sheet-item danger" onClick={() => setSheet("resign")}><span aria-hidden="true"><MenuIcon name="flag" size={22} /></span>Abandonner</button>
           )}
           <ShareItem roomKey={roomKey} onDone={() => { setSheet(null); flash("Lien copié") }} />
-          <button className="sheet-item" onClick={() => { setFlipped((f) => !f); setSheet(null) }}><span>🔄</span>Tourner l'échiquier</button>
+          <button className="sheet-item" onClick={() => { setFlipped((f) => !f); setSheet(null) }}><span aria-hidden="true"><MenuIcon name="rotate" size={22} /></span>Tourner l'échiquier</button>
           <button className="sheet-item" onClick={() => { setMuted(!muted); setMutedState(!muted); setSheet(null) }}>
-            <span>{muted ? "🔊" : "🔇"}</span>{muted ? "Activer les sons" : "Couper les sons"}
+            <span aria-hidden="true"><MenuIcon name={muted ? "sound" : "muted"} size={22} /></span>{muted ? "Activer les sons" : "Couper les sons"}
           </button>
-          <button className="sheet-item" onClick={() => navigate("/jouer")}><span>🚪</span>Quitter la partie</button>
+          <button className="sheet-item" onClick={() => navigate("/jouer")}><span aria-hidden="true"><MenuIcon name="exit" size={22} /></span>Quitter la partie</button>
         </Sheet>
       )}
       {sheet === "resign" && (
         <Sheet onClose={() => setSheet(null)}>
           <p className="sheet-title">Abandonner la partie ?</p>
-          <button className="sheet-item danger" onClick={() => { socket.emit("resign"); setSheet(null) }}><span>🏳️</span>Oui, j'abandonne</button>
-          <button className="sheet-item" onClick={() => setSheet(null)}><span>↩️</span>Non, je continue</button>
+          <button className="sheet-item danger" onClick={() => { socket.emit("resign"); setSheet(null) }}><span aria-hidden="true"><MenuIcon name="flag" size={22} /></span>Oui, j'abandonne</button>
+          <button className="sheet-item" onClick={() => setSheet(null)}><span aria-hidden="true"><MenuIcon name="undo" size={22} /></span>Non, je continue</button>
         </Sheet>
       )}
       {sheet === "chat" && (
@@ -287,24 +289,11 @@ function ShareItem({ roomKey, onDone }) {
       // annulé
     }
   }
-  return <button className="sheet-item" onClick={share}><span>📤</span>Partager la partie</button>
+  return <button className="sheet-item" onClick={share}><span aria-hidden="true"><MenuIcon name="share" size={22} /></span>Partager la partie</button>
 }
 
-export function Sheet({ children, onClose }) {
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose()
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [onClose])
-  return (
-    <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-        <div className="sheet-grip" />
-        {children}
-      </div>
-    </div>
-  )
-}
+// La fenêtre du bas commune (glisser vers le bas, Échap, focus piégé).
+export { default as Sheet } from "../ui/Sheet.jsx"
 
 // Les coups en haut, sur une ligne qui défile : « 1. e4 e5 2. Dh5 … »
 export function MovesStrip({ history, current, onPick }) {

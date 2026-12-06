@@ -7,8 +7,11 @@ import posters from "../posters.json"
 import { videoUrl, videoFailed } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import Icon from "./Icons.jsx"
-import Paywall from "./Paywall.jsx"
+import Paywall from "../ui/Paywall.jsx"
 import { canWatch, countView } from "../club.js"
+
+// Durée avant la leçon suivante : la barre .next-count lit la même valeur (--dur-autonext).
+const AUTO_NEXT_MS = 6000
 
 // Le fil vidéo, comme TikTok : une leçon par écran, swipe vers le haut pour la suivante.
 // Trois lecteurs vidéo seulement, recyclés (précédente / actuelle / suivante) :
@@ -203,7 +206,7 @@ export default function Feed() {
     if (slot !== slotOf(active)) return
     saveProgress(lesson.id, { vu: true })
     setEnded(true)
-    if (active < list.length - 1) nextTimer.current = setTimeout(() => goTo(active + 1), 6000)
+    if (active < list.length - 1) nextTimer.current = setTimeout(() => goTo(active + 1), AUTO_NEXT_MS)
   }
 
   function seek(e) {
@@ -321,7 +324,7 @@ export default function Feed() {
                   <button className="btn primary" onClick={() => navigate(`/ecole/${l.id}`)}>Rejoue-le toi-même</button>
                   {i < list.length - 1 && (
                     <button className="btn ghost" onClick={() => goTo(i + 1)}>
-                      Leçon suivante <span className="next-count" />
+                      Leçon suivante <span className="next-count" style={{ "--dur-autonext": `${AUTO_NEXT_MS}ms` }} />
                     </button>
                   )}
                 </div>

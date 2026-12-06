@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Chess } from "chess.js"
 import GameBoard from "./GameBoard.jsx"
+import Icon from "./Icons.jsx"
 import { MovesStrip, Sheet } from "./RoomGame.jsx"
 import { navigate } from "../router.jsx"
 import { bestMove, warmEngine } from "../engine.js"
@@ -65,7 +66,7 @@ export function RobotSetup() {
               <strong>Le Fou {l.name.toLowerCase()} {best >= l.id && <em className="beaten">battu ✓</em>}</strong>
               <small>{l.text}</small>
             </span>
-            <span className="level-dots" aria-label={`Niveau ${l.id} sur 5`}>
+            <span className="level-dots" role="img" aria-label={`Niveau ${l.id} sur 5`}>
               {[1, 2, 3, 4, 5].map((n) => <span key={n} className={n <= l.id ? "on" : ""} />)}
             </span>
           </button>
@@ -249,7 +250,7 @@ function Game({ initial }) {
           lastMove={last ? { from: last.from, to: last.to } : null}
           movableColor={live && !over && !thinking ? me : "none"}
           onMove={onMove}
-          arrows={hint && live ? [{ from: hint.from, to: hint.to, color: "rgba(245, 197, 66, 0.9)" }] : null}
+          arrows={hint && live ? [{ from: hint.from, to: hint.to, color: "--arrow-hint" }] : null}
         />
         {toast && <div className="game-toast">{toast}</div>}
         {status.check && live && !over && !toast && <div className="game-toast">Échec !</div>}
@@ -285,16 +286,16 @@ function Game({ initial }) {
 
       {sheet === "options" && (
         <Sheet onClose={() => setSheet(null)}>
-          {!over && <button className="sheet-item danger" onClick={() => setSheet("resign")}><span>🏳️</span>Abandonner</button>}
-          <button className="sheet-item" onClick={newGame}><span>♟</span>Nouvelle partie (changer de niveau)</button>
-          <button className="sheet-item" onClick={() => navigate("/jouer")}><span>🚪</span>Quitter</button>
+          {!over && <button className="sheet-item danger" onClick={() => setSheet("resign")}><span aria-hidden="true"><Icon name="flag" size={22} /></span>Abandonner</button>}
+          <button className="sheet-item" onClick={newGame}><span aria-hidden="true"><Icon name="pawn" size={22} /></span>Nouvelle partie (changer de niveau)</button>
+          <button className="sheet-item" onClick={() => navigate("/jouer")}><span aria-hidden="true"><Icon name="exit" size={22} /></span>Quitter</button>
         </Sheet>
       )}
       {sheet === "resign" && (
         <Sheet onClose={() => setSheet(null)}>
           <p className="sheet-title">Abandonner la partie ?</p>
-          <button className="sheet-item danger" onClick={() => { setResigned(true); setSheet(null) }}><span>🏳️</span>Oui, j'abandonne</button>
-          <button className="sheet-item" onClick={() => setSheet(null)}><span>↩️</span>Non, je continue</button>
+          <button className="sheet-item danger" onClick={() => { setResigned(true); setSheet(null) }}><span aria-hidden="true"><Icon name="flag" size={22} /></span>Oui, j'abandonne</button>
+          <button className="sheet-item" onClick={() => setSheet(null)}><span aria-hidden="true"><Icon name="undo" size={22} /></span>Non, je continue</button>
         </Sheet>
       )}
 

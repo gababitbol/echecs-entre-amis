@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { Chessboard } from "react-chessboard"
 import { Chess } from "chess.js"
 import PromotionPicker from "./PromotionPicker.jsx"
+import { cssVar } from "../ui/cssVar.js"
 
 // Plateau réutilisable (local, salles, leçons).
 // Il ne modifie jamais la partie lui-même : il propose un coup via onMove,
@@ -67,31 +68,31 @@ export default function GameBoard({
   // Couleurs des cases : dernier coup, sélection, coups possibles, échec.
   const squareStyles = {}
   if (lastMove) {
-    squareStyles[lastMove.from] = { background: "var(--last-move)" }
-    squareStyles[lastMove.to] = { background: "var(--last-move)" }
+    squareStyles[lastMove.from] = { background: "var(--sq-last)" }
+    squareStyles[lastMove.to] = { background: "var(--sq-last)" }
   }
   for (const [sq, kind] of Object.entries(highlights ?? {})) {
-    squareStyles[sq] = { background: kind === "bad" ? "var(--bad-square)" : "var(--good-square)" }
+    squareStyles[sq] = { background: kind === "bad" ? "var(--sq-bad)" : "var(--sq-good)" }
   }
   if (game.inCheck()) {
     const king = findKing(game, turn)
     if (king) {
       squareStyles[king] = {
-        background: "radial-gradient(circle, rgba(255,60,60,1) 0%, rgba(239,68,68,.85) 45%, rgba(239,68,68,.5) 80%)",
-        boxShadow: "inset 0 0 0 3px #ff3b3b",
+        background: "radial-gradient(circle, var(--sq-check-1) 0%, var(--sq-check-2) 45%, var(--sq-check-3) 80%)",
+        boxShadow: "inset 0 0 0 3px var(--sq-check-ring)",
         animation: "check-pulse 1s ease-in-out 3",
       }
     }
   }
   if (selected) {
-    squareStyles[selected] = { ...squareStyles[selected], background: "var(--selected)" }
+    squareStyles[selected] = { ...squareStyles[selected], background: "var(--sq-selected)" }
     for (const m of legalTargets) {
       const capture = game.get(m.to)
       squareStyles[m.to] = {
         ...squareStyles[m.to],
         background: capture
-          ? "radial-gradient(circle, transparent 58%, var(--hint) 60%)"
-          : "radial-gradient(circle, var(--hint) 24%, transparent 26%)",
+          ? "radial-gradient(circle, transparent 58%, var(--sq-hint) 60%)"
+          : "radial-gradient(circle, var(--sq-hint) 24%, transparent 26%)",
       }
     }
   }
@@ -110,13 +111,13 @@ export default function GameBoard({
           animationDurationInMs: 160,
           allowDrawingArrows: !arrows,
           ...(arrows && {
-            arrows: arrows.map((a) => ({ startSquare: a.from, endSquare: a.to, color: a.color ?? "rgba(240, 170, 60, 0.9)" })),
+            arrows: arrows.map((a) => ({ startSquare: a.from, endSquare: a.to, color: cssVar(a.color ?? "--arrow") })),
           }),
           lightSquareStyle: { backgroundColor: "var(--sq-light)" },
           darkSquareStyle: { backgroundColor: "var(--sq-dark)" },
           lightSquareNotationStyle: { color: "var(--sq-dark)", fontWeight: 600 },
           darkSquareNotationStyle: { color: "var(--sq-light)", fontWeight: 600 },
-          dropSquareStyle: { boxShadow: "inset 0 0 0 4px var(--hint)" },
+          dropSquareStyle: { boxShadow: "inset 0 0 0 4px var(--sq-hint)" },
           boardStyle: { borderRadius: "8px", overflow: "hidden" },
         }}
       />

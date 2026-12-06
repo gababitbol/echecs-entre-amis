@@ -1,0 +1,262 @@
+/* =====================================================================
+   Fou du Roi — tokens de design (seule source de vérité du look).
+   C'est le SEUL fichier CSS où une couleur peut être écrite en dur.
+   Vérifié par scripts/check-tokens.mjs et scripts/check-contrast.mjs.
+   ===================================================================== */
+
+/* ---------- Thème sombre « Vert club » (défaut) ---------- */
+:root,
+[data-theme="dark"] {
+  /* Fonds et surfaces */
+  --bg: #0f1f19;
+  --bg-2: #142a21;
+  --bg-deep: #0c1914;
+  --surface-1: #1b3328;
+  --surface-2: #22402f;
+  --border: #264536;
+  --border-strong: #2c4a3a;
+  --border-muted: #6f8a7a;
+  --overlay: #0f1f19;
+
+  /* Texte */
+  --text: #f3efe6;
+  --text-2: #b9c7bd;
+  --text-3: #a3a19c;
+  --text-strong: #ffffff;
+  --text-soft: #e8e6e1;
+  --text-dim: #bdbab3;
+
+  /* Accent (vert club) */
+  --accent: #7fd06a;
+  --accent-strong: #5fb04a;
+  --on-accent: #0c1a10;
+
+  /* États */
+  --success: #22c55e;
+  --success-text: #4ade80;
+  --success-soft: #86efac;
+  --success-pale: #9be8b0;
+  --on-success: #06200f;
+  --on-success-soft: #052e16;
+  --error: #dc2626;
+  --error-strong: #e03b3b;
+  --error-vivid: #ff3b3b;
+  --error-text: #fca5a5;
+  --error-text-2: #f87171;
+  --error-deep: #2a0d0d;
+  --warning: #f5c542;
+  --info: #60a5fa;
+  --info-strong: #5b8def;
+
+  /* Récompenses (ceintures, cartes, diplômes, logo) */
+  --gold: #e0b15a;
+  --gold-light: #ffd766;
+  --gold-pale: #ffe08a;
+  --gold-cream: #f5e3a8;
+  --gold-deep: #4a3a15;
+  --gold-ink: #1f1a05;
+  --silver: #8b93a3;
+
+  /* Toujours la même valeur, quel que soit le thème (sur vidéo, sur couleur pleine) */
+  --white: #ffffff;
+  --black: #000000;
+  --ink: #14161b;
+  --ink-2: #0a0b0e;
+
+  /* Échiquier */
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+  --sq-last: rgba(246, 246, 105, 0.6);
+  --sq-selected: color-mix(in srgb, var(--accent) 75%, transparent);
+  --sq-hint: rgba(20, 22, 27, 0.28);
+  --sq-good: rgba(34, 197, 94, 0.55);
+  --sq-bad: rgba(239, 68, 68, 0.6);
+  --sq-good-strong: rgba(34, 197, 94, 0.9);
+  --sq-check-1: rgba(255, 60, 60, 1);
+  --sq-check-2: rgba(239, 68, 68, 0.85);
+  --sq-check-3: rgba(239, 68, 68, 0.5);
+  --sq-check-ring: #ff3b3b;
+  --arrow: rgba(240, 170, 60, 0.9);
+  --arrow-hint: rgba(245, 197, 66, 0.9);
+  --piece-white: #f4f4f4;
+  --piece-black: #1b3328;
+
+  /* Échiquier de la partie (style appli d'échecs) */
+  --clock-bg: #161616;
+  --clock-on-bg: #ffffff;
+  --clock-on-text: #0f1f19;
+
+  /* Ceintures (illustration de bienvenue) */
+  --belt-1: #ffffff;
+  --belt-2: #7fd06a;
+  --belt-3: #f08a24;
+  --belt-4: #2fa84f;
+  --belt-5: #2f6fe0;
+  --belt-6: #7a4b2a;
+  --belt-7: #1b3328;
+
+  /* Barre d'onglets */
+  --tabbar-bg: color-mix(in srgb, var(--bg-deep) 94%, transparent);
+
+  color-scheme: dark;
+}
+
+/* ---------- Thème clair ---------- */
+[data-theme="light"] {
+  --bg: #f6f4ee;
+  --bg-2: #efece3;
+  --bg-deep: #e9e5da;
+  --surface-1: #ffffff;
+  --surface-2: #f0ede5;
+  --border: #dcd7ca;
+  --border-strong: #cbc5b6;
+  --border-muted: #8f9a92;
+  --overlay: #0f1f19;
+
+  --text: #14231c;
+  --text-2: #475a50;
+  --text-3: #5f655f;
+  --text-strong: #0c1a10;
+  --text-soft: #24352c;
+  --text-dim: #4f5650;
+
+  --accent: #2b7330;
+  --accent-strong: #22602a;
+  --on-accent: #ffffff;
+
+  --success: #15803d;
+  --success-text: #15803d;
+  --success-soft: #bbf7d0;
+  --success-pale: #166534;
+  --on-success: #ffffff;
+  --on-success-soft: #052e16;
+  --error: #dc2626;
+  --error-strong: #c81e1e;
+  --error-vivid: #dc2626;
+  --error-text: #b91c1c;
+  --error-text-2: #b91c1c;
+  --error-deep: #fde8e8;
+  --warning: #b45309;
+  --info: #1d4ed8;
+  --info-strong: #1d4ed8;
+
+  --gold: #a16207;
+  --gold-light: #8a5306;
+  --gold-pale: #854d0e;
+  --gold-cream: #713f12;
+  --gold-deep: #fef3c7;
+  --gold-ink: #fbf3dc;
+  --silver: #6b7280;
+
+  --white: #ffffff;
+  --black: #000000;
+  --ink: #14161b;
+  --ink-2: #0a0b0e;
+
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+  --sq-last: rgba(246, 246, 105, 0.6);
+  --sq-selected: rgba(127, 208, 106, 0.75);
+  --sq-hint: rgba(20, 22, 27, 0.28);
+  --sq-good: rgba(34, 197, 94, 0.55);
+  --sq-bad: rgba(239, 68, 68, 0.6);
+  --sq-good-strong: rgba(34, 197, 94, 0.9);
+  --sq-check-1: rgba(255, 60, 60, 1);
+  --sq-check-2: rgba(239, 68, 68, 0.85);
+  --sq-check-3: rgba(239, 68, 68, 0.5);
+  --sq-check-ring: #ff3b3b;
+  --arrow: rgba(240, 170, 60, 0.9);
+  --arrow-hint: rgba(245, 197, 66, 0.9);
+  --piece-white: #f4f4f4;
+  --piece-black: #1b3328;
+
+  --clock-bg: #e6e2d8;
+  --clock-on-bg: #0f1f19;
+  --clock-on-text: #ffffff;
+
+  --belt-1: #ffffff;
+  --belt-2: #7fd06a;
+  --belt-3: #f08a24;
+  --belt-4: #2fa84f;
+  --belt-5: #2f6fe0;
+  --belt-6: #7a4b2a;
+  --belt-7: #1b3328;
+
+  --tabbar-bg: color-mix(in srgb, var(--surface-1) 94%, transparent);
+
+  color-scheme: light;
+}
+
+/* ---------- Tokens communs (identiques dans les deux thèmes) ---------- */
+:root,
+[data-theme] {
+  /* Anciens noms gardés comme alias jusqu'à la phase 5 */
+  --surface: var(--surface-1);
+  --muted: var(--text-2);
+  --danger: var(--error);
+  --last-move: var(--sq-last);
+  --selected: var(--sq-selected);
+  --hint: var(--sq-hint);
+  --good-square: var(--sq-good);
+  --bad-square: var(--sq-bad);
+}
+
+:root {
+  /* Typographie : 2 polices, 5 tailles */
+  --font-brand: "Fraunces", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-giant: 2.5rem;
+  --text-title: 1.75rem;
+  --text-subtitle: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Espacement (base 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Arrondis */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Élévation */
+  --shadow-1: 0 2px 8px color-mix(in srgb, var(--black) 25%, transparent);
+  --shadow-2: 0 6px 20px color-mix(in srgb, var(--black) 40%, transparent);
+  --shadow-3: 0 16px 48px color-mix(in srgb, var(--black) 55%, transparent);
+
+  /* Mouvement */
+  --dur-fast: 120ms;
+  --dur-normal: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Minuteries fonctionnelles (liées au JavaScript, pas de la déco) */
+  --dur-autonext: 6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-normal: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+/* Chaque frontière de thème recalcule le texte et le fond hérités */
+html,
+[data-theme] {
+  color: var(--text);
+  background-color: var(--bg);
+}
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+.num { font-variant-numeric: tabular-nums; }

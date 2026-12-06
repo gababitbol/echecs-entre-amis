@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { navigate } from "../router.jsx"
 import { findRoom } from "../net.js"
-import CodeBoxes from "./CodeBoxes.jsx"
+import CodeBoxes from "../ui/CodeInput.jsx"
 
 export default function JoinRoom() {
   const [code, setCode] = useState("")

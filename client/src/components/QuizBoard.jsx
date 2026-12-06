@@ -5,7 +5,7 @@ import { sounds } from "../sounds.js"
 import { recordAttempt, niceDate, NEEDED } from "../trapbook.js"
 import { t } from "../i18n/index.js"
 
-const GREEN = "rgba(34, 197, 94, 0.9)"
+const GREEN = "--sq-good-strong"
 
 // Le coup clé d'une leçon, à trouver soi-même sur l'échiquier.
 // Utilisé quand la vidéo s'arrête (« À toi de jouer ») et pour réviser le carnet.

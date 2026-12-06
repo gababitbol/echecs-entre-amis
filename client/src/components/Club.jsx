@@ -31,7 +31,7 @@ export function ClubPage() {
       <button className="cta-friend robot-go" onClick={() => navigate(`/club/paiement?plan=${plan}`)}>
         Essayer {TRIAL_DAYS} jours gratuits
       </button>
-      <p className="game-hint center" style={{ marginTop: 10 }}>Puis {PRICES[plan].price} {PRICES[plan].per}. Annulable à tout moment.</p>
+      <p className="game-hint center" style={{ marginTop: "var(--space-3)" }}>Puis {PRICES[plan].price} {PRICES[plan].per}. Annulable à tout moment.</p>
     </main>
   )
 }
@@ -69,7 +69,7 @@ export function CheckoutPage() {
       <button className="cta-friend robot-go" onClick={() => { joinClubTest(plan); setDone(true) }}>
         Activer le Club (test)
       </button>
-      <p className="game-hint center" style={{ marginTop: 10 }}>Ensuite {p.price} {p.per}, sauf si tu arrêtes avant.</p>
+      <p className="game-hint center" style={{ marginTop: "var(--space-3)" }}>Ensuite {p.price} {p.per}, sauf si tu arrêtes avant.</p>
     </main>
   )
 }
