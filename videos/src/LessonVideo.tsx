@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
-import { loadFont } from "@remotion/google-fonts/Sora";
+import { loadFont } from "@remotion/google-fonts/Fraunces";
 import { Board, T, sideColor, squareXY } from "./Board";
 import { C, LessonVideoData } from "./types";
 
@@ -98,7 +98,7 @@ const Background: React.FC = () => {
           width: 900,
           height: 900,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(245,197,66,0.16) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(127,208,106,0.16) 0%, transparent 65%)",
           left: -250 + Math.sin(frame / 90) * 120,
           top: 120 + Math.cos(frame / 110) * 80,
         }}
@@ -143,7 +143,7 @@ const Title: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       }}
     >
       <div style={{ display: "inline-flex", gap: 14, alignItems: "center", marginBottom: interpolate(shrink, [0, 1], [34, 14]) }}>
-        <span style={{ background: C.accent, color: "#1a1400", fontWeight: 800, fontSize: interpolate(shrink, [0, 1], [36, 26]), padding: "8px 22px", borderRadius: 999, letterSpacing: 2 }}>
+        <span style={{ background: C.accent, color: "#0c1a10", fontWeight: 800, fontSize: interpolate(shrink, [0, 1], [36, 26]), padding: "8px 22px", borderRadius: 999, letterSpacing: 2 }}>
           {CATEGORY[data.meta.categorie] ?? "LEÇON"}
         </span>
         <span style={{ color: C.muted, fontWeight: 600, fontSize: interpolate(shrink, [0, 1], [32, 24]), letterSpacing: 1.5 }}>{data.meta.ouverture.toUpperCase()}</span>
@@ -209,11 +209,11 @@ const ThinkPrompt: React.FC<{ data: LessonVideoData }> = ({ data }) => {
           alignItems: "center",
           gap: 30,
           background: C.me,
-          color: "#1a1400",
+          color: "#0c1a10",
           borderRadius: 36,
           padding: "22px 40px",
           scale: String(interpolate(enter, [0, 1], [0.6, 1])),
-          boxShadow: "0 20px 60px rgba(245,197,66,0.35)",
+          boxShadow: "0 20px 60px rgba(127,208,106,0.35)",
         }}
       >
         <div>
@@ -225,7 +225,7 @@ const ThinkPrompt: React.FC<{ data: LessonVideoData }> = ({ data }) => {
             width: 120,
             height: 120,
             borderRadius: "50%",
-            background: "#1a1400",
+            background: "#0c1a10",
             color: C.me,
             fontSize: 72,
             fontWeight: 800,
@@ -301,7 +301,7 @@ const MovePill: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const pop = spring({ frame: frame - p.start, fps, config: { damping: 14, stiffness: 220 } });
   const side = sideColor(data, p.color);
   const mine = side === C.me;
-  const bg = p.mark === "??" ? C.danger : p.mark === "!" ? C.good : "rgba(17,17,17,0.94)";
+  const bg = p.mark === "??" ? C.danger : p.mark === "!" ? C.good : "rgba(15,31,25,0.94)";
   return (
     <div style={{ position: "absolute", top: 1478, left: 40, right: 40, display: "flex", justifyContent: "center" }}>
       <div
@@ -318,7 +318,7 @@ const MovePill: React.FC<{ data: LessonVideoData }> = ({ data }) => {
           boxShadow: "0 14px 40px rgba(0,0,0,0.45)",
         }}
       >
-        <div style={{ width: 66, height: 66, borderRadius: "50%", background: p.color === "w" ? "#ffffff" : "#262626", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ width: 66, height: 66, borderRadius: "50%", background: p.color === "w" ? "#ffffff" : "#264536", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Img src={staticFile(`pieces/${p.color}${p.piece.toUpperCase()}.svg`)} style={{ width: 56, height: 56 }} />
         </div>
         <div>
@@ -365,14 +365,14 @@ const PlayerBar: React.FC<{ data: LessonVideoData; color: "w" | "b"; top: number
         opacity: appear * out,
       }}
     >
-      <div style={{ width: 30, height: 30, borderRadius: "50%", background: color === "w" ? "#f3f4f6" : "#111", border: "3px solid rgba(255,255,255,0.4)" }} />
+      <div style={{ width: 30, height: 30, borderRadius: "50%", background: color === "w" ? "#f3f4f6" : "#1b3328", border: "3px solid rgba(255,255,255,0.4)" }} />
       <div style={{ fontSize: 30, fontWeight: 800, color: side }}>{mine ? "TOI" : "ADVERSAIRE"}</div>
       <div style={{ fontSize: 26, fontWeight: 600, color: C.muted }}>{color === "w" ? "Blancs" : "Noirs"}</div>
       <div style={{ flex: 1, display: "flex", justifyContent: "flex-end", alignItems: "center" }}>
         {taken.map((t, i) => (
           <Img key={i} src={staticFile(`pieces/${color === "w" ? "b" : "w"}${t.toUpperCase()}.svg`)} style={{ width: 46, height: 46, marginLeft: -8 }} />
         ))}
-        {active && <div style={{ marginLeft: 16, fontSize: 24, fontWeight: 800, color: "#111", background: side, borderRadius: 999, padding: "4px 14px" }}>JOUE</div>}
+        {active && <div style={{ marginLeft: 16, fontSize: 24, fontWeight: 800, color: "#1b3328", background: side, borderRadius: 999, padding: "4px 14px" }}>JOUE</div>}
       </div>
     </div>
   );
@@ -490,7 +490,7 @@ const Outro: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const c2 = card(22);
   const c3 = card(Math.max(40, data.durationInFrames - data.scenes.outroStart - 70));
   const box: React.CSSProperties = {
-    background: "rgba(17,17,17,0.94)",
+    background: "rgba(15,31,25,0.94)",
     border: "2px solid rgba(255,255,255,0.08)",
     borderRadius: 32,
     padding: "34px 40px",
@@ -507,7 +507,7 @@ const Outro: React.FC<{ data: LessonVideoData }> = ({ data }) => {
         <div style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.3, color: "#f5f5f5" }}>{data.meta.defense}</div>
       </div>
       <div style={{ textAlign: "center", marginTop: 30, opacity: c3, scale: String(interpolate(c3, [0, 1], [0.8, 1])) }}>
-        <span style={{ background: C.accent, color: "#1a1400", fontWeight: 800, fontSize: 48, padding: "18px 44px", borderRadius: 999 }}>♟ À toi de le rejouer</span>
+        <span style={{ background: C.accent, color: "#0c1a10", fontWeight: 800, fontSize: 48, padding: "18px 44px", borderRadius: 999 }}>♟ À toi de le rejouer</span>
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 14, color: C.text, fontSize: 40, fontWeight: 800, marginTop: 40 }}>
           <Img src={staticFile("brand/mark.svg")} style={{ width: 64, height: 64 }} />
           Fou du Roi
@@ -543,7 +543,7 @@ const HookBanner: React.FC<{ data: LessonVideoData }> = ({ data }) => {
         style={{
           display: "inline-block",
           background: C.accent,
-          color: "#1a1400",
+          color: "#0c1a10",
           fontSize: data.meta.accroche.length > 22 ? 58 : 74,
           fontWeight: 800,
           lineHeight: 1.05,
@@ -551,7 +551,7 @@ const HookBanner: React.FC<{ data: LessonVideoData }> = ({ data }) => {
           borderRadius: 26,
           rotate: "-2deg",
           scale: String(interpolate(s, [0, 1], [0.5, 1])),
-          boxShadow: "0 20px 60px rgba(245,197,66,0.35)",
+          boxShadow: "0 20px 60px rgba(127,208,106,0.35)",
         }}
       >
         {data.meta.accroche}
