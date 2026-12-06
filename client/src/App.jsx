@@ -7,6 +7,7 @@ import { lessons } from "./lessons/index.js"
 import OfflineBanner from "./ui/OfflineBanner.jsx"
 import RouteBoundary from "./ui/RouteBoundary.jsx"
 import FouBulle from "./fou/FouBulle.jsx"
+import AideEcran, { AidePage } from "./aide/Aide.jsx"
 import { saluer } from "./fou/fou.js"
 import ToastHost from "./ui/Toast.jsx"
 import InstallHint from "./ui/InstallHint.jsx"
@@ -64,6 +65,7 @@ export default function App() {
   else if (path === "/rejoindre") page = <JoinRoom />
   else if (path === "/lecons") page = <VideosPage />
   else if (path === "/design") page = <DesignPage />
+  else if (path === "/aide") page = <AidePage />
   else page = <Feed />
 
   // Le Fou salue : retour après une absence, ou bonjour le matin (pas pendant la présentation)
@@ -88,6 +90,7 @@ export default function App() {
           : path.startsWith("/club") || path === "/tarifs" ? `Tarifs | ${base}`
           : path === "/compte" ? `Mon compte | ${base}`
           : path === "/design" ? `Design | ${base}`
+          : path === "/aide" ? `Comment ça marche | ${base}`
           : `${base} · Les échecs en vidéo, 1 minute par jour`
   }, [path])
 
@@ -99,6 +102,7 @@ export default function App() {
       <OfflineBanner />
       <ToastHost />
       <FouBulle />
+      {!(welcome && page.type === Feed) && <AideEcran path={path} enJeu={fullGame} />}
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
       {!fullGame && page.type !== Feed && <InstallHint />}
       {!fullGame && <TabBar path={path} />}

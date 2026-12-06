@@ -117,6 +117,7 @@ export default function MeSpace() {
         </div>
         <Row icon="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6" label="Sons du jeu"
           toggle={!muted} onClick={() => { setMuted(!muted); setMutedState(!muted) }} />
+        <Row icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" label="Comment ça marche" onClick={() => navigate("/aide")} chevron />
         <Row icon="M4 4v6h6M20 20v-6h-6M5 14a7 7 0 0 0 12 3M19 10A7 7 0 0 0 7 7" label="Revoir la présentation"
           onClick={() => { try { sessionStorage.setItem("welcomeAgain", "1") } catch { /* rien */ } location.href = "/" }} chevron />
         <details className="test-mode">

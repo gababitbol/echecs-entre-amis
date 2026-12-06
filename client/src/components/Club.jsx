@@ -4,6 +4,7 @@ import { OFFRES, FAMILLE, ESSAI_JOURS, COLONNES, COMPARAISON } from "../abonneme
 import { getAbonnement, choisirOffreTest, arreterAbonnement, offreActuelle, prix, parMoisSurAn } from "../abonnement.js"
 import { niceDay } from "../club.js"
 import Sheet from "../ui/Sheet.jsx"
+import { AvantageAide } from "../aide/Aide.jsx"
 
 const economie = (o) => Math.round((1 - OFFRES[o].an / (OFFRES[o].mois * 12)) * 100)
 const formule = (id) => (id === "famille" ? FAMILLE : OFFRES[id])
@@ -86,7 +87,7 @@ export function ClubPage() {
               <p className="offre-sous">{cycle === "an" ? `soit ${parMoisSurAn(id)} par mois · −${economie(id)} %` : `ou ${prix(o.an)} par an (2 mois offerts)`}</p>
               <p className="offre-plus">{avant === "gratuit" ? "Par rapport au gratuit :" : `Tout ${OFFRES[avant].nom}, et en plus :`}</p>
               <ul>
-                {enPlus(id).slice(0, 6).map((r) => <li key={r.id}>{r.v === true ? r.label : <>{r.label} · <b>{r.v}</b></>}</li>)}
+                {enPlus(id).slice(0, 6).map((r) => <li key={r.id}><AvantageAide id={r.aide}>{r.v === true ? r.label : <>{r.label} · <b>{r.v}</b></>}</AvantageAide></li>)}
               </ul>
               <ChoixBouton id={id} cycle={cycle} actuelle={actuelle} />
             </section>
@@ -143,7 +144,7 @@ export function ClubPage() {
               </thead>
               <tbody>
                 {COMPARAISON.filter((r) => PAYANTES.some((id) => r.valeur(id))).map((r) => (
-                  <tr key={r.id}><th scope="row">{r.label}</th>{PAYANTES.map((id) => <td key={id} className={OFFRES[id].vedette ? "star" : ""}><Case v={r.valeur(id)} /></td>)}</tr>
+                  <tr key={r.id}><th scope="row"><AvantageAide id={r.aide}>{r.label}</AvantageAide></th>{PAYANTES.map((id) => <td key={id} className={OFFRES[id].vedette ? "star" : ""}><Case v={r.valeur(id)} /></td>)}</tr>
                 ))}
               </tbody>
             </table>

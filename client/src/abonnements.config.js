@@ -66,12 +66,12 @@ export const COMPARAISON = [
   { id: "carnet", label: "Carnet de pièges", valeur: (o) => oui(droitDe("cartesCarnet", o), (n) => `${n} cartes`) },
   { id: "jokers", label: "Jokers par jour", aide: "jokers", valeur: (o) => (droitDe("jokersParJour", o) === TOUT ? "Illimités" : `${droitDe("jokersParJour", o)} par jour`) },
   { id: "bots", label: "Jouer contre le Fou", valeur: (o) => `Niveaux 1 à ${droitDe("niveauFouMax", o)}` },
-  { id: "ceintures", label: "Ceintures", valeur: (o) => (droitDe("examensCeinture", o) ? "Toutes, avec examens" : `Les ${droitDe("ceinturesMax", o)} premières`) },
-  { id: "analyse", label: "Analyse de tes parties", valeur: (o) => `${droitDe("partiesAnalysees", o)} parties${droitDe("rapportComplet", o) ? ", rapport complet" : ""}` },
-  { id: "ia", label: "Le Fou t'explique tes coups", valeur: (o) => oui(droitDe("explicationsIAParJour", o), (n) => `${n} par jour`) },
-  { id: "secondeChance", label: "Seconde chance", valeur: (o) => droitDe("secondeChance", o) },
-  { id: "partieVideo", label: "Ta partie en vidéo", valeur: (o) => oui(droitDe("partieEnVideoParMois", o), (n) => `${n} par mois`) },
-  { id: "parents", label: "Espace parents", valeur: (o) => droitDe("espaceParents", o) },
+  { id: "ceintures", aide: "ceintures", label: "Ceintures", valeur: (o) => (droitDe("examensCeinture", o) ? "Toutes, avec examens" : `Les ${droitDe("ceinturesMax", o)} premières`) },
+  { id: "analyse", aide: "analyse", label: "Analyse de tes parties", valeur: (o) => `${droitDe("partiesAnalysees", o)} parties${droitDe("rapportComplet", o) ? ", rapport complet" : ""}` },
+  { id: "ia", aide: "ia", label: "Le Fou t'explique tes coups", valeur: (o) => oui(droitDe("explicationsIAParJour", o), (n) => `${n} par jour`) },
+  { id: "secondeChance", aide: "secondeChance", label: "Seconde chance", valeur: (o) => droitDe("secondeChance", o) },
+  { id: "partieVideo", aide: "partieVideo", label: "Ta partie en vidéo", valeur: (o) => oui(droitDe("partieEnVideoParMois", o), (n) => `${n} par mois`) },
+  { id: "parents", aide: "parents", label: "Espace parents", valeur: (o) => droitDe("espaceParents", o) },
 ]
 
 // Vidéos gratuites : 5 le tout premier jour (pour découvrir), puis 2 par jour.
