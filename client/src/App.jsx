@@ -6,6 +6,7 @@ import Lesson from "./components/Lesson.jsx"
 import Carnet, { Review } from "./components/Carnet.jsx"
 import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage, MePage } from "./components/Tabs.jsx"
 import { useEffect } from "react"
+import Intro from "./components/Intro.jsx"
 import { usePath } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
 
@@ -47,6 +48,7 @@ export default function App() {
 
   return (
     <div className={`app tabbed ${roomMatch ? "in-game" : ""}`}>
+      {!roomMatch && <Intro />}
       {!roomMatch && <TabBar path={path} />}
       <div className="app-main" key={path}>{page}</div>
     </div>
