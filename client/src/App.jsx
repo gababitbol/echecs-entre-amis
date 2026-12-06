@@ -4,12 +4,13 @@ import JoinRoom from "./components/JoinRoom.jsx"
 import RoomGame from "./components/RoomGame.jsx"
 import Lesson from "./components/Lesson.jsx"
 import Carnet, { Review } from "./components/Carnet.jsx"
-import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage, MePage } from "./components/Tabs.jsx"
+import { TabBar, VideosPage, PlayPage, BeltsPage, AnalysisPage } from "./components/Tabs.jsx"
 import { useEffect, useState } from "react"
 import Intro from "./components/Intro.jsx"
 import Feed from "./components/Feed.jsx"
 import { ClubPage, CheckoutPage } from "./components/Club.jsx"
 import AccountPage from "./components/Account.jsx"
+import MeSpace, { PaymentsPage } from "./components/MeSpace.jsx"
 import { RobotSetup, RobotGame } from "./components/RobotGame.jsx"
 import Welcome, { shouldWelcome } from "./components/Welcome.jsx"
 import { usePath } from "./router.jsx"
@@ -34,7 +35,8 @@ export default function App() {
   else if (path === "/robot/partie") page = <RobotGame />
   else if (path === "/ceintures") page = <BeltsPage />
   else if (path === "/analyse") page = <AnalysisPage />
-  else if (path === "/moi") page = <MePage />
+  else if (path === "/moi") page = <MeSpace />
+  else if (path === "/moi/paiements") page = <PaymentsPage />
   else if (reviewMatch) page = <Review key={reviewMatch[1]} id={reviewMatch[1]} />
   else if (path === "/carnet" || path === "/carnet/") page = <Carnet />
   else if (path === "/local") page = <LocalGame />

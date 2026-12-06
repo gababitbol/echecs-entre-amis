@@ -159,7 +159,7 @@ const simple = [
 for (const [route, title, description, h1, text] of simple) page({ route, title, description, body: `<h1>${esc(h1)}</h1><p>${esc(text)}</p>${nav}` })
 
 // Pages privées : jamais dans Google
-for (const route of ["/compte", "/carnet", "/moi", "/club/paiement"]) {
+for (const route of ["/compte", "/carnet", "/moi", "/moi/paiements", "/club/paiement"]) {
   page({ route, title: "Fou du Roi", description: "L'école d'échecs en vidéo.", body: nav, noindex: true })
 }
 

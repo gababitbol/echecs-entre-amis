@@ -117,3 +117,11 @@ export async function signOut() {
   current = null
   changed()
 }
+
+// Connexion avec Google (à activer dans Supabase : Authentication > Providers > Google)
+export async function signInWithGoogle() {
+  const c = await sb()
+  if (!c) return { error: "La connexion n'est pas encore activée." }
+  const { error } = await c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/moi` } })
+  return error ? { error: fr(error) } : {}
+}
