@@ -17,3 +17,32 @@ export function getPlayerToken() {
   }
   return token
 }
+
+// Le serveur des salles (hébergement gratuit) s'endort quand personne ne joue :
+// on le réveille dès qu'on ouvre l'onglet « Jouer ».
+export function wakeServer() {
+  const base = SOCKET_URL ?? ""
+  fetch(`${base}/healthz`, { mode: "no-cors" }).catch(() => {})
+  connectSocket()
+}
+
+// Crée une salle et renvoie son code. Réglages par défaut : 5 minutes, couleurs au hasard.
+export function createRoom({ color = "random", time = 5, increment = 0 } = {}, onSlow) {
+  connectSocket()
+  return new Promise((resolve, reject) => {
+    const done = () => {
+      clearTimeout(slow)
+      clearTimeout(fail)
+      socket.off("room:created", ok)
+      socket.off("room:error", bad)
+    }
+    const ok = ({ code }) => { done(); resolve(code) }
+    const bad = ({ reason }) => { done(); reject(new Error(reason)) }
+    socket.on("room:created", ok)
+    socket.on("room:error", bad)
+    // emit est mis en attente par socket.io tant que la connexion n'est pas prête
+    socket.emit("room:create", { color, time, increment, playerToken: getPlayerToken() })
+    const slow = setTimeout(() => onSlow?.(), 4000) // serveur en train de se réveiller
+    const fail = setTimeout(() => { done(); reject(new Error("Le serveur des salles ne répond pas. Réessaie dans un instant.")) }, 60000)
+  })
+}

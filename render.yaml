@@ -2,7 +2,7 @@
 # qui sert le site construit ET gère les salles (socket.io).
 services:
   - type: web
-    name: echecs-entre-amis
+    name: fou-du-roi-salles
     runtime: node
     plan: free
     buildCommand: npm run build
@@ -12,5 +12,8 @@ services:
       - key: NODE_VERSION
         value: "22"
       # Les vidéos sont servies depuis la Release GitHub (trop lourdes pour le dépôt)
+      # Le site est sur Vercel : il a le droit de se connecter à ce serveur des salles
+      - key: ALLOWED_ORIGINS
+        value: https://fou-du-roi.vercel.app
       - key: VITE_VIDEO_BASE
         value: https://github.com/gababitbol/echecs-entre-amis/releases/download/videos-v1

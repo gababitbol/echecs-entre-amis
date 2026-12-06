@@ -1,4 +1,7 @@
-import { Link } from "../router.jsx"
+import { useEffect, useRef, useState } from "react"
+import { Link, navigate } from "../router.jsx"
+import { createRoom, wakeServer } from "../net.js"
+import CodeBoxes from "./CodeBoxes.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
@@ -67,25 +70,67 @@ export function VideosPage() {
   )
 }
 
-// ♟️ Jouer : trois grosses cartes.
+// ♟️ Jouer : trois grosses cartes. « Créer une salle » crée la salle en un seul tap.
 export function PlayPage() {
+  const [busy, setBusy] = useState(false)
+  const [slow, setSlow] = useState(false)
+  const [error, setError] = useState(null)
+  const [joining, setJoining] = useState(false)
+  const [code, setCode] = useState("")
+  const input = useRef(null)
+
+  useEffect(() => { wakeServer() }, [])
+
+  async function create() {
+    if (busy) return
+    setBusy(true)
+    setError(null)
+    try {
+      const c = await createRoom({}, () => setSlow(true))
+      navigate(`/salle/${c}`)
+    } catch (e) {
+      setError(e.message)
+      setBusy(false)
+      setSlow(false)
+    }
+  }
+
+  function openJoin() {
+    setJoining(true)
+    input.current?.focus() // tout de suite, dans le tap : sinon l'iPhone n'ouvre pas le clavier
+  }
+
   return (
     <main className="page tab-page">
       <h1 className="page-title">Jouer</h1>
       <div className="play-cards">
-        <Link to="/creer" className="play-card primary">
-          <span className="play-icon" aria-hidden="true">➕</span>
-          <span><strong>Créer une salle</strong><small>Joue avec un ami. Tu reçois un code à lui envoyer.</small></span>
-        </Link>
-        <Link to="/rejoindre" className="play-card">
+        <button className="play-card primary" onClick={create} disabled={busy}>
+          <span className="play-icon" aria-hidden="true">{busy ? <span className="spinner" /> : "➕"}</span>
+          <span>
+            <strong>Créer une salle</strong>
+            <small>{busy ? (slow ? "Le serveur se réveille, quelques secondes…" : "Création de la salle…") : "Joue avec un ami. Tu reçois un code à lui envoyer."}</small>
+          </span>
+        </button>
+        {error && <p className="error">{error}</p>}
+
+        <div className={`play-card join ${joining ? "open" : ""}`} onClick={joining ? undefined : openJoin} role={joining ? undefined : "button"} tabIndex={joining ? undefined : 0}
+          onKeyDown={(e) => { if (!joining && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openJoin() } }}>
           <span className="play-icon" aria-hidden="true">🔑</span>
-          <span><strong>Rejoindre une salle</strong><small>Ton ami t'a donné un code ?</small></span>
-        </Link>
+          <span className="join-body">
+            <strong>Rejoindre une salle</strong>
+            <small>Ton ami t'a donné un code ?</small>
+            <span className="join-boxes">
+              <CodeBoxes ref={input} value={code} onChange={setCode} onComplete={(c) => navigate(`/salle/${c}`)} />
+            </span>
+          </span>
+        </div>
+
         <div className="play-card soon" aria-disabled="true">
           <span className="play-icon" aria-hidden="true">🤖</span>
           <span><strong>Jouer contre le Fou</strong><small>Entraîne-toi contre le robot, à ton niveau. Bientôt.</small></span>
         </div>
       </div>
+      <Link to="/creer" className="quiet-link">Changer les réglages (temps, couleur)</Link>
       <Link to="/local" className="quiet-link">Jouer à deux sur ce téléphone</Link>
     </main>
   )

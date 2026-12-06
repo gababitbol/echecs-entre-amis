@@ -16,7 +16,6 @@ export default function RoomGame({ code }) {
   const [optimistic, setOptimistic] = useState(null) // { fen, lastMove } en attendant la réponse
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)
-  const [copied, setCopied] = useState(false)
   const [overlayClosed, setOverlayClosed] = useState(false)
   const [confirmResign, setConfirmResign] = useState(false)
   const [connected, setConnected] = useState(socket.connected)
@@ -133,17 +132,6 @@ export default function RoomGame({ code }) {
     return true
   }
 
-  function copyLink() {
-    const url = `${location.origin}/salle/${code}`
-    navigator.clipboard?.writeText(url).then(
-      () => {
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1800)
-      },
-      () => prompt(t("room.copyManual"), url)
-    )
-  }
-
   // Ligne d'état
   let statusText
   if (state.status === "waiting") statusText = t("room.waiting")
@@ -166,23 +154,14 @@ export default function RoomGame({ code }) {
     </button>
   )
 
+  if (state.status === "waiting" && isPlayer) {
+    return <WaitingRoom code={code} state={state} me={me} connected={connected} />
+  }
+
   return (
     <main className="game-layout">
       <div className="board-column room">
         {!connected && <div className="banner warn">{t("room.reconnecting")}</div>}
-
-        {state.status === "waiting" && isPlayer && (
-          <div className="invite">
-            <p className="label">{t("room.shareCode")}</p>
-            <p className="room-code">{code}</p>
-            <button className="btn primary" onClick={copyLink}>
-              {copied ? t("room.copied") : t("room.copyLink")}
-            </button>
-            <p className="hint small">
-              {state.clock ? formatControl(state.clock) : t("room.noClock")} · {t("room.you")} : {color(me)}
-            </p>
-          </div>
-        )}
 
         <PlayerBar
           label={isPlayer ? t("room.opponent") : color("b")}
@@ -350,4 +329,46 @@ function playSoundFor(s) {
   if (last.includes("+") || last.includes("#")) sounds.check()
   else if (last.includes("x")) sounds.capture()
   else sounds.move()
+}
+
+// Salle créée, l'ami n'est pas encore là : le code en très gros et de quoi le lui envoyer.
+function WaitingRoom({ code, state, me, connected }) {
+  const [copied, setCopied] = useState(false)
+  const url = `${location.origin}/salle/${code}`
+  const message = `On fait une partie d'échecs ? Clique ici pour me rejoindre : ${url} (code ${code})`
+
+  function copyCode() {
+    navigator.clipboard?.writeText(code).then(
+      () => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1800)
+      },
+      () => prompt("Copie ce code :", code)
+    )
+  }
+
+  return (
+    <main className="page tab-page waiting-room">
+      {!connected && <div className="banner warn">{t("room.reconnecting")}</div>}
+      <h1 className="page-title">Ta salle est prête</h1>
+      <p className="page-sub">Envoie ce code à ton ami :</p>
+      <p className="big-code" aria-label={`Code ${code.split("").join(" ")}`}>
+        {code.split("").map((d, i) => <span key={i}>{d}</span>)}
+      </p>
+      <a className="btn whatsapp wide" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Envoyer sur WhatsApp
+      </a>
+      <button className="btn wide copy-code" onClick={copyCode}>{copied ? "✓ Code copié" : "Copier le code"}</button>
+
+      <div className="waiting-fou">
+        <img src="/brand/mark.svg" alt="" width="64" height="64" />
+        <span>En attente de ton ami<span className="dots"><i>.</i><i>.</i><i>.</i></span></span>
+      </div>
+      <p className="hint small center">
+        {state.clock ? formatControl(state.clock) : t("room.noClock")} · {t("room.you")} : {t(`color.${me}`)} ·{" "}
+        <Link to="/creer">Changer les réglages</Link>
+      </p>
+    </main>
+  )
 }

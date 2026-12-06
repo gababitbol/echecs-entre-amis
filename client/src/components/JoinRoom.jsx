@@ -1,33 +1,14 @@
 import { useState } from "react"
 import { navigate } from "../router.jsx"
-import { t } from "../i18n/index.js"
+import CodeBoxes from "./CodeBoxes.jsx"
 
 export default function JoinRoom() {
   const [code, setCode] = useState("")
-  const valid = /^\d{4}$/.test(code)
-
   return (
-    <main className="page form-page">
-      <h1>{t("join.title")}</h1>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (valid) navigate(`/salle/${code}`)
-        }}
-      >
-        <input
-          className="code-input"
-          inputMode="numeric"
-          autoComplete="off"
-          autoFocus
-          maxLength={4}
-          placeholder="0000"
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 4))}
-          aria-label={t("join.title")}
-        />
-        <button className="btn primary wide" disabled={!valid}>{t("join.submit")}</button>
-      </form>
+    <main className="page tab-page">
+      <h1 className="page-title">Rejoindre une salle</h1>
+      <p className="page-sub">Tape le code que ton ami t'a donné.</p>
+      <CodeBoxes value={code} onChange={setCode} onComplete={(c) => navigate(`/salle/${c}`)} autoFocus />
     </main>
   )
 }

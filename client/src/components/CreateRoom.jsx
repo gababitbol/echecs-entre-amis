@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react"
-import { socket, getPlayerToken, connectSocket } from "../net.js"
+import { useState } from "react"
+import { createRoom } from "../net.js"
 import { navigate } from "../router.jsx"
 import { t } from "../i18n/index.js"
 
@@ -16,48 +16,31 @@ const TIMES = [
   { id: "none", time: null, increment: null },
 ]
 
+// « Changer les réglages » : temps et couleur, puis création de la salle.
 export default function CreateRoom() {
   const [color, setColor] = useState("random")
   const [timeId, setTimeId] = useState("5+0")
   const [busy, setBusy] = useState(false)
+  const [slow, setSlow] = useState(false)
   const [error, setError] = useState(null)
-  const timer = useRef(null)
 
-  useEffect(() => {
-    connectSocket()
-    const onCreated = ({ code }) => {
-      clearTimeout(timer.current)
-      navigate(`/salle/${code}`, { replace: true })
-    }
-    const onError = ({ reason }) => {
-      clearTimeout(timer.current)
-      setBusy(false)
-      setError(reason)
-    }
-    socket.on("room:created", onCreated)
-    socket.on("room:error", onError)
-    return () => {
-      clearTimeout(timer.current)
-      socket.off("room:created", onCreated)
-      socket.off("room:error", onError)
-    }
-  }, [])
-
-  function create() {
+  async function create() {
     setBusy(true)
     setError(null)
     const tc = TIMES.find((x) => x.id === timeId)
-    socket.emit("room:create", { color, time: tc.time, increment: tc.increment, playerToken: getPlayerToken() })
-    // Pas de réponse en 5 s → le serveur des salles ne tourne pas
-    timer.current = setTimeout(() => {
+    try {
+      const code = await createRoom({ color, time: tc.time, increment: tc.increment }, () => setSlow(true))
+      navigate(`/salle/${code}`, { replace: true })
+    } catch (e) {
       setBusy(false)
-      setError(t("create.offline"))
-    }, 5000)
+      setSlow(false)
+      setError(e.message)
+    }
   }
 
   return (
-    <main className="page form-page">
-      <h1>{t("create.title")}</h1>
+    <main className="page tab-page">
+      <h1 className="page-title">Réglages de la salle</h1>
 
       <p className="label">{t("create.time")}</p>
       <div className="segmented four">
@@ -79,7 +62,7 @@ export default function CreateRoom() {
 
       {error && <p className="error">{error}</p>}
       <button className="btn primary wide create-btn" onClick={create} disabled={busy}>
-        {t("create.submit")}
+        {busy ? (slow ? "Le serveur se réveille…" : "Création…") : t("create.submit")}
       </button>
     </main>
   )
