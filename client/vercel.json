@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|brand/|.*\\..*).*)",
+      "source": "/((?!assets/|brand/|api/|.*\\..*).*)",
       "destination": "/app"
     }
   ],

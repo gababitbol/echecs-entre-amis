@@ -86,4 +86,6 @@ export const MURS = {
   ceinturesMax: { titre: "La ceinture orange se passe en examen", texte: "Le programme est visible. L'examen et le diplôme sont dans le Club." },
   jokersParJour: { titre: "Plus de jokers aujourd'hui", texte: "Ils reviennent à minuit. Avec une formule au-dessus, tu en as plus chaque jour." },
   examensCeinture: { titre: "Passe ton examen", texte: "Les examens et les diplômes sont dans le Club." },
+  rapportComplet: { titre: "Tes 3 erreurs, en entier", texte: "Tu vois combien de fois elles reviennent. Maître te montre lesquelles, avec tous les exemples et le programme complet." },
+  partiesAnalysees: { titre: "Analyse 50 parties", texte: "En gratuit, le Fou lit tes 10 dernières parties. Maître en lit 50, pour un rapport bien plus sûr." },
 }

@@ -23,6 +23,16 @@ const io = new Server(server, ORIGINS.length ? { cors: { origin: ORIGINS } } : {
 // Pour l'hébergeur : « le serveur est vivant »
 app.get("/healthz", (_req, res) => res.send("ok"))
 
+// « Le Fou analyse tes parties » : même code que la fonction Vercel /api/parties
+app.get("/api/parties", async (req, res) => {
+  try {
+    const { repondre } = await import("../client/api/_parties.js")
+    await repondre(req.query, res)
+  } catch {
+    res.status(500).json({ erreur: "indisponible", message: "Petit bug de mon côté. Réessaie dans 1 minute." })
+  }
+})
+
 // En production, le même serveur sert le site construit (client/dist).
 if (fs.existsSync(DIST)) {
   app.use(express.static(DIST, { index: false, redirect: false, maxAge: "1h" }))

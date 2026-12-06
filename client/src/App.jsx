@@ -18,7 +18,7 @@ const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] 
 const VideosPage = named(() => import("./components/Tabs.jsx"), "VideosPage")
 const PlayPage = named(() => import("./components/Tabs.jsx"), "PlayPage")
 const BeltsPage = named(() => import("./components/Tabs.jsx"), "BeltsPage")
-const AnalysisPage = named(() => import("./components/Tabs.jsx"), "AnalysisPage")
+const AnalysisPage = lazy(() => import("./components/AnalyseFou.jsx"))
 const LocalGame = lazy(() => import("./components/LocalGame.jsx"))
 const CreateRoom = lazy(() => import("./components/CreateRoom.jsx"))
 const JoinRoom = lazy(() => import("./components/JoinRoom.jsx"))

@@ -1316,3 +1316,38 @@ button.me-row:active { background: var(--surface-2); }
 .salle-joker { display: flex; justify-content: center; }
 /* En partie (bot ou salle), la bulle du Fou se met en bas, au-dessus de la barre : jamais sur l'horloge ni l'échiquier */
 body:has(.game-screen) .fou-bulle-zone { top: auto; bottom: calc(env(safe-area-inset-bottom) + var(--space-7) + var(--space-6)); justify-content: center; }
+
+/* « Le Fou analyse tes parties » */
+.analyse-accroche { font-size: var(--text-subtitle); font-weight: 700; color: var(--gold); margin: 0 0 var(--space-4); }
+.analyse-form { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-4); }
+.input.wide { width: 100%; min-height: 48px; padding: var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: var(--text-body); }
+.input.wide:focus { outline: 2px solid var(--accent); }
+.analyse-attente { text-align: center; }
+.analyse-progres { font-size: var(--text-subtitle); font-weight: 800; margin: var(--space-4) 0 var(--space-3); }
+.analyse-barre { height: 12px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; margin-bottom: var(--space-5); }
+.analyse-barre span { display: block; height: 100%; background: var(--accent); transition: width var(--dur-normal) var(--ease-out); }
+.analyse-fou, .analyse-resume { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--gold); text-align: left; margin-bottom: var(--space-4); }
+.analyse-fou p, .analyse-resume p { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.analyse-chiffres { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); margin-bottom: var(--space-5); }
+.analyse-chiffres div { display: flex; flex-direction: column; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-1); }
+.analyse-chiffres b { font-size: var(--text-title); color: var(--text-strong); }
+.analyse-chiffres span { font-size: 1rem; color: var(--text-dim); }
+.analyse-erreur { padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); margin-bottom: var(--space-3); }
+.analyse-erreur h3 { margin: 0 0 var(--space-2); font-size: var(--text-subtitle); }
+.analyse-erreur p { margin: 0 0 var(--space-3); font-size: 1rem; line-height: 1.45; }
+.analyse-erreur-n { font-weight: 800; color: var(--gold); }
+.analyse-flou { filter: blur(5px); user-select: none; }
+.analyse-exemples { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.analyse-exemples .btn { min-height: 44px; font-size: 1rem; }
+.analyse-table-wrap { overflow-x: auto; margin-bottom: var(--space-5); }
+.analyse-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.analyse-table th, .analyse-table td { padding: var(--space-2); border-bottom: 1px solid var(--surface-2); text-align: left; vertical-align: top; }
+.analyse-table td { text-align: right; white-space: nowrap; }
+.analyse-table tr.meilleure th em { color: var(--success-text); font-style: normal; }
+.analyse-table tr.pire th em { color: var(--error-text); font-style: normal; }
+.analyse-table small { color: var(--text-dim); font-size: 1rem; }
+.analyse-board { max-width: 420px; margin: 0 auto var(--space-3); }
+.analyse-coups { font-size: 1rem; font-weight: 700; text-align: center; }
+.analyse-coups .bad, .analyse-verdict.bad { color: var(--error-text); }
+.analyse-coups .good, .analyse-verdict.good { color: var(--success-text); }
+.analyse-verdict { font-size: 1rem; font-weight: 800; text-align: center; }

@@ -36,6 +36,7 @@ export const SITUATIONS = {
   matchRoque: { titre: "Match entre amis : roque oublié", moqueur: true },
   matchDameTot: { titre: "Match entre amis : dame sortie trop tôt", moqueur: true },
   matchMat: { titre: "Match entre amis : échec et mat" },
+  analyse: { titre: "Pendant l'analyse de tes parties (change toutes les 5 s)" },
 }
 
 export const REPLIQUES = {
@@ -344,5 +345,17 @@ export const REPLIQUES = {
     "Fin du match : les {camp} gagnent par mat.",
     "Le roi est tombé. Les {camp} triomphent.",
     "Mat ! Celui-là, les {camp} vont le raconter.",
+  ],
+  analyse: [
+    "Je lis tes parties. Certains coups me font pleurer de rire.",
+    "Hmm… intéressant, ce coup. Très intéressant.",
+    "Je prends des notes. Beaucoup de notes.",
+    "Ton cavalier m'a raconté des choses…",
+    "Je cherche tes erreurs. Elles se cachent mal.",
+    "Pas de panique. Enfin, pas encore.",
+    "Je compte tes pièces offertes. Ça peut prendre du temps.",
+    "Par mes grelots ! Celle-là, je la garde.",
+    "J'ai vu un joli coup. Si, si, je te jure.",
+    "Presque fini. Prépare-toi à la vérité.",
   ],
 }

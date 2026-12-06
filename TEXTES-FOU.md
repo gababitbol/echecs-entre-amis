@@ -1,4 +1,4 @@
-# TEXTES DU FOU — 252 répliques
+# TEXTES DU FOU — 262 répliques
 
 > Fichier généré : ne pas modifier ici. Modifier `client/src/fou/repliques.js`, puis `node client/scripts/textes-fou.mjs`.
 
@@ -314,4 +314,16 @@ Un bouffon du roi qui charrie comme un pote : 15 mots maximum, idéalement moins
 8. Fin du match : les {camp} gagnent par mat.
 9. Le roi est tombé. Les {camp} triomphent.
 10. Mat ! Celui-là, les {camp} vont le raconter.
+
+## Pendant l'analyse de tes parties (change toutes les 5 s) · `analyse`
+1. Je lis tes parties. Certains coups me font pleurer de rire.
+2. Hmm… intéressant, ce coup. Très intéressant.
+3. Je prends des notes. Beaucoup de notes.
+4. Ton cavalier m'a raconté des choses…
+5. Je cherche tes erreurs. Elles se cachent mal.
+6. Pas de panique. Enfin, pas encore.
+7. Je compte tes pièces offertes. Ça peut prendre du temps.
+8. Par mes grelots ! Celle-là, je la garde.
+9. J'ai vu un joli coup. Si, si, je te jure.
+10. Presque fini. Prépare-toi à la vérité.
 
