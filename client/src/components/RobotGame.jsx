@@ -8,6 +8,9 @@ import { bestMove, warmEngine } from "../engine.js"
 import { getGameStatus } from "../gameStatus.js"
 import { sounds } from "../sounds.js"
 import { markActive } from "../progress.js"
+import { peutAcceder } from "../abonnement.js"
+import Paywall from "../ui/Paywall.jsx"
+import Modal from "../ui/Modal.jsx"
 
 // Jouer contre le Fou : 5 niveaux, du Fou endormi au Fou diabolique.
 // Les petits niveaux jouent parfois un coup au hasard, pour rester battables.
@@ -30,7 +33,9 @@ export function bestBeaten() {
 // ---------- Choix du niveau ----------
 export function RobotSetup() {
   const best = bestBeaten()
-  const [level, setLevel] = useState(() => read("robotLevel", Math.min(5, best + 1)))
+  const ouvert = (n) => peutAcceder("niveauFouMax", { niveau: n })
+  const [level, setLevel] = useState(() => { const l = read("robotLevel", Math.min(5, best + 1)); return ouvert(l) ? l : 3 })
+  const [wall, setWall] = useState(null)
   const [color, setColor] = useState("random")
   const saved = read(SAVE, null)
   useEffect(() => { warmEngine() }, [])
@@ -57,13 +62,13 @@ export function RobotSetup() {
 
       <div className="levels-list" role="radiogroup" aria-label="Niveau du Fou">
         {LEVELS.map((l) => (
-          <button key={l.id} role="radio" aria-checked={level === l.id} className={`level-row ${level === l.id ? "on" : ""}`} onClick={() => setLevel(l.id)}>
+          <button key={l.id} role="radio" aria-checked={level === l.id} className={`level-row ${level === l.id ? "on" : ""} ${ouvert(l.id) ? "" : "locked"}`} onClick={() => (ouvert(l.id) ? setLevel(l.id) : setWall(l.id))}>
             <span className={`fou-face lv${l.id}`} aria-hidden="true">
               <img src="/brand/mark.svg" alt="" width="40" height="40" />
               <i>{l.mood}</i>
             </span>
             <span className="level-text">
-              <strong>Le Fou {l.name.toLowerCase()} {best >= l.id && <em className="beaten">battu ✓</em>}</strong>
+              <strong>Le Fou {l.name.toLowerCase()} {best >= l.id && <em className="beaten">battu ✓</em>}{!ouvert(l.id) && <em className="club-lock"><Icon name="lock" size={14} /> Club</em>}</strong>
               <small>{l.text}</small>
             </span>
             <span className="level-dots" role="img" aria-label={`Niveau ${l.id} sur 5`}>
@@ -80,6 +85,11 @@ export function RobotSetup() {
       </div>
 
       <button className="cta-friend robot-go" onClick={start}>Jouer contre le Fou {LEVELS[level - 1].name.toLowerCase()}</button>
+      {wall && (
+        <Modal title="Niveau du Club" onClose={() => setWall(null)}>
+          <Paywall compact fonctionnalite="niveauFouMax" contexte={{ niveau: wall }} onLater={() => setWall(null)} />
+        </Modal>
+      )}
     </main>
   )
 }

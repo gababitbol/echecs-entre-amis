@@ -1156,3 +1156,44 @@ button.me-row:active { background: var(--surface-2); }
 .feed-error { position: absolute; z-index: 6; left: var(--space-4); right: var(--space-4); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-md); background: color-mix(in srgb, var(--overlay) 92%, transparent); color: var(--white); text-align: center; }
 .feed-error span { color: var(--text-soft); font-size: var(--text-small); }
 .feed-error .btn { margin-top: var(--space-2); }
+
+/* ---------- Tarifs (PLAN-abonnements.md §3) ---------- */
+.pricing { padding-bottom: calc(var(--tabbar-h) + var(--space-6)); }
+.cycle-switch { display: flex; gap: var(--space-1); padding: var(--space-1); margin: 0 auto var(--space-5); width: fit-content; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--border); }
+.cycle-switch button { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-weight: 700; cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast); }
+.cycle-switch button.on { background: var(--surface-2); color: var(--text); box-shadow: var(--shadow-1); }
+.cycle-save { padding: 2px var(--space-2); border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: var(--text-small); font-weight: 800; }
+.pricing { container-type: inline-size; }
+@media (min-width: 900px) { .page.pricing { max-width: 960px; } .pricing .page-title, .pricing .page-sub { text-align: center; } }
+.offers { display: grid; gap: var(--space-4); grid-template-columns: 1fr; align-items: start; }
+@container (min-width: 760px) { .offers { grid-template-columns: repeat(3, 1fr); align-items: stretch; padding-top: var(--space-3); } }
+.offer { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-1); border: 1px solid var(--border); }
+.offer h2 { margin: 0; font-family: var(--font-brand); font-size: var(--text-subtitle); }
+.offer.star { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface-1)); box-shadow: var(--shadow-2); }
+@container (max-width: 759px) { .offer.star { order: -1; } }
+.offer.wanted:not(.star) { border-color: var(--border-strong); }
+.offer-badge { position: absolute; top: calc(-1 * var(--space-3)); left: var(--space-5); display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: var(--text-small); font-weight: 800; }
+.offer-price { margin: var(--space-1) 0 0; display: flex; align-items: baseline; gap: var(--space-2); }
+.offer-price strong { font-size: var(--text-giant); line-height: 1; font-weight: 800; }
+.offer-price small { color: var(--text-2); }
+.offer-sub { margin: 0; color: var(--text-2); font-size: var(--text-small); }
+.offer ul { list-style: none; margin: var(--space-2) 0 var(--space-3); padding: 0; display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+.offer li { position: relative; padding-left: var(--space-5); line-height: 1.35; }
+.offer li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+.family-band { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin: var(--space-5) 0 var(--space-3); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--surface-1); border: 1px dashed var(--border-strong); }
+.family-band div { display: flex; flex-direction: column; gap: var(--space-1); }
+.family-band small { color: var(--text-2); }
+.pricing-fine { text-align: center; color: var(--text-2); font-size: var(--text-small); margin: 0 0 var(--space-5); }
+.faq { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
+.faq details { border-radius: var(--radius-sm); background: var(--surface-1); padding: 0 var(--space-4); }
+.faq summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.faq details p { margin: 0 0 var(--space-4); color: var(--text-2); line-height: 1.45; }
+.pricing-fou { display: flex; align-items: center; gap: var(--space-3); color: var(--text-2); font-style: italic; }
+.pricing-fou p { margin: 0; }
+@container (min-width: 760px) { .family-band, .faq, .pricing-fou { max-width: 560px; margin-inline: auto; } }
+
+/* Murs payants dans les listes */
+.level-row.locked { opacity: 0.75; }
+.club-lock { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-size: var(--text-small); font-style: normal; font-weight: 800; vertical-align: middle; }
+.belt-next .paywall { width: 100%; }
+.ui-modal .paywall { width: 100%; padding: 0; background: none; border: 0; animation: none; }

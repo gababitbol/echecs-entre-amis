@@ -46,7 +46,7 @@ export default function App() {
   else if (lessonMatch) page = <Lesson key={lessonMatch[1]} id={lessonMatch[1]} />
   else if (path === "/jouer") page = <PlayPage />
   else if (path === "/robot") page = <RobotSetup />
-  else if (path === "/club") page = <ClubPage />
+  else if (path === "/club" || path === "/tarifs") page = <ClubPage />
   else if (path === "/club/paiement") page = <CheckoutPage />
   else if (path === "/compte") page = <AccountPage />
   else if (path === "/robot/partie") page = <RobotGame />
@@ -79,7 +79,7 @@ export default function App() {
           : path === "/analyse" ? `Analyse | ${base}`
           : path === "/moi" ? `Moi | ${base}`
           : path === "/lecons" ? `Toutes les leçons | ${base}`
-          : path.startsWith("/club") ? `Le Club | ${base}`
+          : path.startsWith("/club") || path === "/tarifs" ? `Tarifs | ${base}`
           : path === "/compte" ? `Mon compte | ${base}`
           : path === "/design" ? `Design | ${base}`
           : `${base} · Les échecs en vidéo, 1 minute par jour`

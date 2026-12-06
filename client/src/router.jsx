@@ -12,10 +12,13 @@ export function navigate(path, { replace = false } = {}) {
   window.dispatchEvent(new PopStateEvent("popstate"))
 }
 
+// « /club/ » = « /club » (certains hébergeurs ajoutent la barre finale).
+const clean = (p) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p)
+
 export function usePath() {
-  const [path, setPath] = useState(location.pathname)
+  const [path, setPath] = useState(() => clean(location.pathname))
   useEffect(() => {
-    const onPop = () => setPath(location.pathname)
+    const onPop = () => setPath(clean(location.pathname))
     window.addEventListener("popstate", onPop)
     return () => window.removeEventListener("popstate", onPop)
   }, [])

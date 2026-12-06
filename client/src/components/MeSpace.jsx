@@ -4,7 +4,9 @@ import { navigate } from "../router.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress, getStreak } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
-import { getClub, PRICES, freeLeft, freePerDay, FREE_PER_DAY, niceDay } from "../club.js"
+import { getClub, freeLeft, freePerDay, FREE_PER_DAY, niceDay } from "../club.js"
+import { OFFRES } from "../abonnements.config.js"
+import { choisirOffreTest, offreActuelle, prix, parMoisSurAn } from "../abonnement.js"
 import { accountsReady, signInWithGoogle, signOut } from "../account.js"
 import { isMuted, setMuted } from "../sounds.js"
 import Tabs from "../ui/Tabs.jsx"
@@ -52,7 +54,7 @@ export default function MeSpace() {
         <div className="me-id">
           <h1>{name}</h1>
           <p>{user ? user.email : "Non connecté · ta progression est gardée sur cet appareil"}</p>
-          <span className={`plan-pill ${club ? "club" : ""}`}>{club ? `Club ${PRICES[club.plan]?.label.toLowerCase()}` : "Gratuit"}</span>
+          <span className={`plan-pill ${club ? "club" : ""}`}>{club ? club.nom : "Gratuit"}</span>
         </div>
       </section>
 
@@ -79,9 +81,9 @@ export default function MeSpace() {
 
       <Group title="Abonnement">
         <Row icon="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" label="Formule"
-          value={club ? `Club ${PRICES[club.plan]?.label.toLowerCase()} · ${PRICES[club.plan]?.price}` : "Gratuite"} />
+          value={club ? `${club.nom} · ${prix(club.plan === "an" ? OFFRES[club.id].an : OFFRES[club.id].mois)} ${club.plan === "an" ? "par an" : "par mois"}` : "Gratuite"} />
         {club ? (
-          <Row icon="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" label="Fin de l'essai" value={niceDay(club.trialEnds)} />
+          club.trialEnds && <Row icon="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" label="Fin de l'essai" value={niceDay(club.trialEnds)} />
         ) : (
           <Row icon="M8 5v14l11-7z" label="Vidéos gratuites aujourd'hui" value={`${freeLeft()} sur ${freePerDay()}`} />
         )}
@@ -99,10 +101,18 @@ export default function MeSpace() {
               <li>7 jours gratuits, rien à payer aujourd'hui</li>
               <li>Tu peux arrêter en 1 clic avant la fin</li>
             </ol>
-            <button className="club-cta" onClick={() => navigate("/club")}>Essayer 7 jours gratuits</button>
-            <small className="club-fine">Ensuite 3,25 € par mois avec l'année ({PRICES.an.price}), ou {PRICES.mois.price} au mois.</small>
+            <button className="club-cta" onClick={() => navigate("/club?offre=club")}>Voir les formules · 7 jours gratuits</button>
+            <small className="club-fine">Ensuite {parMoisSurAn("club")} par mois avec l'année ({prix(OFFRES.club.an)}), ou {prix(OFFRES.club.mois)} au mois. Élève dès {prix(OFFRES.eleve.mois)} par mois.</small>
           </div>
         )}
+      </Group>
+
+      <Group title="Mode test des abonnements">
+        <div className="me-theme">
+          <span className="me-row-label">Simuler une formule (aucun paiement)</span>
+          <Tabs label="Formule simulée" value={offreActuelle()} onChange={(id) => { choisirOffreTest(id, club?.plan ?? "mois") }}
+            items={["gratuit", "eleve", "club", "maitre"].map((id) => ({ id, label: OFFRES[id].nom }))} />
+        </div>
       </Group>
 
       <Group title="Paiement">
@@ -148,7 +158,7 @@ export function PaymentsPage() {
       <h1 className="page-title">Historique et factures</h1>
       {club ? (
         <Group title="Paiements">
-          <Row icon="M6 3h12v18l-3-2-3 2-3-2-3 2z" label={`Essai gratuit · Club ${PRICES[club.plan]?.label.toLowerCase()}`} value={`${niceDay(club.since)} · 0 €`} />
+          <Row icon="M6 3h12v18l-3-2-3 2-3-2-3 2z" label={`${club.trialEnds ? "Essai gratuit" : "Activation (test)"} · ${club.nom} ${club.plan === "an" ? "annuel" : "mensuel"}`} value={`${niceDay(club.since)} · 0 €`} />
         </Group>
       ) : (
         <p className="page-sub">Aucun paiement pour l'instant.</p>

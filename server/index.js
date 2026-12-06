@@ -24,7 +24,7 @@ app.get("/healthz", (_req, res) => res.send("ok"))
 
 // En production, le même serveur sert le site construit (client/dist).
 if (fs.existsSync(DIST)) {
-  app.use(express.static(DIST, { index: false, maxAge: "1h" }))
+  app.use(express.static(DIST, { index: false, redirect: false, maxAge: "1h" }))
   app.get(/^(?!\/socket\.io).*/, (_req, res) => res.sendFile(path.join(DIST, "index.html")))
 }
 

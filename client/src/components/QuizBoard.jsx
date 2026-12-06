@@ -2,7 +2,9 @@ import { useMemo, useState } from "react"
 import { Chess } from "chess.js"
 import GameBoard from "./GameBoard.jsx"
 import { sounds } from "../sounds.js"
-import { recordAttempt, niceDate, NEEDED } from "../trapbook.js"
+import { recordAttempt, niceDate, NEEDED, getBook } from "../trapbook.js"
+import { peutAcceder } from "../abonnement.js"
+import Paywall from "../ui/Paywall.jsx"
 import { t } from "../i18n/index.js"
 
 const GREEN = "--sq-good-strong"
@@ -28,11 +30,15 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
   const [hint, setHint] = useState(0) // 0 rien, 1 la pièce, 2 la flèche
   const [missed, setMissed] = useState(false)
   const [result, setResult] = useState(null)
+  const [wallClosed, setWallClosed] = useState(false)
 
   function finish(ok) {
-    const r = recordAttempt(lesson.id, ok)
+    // Gratuit : le carnet garde 3 cartes. Une nouvelle carte au-delà → mur payant (rien n'est enregistré).
+    const book = getBook()
+    const plein = !book[lesson.id] && !peutAcceder("cartesCarnet", { nombre: Object.keys(book).length })
+    const r = plein ? { ok, full: true, wins: 0 } : recordAttempt(lesson.id, ok)
     setResult(r)
-    onDone?.(r)
+    if (!plein) onDone?.(r) // mur payant : la suite attend que l'élève ferme le mur
   }
 
   function onMove({ from, to, promotion }) {
@@ -77,7 +83,11 @@ export default function QuizBoard({ lesson, ply, title, onDone, actions }) {
           highlights={highlights}
         />
       </div>
-      {result ? (
+      {result?.full && wallClosed ? (
+        <div className={`quiz-result ${result.ok ? "good" : "bad"}`}><p>{result.ok ? "Bien joué ! (sans carte : ton carnet gratuit est plein)" : "Raté, mais tu as vu le coup."}</p></div>
+      ) : result?.full ? (
+        <Paywall compact fonctionnalite="cartesCarnet" onLater={() => { setWallClosed(true); onDone?.(result) }} laterLabel="Continuer sans carte" />
+      ) : result ? (
         <ResultLine result={result} />
       ) : (
         <p className={`quiz-msg ${missed ? "bad" : ""}`}>

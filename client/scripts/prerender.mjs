@@ -53,7 +53,7 @@ function page({ route, title, description, image, body, jsonld = [], noindex = f
   fs.writeFileSync(path.join(dist, file), html)
 }
 
-const nav = `<nav><a href="/">Vidéos</a> · <a href="/lecons">Toutes les leçons</a> · <a href="/jouer">Jouer avec un ami</a> · <a href="/robot">Jouer contre l'ordinateur</a> · <a href="/club">Le Club</a></nav>`
+const nav = `<nav><a href="/">Vidéos</a> · <a href="/lecons">Toutes les leçons</a> · <a href="/jouer">Jouer avec un ami</a> · <a href="/robot">Jouer contre l'ordinateur</a> · <a href="/club">Tarifs</a></nav>`
 const lessonLinks = (list) => `<ul>${list.map((l) => `<li><a href="/ecole/${l.id}">${esc(l.nom)}</a> : ${esc(l.accroche)} (${esc(CAT[l.categorie] ?? "Leçon")}, ${esc(l.ouverture)})</li>`).join("")}</ul>`
 const org = { "@type": "Organization", name: "Fou du Roi", url: SITE, logo: `${SITE}/brand/icon-512.png`, sameAs: ["https://www.tiktok.com/@fouduroi.echecs", "https://www.instagram.com/fouduroi.echecs"] }
 
@@ -154,7 +154,7 @@ ${nav}`,
 const simple = [
   ["/jouer", "Jouer aux échecs avec un ami en ligne, sans compte | Fou du Roi", "Crée une salle en un tap, envoie le code ou le lien WhatsApp à ton ami, et jouez aux échecs en ligne avec une horloge. Gratuit et sans inscription.", "Jouer aux échecs avec un ami", "Crée une salle privée en un tap, envoie le code à 4 chiffres ou le lien à ton ami, et jouez tout de suite. Avec horloge, tchat et revanche."],
   ["/robot", "Jouer aux échecs contre l'ordinateur, 5 niveaux | Fou du Roi", "Joue aux échecs contre le Fou, du niveau endormi (débutant) au niveau diabolique. Indices et retour en arrière pour progresser. Gratuit.", "Jouer aux échecs contre l'ordinateur", "Affronte le Fou à 5 niveaux, du Fou endormi au Fou diabolique. Demande un indice, annule ton coup et bats chaque niveau pour débloquer le suivant."],
-  ["/club", "Le Club Fou du Roi : toutes les leçons d'échecs en illimité", "Toutes les vidéos d'échecs sans limite, les nouvelles leçons en avant-première, sans pub. 4,99 € par mois ou 39 € par an, 7 jours d'essai gratuit.", "Le Club Fou du Roi", "Toutes les vidéos sans limite, toutes les leçons à rejouer, les nouvelles leçons en avant-première. Sans pub. 4,99 € par mois ou 39 € par an, avec 7 jours d'essai gratuit."],
+  ["/club", "Tarifs Fou du Roi : Élève, Club et Maître", "Apprends les échecs en vidéo sans limite. Élève 3,99 € par mois, Club 5 € par mois avec 7 jours d'essai gratuit, Maître 9,99 € par mois. Annulable en 1 clic.", "Choisis ta formule", "Élève : toutes les vidéos et toutes les leçons, 3,99 € par mois ou 39 € par an. Club : en plus les ceintures avec examens et les 5 niveaux du Fou, 5 € par mois ou 49 € par an, 7 jours d'essai gratuit. Maître : en plus l'analyse de tes parties et les explications du Fou, 9,99 € par mois ou 99 € par an. Sans pub, annulable en 1 clic."],
 ]
 for (const [route, title, description, h1, text] of simple) page({ route, title, description, body: `<h1>${esc(h1)}</h1><p>${esc(text)}</p>${nav}` })
 

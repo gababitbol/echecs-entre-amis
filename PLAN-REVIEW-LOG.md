@@ -47,3 +47,8 @@ Dispositions du coordinateur (Claude) sur le tour 3 :
 Résultat : /private/tmp/claude-501/s/974571102404/scratchpad/claudex/r4/claudex-oin7nmhy/result.json
 Plan SHA256 31a272d3dd6422ffbc22b0281e88c9357ba0c2f2f36a3da3c3dc2e2539be2aeb. Aucune remarque restante.
 Limites signalées par Codex : l'approbation porte sur le plan ; le diff final doit être inspecté à part (session Codex neuve).
+
+## Inspection finale — Codex (session neuve) — ÉCHEC (quota)
+Lancée sur e5f1d47 (base 26a185f). Codex s'est arrêté après ~50 s : « usage limit », de nouveau disponible vers 18 h 13.
+Ce n'est PAS une approbation : le code de la phase 2 reste non inspecté par Codex. Pas de bascule vers un autre modèle (règle de la skill).
+À relancer après 18 h 13 sur l'ensemble des commits de la branche depuis 26a185f.

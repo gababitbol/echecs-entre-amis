@@ -12,6 +12,8 @@ import { ProgressBar } from "../ui/Progress.jsx"
 import { useUser, AccountCard } from "./Account.jsx"
 import { accountsReady } from "../account.js"
 import { getClub, freeLeft, freePerDay } from "../club.js"
+import { peutAcceder } from "../abonnement.js"
+import Paywall from "../ui/Paywall.jsx"
 
 // Les 5 onglets du site (barre en bas sur téléphone, à gauche sur ordinateur).
 export const TABS = [
@@ -196,6 +198,8 @@ export function beltProgress() {
 
 export function BeltsPage() {
   const { seen, cards, current, next, ratio } = beltProgress()
+  // Sans le Club : on voit tout le programme, mais la ceinture orange et les suivantes se passent en examen (Club).
+  const bloquee = next && !peutAcceder("ceinturesMax", { niveau: next.n })
   const nextLesson = lessons.find((l) => !getProgress()[l.id]?.vu) ?? lessons[0]
   return (
     <main className="page tab-page belts">
@@ -208,7 +212,11 @@ export function BeltsPage() {
         </div>
       </section>
 
-      {next ? (
+      {bloquee ? (
+        <section className="belt-next">
+          <Paywall compact fonctionnalite="ceinturesMax" contexte={{ niveau: next.n }} onLater={() => navigate(`/ecole/${nextLesson.id}`)} laterLabel="Continuer les leçons" />
+        </section>
+      ) : next ? (
         <section className="belt-next">
           <p>Prochaine : <strong>ceinture {next.name.toLowerCase()}</strong></p>
           <ProgressBar value={ratio} label={`Progression vers la ceinture ${next.name.toLowerCase()}`} />
@@ -224,14 +232,14 @@ export function BeltsPage() {
 
       <ol className="belt-list">
         {BELTS.map((b) => (
-          <li key={b.n} className={b.n <= current.n ? "got" : ""} style={{ "--belt": `var(--belt-${b.n})` }}>
+          <li key={b.n} className={`${b.n <= current.n ? "got" : ""} ${peutAcceder("ceinturesMax", { niveau: b.n }) ? "" : "locked"}`} style={{ "--belt": `var(--belt-${b.n})` }}>
             <span className="belt-swatch" aria-hidden="true" />
             <span className="belt-name">{b.name}</span>
-            <small>{b.n === 1 ? "Au départ" : `${b.lessons} leçons · ${b.cards} carte${b.cards > 1 ? "s" : ""}`}</small>
+            <small>{b.n === 1 ? "Au départ" : `${b.lessons} leçons · ${b.cards} carte${b.cards > 1 ? "s" : ""}`}{!peutAcceder("ceinturesMax", { niveau: b.n }) && " · examen Club"}</small>
           </li>
         ))}
       </ol>
-      <p className="belt-note">Bientôt : un examen pour chaque ceinture, et un diplôme à la clé.</p>
+      <p className="belt-note">Dans le Club : un examen pour chaque ceinture, et un diplôme à la clé (bientôt).</p>
     </main>
   )
 }

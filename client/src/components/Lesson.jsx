@@ -13,7 +13,8 @@ import posters from "../posters.json"
 import { videoUrl, videoFailed } from "../media.js"
 import QuizBoard from "./QuizBoard.jsx"
 import { recordAttempt } from "../trapbook.js"
-import { canWatch, countView } from "../club.js"
+import { countView } from "../club.js"
+import { peutAcceder, leconDuJour } from "../abonnement.js"
 import Paywall from "../ui/Paywall.jsx"
 import Level from "./Level.jsx"
 import Icon from "./Icons.jsx"
@@ -37,7 +38,7 @@ export default function Lesson({ id }) {
 
 function LessonPlayer({ lesson }) {
   const [mode, setMode] = useState("video") // "video" | "practice"
-  const [allowed] = useState(() => canWatch(lesson.id))
+  const [allowed] = useState(() => peutAcceder("toutesLesLecons", { id: lesson.id, lessons }))
   useEffect(() => { if (allowed) countView(lesson.id) }, [allowed, lesson.id])
 
   // Positions après chaque demi-coup (calculées une seule fois)
@@ -74,7 +75,7 @@ function LessonPlayer({ lesson }) {
         )}
 
         {mode === "video" && videos[lesson.id] && !allowed ? (
-          <Paywall compact onLater={() => navigate("/lecons")} />
+          <Paywall compact fonctionnalite="toutesLesLecons" onLater={() => navigate(`/ecole/${leconDuJour(lessons).id}`)} laterLabel="Voir la leçon du jour" />
         ) : mode === "video" && videos[lesson.id] ? (
           <MotionVideo lesson={lesson} marks={videos[lesson.id]} next={next} onPractice={() => setMode("practice")} />
         ) : mode === "video" ? (

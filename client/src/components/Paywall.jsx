@@ -1,15 +1,23 @@
 import { navigate } from "../router.jsx"
-import { freePerDay, TRIAL_DAYS } from "../club.js"
+import { OFFRES, MURS, ESSAI_JOURS } from "../abonnements.config.js"
+import { offreQuiDebloque, prix } from "../abonnement.js"
 
-// La carte « Tu veux la suite ? » : après les vidéos gratuites du jour.
-export default function Paywall({ onLater, compact }) {
+// Mur payant commun : ce qu'on rate + l'offre LA MOINS CHÈRE qui débloque + toujours un bouton pour fermer.
+// fonctionnalite : une clé de DROITS (abonnements.config.js) ; contexte : comme pour peutAcceder().
+export default function Paywall({ fonctionnalite = "videosParJour", contexte = {}, onLater, laterLabel, compact }) {
+  const id = offreQuiDebloque(fonctionnalite, contexte)
+  const o = OFFRES[id]
+  const mur = MURS[fonctionnalite] ?? { titre: `Avec ${o.nom}`, texte: "" }
+  const later = laterLabel ?? (fonctionnalite === "videosParJour" ? "Revenir demain gratuitement" : "Pas maintenant")
   return (
-    <div className={`paywall ${compact ? "compact" : ""}`} role="dialog" aria-label="Rejoins le Club">
+    <div className={`paywall ${compact ? "compact" : ""}`} role="dialog" aria-label={mur.titre}>
       <img src="/brand/mark.svg" alt="" width="64" height="64" />
-      <strong>Tu veux la suite ?</strong>
-      <p>Tu as regardé tes {freePerDay()} vidéos gratuites du jour. Le Club débloque toutes les leçons, sans limite.</p>
-      <button className="cta-friend paywall-cta" onClick={() => navigate("/club")}>Rejoindre le Club · {TRIAL_DAYS} jours gratuits</button>
-      <button className="btn ghost wide" onClick={onLater ?? (() => navigate("/jouer"))}>Revenir demain gratuitement</button>
+      <strong>{mur.titre}</strong>
+      <p>{mur.texte}</p>
+      <button className="cta-friend paywall-cta" onClick={() => navigate(`/club?offre=${id}&cycle=mois`)}>
+        {o.essai ? `Essayer ${o.nom} · ${ESSAI_JOURS} jours gratuits` : `Passer à ${o.nom} · ${prix(o.mois)} par mois`}
+      </button>
+      <button className="btn ghost wide" onClick={onLater ?? (() => navigate("/jouer"))}>{later}</button>
     </div>
   )
 }
