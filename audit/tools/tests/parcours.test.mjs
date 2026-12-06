@@ -118,13 +118,15 @@ test("P7 · mur payant → comprendre les offres (< 15 s)", { timeout: 30000 }, 
   assert.ok(await page.$(".feed-poster.locked, .feed-video.locked"), "la vidéo n'est pas floutée")
   await page.click(".paywall-cta")
   await page.waitForURL(/\/club/)
-  await page.waitForSelector(".formule.star") // la page Tarifs se charge à la demande
-  assert.equal(await page.locator(".formule").count(), 5, "5 formules en cercles")
-  assert.ok(await page.locator(".formule.star .formule-badge").isVisible(), "Club marqué « Le plus choisi »")
-  assert.equal(await page.locator("table.cmp tbody tr").count(), 10, "10 lignes d'avantages")
-  // toucher un cercle met sa colonne en avant
-  await page.locator(".formule").nth(3).locator("button").click()
-  await page.waitForSelector('table.cmp th.sel[data-col="maitre"]')
+  await page.waitForSelector(".offre-carte.star") // la page Tarifs se charge à la demande
+  // le mur des vidéos ouvre directement la formule la moins chère qui les débloque : Élève
+  assert.equal(await page.getByRole("tab", { selected: true }).textContent(), "Élève")
+  assert.equal(await page.getByRole("tab", { name: /Club/ }).textContent(), "ClubLe plus choisi")
+  // swiper la carte change la formule du sélecteur
+  await page.evaluate(() => { const r = document.querySelector(".offre-rail"); r.scrollTo({ left: r.clientWidth * 2 }) })
+  await page.waitForFunction(() => document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.startsWith("Maître"))
+  await page.getByRole("button", { name: "Comparer toutes les formules" }).click()
+  await page.waitForSelector("table.cmp3")
   const ms = Date.now() - t
   await ctx.close()
   assert.ok(ms < 15000, `offres comprises en ${ms} ms`)
