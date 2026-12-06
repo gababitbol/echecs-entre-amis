@@ -8,7 +8,7 @@ import { bestMove, warmEngine } from "../engine.js"
 import { getGameStatus } from "../gameStatus.js"
 import { useFouPartie } from "../fou/useFouPartie.js"
 import { dire, direTexte } from "../fou/fou.js"
-import { jokersDuJour, utiliserJoker, carteDuPiege, carteDuMotif, motifDuGain, marquerAide } from "../jokers.js"
+import { jokersDuJour, utiliserJoker, carteDuPiege, carteDuCoup, marquerAide } from "../jokers.js"
 import { sounds } from "../sounds.js"
 import { markActive } from "../progress.js"
 import { peutAcceder } from "../abonnement.js"
@@ -142,7 +142,7 @@ function Game({ initial }) {
   useEffect(() => { const on = () => setJ((x) => x + 1); addEventListener("jokers:change", on); return () => removeEventListener("jokers:change", on) }, [])
   function onMonTour(fen, note, avant) {
     let carte = carteDuPiege(fen, me)
-    if (!carte && note && avant && (note.mat || note.cp - avant.cp >= 200)) carte = carteDuMotif(motifDuGain(note.cp - avant.cp, note.mat))
+    if (!carte && note && avant && (note.mat || note.cp - avant.cp >= 200)) carte = carteDuCoup(fen, note.best, note.cp - avant.cp, note.mat)
     setChance(carte ? { fen, carte, best: note?.best } : { fen, carte: null, best: note?.best })
   }
   useFouPartie({ moves, me, over, winner: status.winner, resigned, mate: status.reason === "checkmate", onMonTour })

@@ -6,7 +6,7 @@ import { Chess } from "chess.js"
 import { analyse } from "../engine.js"
 import { dire, nouvellePartie } from "./fou.js"
 import { remarquer, enCp } from "./commentaire.js"
-import { carteDuPiege, carteDuMotif, motifDuGain } from "../jokers.js"
+import { carteDuPiege, carteDuCoup } from "../jokers.js"
 
 const EN_MATCH = { gaffe: "matchGaffe", enPrise: "matchEnPrise", matRate: "matchMatRate", beauCoup: "matchBeau", roque: "matchRoque", dameTot: "matchDameTot" }
 const CAMP = { w: "blancs", b: "noirs" }
@@ -47,7 +47,7 @@ export function useSalleFou({ moves, me, fou, jokers, over, partieId }) {
         const avAdv = notes.current[avantG.fen()]
         const avant = avAdv ? { cp: -avAdv.cp } : null
         let carte = carteDuPiege(fen, me)
-        if (!carte && avant && (note.mat || note.cp - avant.cp >= 200)) carte = carteDuMotif(motifDuGain(note.cp - avant.cp, note.mat))
+        if (!carte && avant && (note.mat || note.cp - avant.cp >= 200)) carte = carteDuCoup(fen, note.best, note.cp - avant.cp, note.mat)
         setChance({ fen, carte, best: note.best })
       }
       // Fou commentateur : le coup qui vient d'être joué, vu par celui qui l'a joué
