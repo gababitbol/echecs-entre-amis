@@ -42,4 +42,4 @@ téléchargements gratuits uniquement.
 - [x] 27. Défi du jour : bouton « partager mon résultat »
 - [x] 28. README + PLAN mis à jour
 - [x] 29. Commit + push sur une branche à part
-- [ ] 30. Rapport final pour l'utilisateur (ce qui est fait, ce qui reste, ce qu'il doit faire)
+- [x] 30. Rapport final pour l'utilisateur (ce qui est fait, ce qui reste, ce qu'il doit faire)
