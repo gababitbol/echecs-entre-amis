@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, navigate } from "../router.jsx"
-import { createRoom, wakeServer } from "../net.js"
+import { createRoom, findRoom, wakeServer } from "../net.js"
 import CodeBoxes from "./CodeBoxes.jsx"
 import { lessons } from "../lessons/index.js"
 import { getProgress } from "../progress.js"
@@ -17,7 +17,7 @@ export const TABS = [
 ]
 
 export function tabOf(path) {
-  if (/^\/(jouer|creer|rejoindre|salle|local)/.test(path)) return "jouer"
+  if (/^\/(jouer|creer|rejoindre|partie|salle|local)/.test(path)) return "jouer"
   if (path.startsWith("/ceintures")) return "ceintures"
   if (path.startsWith("/analyse")) return "analyse"
   if (/^\/(moi|carnet)/.test(path)) return "moi"
@@ -70,12 +70,14 @@ export function VideosPage() {
   )
 }
 
-// ♟️ Jouer : trois grosses cartes. « Créer une salle » crée la salle en un seul tap.
+// ♟️ Jouer : de grosses cartes, une action chacune. « Créer une salle » crée la salle en un seul tap.
 export function PlayPage() {
   const [busy, setBusy] = useState(false)
   const [slow, setSlow] = useState(false)
   const [error, setError] = useState(null)
   const [joining, setJoining] = useState(false)
+  const [joinError, setJoinError] = useState(null)
+  const [searching, setSearching] = useState(false)
   const [code, setCode] = useState("")
   const input = useRef(null)
 
@@ -86,12 +88,26 @@ export function PlayPage() {
     setBusy(true)
     setError(null)
     try {
-      const c = await createRoom({}, () => setSlow(true))
-      navigate(`/salle/${c}`)
+      const room = await createRoom({}, () => setSlow(true))
+      navigate(`/partie/${room.key}`)
     } catch (e) {
       setError(e.message)
       setBusy(false)
       setSlow(false)
+    }
+  }
+
+  async function join(c) {
+    setSearching(true)
+    setJoinError(null)
+    try {
+      const key = await findRoom(c)
+      navigate(`/partie/${key}`)
+    } catch (e) {
+      setJoinError(e.message)
+      setSearching(false)
+      setCode("")
+      input.current?.focus()
     }
   }
 
@@ -104,34 +120,43 @@ export function PlayPage() {
     <main className="page tab-page">
       <h1 className="page-title">Jouer</h1>
       <div className="play-cards">
-        <button className="play-card primary" onClick={create} disabled={busy}>
-          <span className="play-icon" aria-hidden="true">{busy ? <span className="spinner" /> : "➕"}</span>
-          <span>
-            <strong>Créer une salle</strong>
-            <small>{busy ? (slow ? "Le serveur se réveille, quelques secondes…" : "Création de la salle…") : "Joue avec un ami. Tu reçois un code à lui envoyer."}</small>
-          </span>
-        </button>
+        <div className="create-row">
+          <button className="play-card primary" onClick={create} disabled={busy}>
+            <span className="play-icon" aria-hidden="true">{busy ? <span className="spinner" /> : "➕"}</span>
+            <span>
+              <strong>Créer une salle</strong>
+              <small>{busy ? (slow ? "Le serveur se réveille, quelques secondes…" : "Création de la salle…") : "Joue avec un ami. Tu reçois un code à lui envoyer."}</small>
+            </span>
+          </button>
+          <button className="settings-btn" onClick={() => navigate("/creer")} aria-label="Réglages de la partie (temps, couleur)">
+            <span aria-hidden="true">⚙️</span><small>Réglages</small>
+          </button>
+        </div>
         {error && <p className="error">{error}</p>}
 
         <div className={`play-card join ${joining ? "open" : ""}`} onClick={joining ? undefined : openJoin} role={joining ? undefined : "button"} tabIndex={joining ? undefined : 0}
           onKeyDown={(e) => { if (!joining && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openJoin() } }}>
-          <span className="play-icon" aria-hidden="true">🔑</span>
+          <span className="play-icon" aria-hidden="true">{searching ? <span className="spinner" /> : "🔑"}</span>
           <span className="join-body">
             <strong>Rejoindre une salle</strong>
-            <small>Ton ami t'a donné un code ?</small>
+            <small>{searching ? "Recherche de la salle…" : "Ton ami t'a donné un code ?"}</small>
             <span className="join-boxes">
-              <CodeBoxes ref={input} value={code} onChange={setCode} onComplete={(c) => navigate(`/salle/${c}`)} />
+              <CodeBoxes ref={input} value={code} onChange={(v) => { setCode(v); setJoinError(null) }} onComplete={join} />
+              {joinError && <span className="error join-error">{joinError}</span>}
             </span>
           </span>
         </div>
+
+        <button className="play-card" onClick={() => navigate("/local")}>
+          <span className="play-icon" aria-hidden="true">📱</span>
+          <span><strong>À deux sur ce téléphone</strong><small>Vous jouez chacun votre tour sur le même écran.</small></span>
+        </button>
 
         <div className="play-card soon" aria-disabled="true">
           <span className="play-icon" aria-hidden="true">🤖</span>
           <span><strong>Jouer contre le Fou</strong><small>Entraîne-toi contre le robot, à ton niveau. Bientôt.</small></span>
         </div>
       </div>
-      <Link to="/creer" className="quiet-link">Changer les réglages (temps, couleur)</Link>
-      <Link to="/local" className="quiet-link">Jouer à deux sur ce téléphone</Link>
     </main>
   )
 }

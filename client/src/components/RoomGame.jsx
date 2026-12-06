@@ -1,48 +1,55 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Chess } from "chess.js"
 import GameBoard from "./GameBoard.jsx"
-import MoveList from "./MoveList.jsx"
 import Chat from "./Chat.jsx"
 import { socket, getPlayerToken, connectSocket } from "../net.js"
-import { Link } from "../router.jsx"
-import { sounds } from "../sounds.js"
+import { navigate } from "../router.jsx"
+import { sounds, isMuted, setMuted } from "../sounds.js"
+import { toFrench } from "../notation.js"
 import { t } from "../i18n/index.js"
 
-// Partie en ligne. Le serveur décide de tout : ce composant affiche
-// l'état reçu (room:state) et propose des actions (move, resign, draw…).
-export default function RoomGame({ code }) {
-  const [state, setState] = useState(null) // dernier état officiel du serveur
-  const [receivedAt, setReceivedAt] = useState(0) // heure locale de réception de cet état
-  const [optimistic, setOptimistic] = useState(null) // { fen, lastMove } en attendant la réponse
+// Partie en ligne, en plein écran (comme une appli d'échecs) :
+// coups en haut, ton ami, l'échiquier, toi, puis la barre Options / Tchat / ◀ / ▶.
+// Le serveur décide de tout ; la salle est retrouvée par sa clé secrète.
+export default function RoomGame({ roomKey }) {
+  const [state, setState] = useState(null)
+  const [receivedAt, setReceivedAt] = useState(0)
+  const [optimistic, setOptimistic] = useState(null)
   const [error, setError] = useState(null)
   const [notice, setNotice] = useState(null)
-  const [overlayClosed, setOverlayClosed] = useState(false)
-  const [confirmResign, setConfirmResign] = useState(false)
   const [connected, setConnected] = useState(socket.connected)
   const [messages, setMessages] = useState([])
-  const prev = useRef({ historyLen: null, game: null })
+  const [unread, setUnread] = useState(0)
+  const [sheet, setSheet] = useState(null) // "options" | "chat" | "resign" | null
+  const [flipped, setFlipped] = useState(false)
+  const [muted, setMutedState] = useState(isMuted())
+  const [view, setView] = useState(null) // index du coup regardé (null = en direct)
+  const [endClosed, setEndClosed] = useState(false)
+  const prev = useRef({ historyLen: null, game: null, status: null })
   const noticeTimer = useRef(null)
+  const sheetRef = useRef(sheet)
+  sheetRef.current = sheet
 
-  function flash(text) {
+  function flash(text, ms = 2200) {
     clearTimeout(noticeTimer.current)
     setNotice(text)
-    noticeTimer.current = setTimeout(() => setNotice(null), 2800)
+    noticeTimer.current = setTimeout(() => setNotice(null), ms)
   }
 
   useEffect(() => {
     connectSocket()
-    const join = () => socket.emit("room:join", { code, playerToken: getPlayerToken() })
-
+    const join = () => socket.emit("room:join", { key: roomKey, playerToken: getPlayerToken() })
     const onState = (s) => {
       setOptimistic(null)
       setError(null)
       const p = prev.current
       if (p.game !== null && s.gameNumber !== p.game) {
-        // revanche : nouvelle partie
-        setOverlayClosed(false)
-        setConfirmResign(false)
+        setEndClosed(false)
+        setView(null)
       } else if (p.historyLen !== null && s.history.length > p.historyLen) {
-        playSoundFor(s) // son seulement quand un nouveau coup arrive
+        playSoundFor(s)
+        setView(null)
+        if (s.status === "playing" && /\+$/.test(s.history.at(-1) ?? "")) flash("Échec !", 1400)
       }
       if (s.status === "over" && p.status && p.status !== "over") sounds.end()
       prev.current = { historyLen: s.history.length, game: s.gameNumber, status: s.status }
@@ -56,13 +63,15 @@ export default function RoomGame({ code }) {
     const onError = ({ reason }) => setError(reason)
     const onConnect = () => {
       setConnected(true)
-      join() // reconnexion réseau → on revient dans la salle
+      join()
     }
     const onDisconnect = () => setConnected(false)
-    const onRematch = () => flash(t("room.rematchStarted"))
+    const onRematch = () => flash("Nouvelle partie : les couleurs sont inversées.")
     const onChatHistory = (list) => setMessages(list)
-    const onChat = (msg) => setMessages((m) => [...m.slice(-49), msg])
-
+    const onChat = (msg) => {
+      setMessages((m) => [...m.slice(-49), msg])
+      if (sheetRef.current !== "chat") setUnread((n) => n + 1)
+    }
     socket.on("connect", onConnect)
     socket.on("disconnect", onDisconnect)
     socket.on("room:state", onState)
@@ -73,7 +82,6 @@ export default function RoomGame({ code }) {
     socket.on("chat:history", onChatHistory)
     socket.on("chat", onChat)
     if (socket.connected) join()
-
     return () => {
       socket.emit("room:leave")
       socket.off("connect", onConnect)
@@ -87,40 +95,53 @@ export default function RoomGame({ code }) {
       socket.off("chat", onChat)
       clearTimeout(noticeTimer.current)
     }
-  }, [code])
+  }, [roomKey])
+
+  // Positions après chaque coup, pour revoir la partie avec ◀ ▶
+  const positions = useMemo(() => {
+    if (!state) return []
+    const c = new Chess()
+    return state.history.map((san) => {
+      const m = c.move(san)
+      return { fen: c.fen(), lastMove: { from: m.from, to: m.to } }
+    })
+  }, [state?.history?.join(" ")])
 
   if (error) {
     return (
-      <main className="page form-page">
-        <h1>{t("room.title", { code })}</h1>
+      <main className="page tab-page">
+        <h1 className="page-title">Partie introuvable</h1>
         <p className="error">{error}</p>
-        <Link to="/rejoindre" className="btn wide">{t("room.tryAnother")}</Link>
+        <button className="btn primary wide" onClick={() => navigate("/jouer")}>Retour à Jouer</button>
       </main>
     )
   }
   if (!state) {
     return (
-      <main className="page">
-        <p className="muted center">{connected ? t("room.loading") : t("room.reconnecting")}</p>
+      <main className="page tab-page center">
+        <div className="spinner big" />
+        <p className="muted">{connected ? "Connexion à la partie…" : "Le serveur se réveille…"}</p>
       </main>
     )
   }
 
-  const me = state.you // "w" | "b" | "spectator"
-  const isPlayer = me === "w" || me === "b"
+  const me = state.you
   const opp = me === "w" ? "b" : "w"
-  const top = isPlayer ? opp : "b"
-  const bottom = isPlayer ? me : "w"
-  const fen = optimistic?.fen ?? state.fen
-  const lastMove = optimistic?.lastMove ?? state.lastMove
+  if (state.status === "waiting") return <WaitingRoom state={state} me={me} connected={connected} />
+
   const playing = state.status === "playing"
   const over = state.status === "over"
-  const canMove = isPlayer && playing && state.turn === me && !optimistic && connected
-  const color = (c) => t(`color.${c}`)
+  const n = state.history.length
+  const live = view === null || view >= n - 1
+  const shown = live ? null : view < 0 ? { fen: new Chess().fen(), lastMove: null } : positions[view]
+  const fen = shown ? shown.fen : optimistic?.fen ?? state.fen
+  const lastMove = shown ? shown.lastMove : optimistic?.lastMove ?? state.lastMove
+  const canMove = live && playing && state.turn === me && !optimistic && connected
+  const bottomColor = flipped ? opp : me
+  const topColor = flipped ? me : opp
+  const label = (c) => (c === me ? "Toi" : "Ton ami")
 
   function handleMove({ from, to, promotion }) {
-    // Vérification locale pour afficher le coup tout de suite ;
-    // le serveur refera la vérification (lui seul fait foi).
     const local = new Chess(state.fen)
     try {
       local.move({ from, to, promotion })
@@ -132,142 +153,178 @@ export default function RoomGame({ code }) {
     return true
   }
 
-  // Ligne d'état
-  let statusText
-  if (state.status === "waiting") statusText = t("room.waiting")
-  else if (over) statusText = t(`end.${state.result.reason}.title`)
-  else if (!isPlayer) statusText = t("status.turn", { color: color(state.turn) })
-  else statusText = state.turn === me ? t("room.yourTurn") : t("room.theirTurn")
-  const inCheck = playing && new Chess(state.fen).inCheck()
+  const current = live ? n - 1 : view
+  const step = (d) => setView(Math.max(-1, Math.min(n - 1, current + d)))
 
+  let endTitle = null
   let endText = null
   if (over) {
     const { winner, reason } = state.result
-    if (isPlayer && winner) endText = winner === me ? t("room.youWin") : t("room.youLose")
-    else if (isPlayer) endText = t(`end.${reason}.text`)
-    else endText = t(`end.${reason}.text`, { color: winner ? color(winner) : "" })
-  }
-
-  const rematchButton = isPlayer && over && (
-    <button className="btn primary" onClick={() => socket.emit("rematch:offer")} disabled={state.rematch[me]}>
-      {state.rematch[me] ? t("room.rematchSent") : t("room.rematch")}
-    </button>
-  )
-
-  if (state.status === "waiting" && isPlayer) {
-    return <WaitingRoom code={code} state={state} me={me} connected={connected} />
+    endTitle = winner ? (winner === me ? "Tu as gagné ! 🎉" : "Tu as perdu") : "Partie nulle"
+    endText = t(`end.${reason}.title`)
   }
 
   return (
-    <main className="game-layout">
-      <div className="board-column room">
-        {!connected && <div className="banner warn">{t("room.reconnecting")}</div>}
+    <main className="game-screen">
+      <MovesStrip history={state.history} current={current} onPick={(i) => setView(i)} />
 
-        <PlayerBar
-          label={isPlayer ? "Ton ami" : color("b")}
-          seat={state.players[top]}
-          pieceColor={top}
-          state={state}
-          receivedAt={receivedAt}
-          active={playing && state.turn === top}
+      <PlayerRow label={label(topColor)} color={topColor} seat={state.players[topColor]} state={state}
+        receivedAt={receivedAt} turn={playing && state.turn === topColor} isMe={topColor === me} />
+
+      <div className="game-board">
+        <GameBoard
+          fen={fen}
+          orientation={bottomColor === "b" ? "black" : "white"}
+          lastMove={lastMove}
+          movableColor={canMove ? me : "none"}
+          onMove={handleMove}
         />
+        {notice && <div className="game-toast">{notice}</div>}
+        {!live && (
+          <button className="back-live" onClick={() => setView(null)}>Revenir à la partie ▶▶</button>
+        )}
+      </div>
 
-        <div className="board-wrap">
-          <GameBoard
-            fen={fen}
-            orientation={me === "b" ? "black" : "white"}
-            lastMove={lastMove}
-            movableColor={canMove ? me : "none"}
-            onMove={handleMove}
-          />
-          {notice && <div className="toast">{notice}</div>}
-          {over && !overlayClosed && (
-            <div className="board-overlay">
-              <div className="panel">
-                <p className="panel-title big">{t(`end.${state.result.reason}.title`)}</p>
-                <p>{endText}</p>
-                {isPlayer && state.rematch[opp] && !state.rematch[me] && (
-                  <p className="accent">{t("room.rematchOffered")}</p>
-                )}
-                <div className="panel-actions">
-                  {rematchButton}
-                  <Link to="/jouer" className="btn">Nouvelle salle</Link>
-                  <button className="btn ghost" onClick={() => setOverlayClosed(true)}>Voir l'échiquier</button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
+      <PlayerRow label={label(bottomColor)} color={bottomColor} seat={state.players[bottomColor]} state={state}
+        receivedAt={receivedAt} turn={playing && state.turn === bottomColor} isMe={bottomColor === me} />
 
-        <PlayerBar
-          label={isPlayer ? "Toi" : color("w")}
-          seat={state.players[bottom]}
-          pieceColor={bottom}
-          state={state}
-          receivedAt={receivedAt}
-          active={playing && state.turn === bottom}
-        />
-
-        <TurnBanner state={state} me={me} isPlayer={isPlayer} inCheck={inCheck} over={over} endText={endText} statusText={statusText} />
-        <LastMove history={state.history} me={me} isPlayer={isPlayer} />
-
+      <div className="game-notes">
+        {!connected && <div className="game-banner warn">Connexion perdue, reconnexion…</div>}
         {playing && state.clocks && !state.clocks.running && (
-          <p className="clock-hint">⏱ Les horloges démarrent quand chacun a joué son premier coup.</p>
+          <p className="game-hint">L'horloge démarre quand chacun a joué son premier coup.</p>
         )}
-
-        {isPlayer && playing && (
-          <AwayBanner seat={state.players[opp]} abandonMs={state.abandonMs} receivedAt={receivedAt} />
-        )}
-
-        {isPlayer && playing && state.drawOffer === opp && (
-          <div className="banner">
+        {playing && <AwayBanner seat={state.players[opp]} abandonMs={state.abandonMs} receivedAt={receivedAt} />}
+        {playing && state.drawOffer === opp && (
+          <div className="game-banner">
             <span>Ton ami propose la nulle.</span>
-            <div className="banner-actions">
-              <button className="btn primary small" onClick={() => socket.emit("draw:accept")}>{t("room.accept")}</button>
-              <button className="btn small" onClick={() => socket.emit("draw:decline")}>{t("room.decline")}</button>
-            </div>
+            <button className="btn primary small" onClick={() => socket.emit("draw:accept")}>Accepter</button>
+            <button className="btn small" onClick={() => socket.emit("draw:decline")}>Refuser</button>
           </div>
         )}
-
-        {over && overlayClosed && isPlayer && (
-          <div className="controls">
-            {rematchButton}
-            {state.rematch[opp] && !state.rematch[me] && <span className="accent">Ton ami veut une revanche !</span>}
-          </div>
-        )}
-
-        {isPlayer && playing && (
-          <div className="game-actions">
-            {confirmResign ? (
-              <>
-                <span>Vraiment abandonner la partie ?</span>
-                <button className="btn danger small" onClick={() => { setConfirmResign(false); socket.emit("resign") }}>Oui, j'abandonne</button>
-                <button className="btn small" onClick={() => setConfirmResign(false)}>Non</button>
-              </>
-            ) : (
-              <>
-                <button className="link-btn" onClick={() => socket.emit("draw:offer")} disabled={state.drawOffer === me}>
-                  {state.drawOffer === me ? "Nulle proposée…" : "½ Proposer nulle"}
-                </button>
-                <span className="sep">·</span>
-                <button className="link-btn" onClick={() => setConfirmResign(true)}>⚑ Abandonner</button>
-                <span className="sep">·</span>
-                <span className="room-tag">Salle {code}</span>
-              </>
-            )}
+        {over && endClosed && (
+          <div className="game-banner">
+            <span>{endTitle}</span>
+            <RematchButton state={state} me={me} opp={opp} />
           </div>
         )}
       </div>
 
-      <div className="side-column">
-        <MoveList history={state.history} />
-        <Chat messages={messages} me={state.youId} players={state.players} onSend={(text) => socket.emit("chat", { text })} />
-      </div>
+      <nav className="game-bar">
+        <button onClick={() => setSheet("options")}><Icon name="menu" /><span>Options</span></button>
+        <button onClick={() => { setSheet("chat"); setUnread(0) }}>
+          <Icon name="chat" /><span>Tchat</span>{unread > 0 && <i className="dot-badge">{unread}</i>}
+        </button>
+        <button onClick={() => step(-1)} disabled={current < 0}><Icon name="prev" /><span>Précédent</span></button>
+        <button onClick={() => (current + 1 >= n - 1 ? setView(null) : step(1))} disabled={live}><Icon name="next" /><span>Suivant</span></button>
+      </nav>
+
+      {sheet === "options" && (
+        <Sheet onClose={() => setSheet(null)}>
+          {playing && (
+            <button className="sheet-item" disabled={state.drawOffer === me} onClick={() => { socket.emit("draw:offer"); setSheet(null); flash("Nulle proposée à ton ami.") }}>
+              <span>🤝</span>{state.drawOffer === me ? "Nulle déjà proposée" : "Proposer la nulle"}
+            </button>
+          )}
+          {playing && (
+            <button className="sheet-item danger" onClick={() => setSheet("resign")}><span>🏳️</span>Abandonner</button>
+          )}
+          <ShareItem roomKey={roomKey} onDone={() => { setSheet(null); flash("Lien copié") }} />
+          <button className="sheet-item" onClick={() => { setFlipped((f) => !f); setSheet(null) }}><span>🔄</span>Tourner l'échiquier</button>
+          <button className="sheet-item" onClick={() => { setMuted(!muted); setMutedState(!muted); setSheet(null) }}>
+            <span>{muted ? "🔊" : "🔇"}</span>{muted ? "Activer les sons" : "Couper les sons"}
+          </button>
+          <button className="sheet-item" onClick={() => navigate("/jouer")}><span>🚪</span>Quitter la partie</button>
+        </Sheet>
+      )}
+      {sheet === "resign" && (
+        <Sheet onClose={() => setSheet(null)}>
+          <p className="sheet-title">Abandonner la partie ?</p>
+          <button className="sheet-item danger" onClick={() => { socket.emit("resign"); setSheet(null) }}><span>🏳️</span>Oui, j'abandonne</button>
+          <button className="sheet-item" onClick={() => setSheet(null)}><span>↩️</span>Non, je continue</button>
+        </Sheet>
+      )}
+      {sheet === "chat" && (
+        <Sheet onClose={() => setSheet(null)}>
+          <Chat messages={messages} me={state.youId} players={state.players} onSend={(text) => socket.emit("chat", { text })} />
+        </Sheet>
+      )}
+
+      {over && !endClosed && (
+        <div className="end-card-wrap">
+          <div className="end-card">
+            <p className="end-title">{endTitle}</p>
+            <p className="end-text">{endText}</p>
+            <RematchButton state={state} me={me} opp={opp} big />
+            <button className="btn wide" onClick={() => navigate("/jouer")}>Nouvelle partie</button>
+            <button className="btn ghost wide" onClick={() => setEndClosed(true)}>Voir l'échiquier</button>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
 
-// Fait défiler l'affichage localement entre deux messages du serveur
+function RematchButton({ state, me, opp, big }) {
+  const asked = state.rematch[me]
+  const offered = state.rematch[opp] && !asked
+  return (
+    <button className={`btn primary ${big ? "wide" : "small"}`} onClick={() => socket.emit("rematch:offer")} disabled={asked}>
+      {asked ? "Revanche demandée…" : offered ? "Ton ami veut la revanche : accepter" : "Revanche"}
+    </button>
+  )
+}
+
+function ShareItem({ roomKey, onDone }) {
+  async function share() {
+    const url = `${location.origin}/partie/${roomKey}`
+    try {
+      if (navigator.share) await navigator.share({ title: "Partie d'échecs", url })
+      else {
+        await navigator.clipboard.writeText(url)
+        onDone()
+      }
+    } catch {
+      // annulé
+    }
+  }
+  return <button className="sheet-item" onClick={share}><span>📤</span>Partager la partie</button>
+}
+
+function Sheet({ children, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose()
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [onClose])
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <div className="sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet-grip" />
+        {children}
+      </div>
+    </div>
+  )
+}
+
+// Les coups en haut, sur une ligne qui défile : « 1. e4 e5 2. Dh5 … »
+function MovesStrip({ history, current, onPick }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    ref.current?.querySelector(".mv.on")?.scrollIntoView({ inline: "nearest", block: "nearest" })
+  }, [current, history.length])
+  return (
+    <div className="moves-strip" ref={ref}>
+      {history.length === 0 && <span className="mv-empty">Les blancs commencent</span>}
+      {history.map((san, i) => (
+        <span key={i} className="mv-pair">
+          {i % 2 === 0 && <span className="mv-num">{i / 2 + 1}.</span>}
+          <button className={`mv ${i === current ? "on" : ""}`} onClick={() => onPick(i)}>{toFrench(san)}</button>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function useNow(active, every = 100) {
   const [now, setNow] = useState(() => performance.now())
   useEffect(() => {
@@ -278,15 +335,18 @@ function useNow(active, every = 100) {
   return active ? now : performance.now()
 }
 
-function PlayerBar({ label, seat, pieceColor, state, receivedAt, active }) {
-  let presence = "room.empty"
-  if (seat?.taken) presence = seat.connected ? "room.online" : "room.offline"
+function PlayerRow({ label, color, seat, state, receivedAt, turn, isMe }) {
+  const online = seat?.taken && seat.connected
   return (
-    <div className={`player-bar ${active ? "active" : ""}`}>
-      <span className={`turn-dot ${pieceColor}`} />
-      <span className="player-name">{label}</span>
-      <span className={`presence ${seat?.taken && seat.connected ? "on" : ""}`}>{t(presence)}</span>
-      {state.clocks && <Clock clocks={state.clocks} color={pieceColor} receivedAt={receivedAt} />}
+    <div className="player-row">
+      <span className={`avatar ${color}`} aria-hidden="true">{color === "w" ? "♔" : "♚"}</span>
+      <span className="player-info">
+        <strong>{label}</strong>
+        <small className={turn && isMe ? "your-turn" : ""}>
+          {turn && isMe ? "À toi de jouer" : online ? "en ligne" : "déconnecté"}
+        </small>
+      </span>
+      {state.clocks ? <Clock clocks={state.clocks} color={color} receivedAt={receivedAt} /> : <span className="clock-box">—</span>}
     </div>
   )
 }
@@ -296,7 +356,10 @@ function Clock({ clocks, color, receivedAt }) {
   const now = useNow(running)
   const ms = Math.max(0, clocks[color] - (running ? now - receivedAt : 0))
   return (
-    <span className={`clock ${running ? "running" : ""} ${ms < 20_000 ? "low" : ""}`}>{formatClock(ms)}</span>
+    <span className={`clock-box ${running ? "on" : ""} ${ms < 20_000 ? "low" : ""}`}>
+      {running && <Icon name="clock" />}
+      {formatClock(ms)}
+    </span>
   )
 }
 
@@ -307,12 +370,68 @@ function AwayBanner({ seat, abandonMs, receivedAt }) {
   const awayMs = seat.awayFor + (now - receivedAt)
   const canClaim = awayMs >= abandonMs
   return (
-    <div className="banner warn">
-      <span>{canClaim ? t("room.awayLong") : t("room.away", { seconds: Math.floor(awayMs / 1000) })}</span>
-      {canClaim && (
-        <button className="btn primary small" onClick={() => socket.emit("claim:victory")}>{t("room.claim")}</button>
-      )}
+    <div className="game-banner warn">
+      <span>{canClaim ? "Ton ami est parti depuis plus d'une minute." : `Ton ami est déconnecté (${Math.floor(awayMs / 1000)} s)…`}</span>
+      {canClaim && <button className="btn primary small" onClick={() => socket.emit("claim:victory")}>Réclamer la victoire</button>}
     </div>
+  )
+}
+
+// Salle créée, l'ami n'est pas encore là : le code en très gros et de quoi le lui envoyer.
+function WaitingRoom({ state, me, connected }) {
+  const [copied, setCopied] = useState(false)
+  const url = `${location.origin}/partie/${state.key}`
+  const message = `On fait une partie d'échecs ? Clique ici pour me rejoindre : ${url}`
+
+  function copyCode() {
+    navigator.clipboard?.writeText(state.code).then(
+      () => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1800)
+      },
+      () => prompt("Copie ce code :", state.code)
+    )
+  }
+
+  return (
+    <main className="page tab-page waiting-room">
+      {!connected && <div className="game-banner warn">Connexion perdue, reconnexion…</div>}
+      <h1 className="page-title">Ta salle est prête</h1>
+      <p className="page-sub">Envoie le lien à ton ami, ou donne-lui ce code :</p>
+      <p className="big-code" aria-label={`Code ${state.code.split("").join(" ")}`}>
+        {state.code.split("").map((d, i) => <span key={i}>{d}</span>)}
+      </p>
+      <a className="btn whatsapp wide" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /> Envoyer sur WhatsApp
+      </a>
+      <button className="btn wide copy-code" onClick={copyCode}>{copied ? "✓ Code copié" : "Copier le code"}</button>
+      <div className="waiting-fou">
+        <img src="/brand/mark.svg" alt="" width="64" height="64" />
+        <span>En attente de ton ami<span className="dots"><i>.</i><i>.</i><i>.</i></span></span>
+      </div>
+      <p className="game-hint center">
+        {state.clock ? `${state.clock.initial / 60000} min${state.clock.increment ? ` + ${state.clock.increment / 1000} s` : ""}` : "Sans horloge"} · Tu joues les {me === "w" ? "blancs" : "noirs"}
+      </p>
+      <button className="btn ghost wide" onClick={() => navigate("/jouer")}>Annuler</button>
+    </main>
+  )
+}
+
+function Icon({ name }) {
+  const p = {
+    menu: "M4 6h16M4 12h16M4 18h16",
+    chat: "M4 5h16v11H8l-4 4z",
+    prev: "M15 5l-7 7 7 7",
+    next: "M9 5l7 7-7 7",
+    clock: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z",
+  }[name]
+  if (name === "whatsapp") {
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={p} /></svg>
   )
 }
 
@@ -322,116 +441,10 @@ function formatClock(ms) {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`
 }
 
-function formatControl({ initial, increment }) {
-  return `${initial / 60000}+${increment / 1000}`
-}
-
 function playSoundFor(s) {
   if (s.status === "over") return
   const last = s.history.at(-1) ?? ""
   if (last.includes("+") || last.includes("#")) sounds.check()
   else if (last.includes("x")) sounds.capture()
   else sounds.move()
-}
-
-// Salle créée, l'ami n'est pas encore là : le code en très gros et de quoi le lui envoyer.
-function WaitingRoom({ code, state, me, connected }) {
-  const [copied, setCopied] = useState(false)
-  const url = `${location.origin}/salle/${code}`
-  const message = `On fait une partie d'échecs ? Clique ici pour me rejoindre : ${url} (code ${code})`
-
-  function copyCode() {
-    navigator.clipboard?.writeText(code).then(
-      () => {
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1800)
-      },
-      () => prompt("Copie ce code :", code)
-    )
-  }
-
-  return (
-    <main className="page tab-page waiting-room">
-      {!connected && <div className="banner warn">{t("room.reconnecting")}</div>}
-      <h1 className="page-title">Ta salle est prête</h1>
-      <p className="page-sub">Envoie ce code à ton ami :</p>
-      <p className="big-code" aria-label={`Code ${code.split("").join(" ")}`}>
-        {code.split("").map((d, i) => <span key={i}>{d}</span>)}
-      </p>
-      <a className="btn whatsapp wide" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Envoyer sur WhatsApp
-      </a>
-      <button className="btn wide copy-code" onClick={copyCode}>{copied ? "✓ Code copié" : "Copier le code"}</button>
-
-      <div className="waiting-fou">
-        <img src="/brand/mark.svg" alt="" width="64" height="64" />
-        <span>En attente de ton ami<span className="dots"><i>.</i><i>.</i><i>.</i></span></span>
-      </div>
-      <p className="hint small center">
-        {state.clock ? formatControl(state.clock) : t("room.noClock")} · {t("room.you")} : {t(`color.${me}`)} ·{" "}
-        <Link to="/creer">Changer les réglages</Link>
-      </p>
-    </main>
-  )
-}
-
-// Gros bandeau : à qui de jouer, échec, fin de partie.
-function TurnBanner({ state, me, isPlayer, inCheck, over, endText, statusText }) {
-  let kind = "wait"
-  let icon = "⏳"
-  let title = statusText
-  let sub = null
-  if (over) {
-    kind = "over"
-    icon = "🏁"
-    title = endText ?? statusText
-  } else if (!isPlayer) {
-    kind = "wait"
-    icon = "👀"
-  } else if (state.turn === me) {
-    kind = inCheck ? "check" : "mine"
-    icon = inCheck ? "⚠️" : "♟️"
-    title = inCheck ? "Échec ! Ton roi est attaqué" : "À toi de jouer"
-    sub = inCheck ? "Tu dois protéger ton roi : bouge-le, bloque ou prends la pièce qui l'attaque." : "Touche une pièce, puis la case où tu veux l'envoyer."
-  } else {
-    kind = inCheck ? "check-them" : "wait"
-    icon = inCheck ? "🎯" : "⏳"
-    title = inCheck ? "Échec ! Tu attaques son roi" : "Ton ami réfléchit…"
-  }
-  return (
-    <div className={`turn-banner ${kind}`} role="status" aria-live="polite">
-      <span className="turn-icon" aria-hidden="true">{icon}</span>
-      <span>
-        <strong>{title}</strong>
-        {sub && <small>{sub}</small>}
-      </span>
-    </div>
-  )
-}
-
-const PIECE_NAME = { K: "Roi", Q: "Dame", R: "Tour", B: "Fou", N: "Cavalier" }
-function sayMove(san) {
-  if (san.startsWith("O-O-O")) return "Grand roque"
-  if (san.startsWith("O-O")) return "Petit roque"
-  const m = san.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(=([QRBN]))?/)
-  if (!m) return san
-  let s = m[1] ? PIECE_NAME[m[1]] : "Pion"
-  s += m[4] ? ` prend en ${m[5]}` : ` en ${m[5]}`
-  if (m[7]) s += `, devient ${PIECE_NAME[m[7]].toLowerCase()}`
-  return s
-}
-
-// « Ton ami a joué : Cavalier en f3 »
-function LastMove({ history, me, isPlayer }) {
-  if (!history.length) return null
-  const san = history[history.length - 1]
-  const by = history.length % 2 === 1 ? "w" : "b"
-  const who = !isPlayer ? (by === "w" ? "Les blancs ont" : "Les noirs ont") : by === me ? "Tu as" : "Ton ami a"
-  return (
-    <p className="last-move">
-      {who} joué : <strong>{sayMove(san)}</strong>
-      {san.includes("#") ? " — échec et mat !" : san.includes("+") ? " — échec !" : ""}
-    </p>
-  )
 }

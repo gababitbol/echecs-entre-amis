@@ -29,8 +29,8 @@ export default function CreateRoom() {
     setError(null)
     const tc = TIMES.find((x) => x.id === timeId)
     try {
-      const code = await createRoom({ color, time: tc.time, increment: tc.increment }, () => setSlow(true))
-      navigate(`/salle/${code}`, { replace: true })
+      const room = await createRoom({ color, time: tc.time, increment: tc.increment }, () => setSlow(true))
+      navigate(`/partie/${room.key}`, { replace: true })
     } catch (e) {
       setBusy(false)
       setSlow(false)
@@ -40,7 +40,8 @@ export default function CreateRoom() {
 
   return (
     <main className="page tab-page">
-      <h1 className="page-title">Réglages de la salle</h1>
+      <button className="back-btn" onClick={() => navigate("/jouer")}>← Jouer</button>
+      <h1 className="page-title">Réglages de la partie</h1>
 
       <p className="label">{t("create.time")}</p>
       <div className="segmented four">

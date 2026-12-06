@@ -1,9 +1,12 @@
 import { Chess } from "chess.js"
+import { randomBytes } from "node:crypto"
 import { getGameStatus } from "../client/src/gameStatus.js"
 
 // Toutes les salles vivent en mémoire (pas de base de données).
 // code "4821" → salle
 const rooms = new Map()
+// clé secrète (16 caractères, impossible à deviner) → salle. C'est elle qui sert dans les liens.
+const byKey = new Map()
 
 export const ROOM_IDLE_MS = 30 * 60 * 1000 // supprimée après 30 min sans activité
 export const ABANDON_MS = 60 * 1000 // absence au-delà de laquelle l'adversaire peut réclamer la victoire
@@ -48,8 +51,10 @@ function freshGame(room) {
 export function createRoom({ color, time, increment } = {}) {
   const code = uniqueCode()
   const creatorColor = color === "w" || color === "b" ? color : Math.random() < 0.5 ? "w" : "b"
+  const key = randomBytes(12).toString("base64url")
   const room = {
     code,
+    key,
     creatorColor,
     clock: parseClock(time, increment),
     // jeton du joueur assis à chaque couleur (null = place libre)
@@ -61,7 +66,18 @@ export function createRoom({ color, time, increment } = {}) {
   }
   freshGame(room)
   rooms.set(code, room)
+  byKey.set(key, room)
   return room
+}
+
+export function getRoomByKey(key) {
+  return byKey.get(String(key ?? ""))
+}
+
+// Une salle est privée : seuls ses deux joueurs y entrent.
+export function canEnter(room, token) {
+  if (room.seats.w === token || room.seats.b === token) return true
+  return !room.seats.w || !room.seats.b
 }
 
 export function getRoom(code) {
@@ -298,6 +314,7 @@ export function publicState(room, connectedTokens, now = Date.now()) {
   })
   return {
     code: room.code,
+    key: room.key,
     gameNumber: room.gameNumber,
     fen: room.chess.fen(),
     pgn: room.chess.pgn(),
@@ -318,6 +335,9 @@ export function publicState(room, connectedTokens, now = Date.now()) {
 
 export function cleanupIdleRooms(now = Date.now()) {
   for (const [code, room] of rooms) {
-    if (now - room.lastActivity > ROOM_IDLE_MS) rooms.delete(code)
+    if (now - room.lastActivity > ROOM_IDLE_MS) {
+      rooms.delete(code)
+      byKey.delete(room.key)
+    }
   }
 }

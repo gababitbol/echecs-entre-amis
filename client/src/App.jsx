@@ -11,12 +11,12 @@ import { lessons } from "./lessons/index.js"
 
 export default function App() {
   const path = usePath()
-  const roomMatch = path.match(/^\/salle\/(\d{4})\/?$/)
+  const roomMatch = path.match(/^\/partie\/([A-Za-z0-9_-]{8,40})\/?$/)
   const lessonMatch = path.match(/^\/ecole\/([a-z0-9-]+)\/?$/)
   const reviewMatch = path.match(/^\/carnet\/([a-z0-9-]+)\/?$/)
 
   let page
-  if (roomMatch) page = <RoomGame key={roomMatch[1]} code={roomMatch[1]} />
+  if (roomMatch) page = <RoomGame key={roomMatch[1]} roomKey={roomMatch[1]} />
   else if (lessonMatch) page = <Lesson key={lessonMatch[1]} id={lessonMatch[1]} />
   else if (path === "/jouer") page = <PlayPage />
   else if (path === "/ceintures") page = <BeltsPage />
@@ -37,7 +37,7 @@ export default function App() {
       ? `${l.nom} · ${l.accroche} | ${base}`
       : path.startsWith("/carnet")
         ? `Mon carnet de pièges | ${base}`
-        : /^\/(jouer|creer|rejoindre|salle)/.test(path)
+        : /^\/(jouer|creer|rejoindre|partie)/.test(path)
           ? `Jouer avec un ami | ${base}`
           : path === "/ceintures" ? `Ceintures | ${base}`
           : path === "/analyse" ? `Analyse | ${base}`
@@ -46,8 +46,8 @@ export default function App() {
   }, [path])
 
   return (
-    <div className="app tabbed">
-      <TabBar path={path} />
+    <div className={`app tabbed ${roomMatch ? "in-game" : ""}`}>
+      {!roomMatch && <TabBar path={path} />}
       <div className="app-main" key={path}>{page}</div>
     </div>
   )

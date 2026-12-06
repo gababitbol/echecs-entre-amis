@@ -36,13 +36,31 @@ export function createRoom({ color = "random", time = 5, increment = 0 } = {}, o
       socket.off("room:created", ok)
       socket.off("room:error", bad)
     }
-    const ok = ({ code }) => { done(); resolve(code) }
+    const ok = (room) => { done(); resolve(room) } // { code, key }
     const bad = ({ reason }) => { done(); reject(new Error(reason)) }
     socket.on("room:created", ok)
     socket.on("room:error", bad)
     // emit est mis en attente par socket.io tant que la connexion n'est pas prête
     socket.emit("room:create", { color, time, increment, playerToken: getPlayerToken() })
     const slow = setTimeout(() => onSlow?.(), 4000) // serveur en train de se réveiller
+    const fail = setTimeout(() => { done(); reject(new Error("Le serveur des salles ne répond pas. Réessaie dans un instant.")) }, 60000)
+  })
+}
+
+// Code à 4 chiffres → clé secrète de la partie
+export function findRoom(code) {
+  connectSocket()
+  return new Promise((resolve, reject) => {
+    const done = () => {
+      clearTimeout(fail)
+      socket.off("room:found", ok)
+      socket.off("room:error", bad)
+    }
+    const ok = ({ key }) => { done(); resolve(key) }
+    const bad = ({ reason }) => { done(); reject(new Error(reason)) }
+    socket.on("room:found", ok)
+    socket.on("room:error", bad)
+    socket.emit("room:find", { code, playerToken: getPlayerToken() })
     const fail = setTimeout(() => { done(); reject(new Error("Le serveur des salles ne répond pas. Réessaie dans un instant.")) }, 60000)
   })
 }

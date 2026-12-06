@@ -5,7 +5,7 @@ import path from "node:path"
 import fs from "node:fs"
 import { fileURLToPath } from "node:url"
 import {
-  playerId, createRoom, getRoom, allRooms, seatPlayer, colorOf, playMove, publicState, cleanupIdleRooms, touch,
+  playerId, createRoom, getRoom, getRoomByKey, canEnter, allRooms, seatPlayer, colorOf, playMove, publicState, cleanupIdleRooms, touch,
   checkTimeout, resign, offerDraw, acceptDraw, declineDraw, offerRematch, updatePresence, claimVictory, addChat,
 } from "./rooms.js"
 
@@ -73,13 +73,26 @@ io.on("connection", (socket) => {
     if (!isToken(playerToken)) return socket.emit("room:error", { reason: "Jeton invalide." })
     const room = createRoom({ color, time, increment })
     seatPlayer(room, playerToken)
-    socket.emit("room:created", { code: room.code })
+    socket.emit("room:created", { code: room.code, key: room.key })
   })
 
-  socket.on("room:join", ({ code, playerToken } = {}) => {
-    if (!isToken(playerToken)) return socket.emit("room:error", { reason: "Jeton invalide." })
+  // Code à 4 chiffres tapé par l'ami → clé secrète de la salle (limité contre les essais au hasard)
+  socket.on("room:find", ({ code, playerToken } = {}) => {
+    const now = Date.now()
+    socket.data.tries = (socket.data.tries ?? []).filter((t) => now - t < 60_000)
+    if (socket.data.tries.length >= 8) return socket.emit("room:error", { reason: "Trop d'essais. Attends une minute." })
+    socket.data.tries.push(now)
     const room = getRoom(code)
-    if (!room) return socket.emit("room:error", { reason: "Cette salle n'existe pas (ou a expiré)." })
+    if (!room) return socket.emit("room:error", { reason: "Aucune salle avec ce code. Vérifie les 4 chiffres." })
+    if (!canEnter(room, playerToken)) return socket.emit("room:error", { reason: "Cette salle est déjà complète." })
+    socket.emit("room:found", { key: room.key })
+  })
+
+  socket.on("room:join", ({ key, playerToken } = {}) => {
+    if (!isToken(playerToken)) return socket.emit("room:error", { reason: "Jeton invalide." })
+    const room = getRoomByKey(key)
+    if (!room) return socket.emit("room:error", { reason: "Cette partie n'existe plus (elle a peut-être expiré)." })
+    if (!canEnter(room, playerToken)) return socket.emit("room:error", { reason: "Cette partie est privée et déjà complète." })
     if (socket.data.code && socket.data.code !== room.code) leaveCurrentRoom(socket)
     socket.data.token = playerToken
     socket.data.code = room.code
