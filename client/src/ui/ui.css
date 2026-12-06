@@ -153,3 +153,30 @@
 /* ---------- Divers ---------- */
 .page-loading { display: grid; place-items: center; min-height: 50dvh; }
 .me-theme { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+
+/* ---------- Invitation à installer l'appli ---------- */
+.install-hint {
+  position: fixed; z-index: 150; left: var(--space-3); right: var(--space-3);
+  bottom: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom) + var(--space-3));
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3);
+  border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--shadow-2);
+  animation: ui-toast-in var(--dur-slow) var(--ease-spring);
+}
+.install-hint img { border-radius: var(--radius-sm); flex: none; }
+.install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.install-text strong { font-size: var(--text-small); }
+.install-text small { color: var(--text-2); font-size: var(--text-small); }
+.install-text svg { vertical-align: -2px; }
+.install-go { min-height: 40px; padding: 0 var(--space-4); }
+.install-close { width: 40px; height: 40px; flex: none; }
+.install-close svg { transform: rotate(45deg); }
+@media (min-width: 820px) { .install-hint { left: auto; right: var(--space-5); bottom: var(--space-5); width: 380px; } }
+
+/* ---------- Sensation d'appli (phase 3) ---------- */
+input, textarea, select { font-size: max(16px, 1em); } /* pas de zoom automatique sur iPhone */
+.board-shell { touch-action: none; } /* glisser une pièce ne fait pas défiler la page */
+.btn:active:not(:disabled), .chip:active, .sheet-item:active:not(:disabled), .tab:active, .speed-pill:active, .link-back:active, .join-opener:active { transform: scale(0.97); }
+.btn, .chip, .sheet-item, .tab, .speed-pill { transition: transform var(--dur-fast) var(--ease-out); }
+.app-main, .sheet, .ui-modal, .moves-strip { overscroll-behavior: contain; }
+.page-skeleton { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-5); }
+.quiz-skeleton { width: 100%; aspect-ratio: 1; border-radius: var(--radius-sm); background: var(--surface-2); animation: ui-pulse 1.4s ease-in-out infinite; }

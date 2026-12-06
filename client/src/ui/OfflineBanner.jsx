@@ -11,5 +11,5 @@ export default function OfflineBanner() {
     return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off) }
   }, [])
   if (!offline) return null
-  return <div className="ui-offline" role="status">Pas de connexion. Les leçons déjà vues restent disponibles.</div>
+  return <div className="ui-offline" role="status">Pas de connexion. Ça reprend tout seul dès que le réseau revient.</div>
 }

@@ -7,8 +7,30 @@
   "theme_color": "#0f1f19",
   "lang": "fr",
   "icons": [
-    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/brand/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "orientation": "portrait",
+  "description": "Les échecs en vidéo, 1 minute par jour. Pièges, mats rapides, et parties entre amis avec un code.",
+  "categories": [
+    "education",
+    "games"
   ]
 }

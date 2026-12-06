@@ -2,10 +2,12 @@ import { TabBar } from "./components/Tabs.jsx"
 import { lazy, Suspense, useEffect, useState } from "react"
 import Feed from "./components/Feed.jsx"
 import Welcome, { shouldWelcome } from "./components/Welcome.jsx"
-import { usePath } from "./router.jsx"
+import { usePath, useScrollRestore } from "./router.jsx"
 import { lessons } from "./lessons/index.js"
 import OfflineBanner from "./ui/OfflineBanner.jsx"
 import ToastHost from "./ui/Toast.jsx"
+import InstallHint from "./ui/InstallHint.jsx"
+import Skeleton from "./ui/Skeleton.jsx"
 
 // Pages chargées à la demande : le fil vidéo (accueil) ne charge que ce qu'il lui faut.
 const named = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
@@ -32,6 +34,7 @@ const DesignPage = lazy(() => import("./ui/DesignPage.jsx"))
 
 export default function App() {
   const path = usePath()
+  useScrollRestore(path)
   const [welcome, setWelcome] = useState(shouldWelcome)
   const roomMatch = path.match(/^\/partie\/([A-Za-z0-9_-]{8,40})\/?$/)
   const lessonMatch = path.match(/^\/ecole\/([a-z0-9-]+)\/?$/)
@@ -90,8 +93,21 @@ export default function App() {
       <OfflineBanner />
       <ToastHost />
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
+      {!fullGame && page.type !== Feed && <InstallHint />}
       {!fullGame && <TabBar path={path} />}
-      <div className="app-main" key={path}><Suspense fallback={<div className="page-loading" aria-busy="true"><span className="spinner big" /></div>}>{page}</Suspense></div>
+      <div className="app-main" key={path}><Suspense fallback={<PageSkeleton />}>{page}</Suspense></div>
+    </div>
+  )
+}
+
+// Pendant le chargement d'une page : sa forme, pas un écran blanc (phase 4).
+function PageSkeleton() {
+  return (
+    <div className="page page-skeleton" aria-busy="true" aria-label="Chargement">
+      <Skeleton width="55%" height={32} />
+      <Skeleton height={88} radius="var(--radius-md)" />
+      <Skeleton height={88} radius="var(--radius-md)" />
+      <Skeleton height={88} radius="var(--radius-md)" />
     </div>
   )
 }

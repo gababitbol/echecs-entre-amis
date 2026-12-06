@@ -1151,3 +1151,8 @@ button.me-row:active { background: var(--surface-2); }
 .game-loading { justify-content: center; gap: var(--space-4); padding: var(--space-4); }
 .game-loading-board { width: 100%; aspect-ratio: 1; border-radius: var(--radius-sm); background: repeating-conic-gradient(var(--sq-dark) 0% 25%, var(--sq-light) 0% 50%) 0 0 / 25% 25%; opacity: 0.55; animation: ui-pulse 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .game-loading-board { animation: none; } }
+
+/* Vidéo qui ne charge pas : message humain + Réessayer (phase 6) */
+.feed-error { position: absolute; z-index: 6; left: var(--space-4); right: var(--space-4); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-md); background: color-mix(in srgb, var(--overlay) 92%, transparent); color: var(--white); text-align: center; }
+.feed-error span { color: var(--text-soft); font-size: var(--text-small); }
+.feed-error .btn { margin-top: var(--space-2); }

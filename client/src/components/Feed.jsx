@@ -51,6 +51,7 @@ export default function Feed() {
   // Dès que la vidéo joue bien, on prépare l'échiquier de « À toi de jouer » en arrière-plan.
   useEffect(() => { if (warm) import("./QuizBoard.jsx") }, [warm])
   const [, setRetry] = useState(0)
+  const [broken, setBroken] = useState(() => new Set()) // vidéos qui ne chargent pas du tout
   useEffect(() => {
     const on = () => setClubTick((n) => n + 1)
     window.addEventListener("club:change", on)
@@ -249,7 +250,8 @@ export default function Feed() {
             // la vidéo en cours se charge tout de suite ; les voisines attendent
             // qu'elle joue depuis 2 s (sinon elles lui volent la connexion)
             preload={s === slotOf(active) || warm ? "auto" : "metadata"}
-            onError={() => l && videoFailed(l.id) && setRetry((n) => n + 1)}
+            onError={() => { if (!l) return; if (videoFailed(l.id)) setRetry((n) => n + 1); else setBroken((b) => new Set(b).add(l.id)) }}
+            onCanPlay={() => l && broken.has(l.id) && setBroken((b) => { const n = new Set(b); n.delete(l.id); return n })}
             controlsList="nodownload noplaybackrate"
             disablePictureInPicture
             disableRemotePlayback
@@ -273,6 +275,17 @@ export default function Feed() {
                 <button className="feed-sound" onClick={unlockSound}>
                   <Icon name="muted" size={18} /> Touche pour le son
                 </button>
+              )}
+
+              {broken.has(l.id) && (
+                <div className="feed-error" role="alert">
+                  <strong>La vidéo ne charge pas.</strong>
+                  <span>Vérifie ta connexion, puis réessaie.</span>
+                  <button className="btn primary" onClick={() => {
+                    setBroken((b) => { const n = new Set(b); n.delete(l.id); return n })
+                    document.querySelectorAll(".feed-video").forEach((v) => v.load())
+                  }}>Réessayer</button>
+                </div>
               )}
 
               {paused && !asking && !ended && <span className="feed-paused" aria-hidden="true"><Icon name="play" size={44} /></span>}
@@ -312,7 +325,7 @@ export default function Feed() {
 
               {asking && (
                 <div className="feed-quiz" role="dialog" aria-label="À toi de jouer">
-                  <Suspense fallback={<div className="page-loading"><span className="spinner big" /></div>}>
+                  <Suspense fallback={<div className="quiz-skeleton" aria-busy="true" aria-label="Chargement de l'échiquier" />}>
                   <QuizBoard
                     key={`${l.id}-${asking[0]}`}
                     lesson={l}

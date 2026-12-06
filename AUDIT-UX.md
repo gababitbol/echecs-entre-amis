@@ -90,6 +90,23 @@ Objectifs : Performance ≥ 90, LCP ≤ 2,5 s, CLS ≤ 0,1. Le CLS est parfait p
 | Ceintures / Analyse | — | ⚠️ « bientôt » | — | — | — |
 | Moi / Tarifs | — | ✅ | ⚠️ connexion désactivée | — | ✅ |
 
+### Après la refonte (branche `refonte-ui`, 6 décembre 2026)
+
+Partout : bandeau **hors ligne** (`OfflineBanner`) et **squelette** pendant le chargement d'une page (`PageSkeleton`).
+
+| Écran | Chargement | Vide | Erreur | Hors ligne | Succès |
+|---|---|---|---|---|---|
+| Fil vidéo | ✅ affiche + squelette de l'échiquier du quiz | — | ✅ « La vidéo ne charge pas » + Réessayer (après l'essai en 1080p) | ✅ bandeau | ✅ cœur, carte de fin, compte à rebours |
+| Leçon | ✅ affiche + grand bouton lecture | ✅ leçon introuvable : le Fou + lien vers toutes les leçons | ✅ « La vidéo ne charge pas » + Réessayer | ✅ bandeau | ✅ case verte, carte gagnée |
+| Jouer / salle | ✅ « Création de la salle… », puis « le serveur se réveille » | — | ✅ message humain après 3 essais automatiques | ✅ bandeau | ✅ code + WhatsApp |
+| Partie entre amis | ✅ plateau affiché pendant la connexion | — | ✅ « Partie introuvable » + retour | ✅ bandeau, reconnexion et retour dans la salle automatiques | ✅ sons, fin de partie |
+| Contre le Fou | ✅ « le Fou réfléchit » | — | — | ✅ marche hors ligne | ✅ |
+| Carnet | ✅ squelette de page | ✅ le Fou + bouton | — | ✅ (local) | ✅ |
+| Ceintures | ✅ squelette de page | ✅ ceinture blanche + prochaine leçon | — | ✅ (local) | ✅ barre de progression |
+| Moi / Tarifs | ✅ squelette de page | ✅ | ⚠️ connexion pas encore activée (bouton désactivé + explication) | ✅ bandeau | ✅ |
+
+Reste à faire : examens de ceinture (célébration), analyse des parties (écran d'attente « Partie 12 / 50 »).
+
 ## 4. Les 10 corrections que je recommande en priorité
 
 1. **U1 · Première vidéo en moins de 3 s** : intro courte et bienvenue intégrée à la vidéo. C'est l'objectif business n°1.

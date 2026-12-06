@@ -17,6 +17,7 @@ import { canWatch, countView } from "../club.js"
 import Paywall from "../ui/Paywall.jsx"
 import Level from "./Level.jsx"
 import Icon from "./Icons.jsx"
+import EmptyState from "../ui/EmptyState.jsx"
 
 const GREEN = "--sq-good-strong"
 
@@ -27,8 +28,7 @@ export default function Lesson({ id }) {
   if (!lesson) {
     return (
       <main className="page form-page">
-        <p className="error">{t("school.notFound")}</p>
-        <Link to="/lecons" className="btn wide">{t("school.back")}</Link>
+        <EmptyState title={t("school.notFound")} text="Elle a peut-être changé de nom. Toutes les leçons sont ici :" action={<Link to="/lecons" className="btn primary wide">{t("school.back")}</Link>} />
       </main>
     )
   }
@@ -96,6 +96,7 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
   const ref = useRef(null)
   const [slow, setSlow] = useState(() => readPref("lessonSlow", false) && !!marks.l)
   const [, setRetry] = useState(0)
+  const [broken, setBroken] = useState(false)
   const [ended, setEnded] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -187,7 +188,8 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
           disableRemotePlayback
           onContextMenu={(e) => e.preventDefault()}
           onLoadedMetadata={onLoaded}
-          onError={() => videoFailed(`${lesson.id}${slow ? "-lent" : ""}`) && setRetry((n) => n + 1)}
+          onError={() => { if (videoFailed(`${lesson.id}${slow ? "-lent" : ""}`)) setRetry((n) => n + 1); else setBroken(true) }}
+          onCanPlay={() => setBroken(false)}
           onTimeUpdate={onTime}
           onPlay={() => { setEnded(false); setPlaying(true) }}
           onPause={() => setPlaying(false)}
@@ -197,7 +199,14 @@ function MotionVideo({ lesson, marks, next, onPractice }) {
             saveProgress(lesson.id, { vu: true })
           }}
         />
-        {!asking && (
+        {broken && (
+          <div className="feed-error" role="alert">
+            <strong>La vidéo ne charge pas.</strong>
+            <span>Vérifie ta connexion, puis réessaie.</span>
+            <button className="btn primary" onClick={() => { setBroken(false); ref.current?.load() }}>Réessayer</button>
+          </div>
+        )}
+        {!asking && !broken && (
           <button className="mv-tap" onClick={togglePlay} aria-label={playing ? "Pause" : t("lesson.watch")}>
             {!playing && <span className="mv-play" aria-hidden="true"><Icon name="play" size={44} /></span>}
           </button>
