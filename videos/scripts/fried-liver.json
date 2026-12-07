@@ -1,63 +1,141 @@
 {
-  "lesson": "fried-liver",
-  "engine": "edge-tts",
-  "edgeVoice": "fr-FR-RemyMultilingualNeural",
-  "rate": "+10%",
-  "segments": [
-    {
-      "id": "00-intro",
-      "at": "intro",
-      "text": "Le roi noir au milieu du plateau. Voici l'attaque Fried Liver. Encore f7 ! Le cavalier et le fou l'attaquent ensemble. Si les noirs reprennent mal, on sacrifie un cavalier et leur roi se retrouve au centre, sans abri."
-    },
-    {
-      "id": "06",
-      "at": 6,
-      "text": "Le cavalier vient en g5 : deux pièces attaquent f7."
-    },
-    {
-      "id": "07",
-      "at": 7,
-      "text": "Bonne défense : le pion bloque la diagonale de notre fou."
-    },
-    {
-      "id": "08",
-      "at": 8,
-      "text": "On prend le pion."
-    },
-    {
-      "id": "09",
-      "at": 9,
-      "text": "L'erreur : reprendre avec le cavalier. Il fallait jouer cavalier en a5 pour chasser notre fou."
-    },
-    {
-      "id": "10",
-      "at": 10,
-      "text": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour."
-    },
-    {
-      "id": "11",
-      "at": 11,
-      "text": "Le roi prend le cavalier."
-    },
-    {
-      "id": "12",
-      "at": 12,
-      "text": "Échec ! Et la dame attaque le cavalier d5, cloué devant le roi."
-    },
-    {
-      "id": "13",
-      "at": 13,
-      "text": "Le roi doit avancer pour protéger son cavalier. Il est au milieu de tout."
-    },
-    {
-      "id": "14",
-      "at": 14,
-      "text": "Une pièce de plus attaque d5. Le roi noir n'a plus d'abri : l'attaque des blancs est gagnante."
-    },
-    {
-      "id": "99-outro",
-      "at": "outro",
-      "text": "À retenir : Un roi au centre avec des pièces ennemies partout, c'est presque toujours perdu, même avec une pièce de plus. Et si tu joues les noirs : Au 5e coup des noirs, joue cavalier en a5 au lieu de reprendre en d5 avec le cavalier. À toi de le rejouer !"
-    }
-  ]
+ "lesson": "fried-liver",
+ "engine": "edge-tts",
+ "edgeVoice": "fr-FR-RemyMultilingualNeural",
+ "rate": "+10%",
+ "segments": [
+  {
+   "id": "00-intro",
+   "at": "intro",
+   "text": "Le roi noir au milieu du plateau. Voici l'attaque Fried Liver. Encore f7 ! Le cavalier et le fou l'attaquent ensemble. Si les noirs reprennent mal, on sacrifie un cavalier et leur roi se retrouve au centre, sans abri."
+  },
+  {
+   "id": "06",
+   "at": 6,
+   "text": "Le cavalier vient en g5 : deux pièces attaquent f7."
+  },
+  {
+   "id": "07",
+   "at": 7,
+   "text": "Bonne défense : le pion bloque la diagonale de notre fou."
+  },
+  {
+   "id": "08",
+   "at": 8,
+   "text": "On prend le pion."
+  },
+  {
+   "id": "09",
+   "at": 9,
+   "text": "L'erreur : reprendre avec le cavalier. Il fallait jouer cavalier en a5 pour chasser notre fou."
+  },
+  {
+   "id": "10",
+   "at": 10,
+   "text": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour."
+  },
+  {
+   "id": "11",
+   "at": 11,
+   "text": "Le roi prend le cavalier."
+  },
+  {
+   "id": "12",
+   "at": 12,
+   "text": "Échec ! Et la dame attaque le cavalier d5, cloué devant le roi."
+  },
+  {
+   "id": "13",
+   "at": 13,
+   "text": "Le roi doit avancer pour protéger son cavalier. Il est au milieu de tout."
+  },
+  {
+   "id": "14",
+   "at": 14,
+   "text": "Une pièce de plus attaque d5. Le roi noir n'a plus d'abri : l'attaque des blancs est gagnante."
+  },
+  {
+   "id": "99-outro",
+   "at": "outro",
+   "text": "À retenir : Un roi au centre avec des pièces ennemies partout, c'est presque toujours perdu, même avec une pièce de plus. Et si tu joues les noirs : Au 5e coup des noirs, joue cavalier en a5 au lieu de reprendre en d5 avec le cavalier. À toi de le rejouer !"
+  }
+ ],
+ "vivant": {
+  "hookShort": "L'attaque Fried Liver. Tu as les blancs, tu sacrifies un cavalier… et le roi noir se retrouve au milieu du plateau !",
+  "voixEdge": false,
+  "reactions": {
+   "9": {
+    "texte": "C'est quoi ce coup ?!",
+    "tete": "choque",
+    "cote": "d",
+    "voix": "c-est-quoi-ce-coup"
+   },
+   "11": {
+    "texte": "Par mes grelots !",
+    "tete": "choque",
+    "cote": "g",
+    "voix": "par-mes-grelots"
+   },
+   "12": {
+    "texte": "Le roi est coincé !",
+    "tete": "moqueur",
+    "cote": "d",
+    "voix": "le-roi-est-coince",
+    "reseaux": false
+   },
+   "14": {
+    "texte": "Rideau ! Ha ha !",
+    "tete": "mdr",
+    "cote": "g",
+    "voix": "et-rideau"
+   }
+  },
+  "fin": "question",
+  "question": "Et si c'est toi qui as les noirs ? Tu reprends en d5 avec le cavalier ?",
+  "titre": "L'ATTAQUE FRIED LIVER",
+  "enjeu": [
+   "TOI : les blancs",
+   "Un cavalier sacrifié…",
+   "LE ROI AU CENTRE"
+  ],
+  "enjeuShort": [
+   "TOI : les blancs",
+   "Un cavalier sacrifié…",
+   "LE ROI AU CENTRE"
+  ],
+  "gros": {
+   "10": "SACRIFICE !",
+   "13": "LE ROI EST AU CENTRE"
+  },
+  "pas": {
+   "hook": "L'attaque Fried Liver. Tu as les blancs, tu sacrifies un cavalier… et le roi noir se retrouve au milieu du plateau !",
+   "piege": "Et là… regarde bien.",
+   "cle": 10,
+   "coups": {
+    "0": "e4 : on prend le centre.",
+    "1": "Les noirs répondent e5.",
+    "2": "Le cavalier sort et attaque e5.",
+    "3": "Les noirs le protègent avec leur cavalier.",
+    "4": "Le fou vise f7, le point faible des noirs.",
+    "5": "Cavalier f6 : les noirs attaquent notre pion e4.",
+    "6": "Cavalier g5 : deux pièces attaquent f7 !",
+    "7": "d5 : bonne défense, le pion bloque notre fou.",
+    "8": "On prend le pion.",
+    "9": "Les noirs reprennent avec le cavalier. Erreur !",
+    "10": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour.",
+    "11": "Le roi prend le cavalier.",
+    "12": "Dame f3, échec ! Et elle attaque le cavalier d5.",
+    "13": "Le roi doit avancer pour le protéger. Il est au milieu de tout !",
+    "14": "Cavalier c3 : encore une pièce sur d5. Le roi noir n'a plus d'abri !"
+   },
+   "outro": "Et si tu as les noirs ? Ne reprends pas en d5 avec le cavalier : joue cavalier a5 et chasse le fou !",
+   "minSite": 3.6,
+   "minShort": 2.6
+  },
+  "accroche6s": {
+   "type": "stop",
+   "stop": "Ne reprends PAS en d5 !",
+   "devine": "Na5"
+  }
+ }
 }

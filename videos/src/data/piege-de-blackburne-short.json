@@ -2,8 +2,9 @@
  "id": "piege-de-blackburne-short",
  "tempo": 1,
  "short": true,
+ "pas": true,
  "fps": 30,
- "durationInFrames": 1061,
+ "durationInFrames": 2063,
  "meta": {
   "nom": "Le piège de Blackburne",
   "accroche": "Mat étouffé en 7 coups",
@@ -15,8 +16,8 @@
   "defense": "Contre ...Cd4, ne prends pas e5 : échange en d4 (Cxd4) ou roque tranquillement."
  },
  "scenes": {
-  "boardStart": 12,
-  "outroStart": 911
+  "boardStart": 0,
+  "outroStart": 1912
  },
  "pieces": [
   {
@@ -236,8 +237,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 21,
-   "hold": 18
+   "start": 242,
+   "hold": 78
   },
   {
    "san": "e5",
@@ -262,8 +263,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 39,
-   "hold": 18
+   "start": 320,
+   "hold": 78
   },
   {
    "san": "Nf3",
@@ -288,8 +289,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 57,
-   "hold": 18
+   "start": 398,
+   "hold": 78
   },
   {
    "san": "Nc6",
@@ -314,8 +315,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 75,
-   "hold": 18
+   "start": 476,
+   "hold": 78
   },
   {
    "san": "Bc4",
@@ -340,8 +341,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 93,
-   "hold": 18
+   "start": 554,
+   "hold": 78
   },
   {
    "san": "Nd4",
@@ -371,8 +372,8 @@
     ]
    ],
    "mark": null,
-   "start": 111,
-   "hold": 18
+   "start": 712,
+   "hold": 162
   },
   {
    "san": "Nxe5",
@@ -397,8 +398,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 129,
-   "hold": 18
+   "start": 874,
+   "hold": 78
   },
   {
    "san": "Qg5",
@@ -432,8 +433,8 @@
     ]
    ],
    "mark": null,
-   "start": 147,
-   "hold": 18
+   "start": 952,
+   "hold": 151
   },
   {
    "san": "Nxf7",
@@ -458,8 +459,8 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 165,
-   "hold": 106
+   "start": 1103,
+   "hold": 166
   },
   {
    "san": "Qxg2",
@@ -489,9 +490,8 @@
     ]
    ],
    "mark": "!",
-   "think": 271,
-   "start": 409,
-   "hold": 130
+   "start": 1269,
+   "hold": 137
   },
   {
    "san": "Rf1",
@@ -516,8 +516,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 540,
-   "hold": 27
+   "start": 1406,
+   "hold": 78
   },
   {
    "san": "Qxe4+",
@@ -542,8 +542,8 @@
    "king": "e1",
    "arrows": [],
    "mark": null,
-   "start": 567,
-   "hold": 27
+   "start": 1484,
+   "hold": 88
   },
   {
    "san": "Be2",
@@ -573,8 +573,8 @@
     ]
    ],
    "mark": null,
-   "start": 594,
-   "hold": 27
+   "start": 1572,
+   "hold": 114
   },
   {
    "san": "Nf3#",
@@ -604,79 +604,332 @@
     ]
    ],
    "mark": null,
-   "start": 621,
-   "hold": 290
+   "start": 1686,
+   "hold": 225
   }
  ],
  "voices": [
   {
-   "src": "voices-hugo/piege-de-blackburne/hook.mp3",
-   "start": 8,
-   "dur": 111,
-   "text": "Mat étouffé en 7 coups. Regarde bien, ça va très vite.",
+   "src": "voices-hugo/_common/on-reprend.mp3",
+   "start": 5,
+   "dur": 38,
+   "text": "On reprend depuis le début.",
    "words": [
     {
-     "w": "Mat",
-     "s": 4,
+     "w": "On",
+     "s": 0,
      "e": 9
     },
     {
-     "w": "étouffé",
+     "w": "reprend",
      "s": 9,
-     "e": 26
+     "e": 16
     },
     {
-     "w": "en",
-     "s": 26,
+     "w": "depuis",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 28
+    },
+    {
+     "w": "début.",
+     "s": 28,
      "e": 32
-    },
-    {
-     "w": "7",
-     "s": 32,
-     "e": 40
-    },
-    {
-     "w": "coups.",
-     "s": 40,
-     "e": 58
-    },
-    {
-     "w": "Regarde",
-     "s": 58,
-     "e": 69
-    },
-    {
-     "w": "bien,",
-     "s": 69,
-     "e": 74
-    },
-    {
-     "w": "ça",
-     "s": 81,
-     "e": 83
-    },
-    {
-     "w": "va",
-     "s": 83,
-     "e": 86
-    },
-    {
-     "w": "très",
-     "s": 86,
-     "e": 94
-    },
-    {
-     "w": "vite.",
-     "s": 94,
-     "e": 101
     }
    ]
   },
   {
-   "src": "voices-hugo/_common/erreur.mp3",
-   "start": 192,
-   "dur": 70,
-   "text": "Et là… grosse erreur !",
+   "src": "voices-hugo/piege-de-blackburne/pas-hook.mp3",
+   "start": 47,
+   "dur": 185,
+   "text": "Le piège de Blackburne. Tu as les noirs, tu laisses un pion en cadeau… et tu fais mat en sept coups !",
+   "words": [
+    {
+     "w": "Le",
+     "s": -1,
+     "e": 3
+    },
+    {
+     "w": "piège",
+     "s": 3,
+     "e": 17
+    },
+    {
+     "w": "de",
+     "s": 17,
+     "e": 22
+    },
+    {
+     "w": "Blackburne.",
+     "s": 22,
+     "e": 39
+    },
+    {
+     "w": "Tu",
+     "s": 55,
+     "e": 61
+    },
+    {
+     "w": "as",
+     "s": 61,
+     "e": 65
+    },
+    {
+     "w": "les",
+     "s": 65,
+     "e": 68
+    },
+    {
+     "w": "noirs,",
+     "s": 68,
+     "e": 78
+    },
+    {
+     "w": "tu",
+     "s": 86,
+     "e": 88
+    },
+    {
+     "w": "laisses",
+     "s": 88,
+     "e": 96
+    },
+    {
+     "w": "un",
+     "s": 96,
+     "e": 101
+    },
+    {
+     "w": "pion",
+     "s": 101,
+     "e": 105
+    },
+    {
+     "w": "en",
+     "s": 105,
+     "e": 110
+    },
+    {
+     "w": "cadeau…",
+     "s": 110,
+     "e": 122
+    },
+    {
+     "w": "et",
+     "s": 122,
+     "e": 132
+    },
+    {
+     "w": "tu",
+     "s": 132,
+     "e": 136
+    },
+    {
+     "w": "fais",
+     "s": 136,
+     "e": 141
+    },
+    {
+     "w": "mat",
+     "s": 141,
+     "e": 149
+    },
+    {
+     "w": "en",
+     "s": 149,
+     "e": 158
+    },
+    {
+     "w": "sept",
+     "s": 158,
+     "e": 167
+    },
+    {
+     "w": "coups",
+     "s": 167,
+     "e": 187
+    },
+    {
+     "w": "!",
+     "s": 167,
+     "e": 187
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-00.mp3",
+   "start": 252,
+   "dur": 50,
+   "text": "Les blancs jouent e4.",
+   "words": [
+    {
+     "w": "Les",
+     "s": 4,
+     "e": 4
+    },
+    {
+     "w": "blancs",
+     "s": 4,
+     "e": 16
+    },
+    {
+     "w": "jouent",
+     "s": 16,
+     "e": 26
+    },
+    {
+     "w": "e4.",
+     "s": 26,
+     "e": 40
+    }
+   ],
+   "ply": 0
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-01.mp3",
+   "start": 330,
+   "dur": 49,
+   "text": "On répond e5.",
+   "words": [
+    {
+     "w": "On",
+     "s": 4,
+     "e": 5
+    },
+    {
+     "w": "répond",
+     "s": 5,
+     "e": 13
+    },
+    {
+     "w": "e5.",
+     "s": 13,
+     "e": 38
+    }
+   ],
+   "ply": 1
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-02.mp3",
+   "start": 408,
+   "dur": 66,
+   "text": "Le cavalier blanc attaque notre pion.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "cavalier",
+     "s": 7,
+     "e": 20
+    },
+    {
+     "w": "blanc",
+     "s": 20,
+     "e": 26
+    },
+    {
+     "w": "attaque",
+     "s": 26,
+     "e": 41
+    },
+    {
+     "w": "notre",
+     "s": 41,
+     "e": 46
+    },
+    {
+     "w": "pion.",
+     "s": 46,
+     "e": 56
+    }
+   ],
+   "ply": 2
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-03.mp3",
+   "start": 486,
+   "dur": 59,
+   "text": "On le protège avec le cavalier.",
+   "words": [
+    {
+     "w": "On",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "le",
+     "s": 7,
+     "e": 10
+    },
+    {
+     "w": "protège",
+     "s": 10,
+     "e": 24
+    },
+    {
+     "w": "avec",
+     "s": 24,
+     "e": 29
+    },
+    {
+     "w": "le",
+     "s": 29,
+     "e": 35
+    },
+    {
+     "w": "cavalier.",
+     "s": 35,
+     "e": 49
+    }
+   ],
+   "ply": 3
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-04.mp3",
+   "start": 564,
+   "dur": 61,
+   "text": "Le fou blanc vise f7.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "fou",
+     "s": 7,
+     "e": 13
+    },
+    {
+     "w": "blanc",
+     "s": 13,
+     "e": 20
+    },
+    {
+     "w": "vise",
+     "s": 20,
+     "e": 32
+    },
+    {
+     "w": "f7.",
+     "s": 32,
+     "e": 52
+    }
+   ],
+   "ply": 4
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-piege.mp3",
+   "start": 638,
+   "dur": 50,
+   "text": "Et là… regarde bien.",
    "words": [
     {
      "w": "Et",
@@ -686,94 +939,315 @@
     {
      "w": "là…",
      "s": 3,
-     "e": 8
+     "e": 9
     },
     {
-     "w": "grosse",
+     "w": "regarde",
      "s": 23,
-     "e": 42
+     "e": 29
     },
     {
-     "w": "erreur",
-     "s": 42,
-     "e": 60
+     "w": "bien.",
+     "s": 29,
+     "e": 39
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-05.mp3",
+   "start": 722,
+   "dur": 141,
+   "text": "Cavalier d4 ! On laisse le pion e5 sans défense. Exprès !",
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 4,
+     "e": 17
+    },
+    {
+     "w": "d4",
+     "s": 17,
+     "e": 28
     },
     {
      "w": "!",
-     "s": 42,
+     "s": 17,
+     "e": 28
+    },
+    {
+     "w": "On",
+     "s": 44,
+     "e": 48
+    },
+    {
+     "w": "laisse",
+     "s": 48,
+     "e": 55
+    },
+    {
+     "w": "le",
+     "s": 55,
      "e": 60
+    },
+    {
+     "w": "pion",
+     "s": 60,
+     "e": 67
+    },
+    {
+     "w": "e5",
+     "s": 67,
+     "e": 86
+    },
+    {
+     "w": "sans",
+     "s": 86,
+     "e": 94
+    },
+    {
+     "w": "défense.",
+     "s": 94,
+     "e": 111
+    },
+    {
+     "w": "Exprès",
+     "s": 111,
+     "e": 135
+    },
+    {
+     "w": "!",
+     "s": 111,
+     "e": 135
+    }
+   ],
+   "ply": 5
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-06.mp3",
+   "start": 884,
+   "dur": 52,
+   "text": "Les blancs prennent l'appât.",
+   "words": [
+    {
+     "w": "Les",
+     "s": 4,
+     "e": 11
+    },
+    {
+     "w": "blancs",
+     "s": 11,
+     "e": 23
+    },
+    {
+     "w": "prennent",
+     "s": 23,
+     "e": 32
+    },
+    {
+     "w": "l'appât.",
+     "s": 32,
+     "e": 41
+    }
+   ],
+   "ply": 6
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-07.mp3",
+   "start": 962,
+   "dur": 105,
+   "text": "Dame g5 : elle attaque le cavalier et le pion g2.",
+   "words": [
+    {
+     "w": "Dame",
+     "s": 4,
+     "e": 10
+    },
+    {
+     "w": "g5",
+     "s": 10,
+     "e": 25
+    },
+    {
+     "w": ":",
+     "s": 10,
+     "e": 25
+    },
+    {
+     "w": "elle",
+     "s": 36,
+     "e": 40
+    },
+    {
+     "w": "attaque",
+     "s": 40,
+     "e": 48
+    },
+    {
+     "w": "le",
+     "s": 48,
+     "e": 52
+    },
+    {
+     "w": "cavalier",
+     "s": 52,
+     "e": 67
+    },
+    {
+     "w": "et",
+     "s": 67,
+     "e": 73
+    },
+    {
+     "w": "le",
+     "s": 73,
+     "e": 77
+    },
+    {
+     "w": "pion",
+     "s": 77,
+     "e": 82
+    },
+    {
+     "w": "g2.",
+     "s": 82,
+     "e": 95
+    }
+   ],
+   "ply": 7
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-08.mp3",
+   "start": 1113,
+   "dur": 154,
+   "text": "Le cavalier prend f7. Il attaque dame et tour… mais oublie son roi !",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 8
+    },
+    {
+     "w": "cavalier",
+     "s": 8,
+     "e": 22
+    },
+    {
+     "w": "prend",
+     "s": 22,
+     "e": 31
+    },
+    {
+     "w": "f7.",
+     "s": 31,
+     "e": 52
+    },
+    {
+     "w": "Il",
+     "s": 64,
+     "e": 68
+    },
+    {
+     "w": "attaque",
+     "s": 68,
+     "e": 78
+    },
+    {
+     "w": "dame",
+     "s": 78,
+     "e": 89
+    },
+    {
+     "w": "et",
+     "s": 89,
+     "e": 98
+    },
+    {
+     "w": "tour…",
+     "s": 98,
+     "e": 118
+    },
+    {
+     "w": "mais",
+     "s": 118,
+     "e": 121
+    },
+    {
+     "w": "oublie",
+     "s": 121,
+     "e": 132
+    },
+    {
+     "w": "son",
+     "s": 132,
+     "e": 137
+    },
+    {
+     "w": "roi",
+     "s": 137,
+     "e": 145
+    },
+    {
+     "w": "!",
+     "s": 137,
+     "e": 145
     }
    ],
    "ply": 8
   },
   {
-   "src": "voices-hugo/_common/think.mp3",
-   "start": 277,
-   "dur": 102,
-   "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
+   "src": "voices-hugo/piege-de-blackburne/pas-09.mp3",
+   "start": 1279,
+   "dur": 79,
+   "text": "La dame prend g2 et menace la tour.",
    "words": [
     {
-     "w": "À",
+     "w": "La",
      "s": 4,
      "e": 8
     },
     {
-     "w": "toi",
+     "w": "dame",
      "s": 8,
-     "e": 14
+     "e": 15
     },
     {
-     "w": "!",
-     "s": 8,
-     "e": 14
+     "w": "prend",
+     "s": 15,
+     "e": 24
     },
     {
-     "w": "Trouve",
-     "s": 26,
-     "e": 35
+     "w": "g2",
+     "s": 24,
+     "e": 38
     },
     {
-     "w": "le",
-     "s": 35,
-     "e": 39
+     "w": "et",
+     "s": 38,
+     "e": 45
     },
     {
-     "w": "coup",
-     "s": 39,
-     "e": 43
+     "w": "menace",
+     "s": 45,
+     "e": 56
     },
     {
-     "w": "gagnant.",
-     "s": 43,
-     "e": 53
+     "w": "la",
+     "s": 56,
+     "e": 61
     },
     {
-     "w": "Écris-le",
-     "s": 62,
-     "e": 74
-    },
-    {
-     "w": "en",
-     "s": 74,
-     "e": 78
-    },
-    {
-     "w": "commentaire",
-     "s": 78,
-     "e": 92
-    },
-    {
-     "w": "!",
-     "s": 78,
-     "e": 92
+     "w": "tour.",
+     "s": 61,
+     "e": 68
     }
-   ]
+   ],
+   "ply": 9
   },
   {
-   "src": "voices-hugo/piege-de-blackburne/09.mp3",
-   "start": 441,
-   "dur": 92,
-   "text": "La dame prend g2 et menace la tour h1.",
+   "src": "voices-hugo/piege-de-blackburne/pas-10.mp3",
+   "start": 1417,
+   "dur": 41,
+   "text": "La tour se sauve.",
    "words": [
     {
      "w": "La",
@@ -781,239 +1255,881 @@
      "e": 9
     },
     {
-     "w": "dame",
+     "w": "tour",
      "s": 9,
      "e": 15
     },
     {
-     "w": "prend",
+     "w": "se",
      "s": 15,
-     "e": 22
+     "e": 20
     },
     {
-     "w": "g2",
-     "s": 22,
-     "e": 37
-    },
-    {
-     "w": "et",
-     "s": 37,
-     "e": 46
-    },
-    {
-     "w": "menace",
-     "s": 46,
-     "e": 56
-    },
-    {
-     "w": "la",
-     "s": 56,
-     "e": 60
-    },
-    {
-     "w": "tour",
-     "s": 60,
-     "e": 65
-    },
-    {
-     "w": "h1.",
-     "s": 65,
-     "e": 82
+     "w": "sauve.",
+     "s": 20,
+     "e": 32
     }
    ],
-   "ply": 9
+   "ply": 10
   },
   {
-   "src": "voices-hugo/piege-de-blackburne/13.mp3",
-   "start": 652,
-   "dur": 217,
-   "text": "Le cavalier saute en f3 : échec et mat ! Le roi est enfermé par ses propres pièces. C'est un mat étouffé.",
+   "src": "voices-hugo/piege-de-blackburne/pas-11.mp3",
+   "start": 1495,
+   "dur": 78,
+   "text": "La dame prend e4 : échec !",
    "words": [
     {
-     "w": "Le",
+     "w": "La",
      "s": 4,
-     "e": 4
+     "e": 8
     },
     {
-     "w": "cavalier",
-     "s": 4,
-     "e": 18
+     "w": "dame",
+     "s": 8,
+     "e": 17
     },
     {
-     "w": "saute",
-     "s": 18,
+     "w": "prend",
+     "s": 17,
      "e": 26
     },
     {
-     "w": "en",
+     "w": "e4",
      "s": 26,
-     "e": 32
-    },
-    {
-     "w": "f3",
-     "s": 32,
-     "e": 45
+     "e": 42
     },
     {
      "w": ":",
-     "s": 32,
-     "e": 45
+     "s": 26,
+     "e": 42
     },
     {
      "w": "échec",
      "s": 56,
-     "e": 71
-    },
-    {
-     "w": "et",
-     "s": 71,
-     "e": 79
-    },
-    {
-     "w": "mat",
-     "s": 79,
-     "e": 85
+     "e": 67
     },
     {
      "w": "!",
-     "s": 79,
-     "e": 85
-    },
+     "s": 56,
+     "e": 67
+    }
+   ],
+   "ply": 11
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-12.mp3",
+   "start": 1583,
+   "dur": 104,
+   "text": "Le fou bloque l'échec. Mais regarde la case f3…",
+   "words": [
     {
      "w": "Le",
-     "s": 98,
-     "e": 104
+     "s": 4,
+     "e": 9
     },
     {
-     "w": "roi",
-     "s": 104,
-     "e": 112
+     "w": "fou",
+     "s": 9,
+     "e": 17
     },
     {
-     "w": "est",
-     "s": 112,
-     "e": 117
+     "w": "bloque",
+     "s": 17,
+     "e": 26
     },
     {
-     "w": "enfermé",
-     "s": 117,
-     "e": 134
+     "w": "l'échec.",
+     "s": 26,
+     "e": 41
     },
     {
-     "w": "par",
-     "s": 134,
-     "e": 139
+     "w": "Mais",
+     "s": 52,
+     "e": 57
     },
     {
-     "w": "ses",
-     "s": 139,
-     "e": 142
+     "w": "regarde",
+     "s": 57,
+     "e": 66
     },
     {
-     "w": "propres",
-     "s": 142,
-     "e": 151
+     "w": "la",
+     "s": 66,
+     "e": 72
     },
     {
-     "w": "pièces.",
-     "s": 151,
-     "e": 162
+     "w": "case",
+     "s": 72,
+     "e": 77
     },
     {
-     "w": "C'est",
-     "s": 171,
-     "e": 176
+     "w": "f3…",
+     "s": 77,
+     "e": 93
+    }
+   ],
+   "ply": 12
+  },
+  {
+   "src": "voices-hugo/piege-de-blackburne/pas-13.mp3",
+   "start": 1697,
+   "dur": 159,
+   "text": "Cavalier f3 : échec et mat ! Le roi est étouffé par ses propres pièces.",
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 4,
+     "e": 18
     },
     {
-     "w": "un",
-     "s": 176,
-     "e": 180
+     "w": "f3",
+     "s": 18,
+     "e": 34
+    },
+    {
+     "w": ":",
+     "s": 18,
+     "e": 34
+    },
+    {
+     "w": "échec",
+     "s": 46,
+     "e": 61
+    },
+    {
+     "w": "et",
+     "s": 61,
+     "e": 67
     },
     {
      "w": "mat",
-     "s": 180,
-     "e": 188
+     "s": 67,
+     "e": 72
     },
     {
-     "w": "étouffé.",
-     "s": 188,
-     "e": 206
+     "w": "!",
+     "s": 67,
+     "e": 72
+    },
+    {
+     "w": "Le",
+     "s": 85,
+     "e": 92
+    },
+    {
+     "w": "roi",
+     "s": 92,
+     "e": 101
+    },
+    {
+     "w": "est",
+     "s": 101,
+     "e": 106
+    },
+    {
+     "w": "étouffé",
+     "s": 106,
+     "e": 117
+    },
+    {
+     "w": "par",
+     "s": 117,
+     "e": 122
+    },
+    {
+     "w": "ses",
+     "s": 122,
+     "e": 128
+    },
+    {
+     "w": "propres",
+     "s": 128,
+     "e": 139
+    },
+    {
+     "w": "pièces.",
+     "s": 139,
+     "e": 152
     }
    ],
    "ply": 13
   },
   {
-   "src": "voices-hugo/_common/outro.mp3",
-   "start": 926,
-   "dur": 98,
-   "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
+   "src": "voices-hugo/_common/outro-vivant.mp3",
+   "start": 1921,
+   "dur": 116,
+   "text": "Un piège par jour, et c'est toi qui fais peur. Abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
      "s": 4,
-     "e": 7
+     "e": 6
     },
     {
-     "w": "coup",
-     "s": 7,
-     "e": 13
-    },
-    {
-     "w": "de",
-     "s": 13,
-     "e": 17
-    },
-    {
-     "w": "génie",
-     "s": 17,
-     "e": 25
+     "w": "piège",
+     "s": 6,
+     "e": 15
     },
     {
      "w": "par",
-     "s": 25,
-     "e": 30
+     "s": 15,
+     "e": 20
     },
     {
-     "w": "jour",
-     "s": 30,
-     "e": 37
+     "w": "jour,",
+     "s": 20,
+     "e": 29
     },
     {
-     "w": ":",
-     "s": 30,
-     "e": 37
+     "w": "et",
+     "s": 38,
+     "e": 40
     },
     {
-     "w": "abonne-toi",
-     "s": 47,
-     "e": 64
+     "w": "c'est",
+     "s": 40,
+     "e": 45
+    },
+    {
+     "w": "toi",
+     "s": 45,
+     "e": 49
+    },
+    {
+     "w": "qui",
+     "s": 49,
+     "e": 54
+    },
+    {
+     "w": "fais",
+     "s": 54,
+     "e": 59
+    },
+    {
+     "w": "peur.",
+     "s": 59,
+     "e": 67
+    },
+    {
+     "w": "Abonne-toi",
+     "s": 77,
+     "e": 94
     },
     {
      "w": "à",
-     "s": 64,
-     "e": 70
+     "s": 94,
+     "e": 98
     },
     {
      "w": "Fou",
-     "s": 70,
-     "e": 77
+     "s": 98,
+     "e": 104
     },
     {
      "w": "du",
-     "s": 77,
-     "e": 81
+     "s": 104,
+     "e": 108
     },
     {
      "w": "Roi",
-     "s": 81,
-     "e": 89
+     "s": 108,
+     "e": 116
     },
     {
      "w": "!",
-     "s": 81,
-     "e": 89
+     "s": 108,
+     "e": 116
     }
    ]
   }
- ]
+ ],
+ "vivant": {
+  "titre": "LE PIÈGE DE BLACKBURNE",
+  "enjeu": [
+   "TOI : les noirs",
+   "Un pion en cadeau…",
+   "MAT EN 7 COUPS"
+  ],
+  "piege": 632,
+  "introFin": 242,
+  "voixIntro": {
+   "start": 47,
+   "dur": 185
+  },
+  "gros": [
+   {
+    "at": 752,
+    "fin": 787,
+    "texte": "PIÈGE !"
+   },
+   {
+    "at": 1143,
+    "fin": 1178,
+    "texte": "IL OUBLIE SON ROI"
+   }
+  ],
+  "fin": "question",
+  "question": "Et si c'est toi qui as les blancs ? On t'offre le pion e5 : tu le prends ?",
+  "reactions": [
+   {
+    "at": 1053,
+    "texte": "Par mes grelots !",
+    "tete": "choque",
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/_common/par-mes-grelots.mp3",
+     "start": 1067,
+     "dur": 32
+    },
+    "duree": 72
+   },
+   {
+    "at": 1343,
+    "texte": "C'est quoi ce coup ?!",
+    "tete": "choque",
+    "cote": "d",
+    "voix": {
+     "src": "voices-fou/_common/c-est-quoi-ce-coup.mp3",
+     "start": 1357,
+     "dur": 45
+    },
+    "duree": 79
+   },
+   {
+    "at": 1844,
+    "texte": "Rideau ! Ha ha !",
+    "tete": "mdr",
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/_common/et-rideau.mp3",
+     "start": 1858,
+     "dur": 48
+    },
+    "duree": 82
+   }
+  ]
+ },
+ "accroche": {
+  "type": "provoque",
+  "duree": 180,
+  "positions": [
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "e7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "e2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "g1": "wN",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "e7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "g1": "wN",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "bP",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "g1": "wN",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "bP",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "e5": "bP",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "bP",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "wN",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "wN",
+    "g5": "bQ",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "g5": "bQ",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "bQ",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "bQ",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "c4": "wB",
+    "d4": "bN",
+    "e4": "bQ",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "d4": "bN",
+    "e4": "bQ",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "e2": "wB",
+    "f2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "e4": "bQ",
+    "f3": "bN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "e2": "wB",
+    "f2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wR"
+   }
+  ],
+  "flip": true,
+  "mat": "e1",
+  "coups": 7,
+  "stop": {
+   "idx": 8,
+   "from": "e5",
+   "to": "f7",
+   "texte": ""
+  },
+  "autre": {
+   "from": "e5",
+   "to": "d7"
+  },
+  "heros": {
+   "sq": "d4",
+   "nom": "Ce cavalier"
+  },
+  "gagne": {
+   "from": "g5",
+   "to": "g2"
+  },
+  "voix": {
+   "src": "voices-fou/accroches/provoque.mp3",
+   "dur": 3.52
+  },
+  "lien": {
+   "src": "voices-fou/_common/on-rembobine-lien.mp3",
+   "dur": 0.83
+  }
+ }
 }

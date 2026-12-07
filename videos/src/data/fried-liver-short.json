@@ -2,8 +2,9 @@
  "id": "fried-liver-short",
  "tempo": 1,
  "short": true,
+ "pas": true,
  "fps": 30,
- "durationInFrames": 1071,
+ "durationInFrames": 2168,
  "meta": {
   "nom": "L'attaque Fried Liver",
   "accroche": "Le roi noir au milieu du plateau",
@@ -15,8 +16,8 @@
   "defense": "Au 5e coup des noirs, joue ...Ca5 au lieu de reprendre en d5 avec le cavalier."
  },
  "scenes": {
-  "boardStart": 12,
-  "outroStart": 920
+  "boardStart": 0,
+  "outroStart": 2016
  },
  "pieces": [
   {
@@ -236,8 +237,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 21,
-   "hold": 18
+   "start": 262,
+   "hold": 78
   },
   {
    "san": "e5",
@@ -262,8 +263,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 39,
-   "hold": 18
+   "start": 340,
+   "hold": 78
   },
   {
    "san": "Nf3",
@@ -288,8 +289,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 57,
-   "hold": 18
+   "start": 418,
+   "hold": 88
   },
   {
    "san": "Nc6",
@@ -314,8 +315,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 75,
-   "hold": 18
+   "start": 506,
+   "hold": 80
   },
   {
    "san": "Bc4",
@@ -340,8 +341,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 93,
-   "hold": 18
+   "start": 586,
+   "hold": 106
   },
   {
    "san": "Nf6",
@@ -366,8 +367,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 111,
-   "hold": 18
+   "start": 692,
+   "hold": 121
   },
   {
    "san": "Ng5",
@@ -401,8 +402,8 @@
     ]
    ],
    "mark": null,
-   "start": 129,
-   "hold": 18
+   "start": 812,
+   "hold": 103
   },
   {
    "san": "d5",
@@ -427,8 +428,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 147,
-   "hold": 18
+   "start": 915,
+   "hold": 120
   },
   {
    "san": "exd5",
@@ -453,8 +454,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 165,
-   "hold": 18
+   "start": 1035,
+   "hold": 78
   },
   {
    "san": "Nxd5",
@@ -479,8 +480,8 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 183,
-   "hold": 106
+   "start": 1113,
+   "hold": 140
   },
   {
    "san": "Nxf7",
@@ -514,9 +515,8 @@
     ]
    ],
    "mark": "!",
-   "think": 289,
-   "start": 428,
-   "hold": 160
+   "start": 1335,
+   "hold": 140
   },
   {
    "san": "Kxf7",
@@ -541,8 +541,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 588,
-   "hold": 27
+   "start": 1475,
+   "hold": 95
   },
   {
    "san": "Qf3+",
@@ -572,8 +572,8 @@
     ]
    ],
    "mark": null,
-   "start": 615,
-   "hold": 27
+   "start": 1571,
+   "hold": 124
   },
   {
    "san": "Ke6",
@@ -598,8 +598,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 642,
-   "hold": 27
+   "start": 1695,
+   "hold": 118
   },
   {
    "san": "Nc3",
@@ -637,16 +637,235 @@
     ]
    ],
    "mark": null,
-   "start": 669,
-   "hold": 252
+   "start": 1813,
+   "hold": 203
   }
  ],
  "voices": [
   {
-   "src": "voices-hugo/fried-liver/hook.mp3",
-   "start": 8,
-   "dur": 107,
-   "text": "Le roi noir au milieu du plateau. Regarde bien, ça va très vite.",
+   "src": "voices-hugo/_common/on-reprend.mp3",
+   "start": 5,
+   "dur": 38,
+   "text": "On reprend depuis le début.",
+   "words": [
+    {
+     "w": "On",
+     "s": 0,
+     "e": 9
+    },
+    {
+     "w": "reprend",
+     "s": 9,
+     "e": 16
+    },
+    {
+     "w": "depuis",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "le",
+     "s": 23,
+     "e": 28
+    },
+    {
+     "w": "début.",
+     "s": 28,
+     "e": 32
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-hook.mp3",
+   "start": 47,
+   "dur": 210,
+   "text": "L'attaque Fried Liver. Tu as les blancs, tu sacrifies un cavalier… et le roi noir se retrouve au milieu du plateau !",
+   "words": [
+    {
+     "w": "L'attaque",
+     "s": -1,
+     "e": 17
+    },
+    {
+     "w": "Fried",
+     "s": 17,
+     "e": 49
+    },
+    {
+     "w": "Liver.",
+     "s": 17,
+     "e": 49
+    },
+    {
+     "w": "Tu",
+     "s": 60,
+     "e": 67
+    },
+    {
+     "w": "as",
+     "s": 67,
+     "e": 71
+    },
+    {
+     "w": "les",
+     "s": 71,
+     "e": 75
+    },
+    {
+     "w": "blancs,",
+     "s": 75,
+     "e": 89
+    },
+    {
+     "w": "tu",
+     "s": 90,
+     "e": 92
+    },
+    {
+     "w": "sacrifies",
+     "s": 92,
+     "e": 105
+    },
+    {
+     "w": "un",
+     "s": 105,
+     "e": 111
+    },
+    {
+     "w": "cavalier…",
+     "s": 111,
+     "e": 126
+    },
+    {
+     "w": "et",
+     "s": 126,
+     "e": 137
+    },
+    {
+     "w": "le",
+     "s": 137,
+     "e": 140
+    },
+    {
+     "w": "roi",
+     "s": 140,
+     "e": 148
+    },
+    {
+     "w": "noir",
+     "s": 148,
+     "e": 152
+    },
+    {
+     "w": "se",
+     "s": 152,
+     "e": 162
+    },
+    {
+     "w": "retrouve",
+     "s": 162,
+     "e": 170
+    },
+    {
+     "w": "au",
+     "s": 170,
+     "e": 175
+    },
+    {
+     "w": "milieu",
+     "s": 175,
+     "e": 184
+    },
+    {
+     "w": "du",
+     "s": 184,
+     "e": 192
+    },
+    {
+     "w": "plateau",
+     "s": 192,
+     "e": 201
+    },
+    {
+     "w": "!",
+     "s": 192,
+     "e": 201
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-00.mp3",
+   "start": 273,
+   "dur": 60,
+   "text": "e4 : on prend le centre.",
+   "words": [
+    {
+     "w": "e4",
+     "s": 4,
+     "e": 15
+    },
+    {
+     "w": ":",
+     "s": 4,
+     "e": 15
+    },
+    {
+     "w": "on",
+     "s": 25,
+     "e": 28
+    },
+    {
+     "w": "prend",
+     "s": 28,
+     "e": 34
+    },
+    {
+     "w": "le",
+     "s": 34,
+     "e": 39
+    },
+    {
+     "w": "centre.",
+     "s": 39,
+     "e": 50
+    }
+   ],
+   "ply": 0
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-01.mp3",
+   "start": 351,
+   "dur": 56,
+   "text": "Les noirs répondent e5.",
+   "words": [
+    {
+     "w": "Les",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "noirs",
+     "s": 7,
+     "e": 14
+    },
+    {
+     "w": "répondent",
+     "s": 14,
+     "e": 31
+    },
+    {
+     "w": "e5.",
+     "s": 31,
+     "e": 46
+    }
+   ],
+   "ply": 1
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-02.mp3",
+   "start": 429,
+   "dur": 76,
+   "text": "Le cavalier sort et attaque e5.",
    "words": [
     {
      "w": "Le",
@@ -654,409 +873,1434 @@
      "e": 6
     },
     {
-     "w": "roi",
-     "s": 6,
-     "e": 13
-    },
-    {
-     "w": "noir",
-     "s": 13,
-     "e": 16
-    },
-    {
-     "w": "au",
-     "s": 16,
-     "e": 23
-    },
-    {
-     "w": "milieu",
-     "s": 23,
-     "e": 30
-    },
-    {
-     "w": "du",
-     "s": 30,
-     "e": 36
-    },
-    {
-     "w": "plateau.",
-     "s": 36,
-     "e": 44
-    },
-    {
-     "w": "Regarde",
-     "s": 55,
-     "e": 63
-    },
-    {
-     "w": "bien,",
-     "s": 63,
-     "e": 68
-    },
-    {
-     "w": "ça",
-     "s": 78,
-     "e": 80
-    },
-    {
-     "w": "va",
-     "s": 80,
-     "e": 83
-    },
-    {
-     "w": "très",
-     "s": 83,
-     "e": 92
-    },
-    {
-     "w": "vite.",
-     "s": 92,
-     "e": 99
-    }
-   ]
-  },
-  {
-   "src": "voices-hugo/_common/erreur.mp3",
-   "start": 210,
-   "dur": 70,
-   "text": "Et là… grosse erreur !",
-   "words": [
-    {
-     "w": "Et",
-     "s": -1,
-     "e": 3
-    },
-    {
-     "w": "là…",
-     "s": 3,
-     "e": 8
-    },
-    {
-     "w": "grosse",
-     "s": 23,
-     "e": 42
-    },
-    {
-     "w": "erreur",
-     "s": 42,
-     "e": 60
-    },
-    {
-     "w": "!",
-     "s": 42,
-     "e": 60
-    }
-   ],
-   "ply": 9
-  },
-  {
-   "src": "voices-hugo/_common/think.mp3",
-   "start": 295,
-   "dur": 102,
-   "text": "À toi ! Trouve le coup gagnant. Écris-le en commentaire !",
-   "words": [
-    {
-     "w": "À",
-     "s": 4,
-     "e": 8
-    },
-    {
-     "w": "toi",
-     "s": 8,
-     "e": 14
-    },
-    {
-     "w": "!",
-     "s": 8,
-     "e": 14
-    },
-    {
-     "w": "Trouve",
-     "s": 26,
-     "e": 35
-    },
-    {
-     "w": "le",
-     "s": 35,
-     "e": 39
-    },
-    {
-     "w": "coup",
-     "s": 39,
-     "e": 43
-    },
-    {
-     "w": "gagnant.",
-     "s": 43,
-     "e": 53
-    },
-    {
-     "w": "Écris-le",
-     "s": 62,
-     "e": 74
-    },
-    {
-     "w": "en",
-     "s": 74,
-     "e": 78
-    },
-    {
-     "w": "commentaire",
-     "s": 78,
-     "e": 92
-    },
-    {
-     "w": "!",
-     "s": 78,
-     "e": 92
-    }
-   ]
-  },
-  {
-   "src": "voices-hugo/fried-liver/10.mp3",
-   "start": 459,
-   "dur": 117,
-   "text": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour.",
-   "words": [
-    {
-     "w": "Sacrifice",
-     "s": 4,
-     "e": 18
-    },
-    {
-     "w": "!",
-     "s": 4,
-     "e": 18
-    },
-    {
-     "w": "Le",
-     "s": 28,
-     "e": 31
-    },
-    {
      "w": "cavalier",
-     "s": 31,
-     "e": 45
+     "s": 6,
+     "e": 19
     },
     {
-     "w": "prend",
-     "s": 45,
-     "e": 52
-    },
-    {
-     "w": "f7",
-     "s": 52,
-     "e": 68
+     "w": "sort",
+     "s": 19,
+     "e": 28
     },
     {
      "w": "et",
-     "s": 68,
-     "e": 80
-    },
-    {
-     "w": "attaque",
-     "s": 80,
-     "e": 92
-    },
-    {
-     "w": "la",
-     "s": 92,
-     "e": 97
-    },
-    {
-     "w": "dame",
-     "s": 97,
-     "e": 106
-    },
-    {
-     "w": "et",
-     "s": 106,
-     "e": 111
-    },
-    {
-     "w": "la",
-     "s": 111,
-     "e": 115
-    },
-    {
-     "w": "tour.",
-     "s": 115,
-     "e": 118
-    }
-   ],
-   "ply": 10
-  },
-  {
-   "src": "voices-hugo/fried-liver/14.mp3",
-   "start": 700,
-   "dur": 175,
-   "text": "Une pièce de plus attaque d5. Le roi noir n'a plus d'abri : l'attaque des blancs est gagnante.",
-   "words": [
-    {
-     "w": "Une",
-     "s": -1,
-     "e": 18
-    },
-    {
-     "w": "pièce",
-     "s": 18,
-     "e": 26
-    },
-    {
-     "w": "de",
-     "s": 26,
-     "e": 30
-    },
-    {
-     "w": "plus",
-     "s": 30,
+     "s": 28,
      "e": 37
     },
     {
      "w": "attaque",
      "s": 37,
-     "e": 53
+     "e": 49
     },
     {
-     "w": "d5.",
-     "s": 53,
-     "e": 69
+     "w": "e5.",
+     "s": 49,
+     "e": 67
+    }
+   ],
+   "ply": 2
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-03.mp3",
+   "start": 516,
+   "dur": 65,
+   "text": "Les noirs le protègent avec leur cavalier.",
+   "words": [
+    {
+     "w": "Les",
+     "s": 4,
+     "e": 7
     },
+    {
+     "w": "noirs",
+     "s": 7,
+     "e": 16
+    },
+    {
+     "w": "le",
+     "s": 16,
+     "e": 20
+    },
+    {
+     "w": "protègent",
+     "s": 20,
+     "e": 33
+    },
+    {
+     "w": "avec",
+     "s": 33,
+     "e": 38
+    },
+    {
+     "w": "leur",
+     "s": 38,
+     "e": 44
+    },
+    {
+     "w": "cavalier.",
+     "s": 44,
+     "e": 59
+    }
+   ],
+   "ply": 3
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-04.mp3",
+   "start": 596,
+   "dur": 90,
+   "text": "Le fou vise f7, le point faible des noirs.",
+   "words": [
     {
      "w": "Le",
-     "s": 80,
-     "e": 85
+     "s": 4,
+     "e": 7
     },
     {
-     "w": "roi",
-     "s": 85,
-     "e": 92
+     "w": "fou",
+     "s": 7,
+     "e": 14
     },
     {
-     "w": "noir",
-     "s": 92,
-     "e": 95
+     "w": "vise",
+     "s": 14,
+     "e": 25
     },
     {
-     "w": "n'a",
-     "s": 95,
-     "e": 101
+     "w": "f7,",
+     "s": 25,
+     "e": 43
     },
     {
-     "w": "plus",
-     "s": 101,
-     "e": 105
+     "w": "le",
+     "s": 52,
+     "e": 56
     },
     {
-     "w": "d'abri",
-     "s": 105,
-     "e": 114
+     "w": "point",
+     "s": 56,
+     "e": 60
     },
     {
-     "w": ":",
-     "s": 105,
-     "e": 114
-    },
-    {
-     "w": "l'attaque",
-     "s": 125,
-     "e": 135
+     "w": "faible",
+     "s": 60,
+     "e": 70
     },
     {
      "w": "des",
-     "s": 135,
-     "e": 140
+     "s": 70,
+     "e": 75
     },
     {
-     "w": "blancs",
-     "s": 140,
-     "e": 151
+     "w": "noirs.",
+     "s": 75,
+     "e": 85
+    }
+   ],
+   "ply": 4
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-05.mp3",
+   "start": 702,
+   "dur": 106,
+   "text": "Cavalier f6 : les noirs attaquent notre pion e4.",
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 4,
+     "e": 16
+    },
+    {
+     "w": "f6",
+     "s": 16,
+     "e": 31
+    },
+    {
+     "w": ":",
+     "s": 16,
+     "e": 31
+    },
+    {
+     "w": "les",
+     "s": 43,
+     "e": 46
+    },
+    {
+     "w": "noirs",
+     "s": 46,
+     "e": 55
+    },
+    {
+     "w": "attaquent",
+     "s": 55,
+     "e": 68
+    },
+    {
+     "w": "notre",
+     "s": 68,
+     "e": 73
+    },
+    {
+     "w": "pion",
+     "s": 73,
+     "e": 81
+    },
+    {
+     "w": "e4.",
+     "s": 81,
+     "e": 100
+    }
+   ],
+   "ply": 5
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-06.mp3",
+   "start": 823,
+   "dur": 86,
+   "text": "Cavalier g5 : deux pièces attaquent f7 !",
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 4,
+     "e": 16
+    },
+    {
+     "w": "g5",
+     "s": 16,
+     "e": 32
+    },
+    {
+     "w": ":",
+     "s": 16,
+     "e": 32
+    },
+    {
+     "w": "deux",
+     "s": 42,
+     "e": 47
+    },
+    {
+     "w": "pièces",
+     "s": 47,
+     "e": 56
+    },
+    {
+     "w": "attaquent",
+     "s": 56,
+     "e": 68
+    },
+    {
+     "w": "f7",
+     "s": 68,
+     "e": 88
+    },
+    {
+     "w": "!",
+     "s": 68,
+     "e": 88
+    }
+   ],
+   "ply": 6
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-07.mp3",
+   "start": 926,
+   "dur": 104,
+   "text": "d5 : bonne défense, le pion bloque notre fou.",
+   "words": [
+    {
+     "w": "d5",
+     "s": -1,
+     "e": 23
+    },
+    {
+     "w": ":",
+     "s": -1,
+     "e": 23
+    },
+    {
+     "w": "bonne",
+     "s": 29,
+     "e": 36
+    },
+    {
+     "w": "défense,",
+     "s": 36,
+     "e": 51
+    },
+    {
+     "w": "le",
+     "s": 62,
+     "e": 66
+    },
+    {
+     "w": "pion",
+     "s": 66,
+     "e": 72
+    },
+    {
+     "w": "bloque",
+     "s": 72,
+     "e": 83
+    },
+    {
+     "w": "notre",
+     "s": 83,
+     "e": 89
+    },
+    {
+     "w": "fou.",
+     "s": 89,
+     "e": 100
+    }
+   ],
+   "ply": 7
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-08.mp3",
+   "start": 1046,
+   "dur": 35,
+   "text": "On prend le pion.",
+   "words": [
+    {
+     "w": "On",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "prend",
+     "s": 7,
+     "e": 14
+    },
+    {
+     "w": "le",
+     "s": 14,
+     "e": 19
+    },
+    {
+     "w": "pion.",
+     "s": 19,
+     "e": 26
+    }
+   ],
+   "ply": 8
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-09.mp3",
+   "start": 1124,
+   "dur": 78,
+   "text": "Les noirs reprennent avec le cavalier. Erreur !",
+   "words": [
+    {
+     "w": "Les",
+     "s": 4,
+     "e": 6
+    },
+    {
+     "w": "noirs",
+     "s": 6,
+     "e": 14
+    },
+    {
+     "w": "reprennent",
+     "s": 14,
+     "e": 28
+    },
+    {
+     "w": "avec",
+     "s": 28,
+     "e": 32
+    },
+    {
+     "w": "le",
+     "s": 32,
+     "e": 38
+    },
+    {
+     "w": "cavalier.",
+     "s": 38,
+     "e": 52
+    },
+    {
+     "w": "Erreur",
+     "s": 58,
+     "e": 71
+    },
+    {
+     "w": "!",
+     "s": 58,
+     "e": 71
+    }
+   ],
+   "ply": 9
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-piege.mp3",
+   "start": 1260,
+   "dur": 51,
+   "text": "Et là… regarde bien.",
+   "words": [
+    {
+     "w": "Et",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "là…",
+     "s": 7,
+     "e": 13
+    },
+    {
+     "w": "regarde",
+     "s": 22,
+     "e": 29
+    },
+    {
+     "w": "bien.",
+     "s": 29,
+     "e": 41
+    }
+   ]
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-10.mp3",
+   "start": 1346,
+   "dur": 123,
+   "text": "Sacrifice ! Le cavalier prend f7 et attaque la dame et la tour.",
+   "words": [
+    {
+     "w": "Sacrifice",
+     "s": 4,
+     "e": 12
+    },
+    {
+     "w": "!",
+     "s": 4,
+     "e": 12
+    },
+    {
+     "w": "Le",
+     "s": 29,
+     "e": 32
+    },
+    {
+     "w": "cavalier",
+     "s": 32,
+     "e": 46
+    },
+    {
+     "w": "prend",
+     "s": 46,
+     "e": 53
+    },
+    {
+     "w": "f7",
+     "s": 53,
+     "e": 70
+    },
+    {
+     "w": "et",
+     "s": 70,
+     "e": 79
+    },
+    {
+     "w": "attaque",
+     "s": 79,
+     "e": 88
+    },
+    {
+     "w": "la",
+     "s": 88,
+     "e": 93
+    },
+    {
+     "w": "dame",
+     "s": 93,
+     "e": 100
+    },
+    {
+     "w": "et",
+     "s": 100,
+     "e": 103
+    },
+    {
+     "w": "la",
+     "s": 103,
+     "e": 106
+    },
+    {
+     "w": "tour.",
+     "s": 106,
+     "e": 113
+    }
+   ],
+   "ply": 10
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-11.mp3",
+   "start": 1486,
+   "dur": 47,
+   "text": "Le roi prend le cavalier.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "roi",
+     "s": 7,
+     "e": 16
+    },
+    {
+     "w": "prend",
+     "s": 16,
+     "e": 22
+    },
+    {
+     "w": "le",
+     "s": 22,
+     "e": 25
+    },
+    {
+     "w": "cavalier.",
+     "s": 25,
+     "e": 40
+    }
+   ],
+   "ply": 11
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-12.mp3",
+   "start": 1581,
+   "dur": 113,
+   "text": "Dame f3, échec ! Et elle attaque le cavalier d5.",
+   "words": [
+    {
+     "w": "Dame",
+     "s": 4,
+     "e": 9
+    },
+    {
+     "w": "f3,",
+     "s": 9,
+     "e": 28
+    },
+    {
+     "w": "échec",
+     "s": 40,
+     "e": 49
+    },
+    {
+     "w": "!",
+     "s": 40,
+     "e": 49
+    },
+    {
+     "w": "Et",
+     "s": 57,
+     "e": 61
+    },
+    {
+     "w": "elle",
+     "s": 61,
+     "e": 64
+    },
+    {
+     "w": "attaque",
+     "s": 64,
+     "e": 73
+    },
+    {
+     "w": "le",
+     "s": 73,
+     "e": 78
+    },
+    {
+     "w": "cavalier",
+     "s": 78,
+     "e": 91
+    },
+    {
+     "w": "d5.",
+     "s": 91,
+     "e": 103
+    }
+   ],
+   "ply": 12
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-13.mp3",
+   "start": 1705,
+   "dur": 102,
+   "text": "Le roi doit avancer pour le protéger. Il est au milieu de tout !",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "roi",
+     "s": 7,
+     "e": 16
+    },
+    {
+     "w": "doit",
+     "s": 16,
+     "e": 19
+    },
+    {
+     "w": "avancer",
+     "s": 19,
+     "e": 33
+    },
+    {
+     "w": "pour",
+     "s": 33,
+     "e": 40
+    },
+    {
+     "w": "le",
+     "s": 40,
+     "e": 44
+    },
+    {
+     "w": "protéger.",
+     "s": 44,
+     "e": 58
+    },
+    {
+     "w": "Il",
+     "s": 65,
+     "e": 69
     },
     {
      "w": "est",
-     "s": 151,
-     "e": 155
+     "s": 69,
+     "e": 74
     },
     {
-     "w": "gagnante.",
-     "s": 155,
-     "e": 168
+     "w": "au",
+     "s": 74,
+     "e": 78
+    },
+    {
+     "w": "milieu",
+     "s": 78,
+     "e": 83
+    },
+    {
+     "w": "de",
+     "s": 83,
+     "e": 91
+    },
+    {
+     "w": "tout",
+     "s": 91,
+     "e": 97
+    },
+    {
+     "w": "!",
+     "s": 91,
+     "e": 97
+    }
+   ],
+   "ply": 13
+  },
+  {
+   "src": "voices-hugo/fried-liver/pas-14.mp3",
+   "start": 1823,
+   "dur": 137,
+   "text": "Cavalier c3 : encore une pièce sur d5. Le roi noir n'a plus d'abri !",
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 4,
+     "e": 15
+    },
+    {
+     "w": "c3",
+     "s": 15,
+     "e": 28
+    },
+    {
+     "w": ":",
+     "s": 15,
+     "e": 28
+    },
+    {
+     "w": "encore",
+     "s": 35,
+     "e": 44
+    },
+    {
+     "w": "une",
+     "s": 44,
+     "e": 50
+    },
+    {
+     "w": "pièce",
+     "s": 50,
+     "e": 61
+    },
+    {
+     "w": "sur",
+     "s": 61,
+     "e": 69
+    },
+    {
+     "w": "d5.",
+     "s": 69,
+     "e": 82
+    },
+    {
+     "w": "Le",
+     "s": 93,
+     "e": 96
+    },
+    {
+     "w": "roi",
+     "s": 96,
+     "e": 103
+    },
+    {
+     "w": "noir",
+     "s": 103,
+     "e": 107
+    },
+    {
+     "w": "n'a",
+     "s": 107,
+     "e": 116
+    },
+    {
+     "w": "plus",
+     "s": 116,
+     "e": 121
+    },
+    {
+     "w": "d'abri",
+     "s": 121,
+     "e": 131
+    },
+    {
+     "w": "!",
+     "s": 121,
+     "e": 131
     }
    ],
    "ply": 14
   },
   {
-   "src": "voices-hugo/_common/outro.mp3",
-   "start": 935,
-   "dur": 98,
-   "text": "Un coup de génie par jour : abonne-toi à Fou du Roi !",
+   "src": "voices-hugo/_common/outro-vivant.mp3",
+   "start": 2025,
+   "dur": 116,
+   "text": "Un piège par jour, et c'est toi qui fais peur. Abonne-toi à Fou du Roi !",
    "words": [
     {
      "w": "Un",
      "s": 4,
-     "e": 7
+     "e": 6
     },
     {
-     "w": "coup",
-     "s": 7,
-     "e": 13
-    },
-    {
-     "w": "de",
-     "s": 13,
-     "e": 17
-    },
-    {
-     "w": "génie",
-     "s": 17,
-     "e": 25
+     "w": "piège",
+     "s": 6,
+     "e": 15
     },
     {
      "w": "par",
-     "s": 25,
-     "e": 30
+     "s": 15,
+     "e": 20
     },
     {
-     "w": "jour",
-     "s": 30,
-     "e": 37
+     "w": "jour,",
+     "s": 20,
+     "e": 29
     },
     {
-     "w": ":",
-     "s": 30,
-     "e": 37
+     "w": "et",
+     "s": 38,
+     "e": 40
     },
     {
-     "w": "abonne-toi",
-     "s": 47,
-     "e": 64
+     "w": "c'est",
+     "s": 40,
+     "e": 45
+    },
+    {
+     "w": "toi",
+     "s": 45,
+     "e": 49
+    },
+    {
+     "w": "qui",
+     "s": 49,
+     "e": 54
+    },
+    {
+     "w": "fais",
+     "s": 54,
+     "e": 59
+    },
+    {
+     "w": "peur.",
+     "s": 59,
+     "e": 67
+    },
+    {
+     "w": "Abonne-toi",
+     "s": 77,
+     "e": 94
     },
     {
      "w": "à",
-     "s": 64,
-     "e": 70
+     "s": 94,
+     "e": 98
     },
     {
      "w": "Fou",
-     "s": 70,
-     "e": 77
+     "s": 98,
+     "e": 104
     },
     {
      "w": "du",
-     "s": 77,
-     "e": 81
+     "s": 104,
+     "e": 108
     },
     {
      "w": "Roi",
-     "s": 81,
-     "e": 89
+     "s": 108,
+     "e": 116
     },
     {
      "w": "!",
-     "s": 81,
-     "e": 89
+     "s": 108,
+     "e": 116
     }
    ]
   }
- ]
+ ],
+ "vivant": {
+  "titre": "L'ATTAQUE FRIED LIVER",
+  "enjeu": [
+   "TOI : les blancs",
+   "Un cavalier sacrifié…",
+   "LE ROI AU CENTRE"
+  ],
+  "piege": 1254,
+  "introFin": 262,
+  "voixIntro": {
+   "start": 47,
+   "dur": 206
+  },
+  "gros": [
+   {
+    "at": 1375,
+    "fin": 1410,
+    "texte": "SACRIFICE !"
+   },
+   {
+    "at": 1735,
+    "fin": 1770,
+    "texte": "LE ROI EST AU CENTRE"
+   }
+  ],
+  "fin": "question",
+  "question": "Et si c'est toi qui as les noirs ? Tu reprends en d5 avec le cavalier ?",
+  "reactions": [
+   {
+    "at": 1190,
+    "texte": "C'est quoi ce coup ?!",
+    "tete": "choque",
+    "cote": "d",
+    "voix": {
+     "src": "voices-fou/_common/c-est-quoi-ce-coup.mp3",
+     "start": 1204,
+     "dur": 45
+    },
+    "duree": 79
+   },
+   {
+    "at": 1521,
+    "texte": "Par mes grelots !",
+    "tete": "choque",
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/_common/par-mes-grelots.mp3",
+     "start": 1535,
+     "dur": 32
+    },
+    "duree": 72
+   },
+   {
+    "at": 1950,
+    "texte": "Rideau ! Ha ha !",
+    "tete": "mdr",
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/_common/et-rideau.mp3",
+     "start": 1964,
+     "dur": 48
+    },
+    "duree": 82
+   }
+  ]
+ },
+ "accroche": {
+  "type": "interdit",
+  "duree": 180,
+  "positions": [
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "e7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "e2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "g1": "wN",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "e7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "g1": "wN",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "bP",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "g1": "wN",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "b8": "bN",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "e5": "bP",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "e5": "bP",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "f1": "wB",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "g8": "bN",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "f6": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "e4": "wP",
+    "f3": "wN",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "d7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "f6": "bN",
+    "e5": "bP",
+    "g5": "wN",
+    "c4": "wB",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "f6": "bN",
+    "d5": "bP",
+    "e5": "bP",
+    "g5": "wN",
+    "c4": "wB",
+    "e4": "wP",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "f6": "bN",
+    "d5": "wP",
+    "e5": "bP",
+    "g5": "wN",
+    "c4": "wB",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "f7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "d5": "bN",
+    "e5": "bP",
+    "g5": "wN",
+    "c4": "wB",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "e8": "bK",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "f7": "wN",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "d5": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "f7": "bK",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "d5": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "d1": "wQ",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "f7": "bK",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "d5": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "f3": "wQ",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "e6": "bK",
+    "d5": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "f3": "wQ",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "b1": "wN",
+    "c1": "wB",
+    "e1": "wK",
+    "h1": "wR"
+   },
+   {
+    "a8": "bR",
+    "c8": "bB",
+    "d8": "bQ",
+    "f8": "bB",
+    "h8": "bR",
+    "a7": "bP",
+    "b7": "bP",
+    "c7": "bP",
+    "g7": "bP",
+    "h7": "bP",
+    "c6": "bN",
+    "e6": "bK",
+    "d5": "bN",
+    "e5": "bP",
+    "c4": "wB",
+    "c3": "wN",
+    "f3": "wQ",
+    "a2": "wP",
+    "b2": "wP",
+    "c2": "wP",
+    "d2": "wP",
+    "f2": "wP",
+    "g2": "wP",
+    "h2": "wP",
+    "a1": "wR",
+    "c1": "wB",
+    "e1": "wK",
+    "h1": "wR"
+   }
+  ],
+  "flip": false,
+  "mat": "e6",
+  "coups": 8,
+  "stop": {
+   "idx": 9,
+   "from": "f6",
+   "to": "d5",
+   "texte": ""
+  },
+  "autre": {
+   "from": "c6",
+   "to": "a5"
+  },
+  "heros": {
+   "sq": "b1",
+   "nom": "Ce cavalier"
+  },
+  "gagne": {
+   "from": "g5",
+   "to": "f7"
+  },
+  "voix": {
+   "src": "voices-fou/accroches/interdit.mp3",
+   "dur": 2.64
+  },
+  "lien": {
+   "src": "voices-fou/_common/on-rembobine-lien.mp3",
+   "dur": 0.83
+  }
+ }
 }
