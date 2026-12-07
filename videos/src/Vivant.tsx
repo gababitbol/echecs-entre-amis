@@ -101,12 +101,23 @@ export const Intro: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const out = interpolate(frame, [fin - 4, fin + 10], [1, 0], clamp);
   const vs = v.voixIntro?.start ?? 12;
   const vd = v.voixIntro?.dur ?? fin - 20;
-  const lines = v.enjeu ?? [];
-  // chaque ligne arrive quand la voix en parle (réparties sur la phrase)
-  const at = (i: number) => (i === 0 ? Math.min(vs, 20) : vs + Math.round(vd * [0, 0.38, 0.62][Math.min(i, 2)]));
+  // Le Fou ouvre la vidéo en haut : le titre du piège et l'enjeu passent sous l'échiquier, tous visibles dès 1 s
+  // (on comprend le piège sans le son pendant que le Fou parle). Sinon : au rythme de la voix d'Hugo.
+  const fouDabord = (v.reactions ?? []).some((r) => r.accroche);
+  const titre = v.titre ?? data.meta.nom;
+  const lines = fouDabord ? [titre, ...(v.enjeu ?? [])] : v.enjeu ?? [];
+  const at = (i: number) => (fouDabord ? 3 + i * 7 : i === 0 ? Math.min(vs, 20) : vs + Math.round(vd * [0, 0.38, 0.62][Math.min(i, 2)]));
   return (
-    <div style={{ position: "absolute", left: 30, right: 30, top: 1476, textAlign: "center", opacity: out, zIndex: 30 }}>
+    <div style={{ position: "absolute", left: 30, right: 30, top: fouDabord ? 1450 : 1476, textAlign: "center", opacity: out, zIndex: 30 }}>
       {lines.map((l, i) => {
+        if (fouDabord && i === 0) {
+          const s0 = spring({ frame: frame - at(0), fps, config: { damping: 12, stiffness: 180 } });
+          return (
+            <div key={i} style={{ opacity: Math.min(1, s0 * 1.5), scale: String(interpolate(s0, [0, 1], [1.5, 1])), marginBottom: 4 }}>
+              <span style={{ fontSize: 82, fontWeight: 800, lineHeight: 1, letterSpacing: -1, color: GOLD, textShadow: "0 6px 26px rgba(0,0,0,0.7)" }}>{l}</span>
+            </div>
+          );
+        }
         const s = spring({ frame: frame - at(i), fps, config: { damping: i === lines.length - 1 ? 8 : 14, stiffness: 170 } });
         const last = i === lines.length - 1;
         return (
