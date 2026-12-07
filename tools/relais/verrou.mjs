@@ -4,7 +4,7 @@
 import fs from "node:fs"
 
 const FICHIER = process.env.RELAIS_FICHIER || "/Users/gabrielabitbol/VS/echecs/RELAIS.md"
-const PERIME_MS = 2 * 3600 * 1000
+const PERIME_MS = 20 * 60 * 1000 // 20 min sans nouvelles → l'autre peut reprendre
 const RE = /^VERROU: (.+?) \| depuis (\S+) \| suivant: (\S+)$/m
 
 const texte = fs.readFileSync(FICHIER, "utf8")

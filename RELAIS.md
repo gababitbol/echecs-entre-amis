@@ -4,7 +4,7 @@
 
 ## VERROU
 <!-- ligne gérée par tools/relais/verrou.mjs : ne pas la reformuler -->
-VERROU: EN COURS : Claude | depuis 2026-12-07T19:24+02:00 | suivant: Claude
+VERROU: LIBRE | depuis 2026-12-07T19:24+02:00 | suivant: Claude
 
 - Prendre le verrou : `node tools/relais/verrou.mjs prendre Claude` (ou `Codex`).
 - Si le verrou a **plus de 20 min sans mise à jour**, l'autre peut le prendre (`node tools/relais/verrou.mjs etat` le dit).
