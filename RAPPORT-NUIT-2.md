@@ -85,7 +85,7 @@ Rien n'a été fusionné dans `main`. Le site public et `videos-v1` n'ont pas ch
 - Accessibilité (axe) : **0 violation sur 15 écrans**, en thème sombre et en thème clair. L’examen et le diplôme public sont inclus.
 
 ## Aperçu (pas en production)
-https://fou-du-ank9urek7-namespark-baby.vercel.app (connexion Vercel demandée : c'est un aperçu protégé).
+https://fou-du-idqyif616-namespark-baby.vercel.app (connexion Vercel demandée : c'est un aperçu protégé).
 - /api/parties répond bien sur l'aperçu.
 - Le site public, main et videos-v1 n'ont pas été touchés.
 
