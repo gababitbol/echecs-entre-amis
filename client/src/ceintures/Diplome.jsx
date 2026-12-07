@@ -42,6 +42,11 @@ export async function dessiner(canvas, { nom, n, date, numero }) {
   x.fillText(`CEINTURE ${c.nom.toUpperCase()}`, W / 2, 1027)
   x.fillStyle = tok("texte-2"); x.font = "600 40px Inter, system-ui, sans-serif"; x.fillText(dateFr(date), W / 2, 1160)
   x.fillStyle = tok("or"); x.font = "700 32px Inter, system-ui, sans-serif"; x.fillText(`N° ${numero}`, W / 2, 1230)
+  // le sceau : le logo Fou du Roi, en bas à droite
+  const sceau = new Image()
+  sceau.src = "/brand/mark.svg"
+  await new Promise((ok) => { sceau.onload = ok; sceau.onerror = ok })
+  if (sceau.naturalWidth) { x.save(); x.translate(W - 190, H - 200); x.rotate(0.12); x.drawImage(sceau, -80, -80, 160, 160); x.restore() }
 }
 
 export default function Diplome({ n, diplome, nouveau }) {

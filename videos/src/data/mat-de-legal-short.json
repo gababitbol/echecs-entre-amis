@@ -4,7 +4,7 @@
  "short": true,
  "pas": true,
  "fps": 30,
- "durationInFrames": 1789,
+ "durationInFrames": 1782,
  "meta": {
   "nom": "Le mat de Légal",
   "accroche": "Sacrifier sa dame pour mater",
@@ -17,7 +17,7 @@
  },
  "scenes": {
   "boardStart": 0,
-  "outroStart": 1637
+  "outroStart": 1631
  },
  "pieces": [
   {
@@ -517,7 +517,7 @@
    ],
    "mark": "!",
    "start": 1216,
-   "hold": 130
+   "hold": 123
   },
   {
    "san": "Ke7",
@@ -542,7 +542,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1346,
+   "start": 1340,
    "hold": 90
   },
   {
@@ -577,7 +577,7 @@
     ]
    ],
    "mark": null,
-   "start": 1436,
+   "start": 1430,
    "hold": 201
   }
  ],
@@ -1249,7 +1249,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-11.mp3",
-   "start": 1356,
+   "start": 1350,
    "dur": 66,
    "text": "Le roi n'a qu'une case : e7.",
    "words": [
@@ -1293,7 +1293,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-12.mp3",
-   "start": 1446,
+   "start": 1440,
    "dur": 133,
    "text": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée.",
    "words": [
@@ -1372,7 +1372,7 @@
   },
   {
    "src": "voices-hugo/_common/outro-vivant.mp3",
-   "start": 1646,
+   "start": 1640,
    "dur": 116,
    "text": "Un piège par jour, et c'est toi qui fais peur. Abonne-toi à Fou du Roi !",
    "words": [
@@ -1495,18 +1495,18 @@
     "voix": {
      "src": "voices-fou/_common/par-mes-grelots.mp3",
      "start": 1304,
-     "dur": 38
+     "dur": 32
     },
     "duree": 72
    },
    {
-    "at": 1569,
+    "at": 1563,
     "texte": "Rideau ! Ha ha !",
     "tete": "mdr",
     "cote": "g",
     "voix": {
      "src": "voices-fou/_common/et-rideau.mp3",
-     "start": 1583,
+     "start": 1577,
      "dur": 48
     },
     "duree": 82

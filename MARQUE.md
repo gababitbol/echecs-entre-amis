@@ -63,8 +63,9 @@ bouffon qui commente.
 
 ### Sa voix
 Voix ElevenLabs **« Fou du Roi »**, ID `oAwrB974OJ2aV5vrol6O` (aiguë, un peu éraillée, accent parisien, ricane).
-Hugo (`3Tp5mYhT9wrfnry9pzvV`) garde les explications. « Par mes grelots ! » utilise toujours le clip validé
-`videos/voix-fou/par-mes-grelots.mp3` (compris 5 fois sur 5, voir `videos/voix-fou/grelots/RESULTAT.md`).
+Hugo (`3Tp5mYhT9wrfnry9pzvV`) garde les explications. « Par mes grelots ! » utilise toujours le clip
+`videos/voix-fou/par-mes-grelots.mp3` : la prise d'origine de la voix 2, fluide et lancée d'un coup (« parmé grelots »),
+extraite de `videos/voix-fou/brut/2-2.mp3`. La bulle à l'écran écrit « Par mes grelots ! ». Pas de prise ralentie.
 
 ### Les 4 règles d'or (ce qu'il ne fait jamais)
 1. Il ne se moque jamais de la personne : seulement du coup.

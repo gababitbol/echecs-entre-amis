@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Fou du Roi : un fou d'échecs coiffé d'un bonnet de bouffon -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#e0a43a"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <!-- bonnet à trois pointes -->
+    <path d="M256 176 C 214 150 168 118 112 120 C 150 138 176 168 196 206 Z"/>
+    <path d="M256 176 C 298 150 344 118 400 120 C 362 138 336 168 316 206 Z"/>
+    <path d="M256 186 C 246 140 248 96 268 58 C 272 98 284 138 300 190 Z"/>
+    <circle cx="108" cy="120" r="20"/>
+    <circle cx="404" cy="120" r="20"/>
+    <circle cx="270" cy="52" r="20"/>
+    <!-- tête du fou (mitre avec l'entaille) -->
+    <path d="M256 162 C 304 190 340 222 340 260 C 340 294 314 314 290 322 L 222 322 C 198 314 172 294 172 260 C 172 222 208 190 256 162 Z"/>
+    <!-- col -->
+    <rect x="196" y="330" width="120" height="22" rx="11"/>
+    <!-- corps -->
+    <path d="M214 360 L 298 360 C 306 384 318 404 340 418 L 172 418 C 194 404 206 384 214 360 Z"/>
+    <!-- socle -->
+    <rect x="132" y="424" width="248" height="40" rx="18"/>
+  </g>
+  <!-- entaille du fou -->
+  <path d="M232 280 L 300 214" stroke="#14161b" stroke-width="18" stroke-linecap="round"/>
+</svg>

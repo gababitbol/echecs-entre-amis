@@ -1,0 +1,392 @@
+[
+ {
+  "n": 1,
+  "id": "01bwq",
+  "rating": 1181,
+  "themes": "mate mateIn1 middlegame oneMove",
+  "fen": "r1b2k1r/ppp2ppp/1n1q4/1B1PQ1B1/8/2P5/P4PPP/R3K2R w KQ - 3 16",
+  "trait": "blancs",
+  "solution": "Qe8#",
+  "url": "https://lichess.org/game/uePe07RD/black#30"
+ },
+ {
+  "n": 2,
+  "id": "Dwiox",
+  "rating": 1163,
+  "themes": "advantage fork middlegame short",
+  "fen": "2r1r1k1/1pq2p2/p3b1p1/3nN2p/3P3P/3Q4/1P2RPP1/1B2R1K1 b - - 1 24",
+  "trait": "noirs",
+  "solution": "Nf4",
+  "url": "https://lichess.org/game/YumPoogf#47"
+ },
+ {
+  "n": 3,
+  "id": "4Rcda",
+  "rating": 1159,
+  "themes": "endgame mate mateIn2 short",
+  "fen": "6k1/2b3pp/2P3r1/8/RB4bK/2R3P1/7P/8 b - - 12 45",
+  "trait": "noirs",
+  "solution": "Bd8+",
+  "url": "https://lichess.org/game/BPNzE3HU#89"
+ },
+ {
+  "n": 4,
+  "id": "39DJC",
+  "rating": 1485,
+  "themes": "crushing endgame hangingPiece short",
+  "fen": "3r2k1/ppp1nBpp/5q2/8/2P5/P6P/2P2PP1/R2Q2K1 b - - 0 20",
+  "trait": "noirs",
+  "solution": "Kxf7",
+  "url": "https://lichess.org/game/vyKNh74g#39"
+ },
+ {
+  "n": 5,
+  "id": "Ao165",
+  "rating": 1325,
+  "themes": "deflection endgame mate mateIn2 pin short",
+  "fen": "1r6/3p1p1k/3P1P1q/p2b3Q/8/3r4/1P6/1K4R1 w - - 0 33",
+  "trait": "blancs",
+  "solution": "Rg7+",
+  "url": "https://lichess.org/game/WX44l43l/black#64"
+ },
+ {
+  "n": 6,
+  "id": "86Blm",
+  "rating": 1141,
+  "themes": "endgame mate mateIn2 short triangleMate",
+  "fen": "1r3k2/p1p2r2/1p1pQ2R/8/2PPpP2/P7/1P2Pq1P/7K w - - 0 28",
+  "trait": "blancs",
+  "solution": "Rh8+",
+  "url": "https://lichess.org/game/0AOKudBx/black#54"
+ },
+ {
+  "n": 7,
+  "id": "51Uk4",
+  "rating": 1353,
+  "themes": "advantage capturingDefender deflection discoveredAttack middlegame short",
+  "fen": "1q3rk1/2r2ppp/p2Rpn2/8/1PNQ4/P3P1P1/5PKP/5R2 b - - 2 21",
+  "trait": "noirs",
+  "solution": "Rxc4",
+  "url": "https://lichess.org/game/JDRbcZ0S#41"
+ },
+ {
+  "n": 8,
+  "id": "BNeFU",
+  "rating": 1346,
+  "themes": "crushing master middlegame short skewer",
+  "fen": "r2q1r1k/pb4p1/1p2p3/2p1B3/3pB2P/2P1P3/PPQK1P2/R6R b - - 0 18",
+  "trait": "noirs",
+  "solution": "Rxf2+",
+  "url": "https://lichess.org/game/CS9h0oii#35"
+ },
+ {
+  "n": 9,
+  "id": "BWGnh",
+  "rating": 1395,
+  "themes": "dovetailMate mate mateIn1 middlegame oneMove",
+  "fen": "r4b1r/ppq2kp1/2p5/3p3p/6Q1/3P4/PP1B1PPP/2R1R1K1 w - - 0 18",
+  "trait": "blancs",
+  "solution": "Qe6#",
+  "url": "https://lichess.org/game/Qgauvx1W/black#34"
+ },
+ {
+  "n": 10,
+  "id": "8LG2S",
+  "rating": 1467,
+  "themes": "advantage fork middlegame short",
+  "fen": "rk5r/2pQn1pp/pB1q4/1p2b3/4P3/8/PP3PPP/2R1K2R w K - 4 20",
+  "trait": "blancs",
+  "solution": "Bxc7+",
+  "url": "https://lichess.org/game/0MxuW44p/black#38"
+ },
+ {
+  "n": 11,
+  "id": "AFq7X",
+  "rating": 1472,
+  "themes": "mate mateIn2 middlegame short",
+  "fen": "3k4/n3p3/p2p2Q1/4P2R/2qP2B1/4K3/1r2NrP1/3R4 b - - 7 37",
+  "trait": "noirs",
+  "solution": "Rbxe2+",
+  "url": "https://lichess.org/game/d3cnL0ij#73"
+ },
+ {
+  "n": 12,
+  "id": "9NAGy",
+  "rating": 1383,
+  "themes": "crushing deflection endgame master short",
+  "fen": "8/6k1/6p1/p7/P1PbR2r/5K2/7r/3R1B2 b - - 9 50",
+  "trait": "noirs",
+  "solution": "Rf2+",
+  "url": "https://lichess.org/game/UitUCSxt#99"
+ },
+ {
+  "n": 13,
+  "id": "CI93g",
+  "rating": 1373,
+  "themes": "attraction kingsideAttack mate mateIn2 middlegame sacrifice short",
+  "fen": "r4k1r/pp4p1/2p2qp1/2b1Qb2/2B2P2/8/PP4PP/R1B2R1K b - - 1 18",
+  "trait": "noirs",
+  "solution": "Rxh2+",
+  "url": "https://lichess.org/game/Ewsq5agt#35"
+ },
+ {
+  "n": 14,
+  "id": "3lO74",
+  "rating": 1379,
+  "themes": "endgame mate mateIn2 short",
+  "fen": "8/R7/3k1p2/P1N3p1/1K1P4/8/8/5q2 w - - 0 56",
+  "trait": "blancs",
+  "solution": "Rd7+",
+  "url": "https://lichess.org/game/z30I2AHL/black#110"
+ },
+ {
+  "n": 15,
+  "id": "5lNmX",
+  "rating": 1120,
+  "themes": "endgame master mate mateIn1 oneMove",
+  "fen": "5Qr1/7k/2p1p3/1pP1P1P1/pP2pP2/P3p1K1/3q4/8 w - - 0 42",
+  "trait": "blancs",
+  "solution": "Qh6#",
+  "url": "https://lichess.org/game/gJsVcfNT/black#82"
+ },
+ {
+  "n": 16,
+  "id": "AoDHd",
+  "rating": 1484,
+  "themes": "crushing fork hangingPiece intermezzo middlegame short",
+  "fen": "r3k1nr/2p2ppp/pbnp4/1p1B4/3PP3/5q1P/PP3PP1/RNB2RK1 w kq - 0 13",
+  "trait": "blancs",
+  "solution": "Bxc6+",
+  "url": "https://lichess.org/game/qO6l6zEU/black#24"
+ },
+ {
+  "n": 17,
+  "id": "ATsdM",
+  "rating": 1327,
+  "themes": "endgame mate mateIn2 pin short",
+  "fen": "4r2k/1pp1P1p1/6bp/p3B3/3P3Q/2q4P/8/4R1K1 w - - 0 38",
+  "trait": "blancs",
+  "solution": "Qxh6+",
+  "url": "https://lichess.org/game/fVps7r9M/black#74"
+ },
+ {
+  "n": 18,
+  "id": "0gZeW",
+  "rating": 1423,
+  "themes": "advantage hangingPiece intermezzo opening short",
+  "fen": "r1b1kb1r/pp3ppp/4p3/2pq4/3N4/3P2P1/PP2PPBP/R1BQK2R b KQkq - 0 9",
+  "trait": "noirs",
+  "solution": "Qxg2",
+  "url": "https://lichess.org/game/qb0SmUxS#17"
+ },
+ {
+  "n": 19,
+  "id": "A9llS",
+  "rating": 1159,
+  "themes": "crushing kingsideAttack middlegame pin short",
+  "fen": "r4rk1/ppp3pp/3nbp2/1q1p2BQ/3P3R/1P6/P1P3PP/2K2R2 w - - 0 23",
+  "trait": "blancs",
+  "solution": "Qxh7+",
+  "url": "https://lichess.org/game/TvQmcgBk/black#44"
+ },
+ {
+  "n": 20,
+  "id": "75xle",
+  "rating": 1350,
+  "themes": "endgame master mate mateIn2 short",
+  "fen": "r5k1/pp6/4p1PQ/n2p4/3q4/1Pr5/P1P2P2/K6R w - - 0 26",
+  "trait": "blancs",
+  "solution": "Qh7+",
+  "url": "https://lichess.org/game/w9LWmjU1/black#50"
+ },
+ {
+  "n": 21,
+  "id": "DpZga",
+  "rating": 1156,
+  "themes": "crushing discoveredAttack middlegame short",
+  "fen": "r4rk1/1b1q2pp/p5n1/1p1ppN2/6QP/P1N5/1PP2PP1/3RR1K1 w - - 1 22",
+  "trait": "blancs",
+  "solution": "Nh6+",
+  "url": "https://lichess.org/game/VKCAX8fL/black#42"
+ },
+ {
+  "n": 22,
+  "id": "CGjWM",
+  "rating": 1121,
+  "themes": "bishopEndgame crushing endgame master short skewer",
+  "fen": "8/4k3/4p3/1B1pP3/8/3KP2b/8/8 b - - 14 48",
+  "trait": "noirs",
+  "solution": "Bf1+",
+  "url": "https://lichess.org/game/uAl33rld#95"
+ },
+ {
+  "n": 23,
+  "id": "1n3xo",
+  "rating": 1351,
+  "themes": "mate mateIn1 oneMove opening",
+  "fen": "3rkb1r/p2nn1p1/2Qppq1p/1N6/4P3/8/PP3PPP/R1B2RK1 w k - 3 14",
+  "trait": "blancs",
+  "solution": "Nxd6#",
+  "url": "https://lichess.org/game/31tS1V1C/black#26"
+ },
+ {
+  "n": 24,
+  "id": "7xdtc",
+  "rating": 1468,
+  "themes": "crushing fork middlegame short",
+  "fen": "r2r2k1/1p1b1p1p/p1n2qp1/3R4/4B3/5N2/PPQ2PPP/3R2K1 b - - 2 18",
+  "trait": "noirs",
+  "solution": "Nb4",
+  "url": "https://lichess.org/game/WBL9IoCJ#35"
+ },
+ {
+  "n": 25,
+  "id": "DoJ0w",
+  "rating": 1294,
+  "themes": "kingsideAttack mate mateIn2 middlegame pillsburysMate short",
+  "fen": "1r2r2k/pq6/2p2bpp/4p1NR/pBB1P3/P4P2/1PP5/2KR4 w - - 0 25",
+  "trait": "blancs",
+  "solution": "Rxh6+",
+  "url": "https://lichess.org/game/867v2v9e/black#48"
+ },
+ {
+  "n": 26,
+  "id": "A5QEn",
+  "rating": 1322,
+  "themes": "advantage deflection master middlegame short",
+  "fen": "2rq1b1r/1b3kp1/3pn1pp/pN1Nn3/Pp2P1Q1/7P/1PP3B1/R1B1R1K1 w - - 0 20",
+  "trait": "blancs",
+  "solution": "Rf1+",
+  "url": "https://lichess.org/game/OGPTUIIg/black#38"
+ },
+ {
+  "n": 27,
+  "id": "9yEK6",
+  "rating": 1401,
+  "themes": "attraction kingsideAttack mate mateIn2 middlegame sacrifice short",
+  "fen": "r1r4k/1b2qpR1/1p2p2P/p1p1P3/4nP2/8/PPP3QP/R1B4K w - - 0 21",
+  "trait": "blancs",
+  "solution": "Rh7+",
+  "url": "https://lichess.org/game/NpXCvIVV/black#40"
+ },
+ {
+  "n": 28,
+  "id": "8kN8j",
+  "rating": 1146,
+  "themes": "kingsideAttack mate mateIn2 middlegame short",
+  "fen": "r4rk1/p3R1p1/5bQB/qp1p1b2/8/P7/1P3PPP/2R3K1 w - - 2 24",
+  "trait": "blancs",
+  "solution": "Rxg7+",
+  "url": "https://lichess.org/game/NpzuoRJR/black#46"
+ },
+ {
+  "n": 29,
+  "id": "DfJVS",
+  "rating": 1156,
+  "themes": "master mate mateIn1 middlegame oneMove",
+  "fen": "4rrk1/ppn4p/2pq2p1/3p3n/PPP3N1/2QP1NPP/6K1/4RR2 w - - 2 25",
+  "trait": "blancs",
+  "solution": "Nh6#",
+  "url": "https://lichess.org/game/FBhRtm6l/black#48"
+ },
+ {
+  "n": 30,
+  "id": "DkBbU",
+  "rating": 1253,
+  "themes": "crushing endgame fork master short",
+  "fen": "8/6k1/5q2/1p1p2p1/1P1P2Q1/2P3NK/8/4r3 w - - 9 47",
+  "trait": "blancs",
+  "solution": "Nh5+",
+  "url": "https://lichess.org/game/cRBcD89s/black#92"
+ },
+ {
+  "n": 31,
+  "id": "5iR57",
+  "rating": 1279,
+  "themes": "mate mateIn2 opening short",
+  "fen": "r1bbk2r/ppppnp1p/3n2p1/3N4/3P4/1BP5/PP3PPP/R1B1K1NR w KQkq - 1 11",
+  "trait": "blancs",
+  "solution": "Nf6+",
+  "url": "https://lichess.org/game/jZcXMLVV/black#20"
+ },
+ {
+  "n": 32,
+  "id": "51Nj1",
+  "rating": 1491,
+  "themes": "advantage hangingPiece middlegame short",
+  "fen": "r4rk1/1n3ppp/4b3/p3p1N1/4N3/q2Pn3/1R2B1PP/2Q2RK1 w - - 0 24",
+  "trait": "blancs",
+  "solution": "Rxb7",
+  "url": "https://lichess.org/game/HVRbQdKm/black#46"
+ },
+ {
+  "n": 33,
+  "id": "CUR4p",
+  "rating": 1448,
+  "themes": "discoveredAttack kingsideAttack mate mateIn2 middlegame pin short",
+  "fen": "3r1rk1/pp2R1bp/2q2p2/2pb4/6Np/P2P2QP/1P3PP1/1R4K1 w - - 0 23",
+  "trait": "blancs",
+  "solution": "Nh6+",
+  "url": "https://lichess.org/game/nWutue43/black#44"
+ },
+ {
+  "n": 34,
+  "id": "56s3v",
+  "rating": 1244,
+  "themes": "mate mateIn2 middlegame queensideAttack short",
+  "fen": "Bk2rR2/p3r1pp/8/2p1b3/3pQ1n1/3P2q1/PPP2R2/7K w - - 2 28",
+  "trait": "blancs",
+  "solution": "Rxe8+",
+  "url": "https://lichess.org/game/aTWP8X4K/black#54"
+ },
+ {
+  "n": 35,
+  "id": "2KU01",
+  "rating": 1151,
+  "themes": "crushing discoveredAttack discoveredCheck endgame short",
+  "fen": "5k2/8/p3P1Qp/1p1P4/4P3/2P1b1PP/PP3r2/6K1 b - - 8 40",
+  "trait": "noirs",
+  "solution": "Rf6+",
+  "url": "https://lichess.org/game/PtE3T5Z3#79"
+ },
+ {
+  "n": 36,
+  "id": "4PYsK",
+  "rating": 1146,
+  "themes": "advantage endgame rookEndgame short skewer",
+  "fen": "3r1k2/2R5/pp6/3P2R1/1PK3P1/8/8/3r4 b - - 2 40",
+  "trait": "noirs",
+  "solution": "Rc1+",
+  "url": "https://lichess.org/game/p196jpiB#79"
+ },
+ {
+  "n": 37,
+  "id": "6eYbZ",
+  "rating": 1293,
+  "themes": "endgame mate mateIn1 oneMove",
+  "fen": "3r4/6p1/3rR3/1p3p1k/1P1q1P2/6PB/Q6K/8 w - - 1 45",
+  "trait": "blancs",
+  "solution": "Qe2#",
+  "url": "https://lichess.org/game/AzPtxa8t/black#88"
+ },
+ {
+  "n": 38,
+  "id": "4TOZg",
+  "rating": 1158,
+  "themes": "advantage fork opening short",
+  "fen": "r2q1rk1/p2nbpp1/2N1bn1p/8/5B2/2NB3P/PPP3P1/R2Q1RK1 b - - 0 15",
+  "trait": "noirs",
+  "solution": "Qb6+",
+  "url": "https://lichess.org/game/fKjJ5BIp#29"
+ },
+ {
+  "n": 39,
+  "id": "E0OLr",
+  "rating": 1354,
+  "themes": "kingsideAttack mate mateIn2 middlegame pin short",
+  "fen": "2q2r1k/1p4p1/1ppp2bp/8/3Bp1P1/P4nP1/1PPQR3/2K5 w - - 1 31",
+  "trait": "blancs",
+  "solution": "Qxh6+",
+  "url": "https://lichess.org/game/N0cYhMhe/black#60"
+ }
+]

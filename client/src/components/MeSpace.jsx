@@ -7,7 +7,7 @@ import { getBook, cardState, dueIds } from "../trapbook.js"
 import { getClub, freeLeft, freePerDay, niceDay } from "../club.js"
 import { OFFRES, COMPARAISON } from "../abonnements.config.js"
 import { Case } from "./Club.jsx"
-import { choisirOffreTest, offreActuelle, prix } from "../abonnement.js"
+import { choisirOffreTest, offreActuelle, prix, modeTest } from "../abonnement.js"
 import { accountsReady, signInWithGoogle, signOut } from "../account.js"
 import { isMuted, setMuted } from "../sounds.js"
 import { MODES, getFouMode, setFouMode } from "../fou/fou.js"
@@ -120,14 +120,14 @@ export default function MeSpace() {
         <Row icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" label="Comment ça marche" onClick={() => navigate("/aide")} chevron />
         <Row icon="M4 4v6h6M20 20v-6h-6M5 14a7 7 0 0 0 12 3M19 10A7 7 0 0 0 7 7" label="Revoir la présentation"
           onClick={() => { try { sessionStorage.setItem("welcomeAgain", "1") } catch { /* rien */ } location.href = "/" }} chevron />
-        <details className="test-mode">
+        {modeTest() && <details className="test-mode">
           <summary>Mode test des abonnements</summary>
           <div className="me-theme">
             <span className="me-row-label">Simuler une formule (aucun paiement)</span>
             <Tabs label="Formule simulée" value={offreActuelle()} onChange={(id) => { choisirOffreTest(id, club?.plan ?? "mois") }}
               items={["gratuit", "eleve", "club", "maitre"].map((id) => ({ id, label: OFFRES[id].nom }))} />
           </div>
-        </details>
+        </details>}
       </Group>
 
       {user && (

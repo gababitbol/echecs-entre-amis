@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, navigate } from "../router.jsx"
 import { OFFRES, FAMILLE, ESSAI_JOURS, COLONNES, COMPARAISON } from "../abonnements.config.js"
-import { getAbonnement, choisirOffreTest, arreterAbonnement, offreActuelle, prix, parMoisSurAn } from "../abonnement.js"
+import { getAbonnement, choisirOffreTest, arreterAbonnement, offreActuelle, prix, parMoisSurAn, modeTest } from "../abonnement.js"
 import { niceDay } from "../club.js"
 import Sheet from "../ui/Sheet.jsx"
 import { AvantageAide } from "../aide/Aide.jsx"
@@ -179,6 +179,17 @@ export function CheckoutPage() {
   const o = OFFRES[id]
   const montant = cycle === "an" ? o.an : o.mois
   const [done, setDone] = useState(false)
+  if (!modeTest()) {
+    // Site public : le paiement n'est pas encore ouvert (le mode test est caché, voir abonnement.js)
+    return (
+      <main className="page tab-page club-page">
+        <button className="back-btn" onClick={() => navigate(`/club?offre=${id}&cycle=${cycle}`)}>← Les formules</button>
+        <h1 className="page-title">Bientôt disponible</h1>
+        <p className="page-sub">Les abonnements {o.nom} ouvrent très bientôt. En attendant, profite des vidéos gratuites du jour.</p>
+        <Link to="/" className="cta-friend">Regarder les vidéos</Link>
+      </main>
+    )
+  }
   if (done) {
     return (
       <main className="page tab-page">

@@ -1,3 +1,6 @@
+> **Décision du 7 déc. 2026** : la prise ralentie ci-dessous est abandonnée. `../par-mes-grelots.mp3` est maintenant
+> la prise d'origine de la voix 2 (`../brut/2-2.mp3`, 0 à 1,05 s), fluide, comme le veut la marque.
+
 # « Par mes grelots ! » : test de compréhension
 
 Clip retenu : `../par-mes-grelots.mp3` (voix « Fou du Roi » oAwrB974OJ2aV5vrol6O, modèle eleven_multilingual_v2,

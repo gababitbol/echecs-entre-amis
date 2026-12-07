@@ -12,10 +12,23 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d }
 const write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch { /* rien */ } }
 const changed = () => typeof window !== "undefined" && window.dispatchEvent(new Event("club:change"))
 
+// ---------- Mode test caché ----------
+// Sur le site public, le mode test des abonnements est invisible : seule l'adresse secrète
+// ?test=grelots l'ouvre (mémorisé sur cet appareil) ; ?test=off le referme. Toujours ouvert en local.
+const SECRET_TEST = "grelots"
+if (typeof location !== "undefined") {
+  const t = new URLSearchParams(location.search).get("test")
+  if (t === SECRET_TEST) write("modeTest", true)
+  else if (t === "off") write("modeTest", null)
+}
+export const modeTest = () =>
+  (typeof location !== "undefined" && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) || read("modeTest", false) === true
+
 // ---------- L'offre ----------
 // { id: "eleve" | "club" | "maitre", cycle: "mois" | "an", since, trialEnds?, test: true }
 export function getAbonnement() {
   const a = read("abonnement", null)
+  if (a?.test && !modeTest()) return null // une offre simulée ne compte qu'en mode test
   if (a) return a
   // Ancien format (avant les 4 offres) : { plan: "mois" | "an", … } = Club
   const old = read("club", null)
@@ -23,7 +36,7 @@ export function getAbonnement() {
     const migr = { id: "club", cycle: old.plan === "an" ? "an" : "mois", since: old.since, trialEnds: old.trialEnds, test: true }
     write("abonnement", migr)
     write("club", null)
-    return migr
+    return modeTest() ? migr : null
   }
   return null
 }
@@ -31,6 +44,7 @@ export function getAbonnement() {
 export const offreActuelle = () => getAbonnement()?.id ?? "gratuit"
 
 export function choisirOffreTest(id, cycle = "mois") {
+  if (!modeTest() && id !== "gratuit") return
   if (!OFFRES[id] || id === "gratuit") { write("abonnement", null); changed(); return }
   let trialEnds = null
   if (OFFRES[id].essai) {
