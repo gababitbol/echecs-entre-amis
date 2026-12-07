@@ -4,7 +4,7 @@
 
 ## VERROU
 <!-- ligne gérée par tools/relais/verrou.mjs : ne pas la reformuler -->
-VERROU: LIBRE | depuis 2026-12-07T14:52+02:00 | suivant: Claude
+VERROU: LIBRE | depuis 2026-12-07T15:08+02:00 | suivant: Claude
 
 - Prendre le verrou : `node tools/relais/verrou.mjs prendre Claude` (ou `Codex`).
 - Si le verrou a **plus de 2 h sans mise à jour**, l'autre peut le prendre (`node tools/relais/verrou.mjs etat` le dit).
@@ -33,23 +33,26 @@ VERROU: LIBRE | depuis 2026-12-07T14:52+02:00 | suivant: Claude
 - Rapports courts, en français simple.
 
 ## Budget ElevenLabs
-- Solde estimé : **≈ 12 987 crédits** (7 déc. 2026, soir), dont **500 en réserve** → **≈ 12 487 utilisables** (≈ 11 leçons à ~1 100). Détail : `CREDITS-HUGO.md`.
+- Solde réel au 7 déc. 2026 après-midi : **12 653 crédits** (334 dépensés pour les 5 accroches de test), dont **500 en réserve** → **≈ 12 153 utilisables** (≈ 11 leçons à ~1 100). Détail : `CREDITS-HUGO.md`.
 - +30 000 attendus le 15 déc. 2026 (report à confirmer). Tâche programmée « fou-du-roi-reprise-voix-15-dec ».
 
 ## Tâche en cours
-Gros prompt du 7 déc. 2026. Fait par Claude :
-- ✅ Partie 0 : vidéos du site. Adresse des vidéos fixée pour de bon (`client/.env.production` + variables Vercel Production/Preview). Déployé avec `npm run deploy` : 3 vidéos vérifiées sur le vrai lien.
-- ✅ Partie 1 : ce relais (RELAIS.md, AGENTS.md, CLAUDE.md, tools/relais/).
-- ⏸ Partie 2 : accroches « folles ». Le message de Gabriel a été coupé à l'accroche n° 4 : attendre la suite.
+Gros prompt du 7 déc. 2026 : tout est fait, on attend Gabriel.
+- ✅ Partie 0 : vidéos du site réparées, `npm run deploy` (vérif 3 vidéos + retour arrière auto).
+- ✅ Partie 1 : relais (RELAIS.md, AGENTS.md, CLAUDE.md, tools/relais/, tick 30 min, tâche « Relais : reprise Claude »).
+- ✅ Partie 2 : 5 accroches de 6 s (mat de Légal) rendues : `videos/out/accroches/accroche-*.mp4` (code : `videos/src/Accroches.tsx`, compositions `accroche-1…5`). Voix : `videos/public/voices-fou/accroches/`.
+- ✅ Partie 3 : barre d'aide (2 visites puis pastille), page Jouer sans roue dentée, fenêtres du bas ami / Fou (avec pendule). En ligne, tests 36/36.
 
 ## Reste à faire (dans l'ordre)
-1. Recevoir la fin du message de Gabriel (accroches 4 et 5, et les corrections du site).
-2. Maquetter les 5 accroches du mat de Légal (6 premières secondes seulement) dans `videos/` et envoyer les images / extraits à Gabriel.
-3. Gabriel choisit l'accroche → l'appliquer au modèle (template Remotion).
-4. Seulement après : lancer l'option B (vidéos v2 Hugo + Fou), dans le budget.
+1. **Gabriel choisit 2 accroches** parmi les 5 (attendre sa réponse, ne rien publier).
+2. Mettre ces 2 accroches dans le modèle (template Remotion : `videos/src/Vivant.tsx` + `tools/build-timeline.mjs`), les adapter à 2 pièges différents.
+3. Préparer les 2 vidéos, montrer le planning à Gabriel avant toute programmation Metricool (1-2 par jour).
+4. 48 h après publication : comparer le taux de swipe des 3 premières secondes sur Metricool. La gagnante devient le modèle, et la règle va dans MARQUE.md.
+5. Seulement après : option B (vidéos v2 Hugo + Fou), dans le budget.
 
 ## Notes de relecture
 _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
 
 ## Journal
 - 2026-12-07 14:50 Claude : vidéos réparées + relais mis en place.
+- 2026-12-07 Claude : 5 accroches rendues (334 crédits), page Jouer refaite, barre d'aide corrigée, déployé. En attente du choix de Gabriel.
