@@ -50,11 +50,13 @@ test("P2 · regarder 3 vidéos d'affilée (aucun écran noir)", { timeout: 60000
 })
 
 let roomUrl = null
-test("P3 · créer une salle → lien WhatsApp prêt (1 tap, < 10 s)", { timeout: 90000 }, async () => {
+test("P3 · créer une salle → lien WhatsApp prêt (2 taps : carte puis « Créer la salle », < 10 s)", { timeout: 90000 }, async () => {
   const { ctx, page } = await visitor()
   await page.goto(BASE + "/jouer")
   const t = Date.now()
   await page.click("button.play-big.ami")
+  // la fenêtre du bas monte, options déjà remplies : on crée sans rien toucher
+  await page.click("button.create-btn")
   const wa = await page.waitForSelector("a.whatsapp", { timeout: 70000 })
   const ms = Date.now() - t
   assert.match(await wa.getAttribute("href"), /^https:\/\/wa\.me\//)

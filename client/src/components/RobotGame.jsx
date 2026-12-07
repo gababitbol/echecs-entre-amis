@@ -38,28 +38,30 @@ export function bestBeaten() {
 }
 
 // ---------- Choix du niveau ----------
-export function RobotSetup() {
+// Les réglages d'une partie contre le Fou (niveau, couleur, temps), déjà remplis avec les derniers choix.
+// Utilisé dans la fenêtre du bas de la page Jouer et sur /robot.
+const TEMPS_FOU = [[null, "Sans temps"], [5, "5 min"], [10, "10 min"]]
+export function FouOptions() {
   const best = bestBeaten()
   const ouvert = (n) => peutAcceder("niveauFouMax", { niveau: n })
   const [level, setLevel] = useState(() => { const l = read("robotLevel", Math.min(5, best + 1)); return ouvert(l) ? l : 3 })
   const [wall, setWall] = useState(null)
-  const [color, setColor] = useState("random")
+  const [color, setColor] = useState(() => read("robotColor", "random"))
+  const [temps, setTemps] = useState(() => read("robotTemps", null))
   const saved = read(SAVE, null)
   useEffect(() => { warmEngine() }, [])
 
   function start() {
     const me = color === "random" ? (Math.random() < 0.5 ? "w" : "b") : color
     write("robotLevel", level)
-    write(SAVE, { level, me, moves: [] })
+    write("robotColor", color)
+    write("robotTemps", temps)
+    write(SAVE, { level, me, moves: [], time: temps })
     navigate("/robot/partie")
   }
 
   return (
-    <main className="page tab-page robot-setup">
-      <button className="back-btn" onClick={() => navigate("/jouer")}>← Jouer</button>
-      <h1 className="page-title">Jouer contre le Fou</h1>
-      <p className="page-sub">Choisis son humeur. Bats-le pour débloquer le niveau suivant.</p>
-
+    <div className="fou-options">
       {saved && saved.moves?.length > 0 && !saved.over && (
         <button className="play-card primary resume-card" onClick={() => navigate("/robot/partie")}>
           <span className="play-icon" aria-hidden="true">♟</span>
@@ -67,6 +69,7 @@ export function RobotSetup() {
         </button>
       )}
 
+      <p className="label">Niveau</p>
       <div className="levels-list" role="radiogroup" aria-label="Niveau du Fou">
         {LEVELS.map((l) => (
           <button key={l.id} role="radio" aria-checked={level === l.id} className={`level-row ${level === l.id ? "on" : ""} ${ouvert(l.id) ? "" : "locked"}`} onClick={() => (ouvert(l.id) ? setLevel(l.id) : setWall(l.id))}>
@@ -85,18 +88,37 @@ export function RobotSetup() {
         ))}
       </div>
 
-      <div className="color-pick" role="radiogroup" aria-label="Ta couleur">
+      <p className="label spaced">Ta couleur</p>
+      <div className="segmented" role="radiogroup" aria-label="Ta couleur">
         {[["w", "♔ Blancs"], ["random", "Au hasard"], ["b", "♚ Noirs"]].map(([c, label]) => (
-          <button key={c} role="radio" aria-checked={color === c} className={color === c ? "on" : ""} onClick={() => setColor(c)}>{label}</button>
+          <button key={c} role="radio" aria-checked={color === c} className={color === c ? "active" : ""} onClick={() => setColor(c)}>{label}</button>
         ))}
       </div>
 
-      <button className="cta-friend robot-go" onClick={start}>Jouer contre le Fou {LEVELS[level - 1].name.toLowerCase()}</button>
+      <p className="label spaced">Temps (pour toi)</p>
+      <div className="segmented" role="radiogroup" aria-label="Temps">
+        {TEMPS_FOU.map(([v, label]) => (
+          <button key={label} role="radio" aria-checked={temps === v} className={temps === v ? "active" : ""} onClick={() => setTemps(v)}>{label}</button>
+        ))}
+      </div>
+
+      <button className="btn primary wide big-go robot-go" onClick={start}>C'est parti</button>
       {wall && (
         <Modal title="Niveau du Club" onClose={() => setWall(null)}>
           <Paywall compact fonctionnalite="niveauFouMax" contexte={{ niveau: wall }} onLater={() => setWall(null)} />
         </Modal>
       )}
+    </div>
+  )
+}
+
+export function RobotSetup() {
+  return (
+    <main className="page tab-page robot-setup">
+      <button className="back-btn" onClick={() => navigate("/jouer")}>← Jouer</button>
+      <h1 className="page-title">Jouer contre le Fou</h1>
+      <p className="page-sub">Choisis son humeur. Bats-le pour débloquer le niveau suivant.</p>
+      <FouOptions />
     </main>
   )
 }
@@ -138,7 +160,12 @@ function Game({ initial }) {
     return { g, steps, fen: g.fen() }
   }, [moves])
   const status = getGameStatus(game.g)
-  const over = status.over || resigned
+  // Pendule : seulement ton temps compte (le Fou réfléchit à son rythme). À 0 : le Fou gagne au temps.
+  const [restant, setRestant] = useState(() => initial.restant ?? (initial.time ? initial.time * 60000 : null))
+  const [tombe, setTombe] = useState(!!initial.tombe)
+  const restantRef = useRef(restant)
+  restantRef.current = restant
+  const over = status.over || resigned || tombe
   const n = moves.length
   // Jokers : une de mes cartes colle à la position ? (piège du carnet, ou occasion tactique vue par Stockfish)
   const [chance, setChance] = useState(null) // { fen, carte, best }
@@ -153,17 +180,32 @@ function Game({ initial }) {
   useFouPartie({ moves, me, over, winner: status.winner, resigned, mate: status.reason === "checkmate", onMonTour })
 
   useEffect(() => {
-    write(SAVE, { level: initial.level, me, moves, resigned, over })
-  }, [moves, resigned, over, initial.level, me])
+    write(SAVE, { level: initial.level, me, moves, resigned, over, time: initial.time ?? null, restant: restantRef.current, tombe })
+  }, [moves, resigned, over, initial.level, me, tombe, initial.time])
+
+  const monTour = !over && game.g.turn() === me
+  useEffect(() => {
+    if (restant == null || !monTour) return
+    let t0 = Date.now()
+    const id = setInterval(() => {
+      const now = Date.now()
+      const r = Math.max(0, restantRef.current - (now - t0))
+      t0 = now
+      setRestant(r)
+      if (r <= 0) setTombe(true)
+    }, 250)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [monTour, n])
 
   // Fin de partie : on retient le plus haut niveau battu
   useEffect(() => {
     if (!over) return
     sounds.end()
     markActive()
-    if (!resigned && status.winner === me && bestBeaten() < level.id) write("robotBest", level.id)
+    if (!resigned && !tombe && status.winner === me && bestBeaten() < level.id) write("robotBest", level.id)
     if (!initial.over) enregistrerPartie({ id: `fou-${Date.now()}`, mode: "fou", adversaire: level.name, coups: n,
-      resultat: resigned ? "defaite" : status.winner === me ? "victoire" : status.winner ? "defaite" : "nul" })
+      resultat: resigned || tombe ? "defaite" : status.winner === me ? "victoire" : status.winner ? "defaite" : "nul" })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [over])
 
@@ -253,7 +295,7 @@ function Game({ initial }) {
   }
 
   function newGame() {
-    write(SAVE, { level: initial.level, me, moves: [] })
+    write(SAVE, { level: initial.level, me, moves: [], time: initial.time ?? null })
     navigate("/robot")
   }
 
@@ -268,15 +310,16 @@ function Game({ initial }) {
 
   let endTitle = null
   if (over) {
-    if (resigned) endTitle = "Tu as abandonné"
+    if (tombe) endTitle = "Temps écoulé : le Fou a gagné"
+    else if (resigned) endTitle = "Tu as abandonné"
     else if (status.winner === me) endTitle = `Tu as battu le Fou ${level.name.toLowerCase()} ! 🎉`
     else if (status.winner === bot) endTitle = "Le Fou a gagné"
     else endTitle = "Partie nulle"
   }
-  const endText = over && !resigned
+  const endText = tombe ? "Ta pendule est tombée à 0." : over && !resigned
     ? status.reason === "checkmate" ? "Échec et mat." : status.reason === "stalemate" ? "Pat : plus aucun coup possible." : "Match nul."
     : ""
-  const won = !resigned && status.winner === me && level.id < 5
+  const won = !resigned && !tombe && status.winner === me && level.id < 5
   const nextLevel = won && peutAcceder("niveauFouMax", { niveau: level.id + 1 }) ? LEVELS[level.id] : null
   const nextLocked = won && !nextLevel ? LEVELS[level.id] : null
 
@@ -310,7 +353,7 @@ function Game({ initial }) {
       <div className="player-row">
         <span className={`avatar ${me}`} aria-hidden="true">{me === "w" ? "♔" : "♚"}</span>
         <span className="player-info">
-          <strong>Toi</strong>
+          <strong>Toi{restant != null && <span className={`pendule ${monTour ? "on" : ""} ${restant < 30000 ? "urgent" : ""}`} aria-label="Ton temps">{Math.floor(restant / 60000)}:{String(Math.floor((restant % 60000) / 1000)).padStart(2, "0")}</span>}</strong>
           <small className={!over && !thinking && game.g.turn() === me ? "your-turn" : ""}>
             {over ? "Partie terminée" : game.g.turn() === me ? "À toi de jouer" : "Attends le Fou…"}
           </small>

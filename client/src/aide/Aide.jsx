@@ -9,7 +9,9 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d }
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* plein */ } }
 
 // En haut de chaque écran : la barre « Comment ça marche » (1 phrase claire + « Voir en 3 étapes »).
-// On peut la replier ; elle se replie toute seule après 3 visites de l'écran. Plus de petits « ? ».
+// 1re et 2e visite d'un écran : barre ouverte. Ensuite : une toute petite pastille « Comment ça marche ? »
+// qui ne s'ouvre que si on la touche. Fermer la barre = pastille tout de suite.
+// Jamais pendant une partie, une leçon, un examen, ni dans le fil vidéo (sujetDe renvoie null ou "videos").
 export default function AideEcran({ path }) {
   const sujet = sujetDe(path)
   const [ouvert, setOuvert] = useState(false)
@@ -20,7 +22,7 @@ export default function AideEcran({ path }) {
     const visites = read("aideVisites", {})
     const n = (visites[sujet] ?? 0) + 1
     write("aideVisites", { ...visites, [sujet]: n })
-    setPlie(read("aidePliee", []).includes(sujet) || n > 3)
+    setPlie(read("aidePliee", []).includes(sujet) || n > 2)
   }, [sujet])
   if (!sujet || sujet === "videos") return null
   const a = AIDES[sujet]
@@ -32,8 +34,8 @@ export default function AideEcran({ path }) {
   return (
     <>
       {plie ? (
-        <button className="comprendre plie" onClick={() => plier(false)} aria-expanded="false">
-          <Icon name={a.icone} size={16} /> Comment ça marche ?
+        <button className="comprendre plie" onClick={() => setPlie(false)} aria-expanded="false">
+          Comment ça marche ?
         </button>
       ) : (
         <section className="comprendre" aria-label={`Comment ça marche : ${a.titre}`}>

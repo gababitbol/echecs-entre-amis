@@ -1305,7 +1305,7 @@ button.me-row:active { background: var(--surface-2); }
 .comprendre-txt strong { font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
 .comprendre-txt p { margin: 0 0 var(--space-2); font-size: 1rem; line-height: 1.4; font-weight: 600; }
 .comprendre-plier { position: absolute; top: var(--space-2); right: var(--space-2); display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
-.comprendre.plie { display: flex; align-items: center; gap: var(--space-2); width: auto; max-width: none; margin: max(var(--space-3), env(safe-area-inset-top)) auto 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font: inherit; font-size: var(--text-small); font-weight: 700; color: var(--accent); cursor: pointer; }
+.comprendre.plie { display: flex; align-items: center; width: auto; max-width: none; min-height: 0; margin: max(var(--space-2), env(safe-area-inset-top)) auto 0; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font: inherit; font-size: 0.72rem; font-weight: 700; color: var(--accent); cursor: pointer; opacity: 0.85; }
 .app-main > .comprendre + .tab-page, .app-main > .comprendre + .page { padding-top: var(--space-3); }
 .aide-head { display: flex; align-items: center; gap: var(--space-3); }
 .aide-head .sheet-title { margin: 0; }
@@ -1391,9 +1391,15 @@ body:has(.game-screen) .fou-bulle-zone { top: auto; bottom: calc(env(safe-area-i
 .diplome-canvas { width: 100%; max-width: 420px; aspect-ratio: 1080 / 1350; height: auto; margin: 0 auto; border-radius: var(--radius-md); box-shadow: var(--shadow-2); }
 
 /* ---------- Jouer (refonte du 7 déc.) : le Fou, 3 grandes cartes illustrées, mon bilan ---------- */
-.play-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-.play-reglages { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; padding: var(--space-1); border: 0; background: none; color: var(--text-2); cursor: pointer; }
-.play-reglages small { font-size: 0.72rem; font-weight: 700; }
+.play-sheet-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.play-sheet-head .sheet-title { margin: 0; }
+.play-sheet .play-art-icon { width: 56px; height: 56px; }
+.play-sheet-wait { display: grid; place-items: center; min-height: 160px; }
+.big-go { min-height: 56px; margin-top: var(--space-5); font-size: 1.1rem; font-weight: 800; }
+.fou-options .levels-list { gap: var(--space-2); }
+.pendule { margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--clock-bg); font-variant-numeric: tabular-nums; font-weight: 800; }
+.pendule.on { background: var(--clock-on-bg); color: var(--clock-on-text); }
+.pendule.urgent { background: var(--error); color: var(--white); }
 .play-hero { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0 var(--space-4); }
 .play-hero-fou { flex: none; animation: play-fou 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes play-fou { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
@@ -1468,3 +1474,5 @@ body:has(.game-screen) .fou-bulle-zone { top: auto; bottom: calc(env(safe-area-i
   .abo-3-carte li { display: flex; justify-content: space-between; gap: var(--space-2); }
   .abo-3-carte li.non { color: var(--text-3); }
 }
+/* Fenêtre « Jouer contre le Fou » : le gros bouton reste visible en bas */
+.fou-options .big-go { position: sticky; bottom: var(--space-2); box-shadow: 0 var(--space-2) var(--space-6) var(--overlay); }

@@ -16,20 +16,26 @@ const TIMES = [
   { id: "none", time: null, increment: null },
 ]
 
-// « Changer les réglages » : temps et couleur, puis création de la salle.
-export default function CreateRoom() {
-  const [color, setColor] = useState("random")
-  const [timeId, setTimeId] = useState("5+0")
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* plein */ } }
+
+// Les options d'une salle, déjà remplies (les derniers choix, sinon 5 min, couleur au hasard) :
+// on peut créer tout de suite sans rien toucher. Utilisé dans la fenêtre du bas de la page Jouer et sur /creer.
+export function RoomOptions() {
+  const last = read("salleChoix", {})
+  const [color, setColor] = useState(last.color ?? "random")
+  const [timeId, setTimeId] = useState(last.timeId ?? "5+0")
   const [busy, setBusy] = useState(false)
   const [slow, setSlow] = useState(false)
   const [error, setError] = useState(null)
   // options qui demandent l'accord des deux joueurs (ton ami confirme en arrivant)
-  const [fou, setFou] = useState(false)
-  const [jokers, setJokers] = useState(false)
+  const [fou, setFou] = useState(last.fou ?? false)
+  const [jokers, setJokers] = useState(last.jokers ?? false)
 
   async function create() {
     setBusy(true)
     setError(null)
+    write("salleChoix", { color, timeId, fou, jokers })
     const tc = TIMES.find((x) => x.id === timeId)
     try {
       const room = await createRoom({ color, time: tc.time, increment: tc.increment, fou, jokers }, () => setSlow(true))
@@ -42,10 +48,7 @@ export default function CreateRoom() {
   }
 
   return (
-    <main className="page tab-page">
-      <button className="back-btn" onClick={() => navigate("/jouer")}>← Jouer</button>
-      <h1 className="page-title">Réglages de la partie</h1>
-
+    <div className="room-options">
       <p className="label">{t("create.time")}</p>
       <div className="segmented four">
         {TIMES.map((x) => (
@@ -77,9 +80,19 @@ export default function CreateRoom() {
       </div>
 
       {error && <p className="error">{error}</p>}
-      <button className="btn primary wide create-btn" onClick={create} disabled={busy}>
-        {busy ? (slow ? "Le serveur se réveille…" : "Création…") : t("create.submit")}
+      <button className="btn primary wide big-go create-btn" onClick={create} disabled={busy}>
+        {busy ? (slow ? "Le serveur se réveille…" : "Création…") : "Créer la salle"}
       </button>
+    </div>
+  )
+}
+
+export default function CreateRoom() {
+  return (
+    <main className="page tab-page">
+      <button className="back-btn" onClick={() => navigate("/jouer")}>← Jouer</button>
+      <h1 className="page-title">Jouer avec un ami</h1>
+      <RoomOptions />
     </main>
   )
 }

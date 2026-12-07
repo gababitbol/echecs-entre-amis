@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { Link, navigate } from "../router.jsx"
 // Le module des salles (socket.io) est chargé seulement sur la page Jouer.
 const net = () => import("../net.js")
@@ -13,6 +13,10 @@ import { useUser, AccountCard } from "./Account.jsx"
 import { accountsReady } from "../account.js"
 import { getClub, freeLeft, freePerDay } from "../club.js"
 import Paywall from "../ui/Paywall.jsx"
+import Sheet from "../ui/Sheet.jsx"
+// chargés seulement à l'ouverture de la fenêtre (salles = socket.io, Fou = moteur)
+const RoomOptions = lazy(() => import("./CreateRoom.jsx").then((m) => ({ default: m.RoomOptions })))
+const FouOptions = lazy(() => import("./RobotGame.jsx").then((m) => ({ default: m.FouOptions })))
 
 // Les 5 onglets du site (barre en bas sur téléphone, à gauche sur ordinateur).
 export const TABS = [
@@ -89,35 +93,15 @@ const ilYa = (t) => {
   return j === 1 ? "hier" : `il y a ${j} jours`
 }
 export function PlayPage() {
-  const [busy, setBusy] = useState(false)
-  const [slow, setSlow] = useState(false)
-  const [error, setError] = useState(null)
+  // fenêtre du bas ouverte : "ami" (options de la salle) ou "fou" (niveau, couleur, temps)
+  const [sheet, setSheet] = useState(null)
   const b = bilan()
 
   useEffect(() => { net().then((m) => m.wakeServer()) }, [])
 
-  async function create() {
-    if (busy) return
-    setBusy(true)
-    setError(null)
-    try {
-      const room = await (await net()).createRoom({}, () => setSlow(true))
-      navigate(`/partie/${room.key}`)
-    } catch (e) {
-      setError(e.message)
-      setBusy(false)
-      setSlow(false)
-    }
-  }
-
   return (
     <main className="page tab-page play">
-      <header className="play-head">
-        <h1 className="page-title">Jouer</h1>
-        <button className="play-reglages" onClick={() => navigate("/creer")} aria-label="Réglages de la partie (temps, couleur)">
-          <Icon name="gear" size={24} /><small>Réglages</small>
-        </button>
-      </header>
+      <h1 className="page-title">Jouer</h1>
 
       <section className="play-hero">
         <FouImg humeur="moqueur" size={112} className="play-hero-fou" />
@@ -125,16 +109,15 @@ export function PlayPage() {
       </section>
 
       <div className="play-big-list">
-        <button className="play-big ami" onClick={create} disabled={busy}>
+        <button className="play-big ami" onClick={() => setSheet("ami")}>
           <span className="play-art" aria-hidden="true">
-            <span className="play-art-icon">{busy ? <span className="spinner" /> : <Icon name="handshake" size={44} />}</span>
+            <span className="play-art-icon"><Icon name="handshake" size={44} /></span>
           </span>
           <span className="play-big-txt">
             <strong>Jouer avec un ami</strong>
-            <small>{busy ? (slow ? "Le serveur se réveille, quelques secondes…" : "Création de la salle…") : "Tu reçois un code à 4 chiffres à lui envoyer."}</small>
+            <small>Tu reçois un code à 4 chiffres à lui envoyer.</small>
           </span>
         </button>
-        {error && <p className="error">{error}</p>}
 
         <button className="play-big rejoindre" onClick={() => navigate("/rejoindre")}>
           <span className="play-art" aria-hidden="true">
@@ -146,7 +129,7 @@ export function PlayPage() {
           </span>
         </button>
 
-        <button className="play-big fou" onClick={() => navigate("/robot")}>
+        <button className="play-big fou" onClick={() => setSheet("fou")}>
           <span className="play-art" aria-hidden="true"><FouImg humeur="mdr" size={104} /></span>
           <span className="play-big-txt">
             <strong>Jouer contre le Fou</strong>
@@ -174,6 +157,18 @@ export function PlayPage() {
       <button className="play-local" onClick={() => navigate("/local")}>
         <Icon name="phone" size={18} /> À deux sur ce téléphone
       </button>
+
+      {sheet && (
+        <Sheet label={sheet === "ami" ? "Jouer avec un ami" : "Jouer contre le Fou"} onClose={() => setSheet(null)}>
+          <div className="sheet-body play-sheet">
+            <div className="play-sheet-head">
+              {sheet === "ami" ? <span className="play-art-icon" aria-hidden="true"><Icon name="handshake" size={30} /></span> : <FouImg humeur="mdr" size={56} />}
+              <p className="sheet-title">{sheet === "ami" ? "Jouer avec un ami" : "Jouer contre le Fou"}</p>
+            </div>
+            <Suspense fallback={<div className="play-sheet-wait"><span className="spinner" /></div>}>{sheet === "ami" ? <RoomOptions /> : <FouOptions />}</Suspense>
+          </div>
+        </Sheet>
+      )}
     </main>
   )
 }

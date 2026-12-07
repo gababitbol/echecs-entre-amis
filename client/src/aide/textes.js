@@ -110,10 +110,9 @@ export const AVANTAGES = {
 export function sujetDe(path) {
   if (path === "/" || path.startsWith("/ecole")) return "videos"
   if (path === "/lecons") return "lecons"
-  if (path.startsWith("/carnet")) return "carnet"
-  if (path === "/robot/partie") return "jokers"
-  if (path.startsWith("/robot")) return "fou"
-  if (/^\/(jouer|creer|rejoindre|partie)/.test(path)) return "salles"
+  if (path === "/carnet" || path === "/carnet/") return "carnet"
+  if (path === "/robot") return "fou"
+  if (/^\/(jouer|creer|rejoindre)\/?$/.test(path)) return "salles"
   if (path === "/ceintures") return "ceintures"
   if (path === "/analyse") return "analyse"
   return null
