@@ -4,7 +4,7 @@
 
 ## VERROU
 <!-- ligne gérée par tools/relais/verrou.mjs : ne pas la reformuler -->
-VERROU: EN COURS : Claude | depuis 2026-12-07T16:14+02:00 | suivant: Claude
+VERROU: EN COURS : Claude | depuis 2026-12-07T16:29+02:00 | suivant: Claude
 
 - Prendre le verrou : `node tools/relais/verrou.mjs prendre Claude` (ou `Codex`).
 - Si le verrou a **plus de 2 h sans mise à jour**, l'autre peut le prendre (`node tools/relais/verrou.mjs etat` le dit).
@@ -33,20 +33,29 @@ VERROU: EN COURS : Claude | depuis 2026-12-07T16:14+02:00 | suivant: Claude
 - Rapports courts, en français simple.
 
 ## Budget ElevenLabs
-- Solde au 7 déc. 2026 soir : **≈ 12 325 crédits** (334 pour les 5 accroches, 170 + 158 pour la transition v7), dont **500 en réserve** → **≈ 11 825 utilisables** (≈ 11 leçons à ~1 100). Détail : `CREDITS-HUGO.md`.
+- Solde au 7 déc. 2026 soir : **≈ 12 040 crédits** (334 pour les 5 accroches, 170 + 158 pour la transition v7, 284 pour les voix de la banque d'accroches), dont **500 en réserve** → **≈ 11 540 utilisables** (≈ 11 leçons à ~1 100). Détail : `CREDITS-HUGO.md`.
 - +30 000 attendus le 15 déc. 2026 (report à confirmer). Tâche programmée « fou-du-roi-reprise-voix-15-dec ».
 
 ## Tâche en cours
 - ✅ Accroches : texte jamais hors écran (`videos/tools/verif-textes.py`, image par image), vérif à 0,1 / 1 / 2,5 / 4 s.
 - ✅ Modèle v7 : accroche de 6 s devant chaque vidéo réseaux (STOP ! par défaut, ou La fin d'abord). Voir MARQUE.md « Accroche de 6 s ». Exemple : `videos/out/modele-v7/mat-de-legal-short-stop.mp4`.
 - ✅ Transition accroche → leçon (1,2 s) : pièces qui glissent + vinyle de DJ à l'envers (`sfx/vinyle.wav`, généré par ElevenLabs), « On rembobine ! » du Fou, musique qui freine (`music/loop-frein.mp3`, fait par `videos/tools/musique-frein.py`), Hugo : « On reprend depuis le début. »
-- ⏸ Version STOP ! envoyée à Gabriel : production (option B) seulement après son OK.
+- ⏸ Transition en 3 temps (fige → rembobine en tournant → fondu) + 7 nouvelles accroches envoyées à Gabriel : **pas de production avant son OK sur les deux**.
 
 ## Reste à faire (dans l'ordre)
 1. Session option B : Fried Liver avec **STOP !** et Blackburne avec **La fin d'abord** (vidéos du test).
 2. Montrer à Gabriel le planning proposé (remplacer les brouillons du 9 déc. 18 h Fried Liver et du 10 déc. 18 h Blackburne) ; programmer seulement après son OK.
 3. 48 h après chaque publication (11 et 12 déc. 18 h) : comparer le taux de swipe des 3 premières secondes sur Metricool. La gagnante devient le modèle (MARQUE.md).
-4. Option B : les autres leçons avec STOP ! par défaut, dans le budget (500 crédits de réserve).
+4. Option B (après OK de Gabriel sur la transition ET les accroches) : les autres leçons, accroche choisie par la rotation, dans le budget (500 crédits de réserve).
+
+## Banque d'accroches (rotation + suivi)
+- 9 accroches de 6 s (`videos/src/Accroches.tsx`) : STOP !, La fin d'abord, Le coup interdit, Devine ! (A ou B), Le Fou contre toi, Avant / Après, Le piège en 1 image, Chrono, Le Fou provoque.
+- Choix automatique à la fabrication (`build-timeline.mjs --short`) : jamais la même deux vidéos de suite, chacune au plus 1 fois sur 5. Historique : `videos/accroches-historique.json`.
+- **À chaque vidéo publiée** : ajouter une ligne ci-dessous ; 48 h après, noter le taux de swipe des 3 premières secondes (Metricool, en %).
+- **Chaque lundi** : `node videos/tools/accroches-classement.mjs` → classement envoyé à Gabriel ; on garde les meilleures, on remplace les plus mauvaises (avec son OK).
+
+| Date | Vidéo | Accroche | Swipe 3 s (48 h) |
+|---|---|---|---|
 
 ## Notes de relecture
 _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
@@ -56,3 +65,4 @@ _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
 - 2026-12-07 Claude : 5 accroches rendues (334 crédits), page Jouer refaite, barre d'aide corrigée, déployé. En attente du choix de Gabriel.
 - 2026-12-07 Claude : Gabriel garde STOP ! et La fin d'abord ; modèle v7 fait, option B lancée.
 - 2026-12-07 Claude : transition v2 (vinyle, « On rembobine ! », musique qui freine, Fou de La fin d'abord ne cache plus le texte). En attente de l'OK de Gabriel.
+- 2026-12-07 Claude : transition en 3 temps + banque de 9 accroches avec rotation (284 crédits). En attente de l'OK de Gabriel.

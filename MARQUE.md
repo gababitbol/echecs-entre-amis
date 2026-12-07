@@ -123,3 +123,7 @@ Et pour le dessin : il ne cache jamais l'échiquier ni les sous-titres (dans les
 - Règles : ça bouge dès l'image 0, son fort à 0 s, le Fou en grand dès l'image 0, 6 mots max par écran, une question ou une promesse visible à 4 s, aucune fausse statistique.
 - Aucun texte ne sort de l'écran : `python3 tools/verif-textes.py "<id>-short:0-179"` (depuis `videos/`) doit dire OK.
 - Test en cours : STOP ! (Fried Liver, 9 déc. 18 h) contre La fin d'abord (Blackburne, 10 déc. 18 h). On compare le taux de swipe des 3 premières secondes après 48 h ; la gagnante devient la règle ici.
+
+### Banque d'accroches (7 déc. 2026)
+- Plus d'accroche unique : 9 accroches en rotation (jamais deux fois de suite, au plus 1 fois sur 5). Suivi et classement hebdo dans RELAIS.md.
+- Transition en 3 temps : tout se fige et le Fou dit « On rembobine ! » seul ; puis disque à l'envers + l'échiquier fait un tour, les pièces reviennent, ◀◀ ; puis fondu vers la leçon, la musique repart, Hugo enchaîne.

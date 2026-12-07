@@ -8,6 +8,7 @@ import path from "node:path"
 import { execFileSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import { Chess } from "../../server/node_modules/chess.js/dist/esm/chess.js"
+import { BANQUE, NOMS, choisirAccroche } from "./accroches-rotation.mjs"
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const id = process.argv[2]
@@ -131,12 +132,14 @@ const voiceTrack = []
 // voix isolée (accroche, phrases communes) → même forme que les voix de la leçon
 // En vidéo courte, la voix ElevenLabs (Hugo) dans public/voices-hugo/ si elle existe
 const VIVANT = script.vivant
-// Accroche de 6 s devant la vidéo réseaux (modèle) : --accroche=stop|fin, sinon vivant.accroche6s.type, sinon STOP !
+// Accroche de 6 s devant la vidéo réseaux : --accroche=<type de la banque>, sinon choisie par la rotation
+// (tools/accroches-rotation.mjs, notée dans accroches-historique.json ; --sans-noter pour un essai). --accroche=aucune : pas d'accroche.
 // (elle remplace alors la réplique d'ouverture vivant.fouAccroche : le Fou est déjà là dès l'image 0).
 const ACC_ARG = process.argv.find((a) => a.startsWith("--accroche="))?.split("=")[1]
-const TRANSITION_IMG = 36 // = TRANSITION dans src/Accroches.tsx
+const TRANSITION_IMG = 78 // = TRANSITION dans src/Accroches.tsx (fige 30 + rembobine 30 + fondu 18)
 let accrocheLien = null
-const ACC = SHORT && VIVANT?.pas && ACC_ARG !== "aucune" ? ACC_ARG ?? VIVANT.accroche6s?.type ?? "stop" : null
+if (ACC_ARG && ACC_ARG !== "aucune" && ACC_ARG !== "auto" && !BANQUE.includes(ACC_ARG)) throw new Error(`--accroche : ${ACC_ARG} inconnue (${BANQUE.join(", ")})`)
+const ACC = SHORT && VIVANT?.pas && ACC_ARG !== "aucune" ? ACC_ARG ?? "auto" : null
 function line(rel) {
   // vidéo vivante : ses propres phrases (« -vivant »), et la même voix partout
   if (VIVANT && fs.existsSync(path.join(ROOT, "public", `${rel}-vivant.mp3`))) rel = `${rel}-vivant`
@@ -188,8 +191,8 @@ if (PAS) {
     accrocheLien = { src: lien.src, dur: lien.dur }
     const finFou = (2 + lien.dur * FPS - TRANSITION_IMG) / FPS // fin de la réplique, en secondes de leçon
     const reprend = line("voices/_common/on-reprend")
-    say(reprend, Math.max(0.3, finFou + 0.2))
-    h0 = Math.max(0.3, finFou + 0.2) + reprend.dur + 0.15
+    say(reprend, Math.max(0.15, finFou + 0.2))
+    h0 = Math.max(0.15, finFou + 0.2) + reprend.dur + 0.15
   }
   const hook = hugo("pas-hook")
   say(hook, h0)
@@ -393,23 +396,55 @@ if (ACC) {
   const A6 = VIVANT.accroche6s ?? {}
   const pub = (rel) => ({ src: rel, dur: duration(path.join(ROOT, "public", rel)) })
   const voixFou = (nom) => [id, "_common"].map((d) => `voices-fou/${d}/${nom}.mp3`).find((rel) => fs.existsSync(path.join(ROOT, "public", rel)))
-  if (ACC === "stop") {
-    if (E < 0) throw new Error("accroche STOP ! : pas de coup « ?? » dans la leçon")
-    if (!A6.stop) throw new Error("accroche STOP ! : ajoute vivant.accroche6s.stop (ex. « Ne prends PAS cette dame ! ») dans le script")
-    if (!voixFou("stop")) throw new Error(`accroche STOP ! : voix manquante public/voices-fou/${id}/stop.mp3`)
+  const mate = g.isCheckmate()
+  const coup = (k) => plies[k]?.moves[0]
+  // la pièce qui va tout détruire : celle qui donne le dernier coup, retrouvée à sa case d'avant l'erreur
+  let heros = null
+  if (E >= 0) {
+    let sq = coup(plies.length - 1).to
+    for (let k = plies.length - 1; k >= E; k--) if (coup(k).to === sq) sq = coup(k).from
+    const pc = positions[E][sq]
+    const NOM = { P: "Ce pion", N: "Ce cavalier", B: "Ce fou", R: "Cette tour", Q: "Cette dame", K: "Ce roi" }
+    if (pc) heros = { sq, nom: NOM[pc[1]] }
   }
+  // DEVINE ! : l'autre coup proposé (vivant.accroche6s.devine, sinon reprendre la pièce qui vient de bouger, sinon une prise)
+  let autre = null
+  if (E >= 0) {
+    const g2 = new Chess()
+    for (const p of plies.slice(0, E)) g2.move(p.san)
+    const legaux = g2.moves({ verbose: true }).filter((m) => !(m.from === coup(E).from && m.to === coup(E).to))
+    const m = (A6.devine && legaux.find((x) => x.san === A6.devine)) || legaux.find((x) => E > 0 && x.to === coup(E - 1).to) || legaux.find((x) => x.captured) || legaux[0]
+    if (m) autre = { from: m.from, to: m.to }
+  }
+  const voixType = (t) => (t === "stop" ? voixFou("stop") : t === "fin" ? voixFou("on-rembobine") : `voices-fou/accroches/${t}.mp3`)
+  const ok = (t) => {
+    if (!fs.existsSync(path.join(ROOT, "public", voixType(t) ?? "-"))) return false
+    if (t === "fin" || t === "avantapres") return true
+    if (E < 0) return false
+    if (t === "stop") return !!A6.stop
+    if (t === "devine") return !!autre
+    if (t === "zoom") return !!heros
+    if (t === "chrono") return mate && !!coup(E + 1)
+    return true
+  }
+  const eligibles = BANQUE.filter(ok)
+  if (ACC !== "auto" && !ok(ACC)) throw new Error(`accroche ${ACC} impossible pour ${id} (coup « ?? », texte STOP ou voix manquants)`)
+  const TYPE = choisirAccroche(id, eligibles, { impose: ACC === "auto" ? null : ACC, noter: !process.argv.includes("--sans-noter") })
   data.accroche = {
-    type: ACC,
+    type: TYPE,
     duree: 6 * FPS,
     positions,
     flip: lesson.couleur === "noirs" || data.meta.couleur === "noirs",
     mat: roi?.square ?? "e8",
     coups: Math.ceil(plies.length / 2),
-    stop: ACC === "stop" ? { idx: E, from: plies[E].moves[0].from, to: plies[E].moves[0].to, texte: A6.stop.replace(/ ([!?])/g, "\u00a0$1") } : undefined,
-    voix: pub(ACC === "stop" ? voixFou("stop") : voixFou("on-rembobine")),
+    stop: E >= 0 ? { idx: E, from: coup(E).from, to: coup(E).to, texte: TYPE === "stop" ? A6.stop.replace(/ ([!?])/g, "\u00a0$1") : "" } : undefined,
+    autre: autre ?? undefined,
+    heros: heros ?? undefined,
+    gagne: coup(E + 1) ? { from: coup(E + 1).from, to: coup(E + 1).to } : undefined,
+    voix: pub(voixType(TYPE)),
     lien: accrocheLien ?? undefined,
   }
-  console.log(`accroche « ${ACC === "stop" ? "STOP !" : "La fin d'abord"} » (6 s) devant la vidéo`)
+  console.log(`accroche « ${NOMS[TYPE]} » (6 s) devant la vidéo`)
 }
 fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })
 fs.writeFileSync(path.join(ROOT, "src/data", `${outId}.json`), JSON.stringify(data, null, 1))

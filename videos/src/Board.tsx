@@ -216,7 +216,8 @@ export const Board: React.FC<{ data: LessonVideoData; size: number }> = ({ data,
     const squash = ply && mv && local >= ARRIVE - 2 ? 1 - 0.06 * Math.sin(land * Math.PI) : 1;
     // entrée des pièces au début : elles tombent une par une
     const order = (p.color === "w" ? 0 : 16) + (p.type === "p" ? 8 : 0);
-    const drop = spring({ frame: frame - start + 8 - order * 0.6, fps, config: { damping: 14, stiffness: 160 } });
+    // après une accroche de 6 s, les pièces sont déjà là (le rembobinage les a remises en place)
+    const drop = data.accroche ? 1 : spring({ frame: frame - start + 8 - order * 0.6, fps, config: { damping: 14, stiffness: 160 } });
     const taken = takenAt !== undefined ? interpolate(frame, [takenAt, takenAt + 3], [1, 0], clamp) : 1;
     const hit = takenAt !== undefined ? interpolate(frame, [takenAt, takenAt + 4, takenAt + 16], [0, 1, 0], clamp) : 0;
     // roi maté : il tombe
