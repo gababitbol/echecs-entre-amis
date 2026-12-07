@@ -22,11 +22,12 @@ fi
 # Fichiers lourds non suivis par git (voix, vidéos rendues, modules) : liens vers ceux du dossier principal.
 for d in videos/node_modules client/node_modules server/node_modules videos/public/voices videos/public/voices-hugo videos/voix-hugo-brut videos/out; do
   [ -e $REPO/$d ] && [ ! -e $WT/$d ] && ln -s $REPO/$d $WT/$d
+  grep -qx "/$d" $(git -C $WT rev-parse --git-path info/exclude) 2>/dev/null || echo "/$d" >> $(git -C $WT rev-parse --git-path info/exclude)
 done
 # RELAIS.md et ETAT.md à jour (ceux du dossier principal font foi) : copiés dans le dossier de Codex et commités.
 cp $REPO/RELAIS.md $WT/RELAIS.md; cp $REPO/ETAT.md $WT/ETAT.md 2>/dev/null
 git -C $WT add RELAIS.md ETAT.md && git -C $WT commit -q -m "relais : RELAIS.md et ETAT.md à jour" 2>/dev/null
-AVANT=$(md5 -q $REPO/RELAIS.md)
+AVANT=$(/sbin/md5 -q $REPO/RELAIS.md)
 
 cat > $LOGS/consigne-$STAMP.md <<EOF
 Lis RELAIS.md et ETAT.md, puis continue.
@@ -49,7 +50,7 @@ CODE=$?
 # Fin de Codex (travail fini ou limite atteinte) : on rend la main à Claude.
 # On ne recopie RELAIS.md / ETAT.md que si personne ne les a changés entre-temps dans le dossier principal ;
 # sinon la version de Codex est gardée à côté (RELAIS-codex.md, ETAT-codex.md) pour que Claude fusionne.
-if [ "$(md5 -q $REPO/RELAIS.md)" = "$AVANT" ]; then
+if [ "$(/sbin/md5 -q $REPO/RELAIS.md)" = "$AVANT" ]; then
   cp $WT/RELAIS.md $REPO/RELAIS.md; cp $WT/ETAT.md $REPO/ETAT.md 2>/dev/null
 else
   cp $WT/RELAIS.md $REPO/RELAIS-codex.md; cp $WT/ETAT.md $REPO/ETAT-codex.md 2>/dev/null
