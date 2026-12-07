@@ -130,6 +130,10 @@
    "tete": "moqueur",
    "cote": "g",
    "voix": "tu-vas-offrir-ta-dame"
+  },
+  "accroche6s": {
+   "type": "stop",
+   "stop": "Ne prends PAS cette dame !"
   }
  },
  "pause": 0.45

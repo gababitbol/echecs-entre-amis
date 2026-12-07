@@ -25,6 +25,8 @@ export type Ply = {
 export type Voice = { src: string; start: number; dur: number; text: string; ply?: number; words?: { w: string; s: number; e: number }[] };
 
 export type LessonVideoData = {
+  // accroche de 6 s devant la leçon (voir Accroches.tsx)
+  accroche?: import("./Accroches").AccrocheData;
   id: string;
   fps: number;
   durationInFrames: number;

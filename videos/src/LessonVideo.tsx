@@ -1,4 +1,5 @@
 import React from "react";
+import { AccrocheLecon } from "./Accroches";
 import { AbsoluteFill, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/Fraunces";
@@ -19,7 +20,19 @@ const END: Record<string, string> = {
   attaque: "ATTAQUE GAGNANTE",
 };
 
+// Accroche de 6 s (STOP ! ou La fin d'abord) placée devant la leçon quand data.accroche existe.
 export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
+  if (!data.accroche) return <LessonBody data={data} />;
+  const d = data.accroche.duree;
+  return (
+    <AbsoluteFill style={{ background: C.bg }}>
+      <Sequence durationInFrames={d} name="Accroche"><AccrocheLecon a={data.accroche} /></Sequence>
+      <Sequence from={d} name="Leçon"><LessonBody data={data} /></Sequence>
+    </AbsoluteFill>
+  );
+};
+
+const LessonBody: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: C.bg, fontFamily, color: C.text }}>

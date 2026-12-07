@@ -116,3 +116,10 @@ Et pour le dessin : il ne cache jamais l'échiquier ni les sous-titres (dans les
 - **Kit à ouvrir sur le téléphone :** https://claude.ai/artifact/X1cyTmGU3wLfez5gtjN7ZR (photo + textes à copier)
 - **Lien en bio :** l'adresse du site une fois en ligne (Render).
 - **Rythme :** 2 posts par jour (défi 10 h, vidéo 18 h), ordre conseillé dans `videos/out/posts.json` (champ `rang`).
+
+## Accroche de 6 s (modèle v7, 7 déc. 2026)
+- Chaque vidéo réseaux commence par une accroche de 6 s : **STOP !** par défaut (le Fou surgit, « Ne prends PAS … ! », la case piégée clignote), ou **La fin d'abord** (le mat, tampon « ÉCHEC ET MAT », rembobinage, « On rembobine ? »).
+- Réglage : `vivant.accroche6s` dans `videos/scripts/<id>.json` (`type` = `stop` ou `fin`, `stop` = la phrase du STOP), ou `--accroche=stop|fin` dans `build-timeline.mjs --short`. Voix du STOP : `videos/public/voices-fou/<id>/stop.mp3`.
+- Règles : ça bouge dès l'image 0, son fort à 0 s, le Fou en grand dès l'image 0, 6 mots max par écran, une question ou une promesse visible à 4 s, aucune fausse statistique.
+- Aucun texte ne sort de l'écran : `python3 tools/verif-textes.py "<id>-short:0-179"` (depuis `videos/`) doit dire OK.
+- Test en cours : STOP ! (Fried Liver, 9 déc. 18 h) contre La fin d'abord (Blackburne, 10 déc. 18 h). On compare le taux de swipe des 3 premières secondes après 48 h ; la gagnante devient la règle ici.

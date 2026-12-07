@@ -131,6 +131,10 @@ const voiceTrack = []
 // voix isolée (accroche, phrases communes) → même forme que les voix de la leçon
 // En vidéo courte, la voix ElevenLabs (Hugo) dans public/voices-hugo/ si elle existe
 const VIVANT = script.vivant
+// Accroche de 6 s devant la vidéo réseaux (modèle) : --accroche=stop|fin, sinon vivant.accroche6s.type, sinon STOP !
+// (elle remplace alors la réplique d'ouverture vivant.fouAccroche : le Fou est déjà là dès l'image 0).
+const ACC_ARG = process.argv.find((a) => a.startsWith("--accroche="))?.split("=")[1]
+const ACC = SHORT && VIVANT?.pas && ACC_ARG !== "aucune" ? ACC_ARG ?? VIVANT.accroche6s?.type ?? "stop" : null
 function line(rel) {
   // vidéo vivante : ses propres phrases (« -vivant »), et la même voix partout
   if (VIVANT && fs.existsSync(path.join(ROOT, "public", `${rel}-vivant.mp3`))) rel = `${rel}-vivant`
@@ -170,7 +174,7 @@ if (PAS) {
   // Le Fou ouvre la vidéo (dans les 3 premières secondes) : il saute dans la bande du haut et se moque du piège,
   // avec SA voix ; l'accroche d'Hugo vient juste après. Modèle obligatoire pour toutes les vidéos (vivant.fouAccroche).
   let h0 = 0.2
-  if (VIVANT.fouAccroche) {
+  if (VIVANT.fouAccroche && !ACC) {
     const fv = fou(VIVANT.fouAccroche.voix)
     fouVoix.accroche = { src: fv.src, start: 0.35, dur: fv.dur }
     h0 = 0.35 + fv.dur + 0.2
@@ -365,6 +369,34 @@ if (VIVANT) {
       return { at, texte: x.texte, tete: x.tete, cote: x.cote, voix: v, duree: v ? Math.max(72, v.start + v.dur + 20 - at) : undefined }
     })],
   }
+}
+if (ACC) {
+  // positions de départ, puis après chaque coup (pour le rembobinage et la position du STOP)
+  const g = new Chess()
+  const snap = () => Object.fromEntries(g.board().flat().filter(Boolean).map((x) => [x.square, x.color + x.type.toUpperCase()]))
+  const positions = [snap()]
+  for (const p of plies) { g.move(p.san); positions.push(snap()) }
+  const roi = g.board().flat().find((x) => x && x.type === "k" && x.color === g.turn())
+  const E = plies.findIndex((p) => p.mark === "??")
+  const A6 = VIVANT.accroche6s ?? {}
+  const pub = (rel) => ({ src: rel, dur: duration(path.join(ROOT, "public", rel)) })
+  const voixFou = (nom) => [id, "_common"].map((d) => `voices-fou/${d}/${nom}.mp3`).find((rel) => fs.existsSync(path.join(ROOT, "public", rel)))
+  if (ACC === "stop") {
+    if (E < 0) throw new Error("accroche STOP ! : pas de coup « ?? » dans la leçon")
+    if (!A6.stop) throw new Error("accroche STOP ! : ajoute vivant.accroche6s.stop (ex. « Ne prends PAS cette dame ! ») dans le script")
+    if (!voixFou("stop")) throw new Error(`accroche STOP ! : voix manquante public/voices-fou/${id}/stop.mp3`)
+  }
+  data.accroche = {
+    type: ACC,
+    duree: 6 * FPS,
+    positions,
+    flip: lesson.couleur === "noirs" || data.meta.couleur === "noirs",
+    mat: roi?.square ?? "e8",
+    coups: Math.ceil(plies.length / 2),
+    stop: ACC === "stop" ? { idx: E, from: plies[E].moves[0].from, to: plies[E].moves[0].to, texte: A6.stop.replace(/ ([!?])/g, "\u00a0$1") } : undefined,
+    voix: pub(ACC === "stop" ? voixFou("stop") : voixFou("on-rembobine")),
+  }
+  console.log(`accroche « ${ACC === "stop" ? "STOP !" : "La fin d'abord"} » (6 s) devant la vidéo`)
 }
 fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })
 fs.writeFileSync(path.join(ROOT, "src/data", `${outId}.json`), JSON.stringify(data, null, 1))

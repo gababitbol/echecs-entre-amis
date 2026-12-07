@@ -16,7 +16,7 @@ export const RemotionRoot: React.FC = () => (
         key={data.id}
         id={data.id}
         component={LessonVideo}
-        durationInFrames={data.durationInFrames}
+        durationInFrames={data.durationInFrames + (data.accroche?.duree ?? 0)}
         fps={data.fps}
         width={1080}
         height={1920}

@@ -4,7 +4,7 @@
 
 ## VERROU
 <!-- ligne gérée par tools/relais/verrou.mjs : ne pas la reformuler -->
-VERROU: LIBRE | depuis 2026-12-07T15:08+02:00 | suivant: Claude
+VERROU: EN COURS : Claude | depuis 2026-12-07T15:30+02:00 | suivant: Claude
 
 - Prendre le verrou : `node tools/relais/verrou.mjs prendre Claude` (ou `Codex`).
 - Si le verrou a **plus de 2 h sans mise à jour**, l'autre peut le prendre (`node tools/relais/verrou.mjs etat` le dit).
@@ -37,18 +37,15 @@ VERROU: LIBRE | depuis 2026-12-07T15:08+02:00 | suivant: Claude
 - +30 000 attendus le 15 déc. 2026 (report à confirmer). Tâche programmée « fou-du-roi-reprise-voix-15-dec ».
 
 ## Tâche en cours
-Gros prompt du 7 déc. 2026 : tout est fait, on attend Gabriel.
-- ✅ Partie 0 : vidéos du site réparées, `npm run deploy` (vérif 3 vidéos + retour arrière auto).
-- ✅ Partie 1 : relais (RELAIS.md, AGENTS.md, CLAUDE.md, tools/relais/, tick 30 min, tâche « Relais : reprise Claude »).
-- ✅ Partie 2 : 5 accroches de 6 s (mat de Légal) rendues : `videos/out/accroches/accroche-*.mp4` (code : `videos/src/Accroches.tsx`, compositions `accroche-1…5`). Voix : `videos/public/voices-fou/accroches/`.
-- ✅ Partie 3 : barre d'aide (2 visites puis pastille), page Jouer sans roue dentée, fenêtres du bas ami / Fou (avec pendule). En ligne, tests 36/36.
+- ✅ Accroches : texte jamais hors écran (`videos/tools/verif-textes.py`, image par image), vérif à 0,1 / 1 / 2,5 / 4 s.
+- ✅ Modèle v7 : accroche de 6 s devant chaque vidéo réseaux (STOP ! par défaut, ou La fin d'abord). Voir MARQUE.md « Accroche de 6 s ». Exemple : `videos/out/modele-v7/mat-de-legal-short-stop.mp4`.
+- ▶ Option B lancée dans une session Claude à part (« Option B v7 ») : d'abord les 2 vidéos du test, puis la suite avec STOP !.
 
 ## Reste à faire (dans l'ordre)
-1. **Gabriel choisit 2 accroches** parmi les 5 (attendre sa réponse, ne rien publier).
-2. Mettre ces 2 accroches dans le modèle (template Remotion : `videos/src/Vivant.tsx` + `tools/build-timeline.mjs`), les adapter à 2 pièges différents.
-3. Préparer les 2 vidéos, montrer le planning à Gabriel avant toute programmation Metricool (1-2 par jour).
-4. 48 h après publication : comparer le taux de swipe des 3 premières secondes sur Metricool. La gagnante devient le modèle, et la règle va dans MARQUE.md.
-5. Seulement après : option B (vidéos v2 Hugo + Fou), dans le budget.
+1. Session option B : Fried Liver avec **STOP !** et Blackburne avec **La fin d'abord** (vidéos du test).
+2. Montrer à Gabriel le planning proposé (remplacer les brouillons du 9 déc. 18 h Fried Liver et du 10 déc. 18 h Blackburne) ; programmer seulement après son OK.
+3. 48 h après chaque publication (11 et 12 déc. 18 h) : comparer le taux de swipe des 3 premières secondes sur Metricool. La gagnante devient le modèle (MARQUE.md).
+4. Option B : les autres leçons avec STOP ! par défaut, dans le budget (500 crédits de réserve).
 
 ## Notes de relecture
 _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
@@ -56,3 +53,4 @@ _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
 ## Journal
 - 2026-12-07 14:50 Claude : vidéos réparées + relais mis en place.
 - 2026-12-07 Claude : 5 accroches rendues (334 crédits), page Jouer refaite, barre d'aide corrigée, déployé. En attente du choix de Gabriel.
+- 2026-12-07 Claude : Gabriel garde STOP ! et La fin d'abord ; modèle v7 fait, option B lancée.
