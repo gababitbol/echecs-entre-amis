@@ -21,7 +21,7 @@ export function phases(data: LessonVideoData) {
     board: data.scenes.boardStart,
     intro: data.vivant?.introFin ?? first,
     // le piège commence au coup qui le tend (juste avant l'erreur)
-    piege: ei > 0 ? data.plies[ei - 1].start : err ? err.start : Math.round((first + data.scenes.outroStart) / 2),
+    piege: data.vivant?.piege ?? (ei > 0 ? data.plies[ei - 1].start : err ? err.start : Math.round((first + data.scenes.outroStart) / 2)),
     climax: err ? err.start : Math.round((data.scenes.boardStart + data.scenes.outroStart) / 2),
     atoi: think ? [think.think!, think.start] as const : null,
     mate: mate.start + T(data, mate).ARRIVE,
@@ -133,7 +133,9 @@ export const TitreBande: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const enter = spring({ frame: frame - 3, fps, config: { damping: 10, stiffness: 160 } });
   const shrink = interpolate(frame, [fin, fin + 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const gros = (v.gros ?? []).some((g) => frame >= g.at - 4 && frame < g.fin + 6);
-  const hide = interpolate(frame, [data.scenes.outroStart, data.scenes.outroStart + 12], [1, 0], clamp) * (gros ? 0 : 1);
+  const hide = interpolate(frame, [data.scenes.outroStart, data.scenes.outroStart + 12], [1, 0], clamp) * (gros ? 0 : 1)
+    // pas à pas : après l'accroche, le haut de l'écran sert au nom du coup en gros
+    * (data.pas ? interpolate(frame, [fin, fin + 10], [1, 0], clamp) : 1);
   return (
     <div style={{ position: "absolute", left: 30, right: 30, top: interpolate(shrink, [0, 1], [92, 96]), textAlign: "center", opacity: Math.min(1, enter * 1.4) * hide, zIndex: 20 }}>
       <div style={{ display: "inline-block", fontSize: 30, fontWeight: 800, letterSpacing: 3, color: DARK, background: GOLD, padding: "6px 20px", borderRadius: 999, marginBottom: 10 }}>
@@ -166,8 +168,10 @@ export const GrosTexte: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   );
 };
 
-// Le Fou DÉBARQUE : grand (plus d'1/3 de l'écran), il saute depuis le côté, dit sa phrase, et repart.
+// Le Fou DÉBARQUE dans la bande vide en haut (au-dessus de l'échiquier) : il ne cache jamais le plateau
+// ni les sous-titres. Il saute depuis le côté, dit sa phrase dans une bulle, et repart.
 export const FOU_DUREE = 72;
+const ZONE = 256; // hauteur de la bande libre au-dessus du bandeau du joueur (qui commence à 264)
 export const FouDebarque: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -177,27 +181,24 @@ export const FouDebarque: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const r = list[k];
   const f = frame - r.at;
   const gauche = (r.cote ?? (k % 2 ? "d" : "g")) === "g";
-  const H = 720;
-  // saut d'entrée (arc), petit rebond à l'arrivée, puis sortie en sautant
   const inP = interpolate(f, [0, 11], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const outP = interpolate(f, [FOU_DUREE - 11, FOU_DUREE], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
-  const x = (1 - inP) * -620 + outP * -620;
-  const arc = -Math.sin(inP * Math.PI) * 220 - Math.sin(outP * Math.PI) * 180;
+  const x = (1 - inP) * -300 + outP * -300;
   const land = spring({ frame: f - 11, fps, config: { damping: 6, stiffness: 260 } });
-  const squash = f >= 11 && f < FOU_DUREE - 11 ? interpolate(land, [0, 1], [0.86, 1]) : 1;
+  const squash = f >= 11 && f < FOU_DUREE - 11 ? interpolate(land, [0, 1], [0.9, 1]) : 1;
   const bulle = spring({ frame: f - 8, fps, config: { damping: 9, stiffness: 200 } }) * (1 - outP);
-  const side: React.CSSProperties = gauche ? { left: -20 + x } : { right: -20 + x };
+  const side: React.CSSProperties = gauche ? { left: x } : { right: x };
   return (
-    <>
-      <div style={{ position: "absolute", bottom: 70, ...side, zIndex: 45, translate: `0px ${arc}px`, rotate: `${(gauche ? 1 : -1) * (1 - inP + outP) * 18}deg`, transformOrigin: "bottom center", scale: `1 ${squash}` }}>
-        <FouPerso tete={r.tete ?? "moqueur"} frame={frame} size={H} flip={!gauche} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: ZONE, overflow: "hidden", zIndex: 45 }}>
+      <div style={{ position: "absolute", top: 6, ...side, rotate: `${(gauche ? 1 : -1) * (1 - inP + outP) * 14}deg`, transformOrigin: "bottom center", scale: `1 ${squash}` }}>
+        <FouPerso tete={r.tete ?? "moqueur"} frame={frame} size={330} flip={!gauche} />
       </div>
-      <div style={{ position: "absolute", top: 1010, ...(gauche ? { left: 300 } : { right: 300 }), zIndex: 46, maxWidth: 560, background: "#fff", color: DARK, fontSize: 62, fontWeight: 800, lineHeight: 1.05,
-        padding: "22px 34px", borderRadius: 40, [gauche ? "borderBottomLeftRadius" : "borderBottomRightRadius"]: 6, border: `6px solid ${GOLD}`,
-        scale: String(bulle), transformOrigin: gauche ? "left bottom" : "right bottom", boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}>
+      <div style={{ position: "absolute", top: 48, ...(gauche ? { left: 250 } : { right: 250 }), maxWidth: 560, background: "#fff", color: DARK, fontSize: 60, fontWeight: 800, lineHeight: 1.05,
+        padding: "20px 34px", borderRadius: 40, [gauche ? "borderBottomLeftRadius" : "borderBottomRightRadius"]: 6, border: `6px solid ${GOLD}`,
+        scale: String(bulle), transformOrigin: gauche ? "left bottom" : "right bottom", boxShadow: "0 14px 36px rgba(0,0,0,0.5)" }}>
         {r.texte}
       </div>
-    </>
+    </div>
   );
 };
 
@@ -268,6 +269,31 @@ export const Fin: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       {titre}
       {corps}
       {marque}
+    </div>
+  );
+};
+
+// Pas à pas : le nom du coup en gros en haut (« 1. e4 »), le temps du coup. S'efface sous les gros textes et le Fou.
+export const GrosCoup: React.FC<{ data: LessonVideoData }> = ({ data }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  let idx = -1;
+  for (const [i, p] of data.plies.entries()) if (frame >= p.start) idx = i;
+  if (idx < 0 || frame >= data.scenes.outroStart) return null;
+  const p = data.plies[idx];
+  const occupe = (data.vivant!.gros ?? []).some((g) => frame >= g.at - 4 && frame < g.fin + 6) || (data.vivant!.reactions ?? []).some((r) => frame >= r.at - 4 && frame < r.at + FOU_DUREE + 4);
+  const s = spring({ frame: frame - p.start, fps, config: { damping: 12, stiffness: 200 } });
+  const out = interpolate(frame, [p.start + p.hold - 6, p.start + p.hold], [1, 0], clamp) * (occupe ? 0 : 1);
+  const blanc = p.color === "w";
+  return (
+    <div style={{ position: "absolute", left: 30, right: 30, top: 58, height: 190, display: "flex", alignItems: "center", justifyContent: "center", gap: 26, zIndex: 25, opacity: Math.min(1, s * 1.4) * out }}>
+      <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: 3, padding: "8px 20px", borderRadius: 999, background: blanc ? "#f3efe6" : "#1b3328", color: blanc ? DARK : "#f3efe6", border: `3px solid ${GOLD}` }}>
+        {blanc ? "BLANCS" : "NOIRS"}
+      </span>
+      <span style={{ fontSize: 132, fontWeight: 800, lineHeight: 1, letterSpacing: -2, color: p.mark === "??" ? C.danger : p.mark === "!" || p.mate ? GOLD : C.text,
+        scale: String(interpolate(s, [0, 1], [1.5, 1])), textShadow: "0 8px 30px rgba(0,0,0,0.6)" }}>
+        {p.label}
+      </span>
     </div>
   );
 };

@@ -28,8 +28,8 @@ test("B · chaque leçon est dans une seule ceinture, et toutes y sont", () => {
 test("C · la copie des scripts Node suit le programme", () => {
   for (const n of Object.keys(programme)) assert.deepEqual(CEINTURES_LECONS[n], programme[n], `ceinture ${n}`)
 })
-test("D · au moins 9 positions d'examen vérifiées par ceinture", () => {
+test("D · au moins 40 positions d'examen par ceinture (leçons + puzzles Lichess)", () => {
   const pos = JSON.parse(fs.readFileSync(path.join(client, "src/ceintures/positions.json"), "utf8"))
-  for (let n = 1; n <= 7; n++) assert.ok(pos.filter((p) => p.n === n).length >= 9, `ceinture ${n}`)
+  for (let n = 1; n <= 7; n++) assert.ok(pos.filter((p) => p.n === n).length >= 40, `ceinture ${n}`)
   for (const p of pos) assert.ok(p.fen && /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(p.uci) && p.san, p.lecon)
 })

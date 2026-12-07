@@ -8,11 +8,9 @@ import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
 import LessonTile from "./LessonTile.jsx"
 import Icon from "./Icons.jsx"
-import { ProgressBar } from "../ui/Progress.jsx"
 import { useUser, AccountCard } from "./Account.jsx"
 import { accountsReady } from "../account.js"
 import { getClub, freeLeft, freePerDay } from "../club.js"
-import { peutAcceder } from "../abonnement.js"
 import Paywall from "../ui/Paywall.jsx"
 
 // Les 5 onglets du site (barre en bas sur téléphone, à gauche sur ordinateur).
@@ -170,90 +168,3 @@ export function PlayPage() {
   )
 }
 
-// Les ceintures, comme au judo. En attendant les examens, la ceinture suit ta vraie
-// progression : leçons regardées et cartes du carnet gagnées (audit U6).
-export const BELTS = [
-  { n: 1, name: "Blanche", lessons: 0, cards: 0 },
-  { n: 2, name: "Jaune", lessons: 5, cards: 1 },
-  { n: 3, name: "Orange", lessons: 10, cards: 3 },
-  { n: 4, name: "Verte", lessons: 18, cards: 7 },
-  { n: 5, name: "Bleue", lessons: 26, cards: 12 },
-  { n: 6, name: "Marron", lessons: 34, cards: 20 },
-  { n: 7, name: "Noire", lessons: lessons.length, cards: 30 },
-]
-
-export function beltProgress() {
-  const progress = getProgress()
-  const book = getBook()
-  const seen = lessons.filter((l) => progress[l.id]?.vu).length
-  const cards = lessons.filter((l) => cardState(book[l.id]).maitrisee).length // ceintures : cartes maîtrisées (3 étoiles)
-  let current = BELTS[0]
-  // au-delà de ce que l'offre ouvre (Gratuit/Élève : jaune), la ceinture se passe en examen (Club)
-  for (const b of BELTS) if (seen >= b.lessons && cards >= b.cards && peutAcceder("ceinturesMax", { niveau: b.n })) current = b
-  const next = BELTS.find((b) => b.n === current.n + 1)
-  const ratio = next
-    ? Math.min(1, (Math.min(seen, next.lessons) / Math.max(1, next.lessons) + Math.min(cards, next.cards) / Math.max(1, next.cards)) / 2)
-    : 1
-  return { seen, cards, current, next, ratio }
-}
-
-export function BeltsPage() {
-  const { seen, cards, current, next, ratio } = beltProgress()
-  // Sans le Club : on voit tout le programme, mais la ceinture orange et les suivantes se passent en examen (Club).
-  const bloquee = next && !peutAcceder("ceinturesMax", { niveau: next.n })
-  const nextLesson = lessons.find((l) => !getProgress()[l.id]?.vu) ?? lessons[0]
-  return (
-    <main className="page tab-page belts">
-      <h1 className="page-title">Ceintures</h1>
-      <section className="belt-hero" style={{ "--belt": `var(--belt-${current.n})` }}>
-        <span className="belt-knot" aria-hidden="true" />
-        <div>
-          <small>Ta ceinture</small>
-          <strong>{current.name}</strong>
-        </div>
-      </section>
-
-      {bloquee ? (
-        <section className="belt-next">
-          <Paywall compact fonctionnalite="ceinturesMax" contexte={{ niveau: next.n }} onLater={() => navigate(`/ecole/${nextLesson.id}`)} laterLabel="Continuer les leçons" />
-        </section>
-      ) : next ? (
-        <section className="belt-next">
-          <p>Prochaine : <strong>ceinture {next.name.toLowerCase()}</strong></p>
-          <ProgressBar value={ratio} label={`Progression vers la ceinture ${next.name.toLowerCase()}`} />
-          <ul className="belt-goals">
-            <li className={seen >= next.lessons ? "done" : ""}>{Math.min(seen, next.lessons)}/{next.lessons} leçons regardées</li>
-            <li className={cards >= next.cards ? "done" : ""}>{Math.min(cards, next.cards)}/{next.cards} carte{next.cards > 1 ? "s" : ""} du carnet gagnée{next.cards > 1 ? "s" : ""}</li>
-          </ul>
-          <Link to={`/ecole/${nextLesson.id}`} className="btn primary wide">Prochaine leçon : {nextLesson.nom}</Link>
-        </section>
-      ) : (
-        <p className="belt-next">Ceinture noire : tu as tout vu. Bravo !</p>
-      )}
-
-      <ol className="belt-list">
-        {BELTS.map((b) => (
-          <li key={b.n} className={`${b.n <= current.n ? "got" : ""} ${peutAcceder("ceinturesMax", { niveau: b.n }) ? "" : "locked"}`} style={{ "--belt": `var(--belt-${b.n})` }}>
-            <span className="belt-swatch" aria-hidden="true" />
-            <span className="belt-name">{b.name}</span>
-            <small>{b.n === 1 ? "Au départ" : `${b.lessons} leçons · ${b.cards} carte${b.cards > 1 ? "s" : ""}`}{!peutAcceder("ceinturesMax", { niveau: b.n }) && " · examen Club"}</small>
-          </li>
-        ))}
-      </ol>
-      <p className="belt-note">Dans le Club : un examen pour chaque ceinture, et un diplôme à la clé (bientôt).</p>
-    </main>
-  )
-}
-
-export function AnalysisPage() {
-  return (
-    <main className="page tab-page">
-      <h1 className="page-title">Analyse</h1>
-      <FouEmpty
-        title="Donne-moi ton pseudo, je te dis pourquoi tu perds."
-        text="Bientôt, le Fou lira tes parties Lichess ou Chess.com et te montrera tes erreurs qui reviennent."
-        action={<Link to="/" className="btn primary wide">En attendant, une vidéo</Link>}
-      />
-    </main>
-  )
-}

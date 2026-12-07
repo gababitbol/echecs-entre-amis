@@ -56,38 +56,59 @@
   "edgeVoice": "fr-FR-VivienneMultilingualNeural",
   "rate": "+0%",
   "vivant": {
-    "hookShort": "On t'offre la dame. Si tu la prends… tu es mat en deux coups. Regarde bien.",
+    "hookShort": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
     "voixEdge": false,
     "reactions": {
-      "8": {
-        "texte": "Il lâche sa dame ?!",
-        "tete": "choque"
-      },
-      "9": {
-        "texte": "Gourmand…",
-        "tete": "moqueur"
+      "11": {
+        "texte": "Coincé !",
+        "tete": "moqueur",
+        "cote": "g"
       },
       "12": {
-        "texte": "Rideau ! Ha ha !",
-        "tete": "mdr"
+        "texte": "Rideau !",
+        "tete": "mdr",
+        "cote": "d"
       }
     },
     "fin": "question",
-    "question": "Tu as les noirs. On t'offre la dame. Tu la prends ?",
+    "question": "Et si c'est toi qui as les noirs ? On t'offre la dame : tu la prends ?",
     "titre": "LE MAT DE LÉGAL",
     "enjeu": [
+      "TOI : les blancs",
       "Tu offres ta dame…",
-      "S'ils la prennent :",
       "MAT EN 2 COUPS"
     ],
     "enjeuShort": [
-      "On t'offre la dame…",
-      "Si tu la prends :",
+      "TOI : les blancs",
+      "Tu offres ta dame…",
       "MAT EN 2 COUPS"
     ],
     "gros": {
       "8": "PIÈGE !",
       "9": "LA DAME EST EMPOISONNÉE"
+    },
+    "pas": {
+      "hook": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
+      "piege": "Et là… regarde bien.",
+      "cle": 8,
+      "coups": {
+        "0": "e4 : on prend le centre.",
+        "1": "Les noirs font pareil : e5.",
+        "2": "Le cavalier sort et attaque le pion e5.",
+        "3": "d6 : les noirs protègent leur pion.",
+        "4": "Le fou vise f7, le point faible des noirs.",
+        "5": "Le fou noir cloue notre cavalier contre la dame.",
+        "6": "On sort l'autre cavalier, tranquillement.",
+        "7": "g6 ? Les noirs perdent un temps.",
+        "8": "Le cavalier prend e5… et on laisse notre dame en prise. Exprès !",
+        "9": "Les noirs prennent la dame. Erreur fatale !",
+        "10": "Le fou prend f7 : échec au roi !",
+        "11": "Le roi n'a qu'une case : e7.",
+        "12": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée."
+      },
+      "outro": "Et si c'est toi qui as les noirs ? On t'offre la dame : surtout, ne la prends pas ! Reprends le cavalier, tu ne perds qu'un pion.",
+      "minSite": 3.6,
+      "minShort": 3.0
     }
   },
   "pause": 0.45

@@ -6,8 +6,10 @@ import { C, LessonVideoData, Piece } from "./types";
 //   0 → ANTIC   la pièce qui va jouer s'allume et se soulève, son trajet apparaît en pointillés
 //   ANTIC → ARRIVE   elle glisse jusqu'à sa case
 // tempo = 2 pour la version lente (×0,5) : les pièces bougent deux fois moins vite, la voix ne change pas
-export const T = (data: { tempo?: number }, ply?: { hold: number }) => {
+export const T = (data: { tempo?: number; pas?: boolean }, ply?: { hold: number }) => {
   const f = data.tempo ?? 1;
+  // pas à pas : la flèche a le temps d'apparaître (0,7 s) avant que la pièce glisse
+  if (data.pas) return { ANTIC: 22, MOVE_FRAMES: 22, ARRIVE: 44 };
   let ANTIC = Math.round(10 * f);
   let MOVE_FRAMES = Math.round(22 * f);
   // coup très court (avance rapide des vidéos courtes) : l'animation se resserre pour tenir dedans

@@ -1,8 +1,9 @@
 {
  "id": "mat-de-legal",
  "tempo": 1,
+ "pas": true,
  "fps": 30,
- "durationInFrames": 2762,
+ "durationInFrames": 2430,
  "meta": {
   "nom": "Le mat de Légal",
   "accroche": "Sacrifier sa dame pour mater",
@@ -15,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 0,
-  "outroStart": 2403
+  "outroStart": 2165
  },
  "pieces": [
   {
@@ -235,8 +236,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 316,
-   "hold": 45
+   "start": 134,
+   "hold": 114
   },
   {
    "san": "e5",
@@ -261,8 +262,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 361,
-   "hold": 45
+   "start": 247,
+   "hold": 123
   },
   {
    "san": "Nf3",
@@ -287,8 +288,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 406,
-   "hold": 45
+   "start": 370,
+   "hold": 147
   },
   {
    "san": "d6",
@@ -313,8 +314,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 451,
-   "hold": 194
+   "start": 517,
+   "hold": 139
   },
   {
    "san": "Bc4",
@@ -339,8 +340,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 644,
-   "hold": 202
+   "start": 656,
+   "hold": 151
   },
   {
    "san": "Bg4",
@@ -370,8 +371,8 @@
     ]
    ],
    "mark": null,
-   "start": 846,
-   "hold": 175
+   "start": 807,
+   "hold": 144
   },
   {
    "san": "Nc3",
@@ -396,8 +397,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1022,
-   "hold": 45
+   "start": 952,
+   "hold": 129
   },
   {
    "san": "g6",
@@ -422,8 +423,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1067,
-   "hold": 192
+   "start": 1081,
+   "hold": 126
   },
   {
    "san": "Nxe5",
@@ -457,8 +458,8 @@
     ]
    ],
    "mark": null,
-   "start": 1259,
-   "hold": 255
+   "start": 1300,
+   "hold": 195
   },
   {
    "san": "Bxd1",
@@ -483,8 +484,8 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 1514,
-   "hold": 219
+   "start": 1496,
+   "hold": 152
   },
   {
    "san": "Bxf7+",
@@ -514,9 +515,8 @@
     ]
    ],
    "mark": "!",
-   "think": 1733,
-   "start": 1835,
-   "hold": 209
+   "start": 1648,
+   "hold": 148
   },
   {
    "san": "Ke7",
@@ -541,8 +541,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 2043,
-   "hold": 57
+   "start": 1795,
+   "hold": 135
   },
   {
    "san": "Nd5#",
@@ -576,871 +576,944 @@
     ]
    ],
    "mark": null,
-   "start": 2100,
-   "hold": 303
+   "start": 1931,
+   "hold": 235
   }
  ],
  "voices": [
   {
-   "src": "voices/mat-de-legal/00-intro.mp3",
-   "start": 18,
-   "dur": 288,
-   "text": "Tu as les blancs. Dans quelques coups, tu vas offrir ta dame. Si les noirs la prennent… ils sont mat en deux coups. Regarde bien.",
+   "src": "voices-hugo/mat-de-legal/pas-hook.mp3",
+   "start": 6,
+   "dur": 119,
+   "text": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
    "words": [
     {
-     "w": "Tu",
-     "s": 3,
-     "e": 8
-    },
-    {
-     "w": "as",
-     "s": 8,
-     "e": 10
-    },
-    {
-     "w": "les",
-     "s": 11,
-     "e": 14
-    },
-    {
-     "w": "blancs.",
-     "s": 15,
-     "e": 24
-    },
-    {
-     "w": "Dans",
-     "s": 44,
-     "e": 51
-    },
-    {
-     "w": "quelques",
-     "s": 52,
-     "e": 62
-    },
-    {
-     "w": "coups,",
-     "s": 62,
-     "e": 70
-    },
-    {
-     "w": "tu",
-     "s": 77,
-     "e": 81
-    },
-    {
-     "w": "vas",
-     "s": 81,
-     "e": 86
-    },
-    {
-     "w": "offrir",
-     "s": 86,
-     "e": 97
-    },
-    {
-     "w": "ta",
-     "s": 97,
-     "e": 101
-    },
-    {
-     "w": "dame.",
-     "s": 101,
-     "e": 114
-    },
-    {
-     "w": "Si",
-     "s": 134,
-     "e": 142
-    },
-    {
-     "w": "les",
-     "s": 142,
-     "e": 146
-    },
-    {
-     "w": "noirs",
-     "s": 146,
-     "e": 156
-    },
-    {
-     "w": "la",
-     "s": 156,
-     "e": 159
-    },
-    {
-     "w": "prennent…",
-     "s": 160,
-     "e": 174
-    },
-    {
-     "w": "ils",
-     "s": 194,
-     "e": 201
-    },
-    {
-     "w": "sont",
-     "s": 201,
-     "e": 206
+     "w": "Le",
+     "s": -1,
+     "e": 2
     },
     {
      "w": "mat",
-     "s": 207,
-     "e": 213
+     "s": 2,
+     "e": 9
     },
     {
-     "w": "en",
-     "s": 213,
-     "e": 216
-    },
-    {
-     "w": "deux",
-     "s": 216,
-     "e": 220
-    },
-    {
-     "w": "coups.",
-     "s": 221,
-     "e": 229
-    },
-    {
-     "w": "Regarde",
-     "s": 250,
-     "e": 265
-    },
-    {
-     "w": "bien.",
-     "s": 265,
-     "e": 275
-    }
-   ]
-  },
-  {
-   "src": "voices/mat-de-legal/03.mp3",
-   "start": 482,
-   "dur": 154,
-   "text": "Les noirs jouent la Philidor. Solide. Un peu mou, aussi.",
-   "ply": 3,
-   "words": [
-    {
-     "w": "Les",
-     "s": 3,
-     "e": 7
-    },
-    {
-     "w": "noirs",
-     "s": 8,
+     "w": "de",
+     "s": 9,
      "e": 17
     },
     {
-     "w": "jouent",
+     "w": "Légal.",
      "s": 17,
-     "e": 22
+     "e": 29
     },
     {
-     "w": "la",
-     "s": 22,
-     "e": 25
+     "w": "Tu",
+     "s": 36,
+     "e": 38
     },
     {
-     "w": "Philidor.",
-     "s": 26,
-     "e": 48
+     "w": "as",
+     "s": 38,
+     "e": 41
     },
     {
-     "w": "Solide.",
-     "s": 68,
-     "e": 86
+     "w": "les",
+     "s": 41,
+     "e": 45
     },
     {
-     "w": "Un",
+     "w": "blancs,",
+     "s": 45,
+     "e": 57
+    },
+    {
+     "w": "tu",
+     "s": 59,
+     "e": 61
+    },
+    {
+     "w": "offres",
+     "s": 61,
+     "e": 69
+    },
+    {
+     "w": "ta",
+     "s": 69,
+     "e": 73
+    },
+    {
+     "w": "dame…",
+     "s": 73,
+     "e": 85
+    },
+    {
+     "w": "et",
+     "s": 85,
+     "e": 90
+    },
+    {
+     "w": "tu",
+     "s": 90,
+     "e": 95
+    },
+    {
+     "w": "mates",
+     "s": 95,
+     "e": 102
+    },
+    {
+     "w": "en",
+     "s": 102,
+     "e": 106
+    },
+    {
+     "w": "deux",
      "s": 106,
      "e": 110
     },
     {
-     "w": "peu",
+     "w": "coups",
      "s": 110,
-     "e": 115
+     "e": 119
     },
     {
-     "w": "mou,",
-     "s": 115,
-     "e": 122
-    },
-    {
-     "w": "aussi.",
-     "s": 129,
-     "e": 141
+     "w": "!",
+     "s": 110,
+     "e": 119
     }
    ]
   },
   {
-   "src": "voices/mat-de-legal/04.mp3",
-   "start": 676,
-   "dur": 162,
-   "text": "Notre fou vise f7. Retiens cette case. Elle va souffrir.",
-   "ply": 4,
+   "src": "voices-hugo/mat-de-legal/pas-00.mp3",
+   "start": 182,
+   "dur": 56,
+   "text": "e4 : on prend le centre.",
    "words": [
     {
-     "w": "Notre",
-     "s": 3,
-     "e": 17
+     "w": "e4",
+     "s": -1,
+     "e": 11
     },
     {
-     "w": "fou",
-     "s": 17,
-     "e": 22
+     "w": ":",
+     "s": -1,
+     "e": 11
     },
     {
-     "w": "vise",
-     "s": 22,
-     "e": 29
-    },
-    {
-     "w": "f7.",
-     "s": 29,
-     "e": 48
-    },
-    {
-     "w": "Retiens",
-     "s": 68,
-     "e": 80
-    },
-    {
-     "w": "cette",
-     "s": 80,
-     "e": 87
-    },
-    {
-     "w": "case.",
-     "s": 87,
-     "e": 101
-    },
-    {
-     "w": "Elle",
-     "s": 121,
-     "e": 125
-    },
-    {
-     "w": "va",
-     "s": 125,
-     "e": 129
-    },
-    {
-     "w": "souffrir.",
-     "s": 129,
-     "e": 150
-    }
-   ]
-  },
-  {
-   "src": "voices/mat-de-legal/05.mp3",
-   "start": 878,
-   "dur": 135,
-   "text": "Le fou noir cloue notre cavalier. Les noirs sont très fiers d'eux.",
-   "ply": 5,
-   "words": [
-    {
-     "w": "Le",
-     "s": 3,
-     "e": 9
-    },
-    {
-     "w": "fou",
-     "s": 9,
-     "e": 14
-    },
-    {
-     "w": "noir",
-     "s": 15,
+     "w": "on",
+     "s": 23,
      "e": 24
     },
     {
-     "w": "cloue",
+     "w": "prend",
      "s": 24,
      "e": 30
     },
     {
-     "w": "notre",
-     "s": 30,
-     "e": 39
-    },
-    {
-     "w": "cavalier.",
-     "s": 39,
-     "e": 57
-    },
-    {
-     "w": "Les",
-     "s": 77,
-     "e": 82
-    },
-    {
-     "w": "noirs",
-     "s": 82,
-     "e": 95
-    },
-    {
-     "w": "sont",
-     "s": 96,
-     "e": 100
-    },
-    {
-     "w": "très",
-     "s": 101,
-     "e": 106
-    },
-    {
-     "w": "fiers",
-     "s": 107,
-     "e": 115
-    },
-    {
-     "w": "d'eux.",
-     "s": 116,
-     "e": 123
-    }
-   ]
-  },
-  {
-   "src": "voices/mat-de-legal/07.mp3",
-   "start": 1098,
-   "dur": 153,
-   "text": "Et là, g6. Personne ne sait pourquoi. Même pas eux.",
-   "ply": 7,
-   "words": [
-    {
-     "w": "Et",
-     "s": 3,
-     "e": 7
-    },
-    {
-     "w": "là,",
-     "s": 8,
-     "e": 14
-    },
-    {
-     "w": "g6.",
-     "s": 22,
-     "e": 42
-    },
-    {
-     "w": "Personne",
-     "s": 62,
-     "e": 76
-    },
-    {
-     "w": "ne",
-     "s": 77,
-     "e": 79
-    },
-    {
-     "w": "sait",
-     "s": 80,
-     "e": 83
-    },
-    {
-     "w": "pourquoi.",
-     "s": 84,
-     "e": 101
-    },
-    {
-     "w": "Même",
-     "s": 121,
-     "e": 128
-    },
-    {
-     "w": "pas",
-     "s": 128,
-     "e": 133
-    },
-    {
-     "w": "eux.",
-     "s": 133,
-     "e": 140
-    }
-   ]
-  },
-  {
-   "src": "voices/mat-de-legal/08.mp3",
-   "start": 1291,
-   "dur": 215,
-   "text": "Maintenant, le coup fou. Le cavalier prend e5… et on laisse la dame en prise. Exprès !",
-   "ply": 8,
-   "words": [
-    {
-     "w": "Maintenant,",
-     "s": 3,
-     "e": 18
-    },
-    {
      "w": "le",
-     "s": 28,
-     "e": 31
+     "s": 30,
+     "e": 35
     },
     {
-     "w": "coup",
-     "s": 31,
-     "e": 36
-    },
-    {
-     "w": "fou.",
-     "s": 36,
-     "e": 45
-    },
-    {
-     "w": "Le",
-     "s": 65,
-     "e": 69
-    },
-    {
-     "w": "cavalier",
-     "s": 70,
-     "e": 84
-    },
-    {
-     "w": "prend",
-     "s": 85,
-     "e": 91
-    },
-    {
-     "w": "e5…",
-     "s": 91,
-     "e": 106
-    },
-    {
-     "w": "et",
-     "s": 126,
-     "e": 129
-    },
-    {
-     "w": "on",
-     "s": 129,
-     "e": 131
-    },
-    {
-     "w": "laisse",
-     "s": 131,
-     "e": 139
-    },
-    {
-     "w": "la",
-     "s": 140,
-     "e": 143
-    },
-    {
-     "w": "dame",
-     "s": 144,
-     "e": 149
-    },
-    {
-     "w": "en",
-     "s": 150,
-     "e": 152
-    },
-    {
-     "w": "prise.",
-     "s": 152,
-     "e": 167
-    },
-    {
-     "w": "Exprès",
-     "s": 187,
-     "e": 202
-    },
-    {
-     "w": "!",
-     "s": 187,
-     "e": 202
+     "w": "centre.",
+     "s": 35,
+     "e": 46
     }
-   ]
+   ],
+   "ply": 0
   },
   {
-   "src": "voices/mat-de-legal/09.mp3",
-   "start": 1545,
-   "dur": 179,
-   "text": "Les noirs prennent la dame. Ils sont ravis. Profitez, ça ne va pas durer.",
-   "ply": 9,
+   "src": "voices-hugo/mat-de-legal/pas-01.mp3",
+   "start": 296,
+   "dur": 65,
+   "text": "Les noirs font pareil : e5.",
    "words": [
     {
      "w": "Les",
-     "s": 3,
-     "e": 6
+     "s": 4,
+     "e": 7
     },
     {
      "w": "noirs",
      "s": 7,
+     "e": 14
+    },
+    {
+     "w": "font",
+     "s": 14,
      "e": 18
     },
     {
-     "w": "prennent",
+     "w": "pareil",
      "s": 18,
-     "e": 26
+     "e": 28
     },
     {
-     "w": "la",
-     "s": 26,
-     "e": 30
+     "w": ":",
+     "s": 18,
+     "e": 28
     },
     {
-     "w": "dame.",
-     "s": 31,
+     "w": "e5.",
+     "s": 44,
+     "e": 55
+    }
+   ],
+   "ply": 1
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-02.mp3",
+   "start": 419,
+   "dur": 90,
+   "text": "Le cavalier sort et attaque le pion e5.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "cavalier",
+     "s": 7,
+     "e": 19
+    },
+    {
+     "w": "sort",
+     "s": 19,
+     "e": 29
+    },
+    {
+     "w": "et",
+     "s": 29,
+     "e": 41
+    },
+    {
+     "w": "attaque",
+     "s": 41,
+     "e": 50
+    },
+    {
+     "w": "le",
+     "s": 50,
+     "e": 56
+    },
+    {
+     "w": "pion",
+     "s": 56,
+     "e": 61
+    },
+    {
+     "w": "e5.",
+     "s": 61,
+     "e": 79
+    }
+   ],
+   "ply": 2
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-03.mp3",
+   "start": 566,
+   "dur": 79,
+   "text": "d6 : les noirs protègent leur pion.",
+   "words": [
+    {
+     "w": "d6",
+     "s": 4,
+     "e": 17
+    },
+    {
+     "w": ":",
+     "s": 4,
+     "e": 17
+    },
+    {
+     "w": "les",
+     "s": 28,
+     "e": 35
+    },
+    {
+     "w": "noirs",
+     "s": 35,
      "e": 44
     },
     {
-     "w": "Ils",
-     "s": 64,
-     "e": 70
+     "w": "protègent",
+     "s": 44,
+     "e": 58
     },
     {
-     "w": "sont",
-     "s": 70,
-     "e": 74
+     "w": "leur",
+     "s": 58,
+     "e": 62
     },
     {
-     "w": "ravis.",
-     "s": 75,
-     "e": 90
+     "w": "pion.",
+     "s": 62,
+     "e": 71
+    }
+   ],
+   "ply": 3
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-04.mp3",
+   "start": 705,
+   "dur": 90,
+   "text": "Le fou vise f7, le point faible des noirs.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 6
     },
     {
-     "w": "Profitez,",
-     "s": 110,
-     "e": 129
+     "w": "fou",
+     "s": 6,
+     "e": 12
     },
     {
-     "w": "ça",
-     "s": 138,
-     "e": 142
+     "w": "vise",
+     "s": 12,
+     "e": 22
     },
     {
-     "w": "ne",
-     "s": 143,
-     "e": 145
+     "w": "f7,",
+     "s": 22,
+     "e": 40
     },
     {
-     "w": "va",
-     "s": 146,
-     "e": 149
+     "w": "le",
+     "s": 48,
+     "e": 52
     },
     {
-     "w": "pas",
-     "s": 149,
-     "e": 153
+     "w": "point",
+     "s": 52,
+     "e": 56
     },
     {
-     "w": "durer.",
-     "s": 153,
-     "e": 167
+     "w": "faible",
+     "s": 56,
+     "e": 67
+    },
+    {
+     "w": "des",
+     "s": 67,
+     "e": 73
+    },
+    {
+     "w": "noirs.",
+     "s": 73,
+     "e": 83
+    }
+   ],
+   "ply": 4
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-05.mp3",
+   "start": 856,
+   "dur": 83,
+   "text": "Le fou noir cloue notre cavalier contre la dame.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 8
+    },
+    {
+     "w": "fou",
+     "s": 8,
+     "e": 13
+    },
+    {
+     "w": "noir",
+     "s": 13,
+     "e": 22
+    },
+    {
+     "w": "cloue",
+     "s": 22,
+     "e": 33
+    },
+    {
+     "w": "notre",
+     "s": 33,
+     "e": 38
+    },
+    {
+     "w": "cavalier",
+     "s": 38,
+     "e": 55
+    },
+    {
+     "w": "contre",
+     "s": 55,
+     "e": 62
+    },
+    {
+     "w": "la",
+     "s": 62,
+     "e": 68
+    },
+    {
+     "w": "dame.",
+     "s": 68,
+     "e": 76
+    }
+   ],
+   "ply": 5
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-06.mp3",
+   "start": 1000,
+   "dur": 72,
+   "text": "On sort l'autre cavalier, tranquillement.",
+   "words": [
+    {
+     "w": "On",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "sort",
+     "s": 7,
+     "e": 14
+    },
+    {
+     "w": "l'autre",
+     "s": 14,
+     "e": 23
+    },
+    {
+     "w": "cavalier,",
+     "s": 23,
+     "e": 40
+    },
+    {
+     "w": "tranquillement.",
+     "s": 44,
+     "e": 61
+    }
+   ],
+   "ply": 6
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-07.mp3",
+   "start": 1129,
+   "dur": 64,
+   "text": "g6 ? Les noirs perdent un temps.",
+   "words": [
+    {
+     "w": "g6",
+     "s": 4,
+     "e": 18
+    },
+    {
+     "w": "?",
+     "s": 4,
+     "e": 18
+    },
+    {
+     "w": "Les",
+     "s": 28,
+     "e": 30
+    },
+    {
+     "w": "noirs",
+     "s": 30,
+     "e": 38
+    },
+    {
+     "w": "perdent",
+     "s": 38,
+     "e": 48
+    },
+    {
+     "w": "un",
+     "s": 48,
+     "e": 50
+    },
+    {
+     "w": "temps.",
+     "s": 50,
+     "e": 58
+    }
+   ],
+   "ply": 7
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-piege.mp3",
+   "start": 1212,
+   "dur": 46,
+   "text": "Et là… regarde bien.",
+   "words": [
+    {
+     "w": "Et",
+     "s": 4,
+     "e": 7
+    },
+    {
+     "w": "là…",
+     "s": 7,
+     "e": 11
+    },
+    {
+     "w": "regarde",
+     "s": 21,
+     "e": 28
+    },
+    {
+     "w": "bien.",
+     "s": 28,
+     "e": 38
     }
    ]
   },
   {
-   "src": "voices/mat-de-legal/10.mp3",
-   "start": 1866,
-   "dur": 169,
-   "text": "Échec ! Le fou prend f7. Le roi n'a qu'une case : e7.",
-   "ply": 10,
+   "src": "voices-hugo/mat-de-legal/pas-08.mp3",
+   "start": 1349,
+   "dur": 122,
+   "text": "Le cavalier prend e5… et on laisse notre dame en prise. Exprès !",
    "words": [
     {
-     "w": "Échec",
-     "s": 3,
-     "e": 20
-    },
-    {
-     "w": "!",
-     "s": 3,
-     "e": 20
-    },
-    {
      "w": "Le",
-     "s": 40,
-     "e": 47
+     "s": 4,
+     "e": 6
     },
     {
-     "w": "fou",
-     "s": 47,
-     "e": 52
+     "w": "cavalier",
+     "s": 6,
+     "e": 18
     },
     {
      "w": "prend",
-     "s": 53,
-     "e": 59
+     "s": 18,
+     "e": 25
     },
     {
-     "w": "f7.",
-     "s": 60,
+     "w": "e5…",
+     "s": 25,
+     "e": 41
+    },
+    {
+     "w": "et",
+     "s": 41,
+     "e": 53
+    },
+    {
+     "w": "on",
+     "s": 53,
+     "e": 57
+    },
+    {
+     "w": "laisse",
+     "s": 57,
+     "e": 64
+    },
+    {
+     "w": "notre",
+     "s": 64,
+     "e": 72
+    },
+    {
+     "w": "dame",
+     "s": 72,
      "e": 79
     },
     {
+     "w": "en",
+     "s": 79,
+     "e": 83
+    },
+    {
+     "w": "prise.",
+     "s": 83,
+     "e": 91
+    },
+    {
+     "w": "Exprès",
+     "s": 101,
+     "e": 115
+    },
+    {
+     "w": "!",
+     "s": 101,
+     "e": 115
+    }
+   ],
+   "ply": 8
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-09.mp3",
+   "start": 1544,
+   "dur": 80,
+   "text": "Les noirs prennent la dame. Erreur fatale !",
+   "words": [
+    {
+     "w": "Les",
+     "s": 4,
+     "e": 6
+    },
+    {
+     "w": "noirs",
+     "s": 6,
+     "e": 14
+    },
+    {
+     "w": "prennent",
+     "s": 14,
+     "e": 23
+    },
+    {
+     "w": "la",
+     "s": 23,
+     "e": 26
+    },
+    {
+     "w": "dame.",
+     "s": 26,
+     "e": 35
+    },
+    {
+     "w": "Erreur",
+     "s": 45,
+     "e": 55
+    },
+    {
+     "w": "fatale",
+     "s": 55,
+     "e": 72
+    },
+    {
+     "w": "!",
+     "s": 55,
+     "e": 72
+    }
+   ],
+   "ply": 9
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-10.mp3",
+   "start": 1696,
+   "dur": 74,
+   "text": "Le fou prend f7 : échec au roi !",
+   "words": [
+    {
      "w": "Le",
-     "s": 99,
-     "e": 106
+     "s": 4,
+     "e": 6
+    },
+    {
+     "w": "fou",
+     "s": 6,
+     "e": 12
+    },
+    {
+     "w": "prend",
+     "s": 12,
+     "e": 20
+    },
+    {
+     "w": "f7",
+     "s": 20,
+     "e": 39
+    },
+    {
+     "w": ":",
+     "s": 20,
+     "e": 39
+    },
+    {
+     "w": "échec",
+     "s": 49,
+     "e": 57
+    },
+    {
+     "w": "au",
+     "s": 57,
+     "e": 61
     },
     {
      "w": "roi",
+     "s": 61,
+     "e": 68
+    },
+    {
+     "w": "!",
+     "s": 61,
+     "e": 68
+    }
+   ],
+   "ply": 10
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-11.mp3",
+   "start": 1844,
+   "dur": 66,
+   "text": "Le roi n'a qu'une case : e7.",
+   "words": [
+    {
+     "w": "Le",
+     "s": 4,
+     "e": 5
+    },
+    {
+     "w": "roi",
+     "s": 5,
+     "e": 13
+    },
+    {
+     "w": "n'a",
+     "s": 13,
+     "e": 16
+    },
+    {
+     "w": "qu'une",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "case",
+     "s": 23,
+     "e": 30
+    },
+    {
+     "w": ":",
+     "s": 23,
+     "e": 30
+    },
+    {
+     "w": "e7.",
+     "s": 44,
+     "e": 55
+    }
+   ],
+   "ply": 11
+  },
+  {
+   "src": "voices-hugo/mat-de-legal/pas-12.mp3",
+   "start": 1979,
+   "dur": 133,
+   "text": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée.",
+   "words": [
+    {
+     "w": "Cavalier",
+     "s": 4,
+     "e": 14
+    },
+    {
+     "w": "d5",
+     "s": 14,
+     "e": 25
+    },
+    {
+     "w": ":",
+     "s": 14,
+     "e": 25
+    },
+    {
+     "w": "échec",
+     "s": 37,
+     "e": 47
+    },
+    {
+     "w": "et",
+     "s": 47,
+     "e": 50
+    },
+    {
+     "w": "mat",
+     "s": 50,
+     "e": 54
+    },
+    {
+     "w": "!",
+     "s": 50,
+     "e": 54
+    },
+    {
+     "w": "Trois",
+     "s": 65,
+     "e": 77
+    },
+    {
+     "w": "petites",
+     "s": 77,
+     "e": 83
+    },
+    {
+     "w": "pièces",
+     "s": 83,
+     "e": 95
+    },
+    {
+     "w": "battent",
+     "s": 95,
+     "e": 106
+    },
+    {
+     "w": "toute",
      "s": 106,
      "e": 112
     },
     {
-     "w": "n'a",
-     "s": 113,
-     "e": 116
+     "w": "une",
+     "s": 112,
+     "e": 118
     },
     {
-     "w": "qu'une",
-     "s": 117,
-     "e": 123
-    },
-    {
-     "w": "case",
-     "s": 123,
-     "e": 135
-    },
-    {
-     "w": ":",
-     "s": 123,
-     "e": 135
-    },
-    {
-     "w": "e7.",
-     "s": 141,
-     "e": 156
+     "w": "armée.",
+     "s": 118,
+     "e": 128
     }
-   ]
+   ],
+   "ply": 12
   },
   {
-   "src": "voices/mat-de-legal/12.mp3",
-   "start": 2132,
-   "dur": 225,
-   "text": "Cavalier d5. Échec et mat ! Trois petites pièces, zéro dame. Par mes grelots !",
-   "ply": 12,
+   "src": "voices-hugo/mat-de-legal/pas-outro.mp3",
+   "start": 2180,
+   "dur": 189,
+   "text": "Et si c'est toi qui as les noirs ? On t'offre la dame : surtout, ne la prends pas ! Reprends le cavalier, tu ne perds qu'un pion.",
    "words": [
     {
-     "w": "Cavalier",
-     "s": 3,
-     "e": 18
+     "w": "Et",
+     "s": 4,
+     "e": 5
     },
     {
-     "w": "d5.",
-     "s": 18,
-     "e": 36
+     "w": "si",
+     "s": 5,
+     "e": 8
     },
     {
-     "w": "Échec",
-     "s": 56,
-     "e": 68
+     "w": "c'est",
+     "s": 8,
+     "e": 14
     },
     {
-     "w": "et",
-     "s": 68,
-     "e": 70
+     "w": "toi",
+     "s": 14,
+     "e": 19
     },
     {
-     "w": "mat",
-     "s": 70,
-     "e": 84
-    },
-    {
-     "w": "!",
-     "s": 70,
-     "e": 84
-    },
-    {
-     "w": "Trois",
-     "s": 104,
-     "e": 111
-    },
-    {
-     "w": "petites",
-     "s": 111,
-     "e": 121
-    },
-    {
-     "w": "pièces,",
-     "s": 122,
-     "e": 135
-    },
-    {
-     "w": "zéro",
-     "s": 143,
-     "e": 152
-    },
-    {
-     "w": "dame.",
-     "s": 153,
-     "e": 166
-    },
-    {
-     "w": "Par",
-     "s": 186,
-     "e": 193
-    },
-    {
-     "w": "mes",
-     "s": 193,
-     "e": 196
-    },
-    {
-     "w": "grelots",
-     "s": 197,
-     "e": 213
-    },
-    {
-     "w": "!",
-     "s": 197,
-     "e": 213
-    }
-   ]
-  },
-  {
-   "src": "voices/mat-de-legal/99-outro.mp3",
-   "start": 2421,
-   "dur": 290,
-   "text": "Question piège : tu as les noirs, et on t'offre la dame. Tu la prends ? Surtout pas ! Tu reprends le cavalier, et tu ne perds qu'un pion.",
-   "words": [
-    {
-     "w": "Question",
-     "s": 3,
-     "e": 15
-    },
-    {
-     "w": "piège",
-     "s": 15,
-     "e": 28
-    },
-    {
-     "w": ":",
-     "s": 15,
-     "e": 28
-    },
-    {
-     "w": "tu",
-     "s": 37,
-     "e": 41
+     "w": "qui",
+     "s": 19,
+     "e": 23
     },
     {
      "w": "as",
-     "s": 42,
-     "e": 43
+     "s": 23,
+     "e": 26
     },
     {
      "w": "les",
-     "s": 44,
-     "e": 46
+     "s": 26,
+     "e": 29
     },
     {
-     "w": "noirs,",
-     "s": 47,
-     "e": 59
-    },
-    {
-     "w": "et",
-     "s": 69,
-     "e": 71
-    },
-    {
-     "w": "on",
-     "s": 71,
-     "e": 74
-    },
-    {
-     "w": "t'offre",
-     "s": 74,
-     "e": 83
-    },
-    {
-     "w": "la",
-     "s": 84,
-     "e": 87
-    },
-    {
-     "w": "dame.",
-     "s": 87,
-     "e": 100
-    },
-    {
-     "w": "Tu",
-     "s": 120,
-     "e": 124
-    },
-    {
-     "w": "la",
-     "s": 125,
-     "e": 128
-    },
-    {
-     "w": "prends",
-     "s": 129,
-     "e": 140
+     "w": "noirs",
+     "s": 29,
+     "e": 40
     },
     {
      "w": "?",
-     "s": 129,
-     "e": 140
+     "s": 29,
+     "e": 40
     },
     {
-     "w": "Surtout",
-     "s": 160,
-     "e": 174
+     "w": "On",
+     "s": 47,
+     "e": 49
     },
     {
-     "w": "pas",
-     "s": 174,
-     "e": 183
+     "w": "t'offre",
+     "s": 49,
+     "e": 61
     },
     {
-     "w": "!",
-     "s": 174,
-     "e": 183
+     "w": "la",
+     "s": 61,
+     "e": 65
     },
     {
-     "w": "Tu",
-     "s": 203,
-     "e": 207
+     "w": "dame",
+     "s": 65,
+     "e": 74
     },
     {
-     "w": "reprends",
-     "s": 208,
-     "e": 218
+     "w": ":",
+     "s": 65,
+     "e": 74
     },
     {
-     "w": "le",
-     "s": 218,
-     "e": 220
-    },
-    {
-     "w": "cavalier,",
-     "s": 221,
-     "e": 237
-    },
-    {
-     "w": "et",
-     "s": 247,
-     "e": 248
-    },
-    {
-     "w": "tu",
-     "s": 248,
-     "e": 252
+     "w": "surtout,",
+     "s": 82,
+     "e": 96
     },
     {
      "w": "ne",
-     "s": 253,
-     "e": 255
+     "s": 103,
+     "e": 106
+    },
+    {
+     "w": "la",
+     "s": 106,
+     "e": 110
+    },
+    {
+     "w": "prends",
+     "s": 110,
+     "e": 115
+    },
+    {
+     "w": "pas",
+     "s": 115,
+     "e": 122
+    },
+    {
+     "w": "!",
+     "s": 115,
+     "e": 122
+    },
+    {
+     "w": "Reprends",
+     "s": 130,
+     "e": 142
+    },
+    {
+     "w": "le",
+     "s": 142,
+     "e": 142
+    },
+    {
+     "w": "cavalier,",
+     "s": 142,
+     "e": 157
+    },
+    {
+     "w": "tu",
+     "s": 161,
+     "e": 164
+    },
+    {
+     "w": "ne",
+     "s": 164,
+     "e": 168
     },
     {
      "w": "perds",
-     "s": 255,
-     "e": 261
+     "s": 168,
+     "e": 177
     },
     {
      "w": "qu'un",
-     "s": 262,
-     "e": 266
+     "s": 177,
+     "e": 182
     },
     {
      "w": "pion.",
-     "s": 267,
-     "e": 277
+     "s": 182,
+     "e": 188
     }
    ]
   }
@@ -1448,44 +1521,42 @@
  "vivant": {
   "titre": "LE MAT DE LÉGAL",
   "enjeu": [
+   "TOI : les blancs",
    "Tu offres ta dame…",
-   "S'ils la prennent :",
    "MAT EN 2 COUPS"
   ],
-  "introFin": 316,
+  "piege": 1206,
+  "introFin": 134,
   "voixIntro": {
-   "start": 18,
-   "dur": 280
+   "start": 6,
+   "dur": 119
   },
   "gros": [
    {
-    "at": 1281,
-    "fin": 1334,
+    "at": 1322,
+    "fin": 1375,
     "texte": "PIÈGE !"
    },
    {
-    "at": 1536,
-    "fin": 1589,
+    "at": 1518,
+    "fin": 1571,
     "texte": "LA DAME EST EMPOISONNÉE"
    }
   ],
   "fin": "question",
-  "question": "Tu as les noirs. On t'offre la dame. Tu la prends ?",
+  "question": "Et si c'est toi qui as les noirs ? On t'offre la dame : tu la prends ?",
   "reactions": [
    {
-    "at": 1285,
-    "texte": "Il lâche sa dame ?!",
-    "tete": "choque"
+    "at": 1821,
+    "texte": "Coincé !",
+    "tete": "moqueur",
+    "cote": "g"
    },
    {
-    "at": 1540,
-    "texte": "Gourmand…",
-    "tete": "moqueur"
-   },
-   {
-    "at": 2126,
-    "texte": "Rideau ! Ha ha !",
-    "tete": "mdr"
+    "at": 1957,
+    "texte": "Rideau !",
+    "tete": "mdr",
+    "cote": "d"
    }
   ]
  }

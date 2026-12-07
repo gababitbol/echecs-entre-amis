@@ -143,7 +143,50 @@ function line(rel) {
 }
 const say = (v, at, extra = {}) => voiceTrack.push({ src: v.src, start: at, dur: v.dur, text: v.text, words: v.words, ...extra })
 
-if (SHORT) {
+const PAS = VIVANT?.pas
+if (PAS) {
+  // Pas à pas (vidéo réseaux ET site, voix Hugo partout) : accroche 3-4 s, puis CHAQUE coup lentement :
+  // la flèche apparaît, la pièce glisse, la voix dit en une phrase pourquoi (≥ 3 s par coup, nom du coup en gros).
+  // Avant le coup clé : « Et là… regarde bien. » + 1,5 s de pause sur la position. Puis le mat et la fin.
+  const hugo = (nom) => {
+    const rel = `voices-hugo/${id}/${nom}`
+    const file = path.join(ROOT, "public", `${rel}.mp3`)
+    if (!fs.existsSync(file)) throw new Error(`voix Hugo manquante : ${file}`)
+    const text = fs.readFileSync(path.join(ROOT, "public", `${rel}.txt`), "utf8")
+    const words = align(text, JSON.parse(fs.readFileSync(path.join(ROOT, "public", `${rel}.words.json`), "utf8")))
+    return { text, src: `${rel}.mp3`, dur: duration(file), words }
+  }
+  const MIN = SHORT ? PAS.minShort ?? 3 : PAS.minSite ?? 3.6
+  const ARRIVE_S = 44 / FPS // flèche 22 images + glissé 22 images (Board.T en mode pas à pas)
+  const hook = hugo("pas-hook")
+  say(hook, 0.2)
+  scenes.boardStart = 0
+  t = 0.2 + speech(hook) + 0.3
+  scenes.introFin = t
+  scenes.voixIntro = { start: 0.2, dur: speech(hook) }
+  for (const [i, p] of plies.entries()) {
+    if (i === PAS.cle) {
+      const v = hugo("pas-piege")
+      scenes.piege = t
+      say(v, t + 0.2)
+      t += 0.2 + speech(v) + 1.5 // pause de 1,5 s sur la position
+    }
+    p.start = t
+    const v = PAS.coups[String(i)] ? hugo(`pas-${String(i).padStart(2, "0")}`) : null
+    // site : la voix attend que la pièce soit posée ; réseaux : elle parle pendant que la flèche apparaît
+    const VOIX = SHORT ? 0.35 : ARRIVE_S + 0.15
+    const QUEUE = SHORT ? 0.3 : 0.5
+    if (v) say(v, t + VOIX, { ply: i })
+    p.hold = Math.max(MIN * TEMPO, VOIX + (v ? speech(v) : 0) + QUEUE)
+    if (i >= PAS.cle) p.hold += SHORT ? 0.2 : 0.4 // on ralentit encore pendant le piège
+    if (p.mate) p.hold = Math.max(p.hold, VOIX + (v ? speech(v) : 0) + (SHORT ? 1.2 : 1.8))
+    t += p.hold
+  }
+  scenes.outroStart = t
+  const outro = SHORT ? line("voices/_common/outro") : hugo("pas-outro")
+  say(outro, t + 0.5)
+  t += 0.5 + speech(outro) + (SHORT ? 1.2 : 2)
+} else if (SHORT) {
   const lv = (i) => {
     const v = voices[String(i)]
     if (!v) return null
@@ -242,6 +285,7 @@ const data = {
   id: outId,
   tempo: TEMPO,
   short: SHORT || undefined,
+  pas: PAS ? true : undefined,
   fps: FPS,
   durationInFrames: f(t),
   meta: {
@@ -262,11 +306,14 @@ const data = {
 if (VIVANT) {
   const E = lesson.erreur ?? 0
   const ARR = 26 // la pièce est arrivée ≈ 26 images après le début du coup
-  const ok = (i) => !SHORT || Number(i) >= E - 1
+  const ok = (i) => PAS || !SHORT || Number(i) >= E - 1
+  // le Fou et les gros textes partagent la bande du haut : pas de réaction sur un coup qui a déjà un gros texte
+  const libre = (i) => !(VIVANT.gros ?? {})[i]
   const fin = (i) => data.plies[Number(i)].start + Math.min(data.plies[Number(i)].hold, 75)
   data.vivant = {
     titre: VIVANT.titre,
     enjeu: SHORT ? VIVANT.enjeuShort ?? VIVANT.enjeu : VIVANT.enjeu,
+    piege: scenes.piege !== undefined ? f(scenes.piege) : undefined,
     introFin: scenes.introFin !== undefined ? f(scenes.introFin) : undefined,
     voixIntro: scenes.voixIntro ? { start: f(scenes.voixIntro.start), dur: f(scenes.voixIntro.dur) } : undefined,
     gros: Object.entries(VIVANT.gros ?? {}).filter(([i]) => ok(i)).map(([i, texte]) => ({ at: data.plies[Number(i)].start + ARR - 4, fin: fin(i), texte })),
@@ -275,7 +322,7 @@ if (VIVANT) {
     question: VIVANT.question,
     defi: VIVANT.defi,
     // le Fou débarque un peu après l'arrivée de la pièce
-    reactions: Object.entries(VIVANT.reactions ?? {}).filter(([i]) => ok(i)).map(([i, r]) => {
+    reactions: Object.entries(VIVANT.reactions ?? {}).filter(([i]) => ok(i) && libre(i)).map(([i, r]) => {
       const x = typeof r === "string" ? { texte: r } : r
       return { at: data.plies[Number(i)].start + ARR, texte: x.texte, tete: x.tete, cote: x.cote }
     }),
@@ -283,4 +330,5 @@ if (VIVANT) {
 }
 fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })
 fs.writeFileSync(path.join(ROOT, "src/data", `${outId}.json`), JSON.stringify(data, null, 1))
+if (PAS) console.log(`accroche ${scenes.introFin.toFixed(1)} s, piège à ${scenes.piege?.toFixed(1)} s, fin à ${scenes.outroStart.toFixed(1)} s`)
 console.log(`${outId} : ${(t).toFixed(1)} s, ${plies.length} coups, ${voiceTrack.length} phrases`)

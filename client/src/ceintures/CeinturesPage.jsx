@@ -89,7 +89,7 @@ export default function CeinturesPage() {
           )
         })}
       </ol>
-      <p className="belt-note">Blanche et jaune : gratuites, avec examen et diplôme. Orange à noire : dans le Club (le programme reste visible).</p>
+      <p className="belt-note">Blanche et jaune : gratuites, avec examen et diplôme. Orange à noire : dans le Club (le programme reste visible). Les positions d'examen viennent des leçons et de la base de puzzles de Lichess (domaine public).</p>
       {mur && (
         <Sheet onClose={() => setMur(null)}>
           <Paywall compact fonctionnalite="ceinturesMax" contexte={{ niveau: mur }} onLater={() => setMur(null)} />

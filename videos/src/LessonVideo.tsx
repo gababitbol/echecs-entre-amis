@@ -4,7 +4,7 @@ import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/Fraunces";
 import { Board, T, sideColor, squareXY } from "./Board";
 import { C, LessonVideoData } from "./types";
-import { FOU_DUREE, Fin, FouDebarque, GrosTexte, Intro, PhaseBackground, TitreBande, phases, respiration } from "./Vivant";
+import { FOU_DUREE, Fin, FouDebarque, GrosCoup, GrosTexte, Intro, PhaseBackground, TitreBande, phases, respiration } from "./Vivant";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "700", "800"], subsets: ["latin", "latin-ext"] });
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -33,10 +33,11 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       <ThinkPrompt data={data} />
       <CaptureFly data={data} />
       <FinalStamp data={data} />
-      {data.vivant && !data.short ? <Fin data={data} /> : <Outro data={data} />}
+      {data.vivant && (!data.short || data.pas) ? <Fin data={data} /> : <Outro data={data} />}
       <ProgressBar data={data} />
       {data.short && !data.vivant && <HookBanner data={data} />}
       {data.vivant && <Intro data={data} />}
+      {data.pas && <GrosCoup data={data} />}
       {data.vivant && <GrosTexte data={data} />}
       {data.vivant && <FouDebarque data={data} />}
       <Watermark />

@@ -41,6 +41,8 @@ export type LessonVideoData = {
   scenes: { boardStart: number; outroStart: number };
   tempo?: number;
   short?: boolean;
+  // pas à pas : chaque coup expliqué lentement (flèche, glissé, nom du coup en gros, une phrase)
+  pas?: boolean;
   // Vidéos vivantes (accroche, réactions du Fou, fin variée)
   vivant?: {
     accroche?: { style: "slam" | "question" | "stop" | "compte"; texte: string; fin?: number };
@@ -48,6 +50,8 @@ export type LessonVideoData = {
     titre?: string;
     enjeu?: string[];
     introFin?: number;
+    // pas à pas : « Et là… regarde bien. » (début de la phase piège)
+    piege?: number;
     voixIntro?: { start: number; dur: number };
     // gros textes sur les moments forts (« PIÈGE ! »)
     gros?: { at: number; fin: number; texte: string }[];
