@@ -11,7 +11,7 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d }
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* plein */ } }
 export const jourParis = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
 
-export const PHRASE_CARNET = "Chaque piège que tu apprends devient un joker à utiliser en partie."
+export const PHRASE_CARNET = "Chaque piège que tu apprends devient un joker. En partie, il te souffle le bon coup."
 
 export function jokersDuJour() {
   const max = limite("jokersParJour") ?? 0

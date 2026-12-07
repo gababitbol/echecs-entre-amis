@@ -25,7 +25,7 @@ test("Carnet · « Tes jokers aujourd'hui » selon l'offre (Gratuit 3, Club 10, 
     await page.goto(BASE + "/carnet")
     const txt = await page.locator(".jokers-jour").textContent()
     assert.ok(txt.includes(attendu), `${offre ?? "gratuit"} : ${txt}`)
-    assert.ok(await page.getByText("Chaque piège que tu apprends devient un joker à utiliser en partie.").isVisible())
+    assert.ok(await page.getByText("Chaque piège que tu apprends devient un joker. En partie, il te souffle le bon coup.").isVisible())
     await ctx.close()
   }
 })

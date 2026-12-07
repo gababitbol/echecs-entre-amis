@@ -16,6 +16,7 @@ import { dire, direTexte } from "../fou/fou.js"
 import { jokersDuJour, utiliserJoker, carteDuPiege, marquerAide } from "../jokers.js"
 import { bestMove } from "../engine.js"
 import FouImg from "../fou/FouImg.jsx"
+import { enregistrerPartie } from "../historique.js"
 
 // Partie en ligne, en plein écran (comme une appli d'échecs) :
 // coups en haut, ton ami, l'échiquier, toi, puis la barre Options / Tchat / ◀ / ▶.
@@ -61,7 +62,13 @@ export default function RoomGame({ roomKey }) {
         setView(null)
         if (s.status === "playing" && /\+$/.test(s.history.at(-1) ?? "")) flash("Échec !", 1400)
       }
-      if (s.status === "over" && p.status && p.status !== "over") sounds.end()
+      if (s.status === "over" && p.status && p.status !== "over") {
+        // (les spectateurs ne comptent pas)
+        sounds.end()
+        const w = s.result?.winner
+        if (s.you === "w" || s.you === "b") enregistrerPartie({ id: `ami-${roomKey}-${s.gameNumber}`, mode: "ami", adversaire: "Un ami", coups: s.history.length,
+          resultat: !w ? "nul" : w === s.you ? "victoire" : "defaite" })
+      }
       prev.current = { historyLen: s.history.length, game: s.gameNumber, status: s.status }
       setReceivedAt(performance.now())
       setState(s)

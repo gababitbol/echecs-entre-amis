@@ -95,7 +95,7 @@ test("Ceintures · en Club, la même progression ouvre l'examen orange", { timeo
 test("Hors ligne · ouvrir une page jamais visitée affiche « Tu es hors ligne » + Réessayer (pas de plantage)", { timeout: 30000 }, async () => {
   const { ctx, page } = await visitor()
   await page.goto(BASE + "/jouer")
-  await page.waitForSelector("button.play-card.primary")
+  await page.waitForSelector("button.play-big.ami")
   await ctx.setOffline(true)
   // navigation dans l'appli vers « Moi », dont le morceau n'a jamais été téléchargé
   await page.evaluate(() => { history.pushState(null, "", "/moi"); dispatchEvent(new PopStateEvent("popstate")) })

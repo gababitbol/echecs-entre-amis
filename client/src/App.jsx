@@ -87,7 +87,7 @@ export default function App() {
     document.title = l
       ? `${l.nom} · ${l.accroche} | ${base}`
       : path.startsWith("/carnet")
-        ? `Mon carnet de pièges | ${base}`
+        ? `Mes jokers | ${base}`
         : path.startsWith("/robot")
           ? `Jouer contre le Fou | ${base}`
         : /^\/(jouer|creer|rejoindre|partie)/.test(path)
@@ -112,11 +112,10 @@ export default function App() {
       <OfflineBanner />
       <ToastHost />
       <FouBulle />
-      {!(welcome && page.type === Feed) && <AideEcran path={path} enJeu={fullGame} />}
       {welcome && page.type === Feed && <Welcome onDone={() => setWelcome(false)} />}
       {!fullGame && page.type !== Feed && <InstallHint />}
       {!fullGame && <TabBar path={path} />}
-      <div className="app-main" key={path}><RouteBoundary><Suspense fallback={<PageSkeleton />}>{page}</Suspense></RouteBoundary></div>
+      <div className="app-main" key={path}>{!fullGame && page.type !== Feed && <AideEcran path={path} />}<RouteBoundary><Suspense fallback={<PageSkeleton />}>{page}</Suspense></RouteBoundary></div>
     </div>
   )
 }

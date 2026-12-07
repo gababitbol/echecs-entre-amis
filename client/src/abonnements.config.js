@@ -12,7 +12,7 @@ export const OFFRES = {
   gratuit: { id: "gratuit", nom: "Gratuit", mois: 0, an: 0 },
   eleve: {
     id: "eleve", nom: "Élève", mois: 3.99, an: 39,
-    avantages: ["Toutes les vidéos, sans limite", "Toutes les leçons", "Le carnet de pièges complet", "Jamais de pub"],
+    avantages: ["Toutes les vidéos, sans limite", "Toutes les leçons", "Tous les pièges en jokers", "Jamais de pub"],
   },
   club: {
     id: "club", nom: "Club", mois: 4.99, an: 49, essai: true, vedette: true,
@@ -63,7 +63,7 @@ const oui = (n, texte) => (n === TOUT ? true : n ? texte(n) : false)
 export const COMPARAISON = [
   { id: "videos", label: "Vidéos", valeur: (o) => (droitDe("videosParJour", o) === "freePerDay" ? `${VIDEOS_GRATUITES.parJour} par jour` : "Illimitées") },
   { id: "lecons", label: "Leçons", valeur: (o) => (droitDe("toutesLesLecons", o) ? "Toutes" : "1 par jour") },
-  { id: "carnet", label: "Carnet de pièges", valeur: (o) => oui(droitDe("cartesCarnet", o), (n) => `${n} cartes`) },
+  { id: "carnet", label: "Pièges appris (jokers)", valeur: (o) => oui(droitDe("cartesCarnet", o), (n) => `${n} cartes`) },
   { id: "jokers", label: "Jokers par jour", aide: "jokers", valeur: (o) => (droitDe("jokersParJour", o) === TOUT ? "Illimités" : `${droitDe("jokersParJour", o)} par jour`) },
   { id: "bots", label: "Jouer contre le Fou", valeur: (o) => `Niveaux 1 à ${droitDe("niveauFouMax", o)}` },
   { id: "ceintures", aide: "ceintures", label: "Ceintures", valeur: (o) => (droitDe("examensCeinture", o) ? "Toutes, avec examens" : `Les ${droitDe("ceinturesMax", o)} premières`) },

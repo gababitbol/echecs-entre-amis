@@ -6,6 +6,7 @@ import { MovesStrip, Sheet } from "./RoomGame.jsx"
 import { navigate } from "../router.jsx"
 import { bestMove, warmEngine } from "../engine.js"
 import { getGameStatus } from "../gameStatus.js"
+import { enregistrerPartie } from "../historique.js"
 import { useFouPartie } from "../fou/useFouPartie.js"
 import { dire, direTexte } from "../fou/fou.js"
 import { jokersDuJour, utiliserJoker, carteDuPiege, carteDuCoup, marquerAide } from "../jokers.js"
@@ -161,6 +162,8 @@ function Game({ initial }) {
     sounds.end()
     markActive()
     if (!resigned && status.winner === me && bestBeaten() < level.id) write("robotBest", level.id)
+    if (!initial.over) enregistrerPartie({ id: `fou-${Date.now()}`, mode: "fou", adversaire: level.name, coups: n,
+      resultat: resigned ? "defaite" : status.winner === me ? "victoire" : status.winner ? "defaite" : "nul" })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [over])
 

@@ -3,28 +3,51 @@ import Sheet from "../ui/Sheet.jsx"
 import Icon from "../components/Icons.jsx"
 import { navigate } from "../router.jsx"
 import { AIDES, AVANTAGES, sujetDe } from "./textes.js"
-import { direTexte } from "../fou/fou.js"
 import FouImg from "../fou/FouImg.jsx"
 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* plein */ } }
 
-// Le « ? » de chaque écran + la bulle du Fou à la toute 1re ouverture de l'écran.
-export default function AideEcran({ path, enJeu }) {
+// En haut de chaque écran : la barre « Comment ça marche » (1 phrase claire + « Voir en 3 étapes »).
+// On peut la replier ; elle se replie toute seule après 3 visites de l'écran. Plus de petits « ? ».
+export default function AideEcran({ path }) {
   const sujet = sujetDe(path)
   const [ouvert, setOuvert] = useState(false)
+  const [plie, setPlie] = useState(false)
   useEffect(() => {
     setOuvert(false)
     if (!sujet) return
-    const vus = read("aideVue", [])
-    if (vus.includes(sujet)) return
-    const t = setTimeout(() => { direTexte(AIDES[sujet].bulle); write("aideVue", [...read("aideVue", []), sujet]) }, 900)
-    return () => clearTimeout(t)
+    const visites = read("aideVisites", {})
+    const n = (visites[sujet] ?? 0) + 1
+    write("aideVisites", { ...visites, [sujet]: n })
+    setPlie(read("aidePliee", []).includes(sujet) || n > 3)
   }, [sujet])
-  if (!sujet) return null
+  if (!sujet || sujet === "videos") return null
+  const a = AIDES[sujet]
+  const plier = (v) => {
+    setPlie(v)
+    const l = read("aidePliee", []).filter((x) => x !== sujet)
+    write("aidePliee", v ? [...l, sujet] : l)
+  }
   return (
     <>
-      <button className={`aide-btn ${enJeu ? "en-jeu" : ""}`} onClick={() => setOuvert(true)} aria-label={`Comment ça marche : ${AIDES[sujet].titre}`}>?</button>
+      {plie ? (
+        <button className="comprendre plie" onClick={() => plier(false)} aria-expanded="false">
+          <Icon name={a.icone} size={16} /> Comment ça marche ?
+        </button>
+      ) : (
+        <section className="comprendre" aria-label={`Comment ça marche : ${a.titre}`}>
+          <FouImg humeur="encourageant" size={44} />
+          <div className="comprendre-txt">
+            <strong>Comment ça marche</strong>
+            <p>{a.phrase}</p>
+            <button className="btn small primary" onClick={() => setOuvert(true)}>Voir en 3 étapes</button>
+          </div>
+          <button className="comprendre-plier" onClick={() => plier(true)} aria-label="Replier l'explication" aria-expanded="true">
+            <Icon name="up" size={18} />
+          </button>
+        </section>
+      )}
       {ouvert && <AideSheet sujet={sujet} onClose={() => setOuvert(false)} />}
     </>
   )
@@ -63,15 +86,13 @@ export function AidePage() {
   )
 }
 
-// Petit « ? » à côté d'un avantage (page abonnements) : l'explication s'ouvre juste dessous.
+// Un avantage pas évident (page abonnements) : son explication écrite en petit juste dessous (plus de « ? »).
 export function AvantageAide({ id, children }) {
-  const [vu, setVu] = useState(false)
   if (!AVANTAGES[id]) return children
   return (
     <>
       {children}
-      <button className="avantage-q" aria-expanded={vu} aria-label="C'est quoi ?" onClick={(e) => { e.stopPropagation(); setVu(!vu) }}>?</button>
-      {vu && <small className="avantage-texte">{AVANTAGES[id]}</small>}
+      <small className="avantage-texte">{AVANTAGES[id]}</small>
     </>
   )
 }

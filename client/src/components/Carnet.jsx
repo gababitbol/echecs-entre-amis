@@ -6,7 +6,7 @@ import Paywall from "../ui/Paywall.jsx"
 import posters from "../posters.json"
 import QuizBoard from "./QuizBoard.jsx"
 import { t } from "../i18n/index.js"
-import { jokersDuJour, PHRASE_CARNET } from "../jokers.js"
+import { jokersDuJour } from "../jokers.js"
 import { replique } from "../fou/fou.js"
 
 // Le carnet de pièges : toutes les cartes, celles à réviser aujourd'hui en premier.
@@ -20,7 +20,6 @@ export default function Carnet() {
     <main className="page carnet wide">
       <h1>{t("book.title")}</h1>
       <JokersDuJour />
-      <p className="home-tagline">{PHRASE_CARNET}</p>
 
       <div className="school-progress">
         <div className="bar"><span style={{ width: `${(earned / lessons.length) * 100}%` }} /></div>
@@ -89,7 +88,7 @@ export function Review({ id }) {
   const [done, setDone] = useState(false)
   if (!lesson) return <Carnet />
   if (getBook()[id] && !carteOuverte(id)) {
-    return <main className="page review"><Paywall fonctionnalite="cartesCarnet" onLater={() => navigate("/carnet")} laterLabel="Retour au carnet" /></main>
+    return <main className="page review"><Paywall fonctionnalite="cartesCarnet" onLater={() => navigate("/carnet")} laterLabel="Retour à mes jokers" /></main>
   }
   const nextDue = () => dueIds().filter((x) => x !== id)[0]
 

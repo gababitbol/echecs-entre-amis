@@ -82,8 +82,9 @@ export default function MeSpace() {
         <Stat n={best ? LEVELS[best - 1].name : "—"} label="Fou battu" small />
       </section>
 
-      <Group title="Mon abonnement">
+      <Group title="Mon abonnement" className="me-abo-group">
         <MonAbonnement club={club} />
+        <TroisFormules club={club} />
         {club ? (
           <>
             {club.trialEnds && <Row icon="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z" label="Fin de l'essai" value={niceDay(club.trialEnds)} />}
@@ -100,7 +101,7 @@ export default function MeSpace() {
       </Group>
 
       <Group title="Mon apprentissage">
-        <Row icon="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM8 4v16" label="Carnet de pièges" badge={due || null} value={due ? null : `${earned} gagnée${earned > 1 ? "s" : ""}`} onClick={() => navigate("/carnet")} chevron />
+        <Row icon="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM8 4v16" label="Mes jokers" badge={due || null} value={due ? null : `${earned} gagnée${earned > 1 ? "s" : ""}`} onClick={() => navigate("/carnet")} chevron />
         <Row icon="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" label="Toutes les leçons" value={`${seen}/${lessons.length}`} onClick={() => navigate("/lecons")} chevron />
         <Row icon="M5 8h14v11H5zM12 4v4M9 13h.01M15 13h.01" label="Jouer contre le Fou" value={best ? `${best}/5 battus` : "à découvrir"} onClick={() => navigate("/robot")} chevron />
       </Group>
@@ -179,13 +180,48 @@ function MonAbonnement({ club }) {
   )
 }
 
+// Sur ordinateur : les 3 formules côte à côte (comme la page Tarifs), la mienne mise en avant.
+// Sur téléphone, cette grille est cachée : on garde la carte de ma formule (MonAbonnement).
+const TROIS = ["eleve", "club", "maitre"]
+function TroisFormules({ club }) {
+  const mien = offreActuelle()
+  return (
+    <div className="abo-3">
+      {mien === "gratuit" && <p className="abo-3-gratuit">Ta formule : <strong>Gratuit</strong>. Voici ce que chaque formule débloque.</p>}
+      <div className="abo-3-grille">
+        {TROIS.map((id) => {
+          const o = OFFRES[id]
+          const moi = id === mien
+          return (
+            <section key={id} className={`abo-3-carte ${moi ? "moi" : ""} ${o.vedette && !moi && mien === "gratuit" ? "star" : ""}`} aria-label={`Formule ${o.nom}${moi ? " (la tienne)" : ""}`}>
+              {moi && <span className="abo-3-badge">Ta formule</span>}
+              {!moi && o.vedette && mien === "gratuit" && <span className="abo-3-badge star">Le plus choisi</span>}
+              <h3>{o.nom}</h3>
+              <p className="abo-3-prix"><strong>{prix(moi && club?.plan === "an" ? o.an : o.mois)}</strong> {moi && club?.plan === "an" ? "par an" : "par mois"}</p>
+              <ul>
+                {COMPARAISON.map((r) => {
+                  const v = r.valeur(id)
+                  return <li key={r.id} className={v ? "" : "non"}><span>{r.label}</span><Case v={v} /></li>
+                })}
+              </ul>
+              {moi
+                ? <button className="btn wide" onClick={() => navigate("/club")}>Gérer mon abonnement</button>
+                : <button className={`btn wide ${o.vedette ? "primary" : ""}`} onClick={() => navigate(`/club?offre=${id}`)}>Choisir {o.nom}</button>}
+            </section>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function Stat({ n, label, small }) {
   return <div className="me-stat"><strong className={small ? "small" : ""}>{n}</strong><small>{label}</small></div>
 }
 
-function Group({ title, children }) {
+function Group({ title, children, className = "" }) {
   return (
-    <section className="me-group">
+    <section className={`me-group ${className}`}>
       <h2>{title}</h2>
       <div className="me-rows">{children}</div>
     </section>

@@ -282,8 +282,9 @@ export default function Feed() {
               <button className="feed-tap" onClick={onTap} aria-label={paused ? "Lecture" : "Pause"} />
 
               {!soundOn && !asking && (
-                <button className="feed-sound" onClick={unlockSound}>
-                  <Icon name="muted" size={18} /> Touche pour le son
+                // comme Instagram : un petit haut-parleur barré, qui pulse une fois ; un tap n'importe où active le son
+                <button className="feed-sound" onClick={unlockSound} aria-label="Activer le son">
+                  <Icon name="muted" size={20} />
                 </button>
               )}
 
@@ -306,7 +307,7 @@ export default function Feed() {
                   <Icon name={likes.has(l.id) ? "heartFill" : "heart"} size={26} /><small className="sr-only">J'aime</small>
                 </button>
                 <Link to="/carnet" className="rail-btn">
-                  <Icon name="cards" size={26} /><small className="sr-only">Carnet de pièges</small>
+                  <Icon name="cards" size={26} /><small className="sr-only">Mes jokers</small>
                 </Link>
                 <button className="rail-btn" onClick={share}>
                   <Icon name="share" size={26} /><small className="sr-only">Partager</small>

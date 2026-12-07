@@ -9,7 +9,7 @@ Chaque écran : une bulle du Fou à la 1re ouverture (une seule fois), et un bou
 
 1. Tu regardes : 1 minute, un piège, et le Fou qui commente.
 2. La vidéo s'arrête : à toi de trouver le coup sur l'échiquier.
-3. Trouvé ? Le piège rejoint ton carnet. Et il devient un joker.
+3. Trouvé ? Le piège devient un de tes jokers.
 
 ## Les leçons · `lecons`
 **Bulle du Fou (1re ouverture)** : « Toutes les leçons sont rangées ici, de la plus facile à la plus vicieuse. »
@@ -18,8 +18,8 @@ Chaque écran : une bulle du Fou à la 1re ouverture (une seule fois), et un bou
 2. Regarde la vidéo, en normal ou au ralenti ×0,5.
 3. Trouve le coup clé pour gagner la carte du piège.
 
-## Le carnet · `carnet`
-**Bulle du Fou (1re ouverture)** : « Ton carnet : chaque piège appris devient une carte… et un joker. »
+## Mes jokers · `carnet`
+**Bulle du Fou (1re ouverture)** : « Chaque piège que tu apprends devient un joker. En partie, il te souffle le bon coup. »
 
 1. Tu gagnes une carte en trouvant le coup clé après la leçon.
 2. Tu la révises d'autres jours pour gagner ses 3 étoiles de maîtrise.

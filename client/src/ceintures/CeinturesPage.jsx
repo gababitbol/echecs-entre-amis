@@ -21,14 +21,29 @@ export default function CeinturesPage() {
   const ex = next ? examen(next, etat) : null
   const reste = bar.filter((b) => !b.ok).length
   const prochaine = next && bar.find((b) => !b.ok)?.lecons.find((id) => !leconTerminee(id))
+  // ce qu'il reste pour la suivante : les leçons pas encore faites de ses 4 modules, puis l'examen
+  const lecRestantes = next ? new Set(bar.flatMap((b) => b.lecons).filter((id) => !leconTerminee(id))).size : 0
   return (
     <main className="page tab-page belts">
       <h1 className="page-title">Ceintures</h1>
+      <p className="page-sub belt-sub">Ton niveau aux échecs, comme au judo.</p>
+      {/* le chemin complet, de la blanche à la noire, avec TA position dessus */}
+      <ol className="belt-path" aria-label="Le chemin des ceintures">
+        {CEINTURES.map((c) => (
+          <li key={c.n} className={`${c.n <= actuelle ? "got" : ""} ${c.n === actuelle + 1 ? "next" : ""}`} style={{ "--belt": `var(--belt-${c.n})` }}>
+            <span className="belt-dot" aria-hidden="true" />
+            <small>{c.nom}</small>
+            {c.n === actuelle + 1 && <span className="belt-toi">{actuelle ? "Prochaine" : "Objectif"}</span>}
+            <span className="sr-only">{c.n <= actuelle ? " (obtenue)" : c.n === actuelle + 1 ? " (prochaine)" : ""}</span>
+          </li>
+        ))}
+      </ol>
       <section className="belt-hero" style={{ "--belt": `var(--belt-${Math.max(1, actuelle)})` }}>
         <span className={`belt-knot ${actuelle ? "" : "aucune"}`} aria-hidden="true" />
         <div>
           <small>Ta ceinture</small>
           <strong>{cur ? `${cur.nom} ${cur.emoji}` : "Pas encore de ceinture"}</strong>
+          {next && <span className="belt-reste">Pour passer la {next.nom.toLowerCase()} : {lecRestantes ? `${lecRestantes} leçon${lecRestantes > 1 ? "s" : ""} + ` : ""}1 examen</span>}
         </div>
       </section>
 

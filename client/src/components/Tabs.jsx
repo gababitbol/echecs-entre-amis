@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, navigate } from "../router.jsx"
 // Le module des salles (socket.io) est chargé seulement sur la page Jouer.
 const net = () => import("../net.js")
-import CodeBoxes from "../ui/CodeInput.jsx"
+import FouImg from "../fou/FouImg.jsx"
+import { bilan } from "../historique.js"
 import { lessons } from "../lessons/index.js"
 import { getProgress } from "../progress.js"
 import { getBook, cardState, dueIds } from "../trapbook.js"
@@ -18,7 +19,7 @@ export const TABS = [
   { id: "videos", to: "/", label: "Vidéos" },
   { id: "jouer", to: "/jouer", label: "Jouer" },
   { id: "ceintures", to: "/ceintures", label: "Ceintures" },
-  { id: "carnet", to: "/carnet", label: "Carnet" },
+  { id: "carnet", to: "/carnet", label: "Mes jokers" },
   { id: "moi", to: "/moi", label: "Moi" },
 ]
 
@@ -76,16 +77,22 @@ export function VideosPage() {
   )
 }
 
-// ♟️ Jouer : de grosses cartes, une action chacune. « Créer une salle » crée la salle en un seul tap.
+// ♟️ Jouer : le Fou qui attend, 3 grandes cartes illustrées, ma dernière partie et mon bilan.
+// « Jouer avec un ami » crée la salle en un seul tap ; « Rejoindre » ouvre son propre écran (grand champ de code).
+const RES = { victoire: "Victoire", defaite: "Défaite", nul: "Nulle" }
+const ilYa = (t) => {
+  const m = Math.round((Date.now() - t) / 60000)
+  if (m < 60) return m <= 1 ? "à l'instant" : `il y a ${m} min`
+  const h = Math.round(m / 60)
+  if (h < 24) return `il y a ${h} h`
+  const j = Math.round(h / 24)
+  return j === 1 ? "hier" : `il y a ${j} jours`
+}
 export function PlayPage() {
   const [busy, setBusy] = useState(false)
   const [slow, setSlow] = useState(false)
   const [error, setError] = useState(null)
-  const [joining, setJoining] = useState(false)
-  const [joinError, setJoinError] = useState(null)
-  const [searching, setSearching] = useState(false)
-  const [code, setCode] = useState("")
-  const input = useRef(null)
+  const b = bilan()
 
   useEffect(() => { net().then((m) => m.wakeServer()) }, [])
 
@@ -103,68 +110,70 @@ export function PlayPage() {
     }
   }
 
-  async function join(c) {
-    setSearching(true)
-    setJoinError(null)
-    try {
-      const key = await (await net()).findRoom(c)
-      navigate(`/partie/${key}`)
-    } catch (e) {
-      setJoinError(e.message)
-      setSearching(false)
-      setCode("")
-      input.current?.focus()
-    }
-  }
-
-  function openJoin() {
-    setJoining(true)
-    input.current?.focus() // tout de suite, dans le tap : sinon l'iPhone n'ouvre pas le clavier
-  }
-
   return (
-    <main className="page tab-page">
-      <h1 className="page-title">Jouer</h1>
-      <div className="play-cards">
-        <div className="create-row">
-          <button className="play-card primary" onClick={create} disabled={busy}>
-            <span className="play-icon" aria-hidden="true">{busy ? <span className="spinner" /> : <Icon name="plus" size={28} />}</span>
-            <span>
-              <strong>Créer une salle</strong>
-              <small>{busy ? (slow ? "Le serveur se réveille, quelques secondes…" : "Création de la salle…") : "Joue avec un ami. Tu reçois un code à lui envoyer."}</small>
-            </span>
-          </button>
-          <button className="settings-btn" onClick={() => navigate("/creer")} aria-label="Réglages de la partie (temps, couleur)">
-            <Icon name="gear" /><small>Réglages</small>
-          </button>
-        </div>
+    <main className="page tab-page play">
+      <header className="play-head">
+        <h1 className="page-title">Jouer</h1>
+        <button className="play-reglages" onClick={() => navigate("/creer")} aria-label="Réglages de la partie (temps, couleur)">
+          <Icon name="gear" size={24} /><small>Réglages</small>
+        </button>
+      </header>
+
+      <section className="play-hero">
+        <FouImg humeur="moqueur" size={112} className="play-hero-fou" />
+        <p className="play-bulle">{b.total ? "Alors, on remet ça ? J'ai les grelots qui chauffent !" : "Une partie ? Choisis ton adversaire. Moi, je suis prêt !"}</p>
+      </section>
+
+      <div className="play-big-list">
+        <button className="play-big ami" onClick={create} disabled={busy}>
+          <span className="play-art" aria-hidden="true">
+            <span className="play-art-icon">{busy ? <span className="spinner" /> : <Icon name="handshake" size={44} />}</span>
+          </span>
+          <span className="play-big-txt">
+            <strong>Jouer avec un ami</strong>
+            <small>{busy ? (slow ? "Le serveur se réveille, quelques secondes…" : "Création de la salle…") : "Tu reçois un code à 4 chiffres à lui envoyer."}</small>
+          </span>
+        </button>
         {error && <p className="error">{error}</p>}
 
-        <div className={`play-card join ${joining ? "open" : ""}`}>
-          <button type="button" className="join-opener" onClick={joining ? undefined : openJoin} aria-expanded={joining}>
-            <span className="play-icon" aria-hidden="true">{searching ? <span className="spinner" /> : <Icon name="key" size={28} />}</span>
-            <span className="join-body">
-              <strong>Rejoindre une salle</strong>
-              <small>{searching ? "Recherche de la salle…" : "Ton ami t'a donné un code ?"}</small>
-            </span>
-          </button>
-          <div className="join-boxes">
-            <CodeBoxes ref={input} value={code} onChange={(v) => { setCode(v); setJoinError(null) }} onComplete={join} />
-            {joinError && <span className="error join-error" role="alert">{joinError}</span>}
-          </div>
-        </div>
-
-        <button className="play-card" onClick={() => navigate("/local")}>
-          <span className="play-icon" aria-hidden="true"><Icon name="phone" size={28} /></span>
-          <span><strong>À deux sur ce téléphone</strong><small>Vous jouez chacun votre tour sur le même écran.</small></span>
+        <button className="play-big rejoindre" onClick={() => navigate("/rejoindre")}>
+          <span className="play-art" aria-hidden="true">
+            <span className="play-art-code"><i>4</i><i>7</i><i /><i /></span>
+          </span>
+          <span className="play-big-txt">
+            <strong>Rejoindre une salle</strong>
+            <small>Ton ami t'a envoyé un code ? Tape-le ici.</small>
+          </span>
         </button>
 
-        <button className="play-card" onClick={() => navigate("/robot")}>
-          <span className="play-icon" aria-hidden="true"><Icon name="robot" size={28} /></span>
-          <span><strong>Jouer contre le Fou</strong><small>Entraîne-toi contre le robot, du Fou endormi au Fou diabolique.</small></span>
+        <button className="play-big fou" onClick={() => navigate("/robot")}>
+          <span className="play-art" aria-hidden="true"><FouImg humeur="mdr" size={104} /></span>
+          <span className="play-big-txt">
+            <strong>Jouer contre le Fou</strong>
+            <small>5 niveaux, du Fou endormi au Fou diabolique.</small>
+          </span>
         </button>
       </div>
+
+      {b.total > 0 && (
+        <section className="play-stats" aria-label="Mes parties">
+          <h2 className="section-title">Mes parties</h2>
+          <div className="play-bilan">
+            <span className="win"><strong>{b.victoires}</strong><small>victoire{b.victoires > 1 ? "s" : ""}</small></span>
+            <span><strong>{b.nuls}</strong><small>nulle{b.nuls > 1 ? "s" : ""}</small></span>
+            <span className="loss"><strong>{b.defaites}</strong><small>défaite{b.defaites > 1 ? "s" : ""}</small></span>
+          </div>
+          <p className={`play-derniere ${b.derniere.resultat}`}>
+            <span className="tag">{RES[b.derniere.resultat]}</span>
+            Dernière partie : contre {b.derniere.mode === "fou" ? b.derniere.adversaire : "un ami"}, {ilYa(b.derniere.date)}
+            {b.derniere.coups ? ` · ${Math.ceil(b.derniere.coups / 2)} coups` : ""}
+          </p>
+        </section>
+      )}
+
+      <button className="play-local" onClick={() => navigate("/local")}>
+        <Icon name="phone" size={18} /> À deux sur ce téléphone
+      </button>
     </main>
   )
 }
-

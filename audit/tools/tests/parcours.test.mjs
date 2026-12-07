@@ -54,7 +54,7 @@ test("P3 · créer une salle → lien WhatsApp prêt (1 tap, < 10 s)", { timeout
   const { ctx, page } = await visitor()
   await page.goto(BASE + "/jouer")
   const t = Date.now()
-  await page.click("button.play-card.primary")
+  await page.click("button.play-big.ami")
   const wa = await page.waitForSelector("a.whatsapp", { timeout: 70000 })
   const ms = Date.now() - t
   assert.match(await wa.getAttribute("href"), /^https:\/\/wa\.me\//)
