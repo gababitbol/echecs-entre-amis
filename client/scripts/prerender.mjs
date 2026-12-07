@@ -9,11 +9,13 @@ import path from "node:path"
 const SITE = (process.env.SITE_URL || "").replace(/\/$/, "")
 const VIDEO_BASE = (process.env.VITE_VIDEO_BASE || "").replace(/\/$/, "")
 const dist = path.resolve("dist")
-if (!SITE || !fs.existsSync(dist)) process.exit(0)
+if (!fs.existsSync(dist)) process.exit(0)
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8")
-// Coquille vide pour les adresses non pré-rendues (parties, révisions…) : jamais indexée
+// Coquille vide pour les adresses non pré-rendues (parties, révisions…) : jamais indexée.
+// Toujours écrite, même sans SITE_URL : c'est la cible des réécritures de vercel.json.
 fs.writeFileSync(path.join(dist, "app.html"), template.replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>'))
+if (!SITE) process.exit(0)
 const videos = JSON.parse(fs.readFileSync("src/videos.json", "utf8"))
 const posters = JSON.parse(fs.readFileSync("src/posters.json", "utf8"))
 const lessons = fs
