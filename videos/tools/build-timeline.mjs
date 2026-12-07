@@ -184,7 +184,7 @@ if (PAS) {
   // Après l'accroche de 6 s : le Fou fait le lien pendant la transition (1,2 s), sa réplique déborde un peu
   // sur la leçon ; Hugo enchaîne avec « On reprend depuis le début. » puis son accroche habituelle.
   if (ACC) {
-    const lien = fou("je-te-montre")
+    const lien = fou("on-rembobine-lien")
     accrocheLien = { src: lien.src, dur: lien.dur }
     const finFou = (2 + lien.dur * FPS - TRANSITION_IMG) / FPS // fin de la réplique, en secondes de leçon
     const reprend = line("voices/_common/on-reprend")

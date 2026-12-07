@@ -37,7 +37,8 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       <Sequence from={d + TRANSITION} name="Leçon"><LessonBody data={data} musique={false} /></Sequence>
       <Sequence from={d} durationInFrames={TRANSITION + FOU_LIEN} name="Le Fou fait le lien"><FouLien a={a} /></Sequence>
       {a.lien && <Sequence from={d + 2} durationInFrames={Math.ceil(a.lien.dur * 30) + 10} layout="none"><Audio src={staticFile(a.lien.src)} /></Sequence>}
-      <Audio src={staticFile("music/loop.mp3")} loop volume={(f) => interpolate(f, [0, 20, total - 40, total], [0, 1, 1, 0], clamp) * 0.17} />
+      {/* même musique, qui freine comme un disque pendant le rembobinage puis repart (tools/musique-frein.py) */}
+      <Audio src={staticFile("music/loop-frein.mp3")} volume={(f) => interpolate(f, [0, 20, total - 40, total], [0, 1, 1, 0], clamp) * 0.17} />
     </AbsoluteFill>
   );
 };

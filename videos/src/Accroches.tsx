@@ -134,7 +134,7 @@ const FinDabord: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_FIN }) => {
       )}
       <Fou h="mdr" x={-60 + rire} y={-40 + Math.abs(rire) * 2} size={interpolate(f, [100, 120], [820, 520], clamp)} rot={rire} z={12} />
       <Slam at={40} to={112} y={380} size={110} color={GOLD}>Mat en {a.coups} coups.</Slam>
-      <Slam at={112} y={360} size={120}>On rembobine{"\u00a0"}?</Slam>
+      <Slam at={112} y={540} size={120}>On rembobine{"\u00a0"}?</Slam>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={0} src="sfx/grelots.wav" volume={0.7} />
       <Son at={3} src={a.voix.src} />
@@ -293,11 +293,11 @@ export const AccrocheLecon: React.FC<{ a: AccrocheData }> = ({ a }) => (a.type =
 export const ACCROCHES = { "accroche-1-fin-dabord": FinDabord, "accroche-2-stop": Stop, "accroche-3-dame-explose": Explose, "accroche-4-chrono": Chrono, "accroche-5-fou-provoque": Provoque } as const;
 
 // ---------- Transition accroche → leçon (≈ 1,2 s) ----------
-// Les pièces reviennent en glissant à la position de départ (rembobinage + whoosh), le fond passe en fondu
+// Les pièces reviennent en glissant à la position de départ (rembobinage + disque de DJ à l'envers), le fond passe en fondu
 // vers celui de la leçon, le plateau prend la place et la taille de celui de la leçon,
-// et le Fou fait le lien (« Allez, je te montre tout depuis le début ! ») avant de remonter dans la bande du haut.
+// et le Fou fait le lien (« On rembobine ! ») avant de remonter dans la bande du haut.
 export const TRANSITION = 36;
-export const FOU_LIEN = 48; // le Fou reste encore ≈ 1,6 s sur la leçon avant de sortir par le haut (le titre arrive juste après)
+export const FOU_LIEN = 30; // le Fou reste encore ≈ 1 s sur la leçon avant de sortir par le haut (le titre arrive juste après)
 type Rect = { left: number; top: number; size: number };
 
 // associe chaque pièce de la position de départ à une pièce de même type de la position actuelle (la plus proche)
@@ -337,7 +337,7 @@ export const TransitionAccroche: React.FC<{ a: AccrocheData; fond: React.ReactNo
       <AbsoluteFill style={{ opacity: interpolate(f, [0, 10], [1, 0], clamp), zIndex: 20 }}>
         {a.type === "stop"
           ? <Slam at={-60} y={300} size={110} color={GOLD}>Pourquoi{"\u00a0"}? Regarde bien…</Slam>
-          : <Slam at={-60} y={360} size={120}>On rembobine{"\u00a0"}?</Slam>}
+          : <Slam at={-60} y={540} size={120}>On rembobine{"\u00a0"}?</Slam>}
       </AbsoluteFill>
       {!TEXTE_SEUL && (
         <div style={{ position: "absolute", left: box.left, top: box.top, width: box.size, height: box.size, borderRadius: interpolate(t, [0, 1], [18, 8]), overflow: "hidden", boxShadow: "0 30px 80px #0009" }}>
@@ -358,8 +358,8 @@ export const TransitionAccroche: React.FC<{ a: AccrocheData; fond: React.ReactNo
         </div>
       )}
       <div style={{ position: "absolute", left: 60, top: interpolate(t, [0, 1], [560, 250]), fontFamily, fontWeight: 800, fontSize: 90, color: "#fff", opacity: Math.sin(Math.PI * t) * (f % 8 < 5 ? 1 : 0.4), zIndex: 20 }}>◀◀</div>
-      <Son at={0} src="sfx/whoosh.wav" />
-      <Son at={2} src="sfx/rewind.wav" volume={0.6} />
+      {/* vinyle tourné à l'envers (effet sonore ElevenLabs), calé sur les pièces qui glissent ; assez bas pour laisser passer la voix */}
+      <Son at={2} src="sfx/vinyle.wav" volume={0.3} />
     </AbsoluteFill>
   );
 };
@@ -379,7 +379,7 @@ export const FouLien: React.FC<{ a: AccrocheData }> = ({ a }) => {
       <Fou h="moqueur" x={x} y={y + Math.sin(f / 4) * 6} size={s} z={50} rot={Math.sin(f / 5) * 4} />
       {(
         <div style={{ position: "absolute", left: 300, right: 60, top: 60 - sort * 420, opacity: bulle, scale: String(Math.min(1.05, 0.6 + bulle * 0.45)), transformOrigin: "left center", zIndex: 51 }}>
-          <span style={{ display: "inline-block", background: "#fff", color: "#0c1a10", fontFamily, fontWeight: 800, fontSize: 50, lineHeight: 1.05, padding: "18px 26px", borderRadius: 28, boxShadow: "0 10px 30px #0008" }}>Allez, je te montre tout depuis le début{"\u00a0"}!</span>
+          <span style={{ display: "inline-block", background: "#fff", color: "#0c1a10", fontFamily, fontWeight: 800, fontSize: 64, lineHeight: 1.05, padding: "18px 30px", borderRadius: 28, boxShadow: "0 10px 30px #0008" }}>On rembobine{"\u00a0"}!</span>
         </div>
       )}
     </AbsoluteFill>

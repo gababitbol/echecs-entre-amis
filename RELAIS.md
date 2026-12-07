@@ -4,7 +4,7 @@
 
 ## VERROU
 <!-- ligne gérée par tools/relais/verrou.mjs : ne pas la reformuler -->
-VERROU: EN COURS : Claude | depuis 2026-12-07T15:30+02:00 | suivant: Claude
+VERROU: EN COURS : Claude | depuis 2026-12-07T16:14+02:00 | suivant: Claude
 
 - Prendre le verrou : `node tools/relais/verrou.mjs prendre Claude` (ou `Codex`).
 - Si le verrou a **plus de 2 h sans mise à jour**, l'autre peut le prendre (`node tools/relais/verrou.mjs etat` le dit).
@@ -33,13 +33,14 @@ VERROU: EN COURS : Claude | depuis 2026-12-07T15:30+02:00 | suivant: Claude
 - Rapports courts, en français simple.
 
 ## Budget ElevenLabs
-- Solde réel au 7 déc. 2026 après-midi : **12 653 crédits** (334 dépensés pour les 5 accroches de test), dont **500 en réserve** → **≈ 12 153 utilisables** (≈ 11 leçons à ~1 100). Détail : `CREDITS-HUGO.md`.
+- Solde au 7 déc. 2026 soir : **≈ 12 325 crédits** (334 pour les 5 accroches, 170 + 158 pour la transition v7), dont **500 en réserve** → **≈ 11 825 utilisables** (≈ 11 leçons à ~1 100). Détail : `CREDITS-HUGO.md`.
 - +30 000 attendus le 15 déc. 2026 (report à confirmer). Tâche programmée « fou-du-roi-reprise-voix-15-dec ».
 
 ## Tâche en cours
 - ✅ Accroches : texte jamais hors écran (`videos/tools/verif-textes.py`, image par image), vérif à 0,1 / 1 / 2,5 / 4 s.
 - ✅ Modèle v7 : accroche de 6 s devant chaque vidéo réseaux (STOP ! par défaut, ou La fin d'abord). Voir MARQUE.md « Accroche de 6 s ». Exemple : `videos/out/modele-v7/mat-de-legal-short-stop.mp4`.
-- ▶ Option B lancée dans une session Claude à part (« Option B v7 ») : d'abord les 2 vidéos du test, puis la suite avec STOP !.
+- ✅ Transition accroche → leçon (1,2 s) : pièces qui glissent + vinyle de DJ à l'envers (`sfx/vinyle.wav`, généré par ElevenLabs), « On rembobine ! » du Fou, musique qui freine (`music/loop-frein.mp3`, fait par `videos/tools/musique-frein.py`), Hugo : « On reprend depuis le début. »
+- ⏸ Version STOP ! envoyée à Gabriel : production (option B) seulement après son OK.
 
 ## Reste à faire (dans l'ordre)
 1. Session option B : Fried Liver avec **STOP !** et Blackburne avec **La fin d'abord** (vidéos du test).
@@ -54,3 +55,4 @@ _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
 - 2026-12-07 14:50 Claude : vidéos réparées + relais mis en place.
 - 2026-12-07 Claude : 5 accroches rendues (334 crédits), page Jouer refaite, barre d'aide corrigée, déployé. En attente du choix de Gabriel.
 - 2026-12-07 Claude : Gabriel garde STOP ! et La fin d'abord ; modèle v7 fait, option B lancée.
+- 2026-12-07 Claude : transition v2 (vinyle, « On rembobine ! », musique qui freine, Fou de La fin d'abord ne cache plus le texte). En attente de l'OK de Gabriel.
