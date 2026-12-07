@@ -33,8 +33,14 @@ export type AccrocheData = {
 const P = (i: number) => LEGAL[i].pos as unknown as Pos;
 // Contrôle « aucun texte hors écran » : rendu avec { texteSeul: true } → seul le texte est dessiné, sur fond noir
 // (tools/verif-textes.mjs vérifie ensuite que rien ne touche les bords, image par image).
-export const TEXTE_SEUL = !!(getInputProps() as { texteSeul?: boolean }).texteSeul;
-const Flash: React.FC<{ o: number }> = ({ o }) => (TEXTE_SEUL ? null : <AbsoluteFill style={{ background: "#fff", opacity: o, zIndex: 9 }} />);
+const MODE = getInputProps() as { texteSeul?: boolean; plateauSeul?: boolean; sansTampons?: boolean };
+export const TEXTE_SEUL = !!MODE.texteSeul;
+// Contrôle « aucun texte sur l'échiquier » : { plateauSeul: true } → seuls les plateaux (en blanc) et les bandes opaques (en noir) ;
+// { texteSeul: true, sansTampons: true } → le texte sans les gros tampons voulus sur le plateau (STOP !, COUP INTERDIT…).
+export const PLATEAU_SEUL = !!MODE.plateauSeul;
+const SANS_TAMPONS = !!MODE.sansTampons;
+const DECOR_CACHE = TEXTE_SEUL || PLATEAU_SEUL;
+const Flash: React.FC<{ o: number }> = ({ o }) => (DECOR_CACHE ? null : <AbsoluteFill style={{ background: "#fff", opacity: o, zIndex: 9 }} />);
 
 // ---------- briques ----------
 const BOARD = 1000;
@@ -46,6 +52,7 @@ const xy = (sq: string) => { const x = sq.charCodeAt(0) - 97, y = 8 - Number(sq[
 const Plateau: React.FC<{ pos: Pos; hide?: string[]; marks?: Record<string, string>; style?: React.CSSProperties; children?: React.ReactNode; taille?: number; x?: number; y?: number }> = ({ pos, hide = [], marks = {}, style, children, taille = BOARD, x: px = BX, y: py = BY }) => {
   const c = taille / 8;
   if (TEXTE_SEUL) return null;
+  if (PLATEAU_SEUL) return <div style={{ position: "absolute", left: px, top: py, width: taille, height: taille, background: "#fff", ...style }} />;
   return (
     <div style={{ position: "absolute", left: px, top: py, width: taille, height: taille, borderRadius: 18, overflow: "hidden", boxShadow: "0 30px 80px #0009", ...style }}>
       {Array.from({ length: 64 }, (_, i) => {
@@ -73,10 +80,10 @@ const Piece: React.FC<{ pc: string; x: number; y: number; scale?: number }> = ({
 
 // gros texte qui claque (6 mots max)
 // y = distance depuis le haut ; y négatif = distance depuis le BAS (le texte monte s'il passe sur 2 lignes)
-const Slam: React.FC<{ at: number; to?: number; children: React.ReactNode; y: number; size?: number; color?: string; rot?: number; bg?: string }> = ({ at, to = 999, children, y, size = 120, color = "#fff", rot = 0, bg }) => {
+const Slam: React.FC<{ at: number; to?: number; children: React.ReactNode; y: number; size?: number; color?: string; rot?: number; bg?: string; tampon?: boolean }> = ({ at, to = 999, children, y, size = 120, color = "#fff", rot = 0, bg, tampon }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  if (f < at || f >= to) return null;
+  if (f < at || f >= to || PLATEAU_SEUL || (tampon && SANS_TAMPONS)) return null;
   const s = spring({ frame: f - at, fps, config: { damping: 11, stiffness: 220 } });
   return (
     <div style={{ position: "absolute", left: 60, right: 60, ...(y < 0 ? { bottom: -y } : { top: y }), textAlign: "center", zIndex: 20, scale: String(Math.min(1.08, interpolate(s, [0, 1], [0.55, 1]))), opacity: at === 0 ? 1 : interpolate(f - at, [0, 3], [0, 1], clamp), rotate: `${rot}deg` }}>
@@ -87,7 +94,22 @@ const Slam: React.FC<{ at: number; to?: number; children: React.ReactNode; y: nu
   );
 };
 
-const Fou: React.FC<{ h: string; x: number; y: number; size: number; rot?: number; z?: number; tete?: boolean }> = ({ h, x, y, size, rot = 0, z = 10, tete }) => (TEXTE_SEUL ? null :
+// Texte du bas : TOUJOURS dans la bande opaque sous le plateau (jamais sur l'échiquier). Le plateau des accroches finit à y = BY + BOARD.
+const BAS = BY + BOARD + 12;
+const Bas: React.FC<{ at: number; to?: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, to = 999, children, size = 72, color = "#fff" }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (f < at || f >= to) return null;
+  const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 220 } });
+  if (PLATEAU_SEUL) return <div style={{ position: "absolute", left: 0, right: 0, top: BAS, bottom: 0, background: "#000", zIndex: 30 }} />;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: BAS, bottom: 0, background: TEXTE_SEUL ? "none" : "#0b140e", zIndex: 30, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 60px" }}>
+      <span style={{ fontFamily, fontWeight: 800, fontSize: size, lineHeight: 1.05, color, textAlign: "center", scale: String(Math.min(1.04, interpolate(s, [0, 1], [0.7, 1]))), opacity: at === 0 ? 1 : interpolate(f - at, [0, 3], [0, 1], clamp) }}>{children}</span>
+    </div>
+  );
+};
+
+const Fou: React.FC<{ h: string; x: number; y: number; size: number; rot?: number; z?: number; tete?: boolean }> = ({ h, x, y, size, rot = 0, z = 10, tete }) => (DECOR_CACHE ? null :
   <Img src={staticFile(`fou/${tete ? "tete-" : ""}${h}.svg`)} style={{ position: "absolute", left: x, top: y, width: size, height: size, rotate: `${rot}deg`, zIndex: z, filter: "drop-shadow(0 24px 40px #000b)" }} />
 );
 
@@ -99,7 +121,7 @@ const Son: React.FC<{ at: number; src: string; volume?: number }> = ({ at, src, 
 const Fond: React.FC<{ tint?: string; angle?: number }> = ({ tint = "#10301a", angle }) => {
   const fr = useCurrentFrame();
   const f = angle ?? fr;
-  if (TEXTE_SEUL) return <AbsoluteFill style={{ background: "#000" }} />;
+  if (DECOR_CACHE) return <AbsoluteFill style={{ background: "#000" }} />;
   return (
     <AbsoluteFill style={{ background: `radial-gradient(80% 60% at 50% 45%, ${tint} 0%, #050c07 85%)` }}>
       <AbsoluteFill style={{ background: `repeating-conic-gradient(from ${f * 0.9}deg at 50% 40%, ${GOLD}26 0deg 9deg, transparent 9deg 24deg)` }} />
@@ -130,10 +152,10 @@ const FinDabord: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_FIN }) => {
       <Plateau pos={a.positions[idx]} marks={idx === last ? { [a.mat]: `${RED}cc` } : {}} style={{ scale: String(zoom), filter: rew ? "saturate(0.3) contrast(1.2)" : "none" }} />
       {rew && (
         <AbsoluteFill style={{ zIndex: 15, background: TEXTE_SEUL ? "none" : "repeating-linear-gradient(0deg, #ffffff10 0 3px, transparent 3px 9px)", translate: `0 ${(f * 23) % 9}px` }}>
-          <div style={{ position: "absolute", left: 60, top: 560, fontFamily, fontWeight: 800, fontSize: 110, color: "#fff", opacity: f % 10 < 6 ? 1 : 0.3 }}>◀◀</div>
+          {!PLATEAU_SEUL && <div style={{ position: "absolute", left: 60, top: 560, fontFamily, fontWeight: 800, fontSize: 110, color: "#fff", opacity: f % 10 < 6 ? 1 : 0.3 }}>◀◀</div>}
         </AbsoluteFill>
       )}
-      {f < 58 && (
+      {f < 58 && !SANS_TAMPONS && !PLATEAU_SEUL && (
         <div style={{ position: "absolute", left: 60, right: 60, top: 1050, textAlign: "center", zIndex: 20, scale: String(Math.min(1.08, interpolate(stamp, [0, 1], [0.5, 1]))), rotate: "-9deg" }}>
           <span style={{ fontFamily, fontWeight: 800, fontSize: 130, color: RED, border: `14px solid ${RED}`, borderRadius: 26, padding: "4px 30px", background: "#fff2", textShadow: "0 6px 0 #0008" }}>ÉCHEC ET MAT</span>
         </div>
@@ -164,14 +186,14 @@ const Stop: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_STOP }) => {
   return (
     <AbsoluteFill style={{ ...secoue(f, 0, 30, 34) }}>
       <Fond tint="#3a0d0d" />
-      <Plateau pos={a.positions[st.idx]} marks={{ [st.to]: blink, [st.from]: `${GOLD}aa` }} style={{ scale: String(interpolate(f, [0, 180], [1.05, 1.12])) }}>
+      <Plateau pos={a.positions[st.idx]} marks={{ [st.to]: blink, [st.from]: `${GOLD}aa` }} style={{ scale: String(interpolate(f, [0, 180], [1.05, 1.12])), transformOrigin: "50% 100%" }}>
         <svg width={BOARD} height={BOARD} style={{ position: "absolute", left: 0, top: 0, zIndex: 6 }}>
           <line x1={(A.x + 0.5) * c} y1={(A.y + 0.5) * c} x2={(B.x + 0.5) * c - Math.sign(B.x - A.x) * 50} y2={(B.y + 0.5) * c - Math.sign(B.y - A.y) * 50} stroke={RED} strokeWidth={26} strokeLinecap="round" opacity={0.9} />
         </svg>
       </Plateau>
       <Fou h="choque" x={540 - size / 2 + petit * 300} y={interpolate(petit, [0, 1], [60, -20])} size={size} z={12} rot={Math.sin(f * 1.3) * 4 * (1 - petit)} />
-      <Slam at={0} to={110} y={1080} size={230} color={RED} rot={-6}>STOP{"\u00a0"}!</Slam>
-      <Slam at={30} to={110} y={1420} size={100}>{st.texte}</Slam>
+      <Slam at={0} to={110} y={1080} size={230} color={RED} rot={-6} tampon>STOP{"\u00a0"}!</Slam>
+      <Bas at={30} to={110} size={84}>{st.texte}</Bas>
       <Slam at={110} y={300} size={110} color={GOLD}>Pourquoi{"\u00a0"}? Regarde bien…</Slam>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={0} src="sfx/boing.wav" volume={0.6} />
@@ -255,13 +277,13 @@ const Interdit: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
   return (
     <AbsoluteFill style={{ ...secoue(f, 0, 22, 30) }}>
       <Fond tint="#3a0d0d" />
-      <Plateau pos={a.positions[e.idx]} marks={{ [e.from]: blink ? `${RED}ee` : `${RED}55`, [e.to]: `${RED}66` }} style={{ scale: String(interpolate(f, [0, 180], [1.04, 1.1])) }}>
+      <Plateau pos={a.positions[e.idx]} marks={{ [e.from]: blink ? `${RED}ee` : `${RED}55`, [e.to]: `${RED}66` }} style={{ scale: String(interpolate(f, [0, 180], [1.04, 1.1])), transformOrigin: "50% 100%" }}>
         {blink && <Fleche from={e.from} to={e.to} color={RED} />}
       </Plateau>
       <FouGrand h="choque" x={-60} y={-40} s={820} rot={Math.sin(f * 1.2) * 4} />
-      <Slam at={0} to={108} y={1060} size={150} color={RED} rot={-7} bg="#0b140ecc">COUP INTERDIT</Slam>
-      <Slam at={30} to={108} y={-60} size={96} bg="#0b140ecc">Si tu joues ça… t'es mort.</Slam>
-      <Slam at={110} y={300} size={110} color={GOLD}>Tu sais pourquoi{" "}?</Slam>
+      <Slam at={0} to={108} y={1060} size={150} color={RED} rot={-7} bg="#0b140ecc" tampon>COUP INTERDIT</Slam>
+      <Bas at={30} to={108} size={84}>Si tu joues ça… t'es mort.</Bas>
+      <Slam at={110} y={300} size={110} color={GOLD}>Tu sais pourquoi{"\u00a0"}?</Slam>
       <Son at={0} src="sfx/buzzer.wav" volume={0.8} />
       <Son at={0} src="sfx/impact.wav" />
       <Son at={6} src="voices-fou/accroches/interdit.mp3" />
@@ -289,9 +311,9 @@ const Devine: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
         {f >= 30 && <Pastille sq={B.to} txt="B" color="#60a5fa" />}
       </Plateau>
       <FouGrand h="concentre" x={-60} y={-40} s={800} rot={Math.sin(f * 0.5) * 5} />
-      <Slam at={0} to={108} y={-60} size={150} color={GOLD} rot={-5}>DEVINE{" "}!</Slam>
-      <Slam at={110} y={300} size={110} color={GOLD}>A ou B{" "}? Lequel tu joues{" "}?</Slam>
-      <Slam at={124} y={-60} size={80} bg="#0b140ecc">Réponds en commentaire{" "}!</Slam>
+      <Bas at={0} to={108} size={120} color={GOLD}>DEVINE{"\u00a0"}!</Bas>
+      <Slam at={110} y={300} size={110} color={GOLD}>A ou B{"\u00a0"}? Lequel tu joues{"\u00a0"}?</Slam>
+      <Bas at={124} size={76}>Réponds en commentaire{"\u00a0"}!</Bas>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={0} src="sfx/grelots.wav" volume={0.6} />
       <Son at={16} src="sfx/move.wav" />
@@ -316,8 +338,8 @@ const Defi: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
       <div style={{ scale: String(rap), transformOrigin: "50% 20%" }}>
         <FouGrand h="moqueur" x={60} y={-60} s={960} rot={Math.sin(f * 0.6) * 3} />
       </div>
-      <Slam at={0} to={108} y={-60} size={110} color={GOLD} rot={-4} bg="#0b140ecc">Le Fou contre TOI.</Slam>
-      <Slam at={110} y={300} size={120}>Tu trouves{" "}? Moi oui.</Slam>
+      <Bas at={0} to={108} size={100} color={GOLD}>Le Fou contre TOI.</Bas>
+      <Slam at={110} y={300} size={120}>Tu trouves{"\u00a0"}? Moi oui.</Slam>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={0} src="sfx/boing.wav" volume={0.6} />
       <Son at={110} src="voices-fou/accroches/defi.mp3" />
@@ -344,7 +366,7 @@ const AvantApres: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
       <div style={{ position: "absolute", left: 20, width: T, top: Y - 110, textAlign: "center", fontFamily, fontWeight: 800, fontSize: 76, color: "#fff", zIndex: 20, WebkitTextStroke: "5px #0b140e", paintOrder: "stroke" }}>AVANT</div>
       {f >= 14 && <div style={{ position: "absolute", left: 560, width: T, top: Y - 110, textAlign: "center", fontFamily, fontWeight: 800, fontSize: 76, color: RED, zIndex: 20, WebkitTextStroke: "5px #0b140e", paintOrder: "stroke" }}>APRÈS</div>}
       <Slam at={30} to={108} y={-120} size={100} color={GOLD}>{a.coups} coups plus tard…</Slam>
-      <Slam at={110} y={300} size={110}>Comment c'est possible{" "}?</Slam>
+      <Slam at={110} y={300} size={110}>Comment c'est possible{"\u00a0"}?</Slam>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={14} src="sfx/capture.wav" />
       <Son at={14} src="sfx/boing.wav" volume={0.5} />
@@ -369,8 +391,8 @@ const Zoom: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
         <Plateau pos={a.positions[a.stop!.idx]} marks={{ [h.sq]: `${GOLD}${glow > 0.5 ? "ee" : "88"}` }} />
       </div>
       <FouGrand h="moqueur" x={-60} y={-40} s={760} rot={Math.sin(f * 0.7) * 4} />
-      <Slam at={0} to={108} y={-60} size={100} color={GOLD} bg="#0b140ecc">{h.nom} va tout détruire.</Slam>
-      <Slam at={110} y={300} size={120}>Tu vois comment{" "}?</Slam>
+      <Bas at={0} to={108} size={80} color={GOLD}>{h.nom} va tout détruire.</Bas>
+      <Slam at={110} y={300} size={120}>Tu vois comment{"\u00a0"}?</Slam>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={2} src="voices-fou/accroches/zoom.mp3" />
       <Son at={44} src="sfx/whoosh.wav" />
@@ -393,13 +415,13 @@ const Chrono: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
   return (
     <AbsoluteFill style={{ ...secoue(f, 0, 14, 24), ...(fini ? secoue(f, 108, 124, 30) : {}) }}>
       <Fond tint={fini ? "#3a0d0d" : "#10301a"} />
-      <Plateau pos={a.positions[a.stop!.idx + 1]} marks={fini && g ? { [g.from]: `${GOLD}cc`, [g.to]: `${GOLD}cc` } : {}} style={{ scale: String(1 + 0.025 * Math.sin(f * 0.4)) }}>
+      <Plateau pos={a.positions[a.stop!.idx + 1]} marks={fini && g ? { [g.from]: `${GOLD}cc`, [g.to]: `${GOLD}cc` } : {}} style={{ scale: String(1 + 0.025 * Math.sin(f * 0.4)), transformOrigin: "50% 100%" }}>
         {fini && g && <Fleche from={g.from} to={g.to} color={GOLD} />}
       </Plateau>
       <FouGrand h="concentre" x={-120 + ongles} y={-40} s={820} rot={ongles * 0.6} />
-      <Slam at={0} to={108} y={-60} size={92} bg="#0b140ecc">Trouve le mat en 3{" "}secondes{" "}!</Slam>
-      {n !== null && n > 0 && (
-        <div style={{ position: "absolute", right: 30, top: 300, width: 400, height: 400, zIndex: 20, display: "grid", placeItems: "center", scale: String(Math.min(1.06, interpolate(pop, [0, 1], [0.5, 1]))) }}>
+      <Bas at={0} to={108} size={80}>Trouve le mat en 3{"\u00a0"}secondes{"\u00a0"}!</Bas>
+      {n !== null && n > 0 && !PLATEAU_SEUL && (
+        <div style={{ position: "absolute", right: 30, top: 240, width: 400, height: 400, zIndex: 20, display: "grid", placeItems: "center", scale: String(Math.min(1.06, interpolate(pop, [0, 1], [0.5, 1]))) }}>
           <svg width={400} height={400} style={{ position: "absolute" }}>
             <circle cx={200} cy={200} r={180} fill="#0b140e" stroke="#ffffff33" strokeWidth={22} />
             <circle cx={200} cy={200} r={180} fill="none" stroke={n === 1 ? RED : GOLD} strokeWidth={22} strokeDasharray={1131} strokeDashoffset={1131 * (local / 28)} transform="rotate(-90 200 200)" />
@@ -407,8 +429,8 @@ const Chrono: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
           <span style={{ position: "relative", fontFamily, fontWeight: 800, fontSize: 270, color: n === 1 ? RED : "#fff", lineHeight: 1 }}>{n}</span>
         </div>
       )}
-      <Slam at={108} to={999} y={1080} size={130} color={RED} rot={-5}>TEMPS ÉCOULÉ{" "}!</Slam>
-      <Slam at={116} y={300} size={110} color={GOLD}>Tu l'as vu{" "}? Regarde.</Slam>
+      <Slam at={108} to={999} y={1080} size={130} color={RED} rot={-5} tampon>TEMPS ÉCOULÉ{"\u00a0"}!</Slam>
+      <Slam at={116} y={300} size={110} color={GOLD}>Tu l'as vu{"\u00a0"}? Regarde.</Slam>
       <Son at={0} src="sfx/impact.wav" />
       <Son at={0} src="sfx/grelots.wav" volume={0.6} />
       <Son at={3} src="voices-fou/accroches/chrono.mp3" />
@@ -430,9 +452,9 @@ const Provoque: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
   const tete = interpolate(f, [0, SNAP], [880, 980]);
   const flash = interpolate(f - SNAP, [0, 2, 8], [0, 1, 0], clamp);
   return (
-    <AbsoluteFill style={{ ...secoue(f, SNAP, SNAP + 16, 26) }}>
+    <AbsoluteFill style={{ ...(apres ? secoue(f, SNAP, SNAP + 16, 26) : {}) }}>
       <Fond tint="#2a3a08" />
-      <Plateau pos={a.positions[e.idx]} marks={{ [e.to]: `${RED}99`, [e.from]: `${GOLD}99` }} style={{ scale: String(apres ? 1.04 : 1) }}>
+      <Plateau pos={a.positions[e.idx]} marks={{ [e.to]: `${RED}99`, [e.from]: `${GOLD}99` }} style={{ scale: String(apres ? 1.04 : 1), transformOrigin: "50% 100%" }}>
         {apres && <Fleche from={e.from} to={e.to} color={RED} />}
       </Plateau>
       {!apres ? (
@@ -441,9 +463,9 @@ const Provoque: React.FC<{ a?: AccrocheData }> = ({ a = LEGAL_BANQUE }) => {
         <FouGrand h="moqueur" x={340} y={-40} s={700} />
       )}
       <Flash o={flash * 0.85} />
-      <Slam at={0} to={SNAP} y={-60} size={104} bg="#0b140ecc">Tu tombes dans ce piège, toi{" "}?</Slam>
-      <Slam at={60} to={SNAP} y={1050} size={120} color={GOLD} rot={-4} bg="#0b140ecc">Parie que oui.</Slam>
-      <Slam at={110} y={300} size={110}>Alors, tu le joues, ce coup{" "}?</Slam>
+      <Bas at={0} to={SNAP} size={80}>Tu tombes dans ce piège, toi{"\u00a0"}?</Bas>
+      <Slam at={60} to={SNAP} y={1050} size={120} color={GOLD} rot={-4} bg="#0b140ecc" tampon>Parie que oui.</Slam>
+      <Slam at={110} y={300} size={110}>Alors, tu le joues, ce coup{"\u00a0"}?</Slam>
       <Son at={0} src="sfx/grelots.wav" />
       <Son at={0} src="sfx/impact.wav" volume={0.8} />
       <Son at={3} src="voices-fou/accroches/provoque.mp3" />
@@ -508,7 +530,7 @@ const finAccroche = (a: AccrocheData): { pos: Pos; r: Rect; tint: string; questi
   const q = (t: string, col = "#fff", size = 110) => <Slam at={-99} y={300} size={size} color={col}>{t}</Slam>;
   switch (a.type) {
     case "stop": return { pos: a.positions[e!.idx], r: r(1.12), tint: "#3a0d0d", question: q("Pourquoi ? Regarde bien…", GOLD) };
-    case "fin": return { pos: a.positions[0], r: r(1), tint: "#3a2a08", question: <Slam at={-99} y={540} size={120}>On rembobine{" "}?</Slam> };
+    case "fin": return { pos: a.positions[0], r: r(1), tint: "#3a2a08", question: <Slam at={-99} y={540} size={120}>On rembobine{"\u00a0"}?</Slam> };
     case "interdit": return { pos: a.positions[e!.idx], r: r(1.1), tint: "#3a0d0d", question: q("Tu sais pourquoi ?", GOLD) };
     case "devine": return { pos: a.positions[e!.idx], r: r(1), tint: "#0d2a3a", question: q("A ou B ? Lequel tu joues ?", GOLD) };
     case "defi": return { pos: a.positions[e!.idx + 1], r: r(1), tint: "#2a1240", question: q("Tu trouves ? Moi oui.", "#fff", 120) };
@@ -597,7 +619,7 @@ export const FouLien: React.FC<{ a: AccrocheData }> = ({ a }) => {
     <AbsoluteFill style={{ zIndex: 50, pointerEvents: "none" }}>
       <Fou h="moqueur" x={x} y={y + (parle ? Math.sin(f / 2) * 8 : 0)} size={s} z={50} rot={parle ? Math.sin(f / 3) * 5 : 0} />
       <div style={{ position: "absolute", ...bulleXY, opacity: bulle, scale: String(Math.min(1.05, 0.6 + bulle * 0.45)), zIndex: 51 }}>
-        <span style={{ display: "inline-block", background: "#fff", color: "#0c1a10", fontFamily, fontWeight: 800, fontSize: 72, lineHeight: 1.05, padding: "18px 30px", borderRadius: 30, boxShadow: "0 10px 30px #0008", whiteSpace: "nowrap" }}>On rembobine{" "}!</span>
+        <span style={{ display: "inline-block", background: "#fff", color: "#0c1a10", fontFamily, fontWeight: 800, fontSize: 72, lineHeight: 1.05, padding: "18px 30px", borderRadius: 30, boxShadow: "0 10px 30px #0008", whiteSpace: "nowrap" }}>On rembobine{"\u00a0"}!</span>
       </div>
     </AbsoluteFill>
   );
