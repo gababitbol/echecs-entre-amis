@@ -4,7 +4,7 @@
 
 ## VERROU
 <!-- ligne gérée par tools/relais/verrou.mjs : ne pas la reformuler -->
-VERROU: LIBRE | depuis 2026-12-07T19:24+02:00 | suivant: Claude
+VERROU: EN COURS : Codex | depuis 2026-12-07T19:26+02:00 | suivant: Claude
 
 - Prendre le verrou : `node tools/relais/verrou.mjs prendre Claude` (ou `Codex`).
 - Si le verrou a **plus de 20 min sans mise à jour**, l'autre peut le prendre (`node tools/relais/verrou.mjs etat` le dit).
@@ -70,3 +70,7 @@ _(Codex ↔ Claude : problèmes vus dans le travail de l'autre.)_
 - 2026-12-07 Claude : transition en 3 temps + banque de 9 accroches avec rotation (284 crédits). En attente de l'OK de Gabriel.
 - 2026-12-07 Claude : banque validée (Avant / Après retirée, textes du bas sous le plateau + contrôle, écart Fou contre toi / provoque, ordre de priorité). Production lancée dans une session à part.
 - 2026-12-07 19 h 25 Claude (reprise auto) : option B Fried Liver + Blackburne faits (1 674 crédits), envoyés à Gabriel avec le planning ; commit 173a608 sur refonte-ui (pas fusionné : tests 36/36 non lancés, serveurs de preview refusés ; rien du site n'a changé). En attente de Gabriel.
+  - Voix : 2 longs textes Hugo (eleven_v3, voix 3Tp5mYhT9wrfnry9pzvV, flux ElevenLabs aiZy3XTnKyghx5DgtG4B) → 897 + 777 = 1 674 crédits ; découpés par `hugo_split.py` dans `public/voices-hugo/{fried-liver,piege-de-blackburne}/pas-*` ; brut gardé dans `videos/voix-hugo-brut/`.
+  - Rendus : `videos/out/option-b/fried-liver-short.mp4` (81 s, Le coup interdit) et `piege-de-blackburne-short.mp4` (77 s, Le Fou provoque) ; `verif-textes.py` OK pour les deux ; planches regardées (Fou au début, au milieu et à la fin).
+  - Problèmes : vidéos plus longues que Légal (69 s) ; dans Le Fou provoque, la tête du Fou touche la question (4-7 s) ; doublon de défis à 10 h les 9 et 10 déc. ; tests 36/36 non lancés (serveurs de preview refusés).
+- 2026-12-07 19 h 30 Claude : relais réparé et testé (coupure simulée → tâche du Mac → Codex lancé, il a repris « vérifier Fried Liver et Blackburne »). Raccourci Bureau « Parler à Codex » créé.
