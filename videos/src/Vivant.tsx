@@ -129,7 +129,9 @@ export const TitreBande: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const { fps } = useVideoConfig();
   const v = data.vivant!;
   const fin = v.introFin ?? 45;
-  const enter = spring({ frame: frame - 3, fps, config: { damping: 10, stiffness: 160 } });
+  // si le Fou ouvre la vidéo, il a la bande du haut pour lui : le titre arrive juste après sa réplique
+  const a0 = (v.reactions ?? []).find((r) => r.accroche);
+  const enter = spring({ frame: frame - (a0 ? a0.at + (a0.duree ?? FOU_DUREE) - 8 : 3), fps, config: { damping: 10, stiffness: 160 } });
   const shrink = interpolate(frame, [fin, fin + 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const gros = (v.gros ?? []).some((g) => frame >= g.at - 4 && frame < g.fin + 6);
   const hide = interpolate(frame, [data.scenes.outroStart, data.scenes.outroStart + 12], [1, 0], clamp) * (gros ? 0 : 1)
@@ -197,9 +199,9 @@ export const FouDebarque: React.FC<{ data: LessonVideoData }> = ({ data }) => {
         rotate: `${(gauche ? -1 : 1) * ((1 - saut) * 16 + parle * 3)}deg`, transformOrigin: "50% 92%", scale: `${gauche ? 1 : -1} ${ecrase}` }}>
         <Img src={staticFile(`fou/${r.tete ?? "moqueur"}.svg`)} style={{ width: PICO, height: PICO }} />
       </div>
-      <div style={{ position: "absolute", top: 50, ...(gauche ? { left: 312 } : { right: 312 }), maxWidth: 640, background: "#fff", color: DARK, fontSize: 60, fontWeight: 800, lineHeight: 1.05,
-        padding: "20px 34px", borderRadius: 40, [gauche ? "borderBottomLeftRadius" : "borderBottomRightRadius"]: 6, border: `6px solid ${GOLD}`,
-        scale: String(bulle), transformOrigin: gauche ? "left bottom" : "right bottom", boxShadow: "0 14px 36px rgba(0,0,0,0.5)" }}>
+      <div style={{ position: "absolute", top: 50, ...(gauche ? { left: 312 } : { right: 312 }), maxWidth: 640, boxSizing: "border-box", background: "#fff", color: DARK, fontSize: r.texte.length > 24 ? 44 : 56, fontWeight: 800, lineHeight: 1.05,
+        padding: r.texte.length > 24 ? "16px 28px" : "18px 32px", borderRadius: 40, [gauche ? "borderBottomLeftRadius" : "borderBottomRightRadius"]: 6, border: `6px solid ${GOLD}`,
+        scale: String(Math.min(bulle, 1.05)), transformOrigin: gauche ? "left bottom" : "right bottom", boxShadow: "0 14px 36px rgba(0,0,0,0.5)" }}>
         {r.texte}
       </div>
     </div>

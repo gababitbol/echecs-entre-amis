@@ -167,18 +167,26 @@ if (PAS) {
   }
   const MIN = SHORT ? PAS.minShort ?? 3 : PAS.minSite ?? 3.6
   const ARRIVE_S = 44 / FPS // flèche 22 images + glissé 22 images (Board.T en mode pas à pas)
+  // Le Fou ouvre la vidéo (dans les 3 premières secondes) : il saute dans la bande du haut et se moque du piège,
+  // avec SA voix ; l'accroche d'Hugo vient juste après. Modèle obligatoire pour toutes les vidéos (vivant.fouAccroche).
+  let h0 = 0.2
+  if (VIVANT.fouAccroche) {
+    const fv = fou(VIVANT.fouAccroche.voix)
+    fouVoix.accroche = { src: fv.src, start: 0.35, dur: fv.dur }
+    h0 = 0.35 + fv.dur + 0.2
+  }
   const hook = hugo("pas-hook")
-  say(hook, 0.2)
+  say(hook, h0)
   scenes.boardStart = 0
-  t = 0.2 + speech(hook) + 0.3
+  t = h0 + speech(hook) + 0.3
   scenes.introFin = t
-  scenes.voixIntro = { start: 0.2, dur: speech(hook) }
+  scenes.voixIntro = { start: h0, dur: speech(hook) }
   for (const [i, p] of plies.entries()) {
     if (i === PAS.cle) {
       const v = hugo("pas-piege")
       scenes.piege = t
       say(v, t + 0.2)
-      t += 0.2 + speech(v) + 1.5 // pause de 1,5 s sur la position
+      t += 0.2 + speech(v) + (SHORT ? 1 : 1.5) // pause sur la position (1 s en réseaux)
     }
     p.start = t
     const v = PAS.coups[String(i)] ? hugo(`pas-${String(i).padStart(2, "0")}`) : null
@@ -341,14 +349,21 @@ if (VIVANT) {
     question: VIVANT.question,
     defi: VIVANT.defi,
     // le Fou débarque un peu après l'arrivée de la pièce
-    reactions: Object.entries(VIVANT.reactions ?? {}).filter(([i, r]) => ok(i) && libre(i) && !(SHORT && r.reseaux === false)).map(([i, r]) => {
+    reactions: [
+      // le Fou dans l'accroche : il atterrit tout de suite (image 0), parle à 0,35 s
+      ...(VIVANT.fouAccroche && fouVoix.accroche
+        ? [{ at: 0, accroche: true, texte: VIVANT.fouAccroche.texte, tete: VIVANT.fouAccroche.tete, cote: VIVANT.fouAccroche.cote,
+            voix: { src: fouVoix.accroche.src, start: f(fouVoix.accroche.start), dur: f(fouVoix.accroche.dur) },
+            duree: f(fouVoix.accroche.start + fouVoix.accroche.dur) + 16 }]
+        : []),
+      ...Object.entries(VIVANT.reactions ?? {}).filter(([i, r]) => ok(i) && libre(i) && !(SHORT && r.reseaux === false)).map(([i, r]) => {
       const x = typeof r === "string" ? { texte: r } : r
       // il atterrit ≈ 0,45 s avant de parler (et jamais avant que la pièce soit posée)
       const at = Math.max(data.plies[Number(i)].start + ARR, fouVoix[i] ? f(fouVoix[i].start) - 14 : 0)
       const v = fouVoix[i] ? { src: fouVoix[i].src, start: f(fouVoix[i].start), dur: f(fouVoix[i].dur) } : undefined
       // il reste au moins 72 images, et jusqu'à la fin de sa réplique + 2/3 s
       return { at, texte: x.texte, tete: x.tete, cote: x.cote, voix: v, duree: v ? Math.max(72, v.start + v.dur + 20 - at) : undefined }
-    }),
+    })],
   }
 }
 fs.mkdirSync(path.join(ROOT, "src/data"), { recursive: true })

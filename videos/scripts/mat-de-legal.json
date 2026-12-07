@@ -1,124 +1,136 @@
 {
-  "lesson": "mat-de-legal",
-  "segments": [
-    {
-      "id": "00-intro",
-      "at": "intro",
-      "text": "Tu as les blancs. Dans quelques coups, tu vas offrir ta dame. Si les noirs la prennent… ils sont mat en deux coups. Regarde bien."
-    },
-    {
-      "id": "03",
-      "at": 3,
-      "text": "Les noirs jouent la Philidor. Solide. Un peu mou, aussi."
-    },
-    {
-      "id": "04",
-      "at": 4,
-      "text": "Notre fou vise f7. Retiens cette case. Elle va souffrir."
-    },
-    {
-      "id": "05",
-      "at": 5,
-      "text": "Le fou noir cloue notre cavalier. Les noirs sont très fiers d'eux."
-    },
-    {
-      "id": "07",
-      "at": 7,
-      "text": "Et là, g6. Personne ne sait pourquoi. Même pas eux."
-    },
-    {
-      "id": "08",
-      "at": 8,
-      "text": "Maintenant, le coup fou. Le cavalier prend e5… et on laisse la dame en prise. Exprès !"
-    },
-    {
-      "id": "09",
-      "at": 9,
-      "text": "Les noirs prennent la dame. Ils sont ravis. Profitez, ça ne va pas durer."
-    },
-    {
-      "id": "10",
-      "at": 10,
-      "text": "Échec ! Le fou prend f7. Le roi n'a qu'une case : e7."
-    },
-    {
-      "id": "12",
-      "at": 12,
-      "text": "Cavalier d5. Échec et mat ! Trois petites pièces, zéro dame. Par mes grelots !"
-    },
-    {
-      "id": "99-outro",
-      "at": "outro",
-      "text": "Question piège : tu as les noirs, et on t'offre la dame. Tu la prends ? Surtout pas ! Tu reprends le cavalier, et tu ne perds qu'un pion."
-    }
-  ],
-  "engine": "edge-tts",
-  "edgeVoice": "fr-FR-VivienneMultilingualNeural",
-  "rate": "+0%",
-  "vivant": {
-    "hookShort": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
-    "voixEdge": false,
-    "reactions": {
-      "10": {
-        "texte": "Par mes grelots !",
-        "tete": "choque",
-        "cote": "g",
-        "voix": "par-mes-grelots"
-      },
-      "11": {
-        "texte": "Le roi est coincé !",
-        "tete": "moqueur",
-        "cote": "d",
-        "voix": "le-roi-est-coince",
-        "reseaux": false
-      },
-      "12": {
-        "texte": "Rideau ! Ha ha !",
-        "tete": "mdr",
-        "cote": "g",
-        "voix": "et-rideau"
-      }
-    },
-    "fin": "question",
-    "question": "Et si c'est toi qui as les noirs ? On t'offre la dame : tu la prends ?",
-    "titre": "LE MAT DE LÉGAL",
-    "enjeu": [
-      "TOI : les blancs",
-      "Tu offres ta dame…",
-      "MAT EN 2 COUPS"
-    ],
-    "enjeuShort": [
-      "TOI : les blancs",
-      "Tu offres ta dame…",
-      "MAT EN 2 COUPS"
-    ],
-    "gros": {
-      "8": "PIÈGE !",
-      "9": "LA DAME EST EMPOISONNÉE"
-    },
-    "pas": {
-      "hook": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
-      "piege": "Et là… regarde bien.",
-      "cle": 8,
-      "coups": {
-        "0": "e4 : on prend le centre.",
-        "1": "Les noirs font pareil : e5.",
-        "2": "Le cavalier sort et attaque le pion e5.",
-        "3": "d6 : les noirs protègent leur pion.",
-        "4": "Le fou vise f7, le point faible des noirs.",
-        "5": "Le fou noir cloue notre cavalier contre la dame.",
-        "6": "On sort l'autre cavalier, tranquillement.",
-        "7": "g6 ? Les noirs perdent un temps.",
-        "8": "Le cavalier prend e5… et on laisse notre dame en prise. Exprès !",
-        "9": "Les noirs prennent la dame. Erreur fatale !",
-        "10": "Le fou prend f7 : échec au roi !",
-        "11": "Le roi n'a qu'une case : e7.",
-        "12": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée."
-      },
-      "outro": "Et si c'est toi qui as les noirs ? On t'offre la dame : surtout, ne la prends pas ! Reprends le cavalier, tu ne perds qu'un pion.",
-      "minSite": 3.6,
-      "minShort": 3.0
-    }
+ "lesson": "mat-de-legal",
+ "segments": [
+  {
+   "id": "00-intro",
+   "at": "intro",
+   "text": "Tu as les blancs. Dans quelques coups, tu vas offrir ta dame. Si les noirs la prennent… ils sont mat en deux coups. Regarde bien."
   },
-  "pause": 0.45
+  {
+   "id": "03",
+   "at": 3,
+   "text": "Les noirs jouent la Philidor. Solide. Un peu mou, aussi."
+  },
+  {
+   "id": "04",
+   "at": 4,
+   "text": "Notre fou vise f7. Retiens cette case. Elle va souffrir."
+  },
+  {
+   "id": "05",
+   "at": 5,
+   "text": "Le fou noir cloue notre cavalier. Les noirs sont très fiers d'eux."
+  },
+  {
+   "id": "07",
+   "at": 7,
+   "text": "Et là, g6. Personne ne sait pourquoi. Même pas eux."
+  },
+  {
+   "id": "08",
+   "at": 8,
+   "text": "Maintenant, le coup fou. Le cavalier prend e5… et on laisse la dame en prise. Exprès !"
+  },
+  {
+   "id": "09",
+   "at": 9,
+   "text": "Les noirs prennent la dame. Ils sont ravis. Profitez, ça ne va pas durer."
+  },
+  {
+   "id": "10",
+   "at": 10,
+   "text": "Échec ! Le fou prend f7. Le roi n'a qu'une case : e7."
+  },
+  {
+   "id": "12",
+   "at": 12,
+   "text": "Cavalier d5. Échec et mat ! Trois petites pièces, zéro dame. Par mes grelots !"
+  },
+  {
+   "id": "99-outro",
+   "at": "outro",
+   "text": "Question piège : tu as les noirs, et on t'offre la dame. Tu la prends ? Surtout pas ! Tu reprends le cavalier, et tu ne perds qu'un pion."
+  }
+ ],
+ "engine": "edge-tts",
+ "edgeVoice": "fr-FR-VivienneMultilingualNeural",
+ "rate": "+0%",
+ "vivant": {
+  "hookShort": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
+  "voixEdge": false,
+  "reactions": {
+   "7": {
+    "texte": "C'est quoi ce coup ?!",
+    "tete": "choque",
+    "cote": "d",
+    "voix": "c-est-quoi-ce-coup"
+   },
+   "10": {
+    "texte": "Par mes grelots !",
+    "tete": "choque",
+    "cote": "g",
+    "voix": "par-mes-grelots"
+   },
+   "11": {
+    "texte": "Le roi est coincé !",
+    "tete": "moqueur",
+    "cote": "d",
+    "voix": "le-roi-est-coince",
+    "reseaux": false
+   },
+   "12": {
+    "texte": "Rideau ! Ha ha !",
+    "tete": "mdr",
+    "cote": "g",
+    "voix": "et-rideau"
+   }
+  },
+  "fin": "question",
+  "question": "Et si c'est toi qui as les noirs ? On t'offre la dame : tu la prends ?",
+  "titre": "LE MAT DE LÉGAL",
+  "enjeu": [
+   "TOI : les blancs",
+   "Tu offres ta dame…",
+   "MAT EN 2 COUPS"
+  ],
+  "enjeuShort": [
+   "TOI : les blancs",
+   "Tu offres ta dame…",
+   "MAT EN 2 COUPS"
+  ],
+  "gros": {
+   "8": "PIÈGE !",
+   "9": "LA DAME EST EMPOISONNÉE"
+  },
+  "pas": {
+   "hook": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
+   "piege": "Et là… regarde bien.",
+   "cle": 8,
+   "coups": {
+    "0": "e4 : on prend le centre.",
+    "1": "Les noirs font pareil : e5.",
+    "2": "Le cavalier sort et attaque le pion e5.",
+    "3": "d6 : les noirs protègent leur pion.",
+    "4": "Le fou vise f7, le point faible des noirs.",
+    "5": "Le fou noir cloue notre cavalier contre la dame.",
+    "6": "On sort l'autre cavalier, tranquillement.",
+    "7": "g6 ? Les noirs perdent un temps.",
+    "8": "Le cavalier prend e5… et on laisse notre dame en prise. Exprès !",
+    "9": "Les noirs prennent la dame. Erreur fatale !",
+    "10": "Le fou prend f7 : échec au roi !",
+    "11": "Le roi n'a qu'une case : e7.",
+    "12": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée."
+   },
+   "outro": "Et si c'est toi qui as les noirs ? On t'offre la dame : surtout, ne la prends pas ! Reprends le cavalier, tu ne perds qu'un pion.",
+   "minSite": 3.6,
+   "minShort": 2.6
+  },
+  "fouAccroche": {
+   "texte": "Tu vas offrir ta dame ?! T'es complètement fou !",
+   "tete": "moqueur",
+   "cote": "g",
+   "voix": "tu-vas-offrir-ta-dame"
+  }
+ },
+ "pause": 0.45
 }

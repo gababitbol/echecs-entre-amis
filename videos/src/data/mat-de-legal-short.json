@@ -4,7 +4,7 @@
  "short": true,
  "pas": true,
  "fps": 30,
- "durationInFrames": 1782,
+ "durationInFrames": 1888,
  "meta": {
   "nom": "Le mat de Légal",
   "accroche": "Sacrifier sa dame pour mater",
@@ -17,7 +17,7 @@
  },
  "scenes": {
   "boardStart": 0,
-  "outroStart": 1631
+  "outroStart": 1736
  },
  "pieces": [
   {
@@ -237,8 +237,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 134,
-   "hold": 90
+   "start": 261,
+   "hold": 78
   },
   {
    "san": "e5",
@@ -263,8 +263,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 224,
-   "hold": 90
+   "start": 339,
+   "hold": 78
   },
   {
    "san": "Nf3",
@@ -289,7 +289,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 314,
+   "start": 417,
    "hold": 100
   },
   {
@@ -315,7 +315,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 414,
+   "start": 517,
    "hold": 92
   },
   {
@@ -341,7 +341,7 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 506,
+   "start": 609,
    "hold": 104
   },
   {
@@ -372,7 +372,7 @@
     ]
    ],
    "mark": null,
-   "start": 610,
+   "start": 713,
    "hold": 97
   },
   {
@@ -398,8 +398,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 707,
-   "hold": 90
+   "start": 811,
+   "hold": 82
   },
   {
    "san": "g6",
@@ -424,8 +424,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 797,
-   "hold": 90
+   "start": 893,
+   "hold": 127
   },
   {
    "san": "Nxe5",
@@ -459,7 +459,7 @@
     ]
    ],
    "mark": null,
-   "start": 981,
+   "start": 1098,
    "hold": 142
   },
   {
@@ -485,7 +485,7 @@
    "king": null,
    "arrows": [],
    "mark": "??",
-   "start": 1123,
+   "start": 1241,
    "hold": 93
   },
   {
@@ -516,7 +516,7 @@
     ]
    ],
    "mark": "!",
-   "start": 1216,
+   "start": 1334,
    "hold": 123
   },
   {
@@ -542,8 +542,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1340,
-   "hold": 90
+   "start": 1457,
+   "hold": 78
   },
   {
    "san": "Nd5#",
@@ -577,14 +577,14 @@
     ]
    ],
    "mark": null,
-   "start": 1430,
+   "start": 1535,
    "hold": 201
   }
  ],
  "voices": [
   {
    "src": "voices-hugo/mat-de-legal/pas-hook.mp3",
-   "start": 6,
+   "start": 134,
    "dur": 119,
    "text": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
    "words": [
@@ -687,7 +687,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-00.mp3",
-   "start": 144,
+   "start": 272,
    "dur": 56,
    "text": "e4 : on prend le centre.",
    "words": [
@@ -726,7 +726,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-01.mp3",
-   "start": 234,
+   "start": 350,
    "dur": 65,
    "text": "Les noirs font pareil : e5.",
    "words": [
@@ -765,7 +765,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-02.mp3",
-   "start": 324,
+   "start": 428,
    "dur": 90,
    "text": "Le cavalier sort et attaque le pion e5.",
    "words": [
@@ -814,7 +814,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-03.mp3",
-   "start": 424,
+   "start": 528,
    "dur": 79,
    "text": "d6 : les noirs protègent leur pion.",
    "words": [
@@ -858,7 +858,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-04.mp3",
-   "start": 516,
+   "start": 620,
    "dur": 90,
    "text": "Le fou vise f7, le point faible des noirs.",
    "words": [
@@ -912,7 +912,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-05.mp3",
-   "start": 620,
+   "start": 724,
    "dur": 83,
    "text": "Le fou noir cloue notre cavalier contre la dame.",
    "words": [
@@ -966,7 +966,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-06.mp3",
-   "start": 718,
+   "start": 821,
    "dur": 72,
    "text": "On sort l'autre cavalier, tranquillement.",
    "words": [
@@ -1000,7 +1000,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-07.mp3",
-   "start": 808,
+   "start": 903,
    "dur": 64,
    "text": "g6 ? Les noirs perdent un temps.",
    "words": [
@@ -1044,7 +1044,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-piege.mp3",
-   "start": 893,
+   "start": 1025,
    "dur": 46,
    "text": "Et là… regarde bien.",
    "words": [
@@ -1072,7 +1072,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-08.mp3",
-   "start": 992,
+   "start": 1109,
    "dur": 122,
    "text": "Le cavalier prend e5… et on laisse notre dame en prise. Exprès !",
    "words": [
@@ -1146,7 +1146,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-09.mp3",
-   "start": 1134,
+   "start": 1251,
    "dur": 80,
    "text": "Les noirs prennent la dame. Erreur fatale !",
    "words": [
@@ -1195,7 +1195,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-10.mp3",
-   "start": 1227,
+   "start": 1344,
    "dur": 74,
    "text": "Le fou prend f7 : échec au roi !",
    "words": [
@@ -1249,7 +1249,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-11.mp3",
-   "start": 1350,
+   "start": 1467,
    "dur": 66,
    "text": "Le roi n'a qu'une case : e7.",
    "words": [
@@ -1293,7 +1293,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-12.mp3",
-   "start": 1440,
+   "start": 1545,
    "dur": 133,
    "text": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée.",
    "words": [
@@ -1372,7 +1372,7 @@
   },
   {
    "src": "voices-hugo/_common/outro-vivant.mp3",
-   "start": 1640,
+   "start": 1745,
    "dur": 116,
    "text": "Un piège par jour, et c'est toi qui fais peur. Abonne-toi à Fou du Roi !",
    "words": [
@@ -1466,21 +1466,21 @@
    "Tu offres ta dame…",
    "MAT EN 2 COUPS"
   ],
-  "piege": 887,
-  "introFin": 134,
+  "piege": 1019,
+  "introFin": 261,
   "voixIntro": {
-   "start": 6,
+   "start": 134,
    "dur": 119
   },
   "gros": [
    {
-    "at": 1021,
-    "fin": 1056,
+    "at": 1138,
+    "fin": 1173,
     "texte": "PIÈGE !"
    },
    {
-    "at": 1163,
-    "fin": 1198,
+    "at": 1281,
+    "fin": 1316,
     "texte": "LA DAME EST EMPOISONNÉE"
    }
   ],
@@ -1488,25 +1488,50 @@
   "question": "Et si c'est toi qui as les noirs ? On t'offre la dame : tu la prends ?",
   "reactions": [
    {
-    "at": 1290,
+    "at": 0,
+    "accroche": true,
+    "texte": "Tu vas offrir ta dame ?! T'es complètement fou !",
+    "tete": "moqueur",
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/mat-de-legal/tu-vas-offrir-ta-dame.mp3",
+     "start": 11,
+     "dur": 117
+    },
+    "duree": 144
+   },
+   {
+    "at": 956,
+    "texte": "C'est quoi ce coup ?!",
+    "tete": "choque",
+    "cote": "d",
+    "voix": {
+     "src": "voices-fou/_common/c-est-quoi-ce-coup.mp3",
+     "start": 970,
+     "dur": 45
+    },
+    "duree": 79
+   },
+   {
+    "at": 1407,
     "texte": "Par mes grelots !",
     "tete": "choque",
     "cote": "g",
     "voix": {
      "src": "voices-fou/_common/par-mes-grelots.mp3",
-     "start": 1304,
+     "start": 1421,
      "dur": 32
     },
     "duree": 72
    },
    {
-    "at": 1563,
+    "at": 1668,
     "texte": "Rideau ! Ha ha !",
     "tete": "mdr",
     "cote": "g",
     "voix": {
      "src": "voices-fou/_common/et-rideau.mp3",
-     "start": 1577,
+     "start": 1682,
      "dur": 48
     },
     "duree": 82

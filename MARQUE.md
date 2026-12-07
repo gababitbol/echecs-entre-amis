@@ -67,6 +67,14 @@ Hugo (`3Tp5mYhT9wrfnry9pzvV`) garde les explications. « Par mes grelots ! » ut
 `videos/voix-fou/par-mes-grelots.mp3` : la prise d'origine de la voix 2, fluide et lancée d'un coup (« parmé grelots »),
 extraite de `videos/voix-fou/brut/2-2.mp3`. La bulle à l'écran écrit « Par mes grelots ! ». Pas de prise ralentie.
 
+### Sa place dans chaque vidéo (règle du 7 déc. 2026)
+45 % des gens partent dans les 3 premières secondes : ils doivent voir le Fou avant. Dans **toutes** les vidéos :
+1. **Dès l'accroche** (image 0, il parle à 0,35 s) : une réplique moqueuse sur le piège, avec sa voix, avant la phrase d'Hugo.
+   Exemple (Légal) : « Tu vas offrir ta dame ?! T'es complètement fou ! ». Script : `vivant.fouAccroche` = { texte, tete, cote, voix }.
+2. **Au moins une fois au milieu** (ex. « C'est quoi ce coup ?! » sur un coup bizarre de l'adversaire).
+3. **À la fin** (ex. « Rideau ! Ha ha ! » sur le mat).
+Le titre de la leçon arrive juste après sa réplique d'accroche. Modèle : `videos/out/modele-v6/mat-de-legal-short.mp4`.
+
 ### Les 4 règles d'or (ce qu'il ne fait jamais)
 1. Il ne se moque jamais de la personne : seulement du coup.
 2. Il ne fait pas que se moquer : il félicite aussi les beaux coups.

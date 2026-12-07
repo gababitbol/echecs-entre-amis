@@ -39,3 +39,11 @@
 - En annuel, 2 mois sont offerts : 60 $ par an pour Starter, 220 $ pour Creator, 990 $ pour Pro.
 - Sources : elevenlabs.io/pricing et des comparatifs à jour. À vérifier sur la page officielle avant tout achat.
 - Rien n'a été acheté.
+
+## Recalcul du 7 décembre 2026, soir (option B, Hugo + Fou)
+- Solde réel : **13 219 crédits** (20 708 utilisés sur 33 927). On en garde **500 de côté** : il reste **12 719** à utiliser.
+- Coût par leçon (option B, marge comprise) : environ 930 crédits pour Hugo, plus environ 70 pour les répliques du Fou qui ne sont pas déjà dans `_common`. Total : **environ 1 000 par leçon**.
+- **Maintenant : environ 12 leçons.** Après le 15 décembre (18 h 27, +30 000 si le report du solde est confirmé) : les 29 restantes, environ 29 000 crédits.
+- Ordre : d'abord les pièges retirés du planning Metricool (Fried Liver, Blackburne, Stafford, Englund, Kieninger, puis la suite des brouillons dans l'ordre des dates).
+- Reprise automatique programmée le 15 décembre 2026 à 19 h (tâche « fou-du-roi-reprise-voix-15-dec »). Rien n'a été acheté.
+- **Mise à jour (Fou dès l'accroche + au milieu)** : environ 120 crédits de plus par leçon pour ses répliques, soit **environ 1 100 par leçon**. Les 2 répliques du modèle Légal ont coûté 232 crédits (2 prises chacune). Solde : environ 12 987, dont 12 487 utilisables, soit **environ 11 leçons maintenant**.
