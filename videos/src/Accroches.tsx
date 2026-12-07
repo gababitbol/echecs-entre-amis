@@ -23,8 +23,9 @@ export type AccrocheData = {
   coups: number; // « Mat en N coups »
   stop?: { idx: number; from: string; to: string; texte: string };
   voix: { src: string; dur: number };
+  lien?: { src: string; dur: number }; // réplique du Fou pendant la transition
 };
-const P = (i: number) => LEGAL[i].pos as Pos;
+const P = (i: number) => LEGAL[i].pos as unknown as Pos;
 // Contrôle « aucun texte hors écran » : rendu avec { texteSeul: true } → seul le texte est dessiné, sur fond noir
 // (tools/verif-textes.mjs vérifie ensuite que rien ne touche les bords, image par image).
 export const TEXTE_SEUL = !!(getInputProps() as { texteSeul?: boolean }).texteSeul;
@@ -281,7 +282,7 @@ const Provoque: React.FC = () => {
   );
 };
 
-const LEGAL_POS = LEGAL.map((x) => x.pos as Pos);
+const LEGAL_POS = LEGAL.map((x) => x.pos as unknown as Pos);
 const LEGAL_FIN: AccrocheData = { type: "fin", duree: 180, positions: LEGAL_POS, mat: "e7", coups: 7, voix: { src: "voices-fou/_common/on-rembobine.mp3", dur: 4.2 } };
 const LEGAL_STOP: AccrocheData = { type: "stop", duree: 180, positions: LEGAL_POS, mat: "e7", coups: 7, voix: { src: "voices-fou/mat-de-legal/stop.mp3", dur: 2.8 },
   stop: { idx: 9, from: "g4", to: "d1", texte: "Ne prends PAS cette dame\u00a0!" } };
@@ -290,3 +291,97 @@ const LEGAL_STOP: AccrocheData = { type: "stop", duree: 180, positions: LEGAL_PO
 export const AccrocheLecon: React.FC<{ a: AccrocheData }> = ({ a }) => (a.type === "stop" ? <Stop a={a} /> : <FinDabord a={a} />);
 
 export const ACCROCHES = { "accroche-1-fin-dabord": FinDabord, "accroche-2-stop": Stop, "accroche-3-dame-explose": Explose, "accroche-4-chrono": Chrono, "accroche-5-fou-provoque": Provoque } as const;
+
+// ---------- Transition accroche → leçon (≈ 1,2 s) ----------
+// Les pièces reviennent en glissant à la position de départ (rembobinage + whoosh), le fond passe en fondu
+// vers celui de la leçon, le plateau prend la place et la taille de celui de la leçon,
+// et le Fou fait le lien (« Allez, je te montre tout depuis le début ! ») avant de remonter dans la bande du haut.
+export const TRANSITION = 36;
+export const FOU_LIEN = 48; // le Fou reste encore ≈ 1,6 s sur la leçon avant de sortir par le haut (le titre arrive juste après)
+type Rect = { left: number; top: number; size: number };
+
+// associe chaque pièce de la position de départ à une pièce de même type de la position actuelle (la plus proche)
+function glissements(de: Pos, vers: Pos) {
+  const libres = Object.entries(de).map(([sq, pc]) => ({ sq, pc, pris: false }));
+  const d = (a: string, b: string) => Math.hypot(a.charCodeAt(0) - b.charCodeAt(0), Number(a[1]) - Number(b[1]));
+  const out: { pc: string; from: string | null; to: string }[] = [];
+  for (const [to, pc] of Object.entries(vers)) {
+    const c = libres.filter((x) => !x.pris && x.pc === pc).sort((a, b) => d(a.sq, to) - d(b.sq, to))[0];
+    if (c) c.pris = true;
+    out.push({ pc, from: c ? c.sq : null, to });
+  }
+  const restes = libres.filter((x) => !x.pris).map((x) => ({ pc: x.pc, from: x.sq }));
+  return { out, restes };
+}
+
+export const TransitionAccroche: React.FC<{ a: AccrocheData; fond: React.ReactNode; cible: Rect }> = ({ a, fond, cible }) => {
+  const f = useCurrentFrame();
+  FLIP = !!a.flip;
+  const t = interpolate(f, [2, TRANSITION - 4], [0, 1], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
+  const de = a.type === "stop" ? a.positions[a.stop!.idx] : a.positions[0];
+  // plateau de l'accroche à la fin (STOP : légèrement zoomé), puis celui de la leçon
+  const z0 = a.type === "stop" ? 1.12 : 1;
+  const r0 = { left: BX - (BOARD * (z0 - 1)) / 2, top: BY - (BOARD * (z0 - 1)) / 2, size: BOARD * z0 };
+  const L = (k: keyof Rect) => interpolate(t, [0, 1], [r0[k], cible[k]]);
+  const box = { left: L("left"), top: L("top"), size: L("size") };
+  const c = box.size / 8;
+  const { out, restes } = glissements(de, a.positions[0]);
+  const at = (sq: string) => xy(sq);
+  // chaque pièce part un peu après la précédente : effet « rembobinage »
+  const tp = (i: number) => interpolate(f, [2 + (i % 6), TRANSITION - 6], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+  return (
+    <AbsoluteFill>
+      {!TEXTE_SEUL && <AbsoluteFill style={{ opacity: t }}>{fond}</AbsoluteFill>}
+      <AbsoluteFill style={{ opacity: 1 - t }}><Fond tint={a.type === "stop" ? "#3a0d0d" : "#3a2a08"} /></AbsoluteFill>
+      {/* la question de 4 s s'efface au lieu de disparaître d'un coup */}
+      <AbsoluteFill style={{ opacity: interpolate(f, [0, 10], [1, 0], clamp), zIndex: 20 }}>
+        {a.type === "stop"
+          ? <Slam at={-60} y={300} size={110} color={GOLD}>Pourquoi{"\u00a0"}? Regarde bien…</Slam>
+          : <Slam at={-60} y={360} size={120}>On rembobine{"\u00a0"}?</Slam>}
+      </AbsoluteFill>
+      {!TEXTE_SEUL && (
+        <div style={{ position: "absolute", left: box.left, top: box.top, width: box.size, height: box.size, borderRadius: interpolate(t, [0, 1], [18, 8]), overflow: "hidden", boxShadow: "0 30px 80px #0009" }}>
+          {Array.from({ length: 64 }, (_, i) => {
+            const x = i % 8, y = Math.floor(i / 8);
+            return <div key={i} style={{ position: "absolute", left: x * c, top: y * c, width: c, height: c, background: (x + y) % 2 ? C.dark : C.light }} />;
+          })}
+          {out.map((p, i) => {
+            const B = at(p.to), A = p.from ? at(p.from) : B, k = tp(i);
+            return <Img key={p.to} src={staticFile(`pieces/${p.pc}.svg`)} style={{ position: "absolute", left: (A.x + (B.x - A.x) * k) * c, top: (A.y + (B.y - A.y) * k) * c, width: c, height: c, opacity: p.from ? 1 : k }} />;
+          })}
+          {restes.map((p) => {
+            const A = at(p.from);
+            return <Img key={"r" + p.from} src={staticFile(`pieces/${p.pc}.svg`)} style={{ position: "absolute", left: A.x * c, top: A.y * c, width: c, height: c, opacity: 1 - t }} />;
+          })}
+          {/* lignes de rembobinage */}
+          <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, #ffffff14 0 3px, transparent 3px 9px)", opacity: Math.sin(Math.PI * t), translate: `0 ${(f * 23) % 9}px` }} />
+        </div>
+      )}
+      <div style={{ position: "absolute", left: 60, top: interpolate(t, [0, 1], [560, 250]), fontFamily, fontWeight: 800, fontSize: 90, color: "#fff", opacity: Math.sin(Math.PI * t) * (f % 8 < 5 ? 1 : 0.4), zIndex: 20 }}>◀◀</div>
+      <Son at={0} src="sfx/whoosh.wav" />
+      <Son at={2} src="sfx/rewind.wav" volume={0.6} />
+    </AbsoluteFill>
+  );
+};
+
+// Le Fou qui fait le lien : il part de sa place dans l'accroche, va dans la bande du haut avec sa bulle, puis sort par le haut.
+export const FouLien: React.FC<{ a: AccrocheData }> = ({ a }) => {
+  const f = useCurrentFrame();
+  const fin = a.type === "stop" ? { x: 640, y: -20, s: 405 } : { x: -60, y: -40, s: 520 };
+  const band = { x: 10, y: -40, s: 300 };
+  const k = interpolate(f, [0, 20], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+  const sort = interpolate(f, [TRANSITION + FOU_LIEN - 18, TRANSITION + FOU_LIEN], [0, 1], { ...clamp, easing: (x) => x * x });
+  const x = interpolate(k, [0, 1], [fin.x, band.x]), s = interpolate(k, [0, 1], [fin.s, band.s]);
+  const y = interpolate(k, [0, 1], [fin.y, band.y]) - sort * 420;
+  const bulle = interpolate(f, [8, 14, TRANSITION + FOU_LIEN - 22, TRANSITION + FOU_LIEN - 14], [0, 1, 1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ zIndex: 50, pointerEvents: "none" }}>
+      <Fou h="moqueur" x={x} y={y + Math.sin(f / 4) * 6} size={s} z={50} rot={Math.sin(f / 5) * 4} />
+      {(
+        <div style={{ position: "absolute", left: 300, right: 60, top: 60 - sort * 420, opacity: bulle, scale: String(Math.min(1.05, 0.6 + bulle * 0.45)), transformOrigin: "left center", zIndex: 51 }}>
+          <span style={{ display: "inline-block", background: "#fff", color: "#0c1a10", fontFamily, fontWeight: 800, fontSize: 50, lineHeight: 1.05, padding: "18px 26px", borderRadius: 28, boxShadow: "0 10px 30px #0008" }}>Allez, je te montre tout depuis le début{"\u00a0"}!</span>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};

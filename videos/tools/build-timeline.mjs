@@ -134,6 +134,8 @@ const VIVANT = script.vivant
 // Accroche de 6 s devant la vidéo réseaux (modèle) : --accroche=stop|fin, sinon vivant.accroche6s.type, sinon STOP !
 // (elle remplace alors la réplique d'ouverture vivant.fouAccroche : le Fou est déjà là dès l'image 0).
 const ACC_ARG = process.argv.find((a) => a.startsWith("--accroche="))?.split("=")[1]
+const TRANSITION_IMG = 36 // = TRANSITION dans src/Accroches.tsx
+let accrocheLien = null
 const ACC = SHORT && VIVANT?.pas && ACC_ARG !== "aucune" ? ACC_ARG ?? VIVANT.accroche6s?.type ?? "stop" : null
 function line(rel) {
   // vidéo vivante : ses propres phrases (« -vivant »), et la même voix partout
@@ -178,6 +180,16 @@ if (PAS) {
     const fv = fou(VIVANT.fouAccroche.voix)
     fouVoix.accroche = { src: fv.src, start: 0.35, dur: fv.dur }
     h0 = 0.35 + fv.dur + 0.2
+  }
+  // Après l'accroche de 6 s : le Fou fait le lien pendant la transition (1,2 s), sa réplique déborde un peu
+  // sur la leçon ; Hugo enchaîne avec « On reprend depuis le début. » puis son accroche habituelle.
+  if (ACC) {
+    const lien = fou("je-te-montre")
+    accrocheLien = { src: lien.src, dur: lien.dur }
+    const finFou = (2 + lien.dur * FPS - TRANSITION_IMG) / FPS // fin de la réplique, en secondes de leçon
+    const reprend = line("voices/_common/on-reprend")
+    say(reprend, Math.max(0.3, finFou + 0.2))
+    h0 = Math.max(0.3, finFou + 0.2) + reprend.dur + 0.15
   }
   const hook = hugo("pas-hook")
   say(hook, h0)
@@ -395,6 +407,7 @@ if (ACC) {
     coups: Math.ceil(plies.length / 2),
     stop: ACC === "stop" ? { idx: E, from: plies[E].moves[0].from, to: plies[E].moves[0].to, texte: A6.stop.replace(/ ([!?])/g, "\u00a0$1") } : undefined,
     voix: pub(ACC === "stop" ? voixFou("stop") : voixFou("on-rembobine")),
+    lien: accrocheLien ?? undefined,
   }
   console.log(`accroche « ${ACC === "stop" ? "STOP !" : "La fin d'abord"} » (6 s) devant la vidéo`)
 }

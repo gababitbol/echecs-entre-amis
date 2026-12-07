@@ -2,7 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { LessonVideo } from "./LessonVideo";
 import { LessonVideoData } from "./types";
-import { ACCROCHES } from "./Accroches";
+import { ACCROCHES, TRANSITION } from "./Accroches";
 
 // Une composition par leçon dont la timeline existe (src/data/<id>.json)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -16,7 +16,7 @@ export const RemotionRoot: React.FC = () => (
         key={data.id}
         id={data.id}
         component={LessonVideo}
-        durationInFrames={data.durationInFrames + (data.accroche?.duree ?? 0)}
+        durationInFrames={data.durationInFrames + (data.accroche ? data.accroche.duree + TRANSITION : 0)}
         fps={data.fps}
         width={1080}
         height={1920}

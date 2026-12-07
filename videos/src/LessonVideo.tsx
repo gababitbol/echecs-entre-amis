@@ -1,5 +1,5 @@
 import React from "react";
-import { AccrocheLecon } from "./Accroches";
+import { AccrocheLecon, FOU_LIEN, FouLien, TRANSITION, TransitionAccroche } from "./Accroches";
 import { AbsoluteFill, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/Fraunces";
@@ -20,19 +20,29 @@ const END: Record<string, string> = {
   attaque: "ATTAQUE GAGNANTE",
 };
 
-// Accroche de 6 s (STOP ! ou La fin d'abord) placée devant la leçon quand data.accroche existe.
+// Accroche de 6 s (STOP ! ou La fin d'abord) placée devant la leçon quand data.accroche existe,
+// puis une transition d'≈ 1,2 s (pièces qui reviennent en glissant, fondu du fond, le Fou qui fait le lien).
+// La musique de fond court sans coupure d'un bout à l'autre.
 export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   if (!data.accroche) return <LessonBody data={data} />;
-  const d = data.accroche.duree;
+  const a = data.accroche;
+  const d = a.duree;
+  const total = d + TRANSITION + data.durationInFrames;
   return (
     <AbsoluteFill style={{ background: C.bg }}>
-      <Sequence durationInFrames={d} name="Accroche"><AccrocheLecon a={data.accroche} /></Sequence>
-      <Sequence from={d} name="Leçon"><LessonBody data={data} /></Sequence>
+      <Sequence durationInFrames={d} name="Accroche"><AccrocheLecon a={a} /></Sequence>
+      <Sequence from={d} durationInFrames={TRANSITION} name="Transition">
+        <TransitionAccroche a={a} fond={<PhaseBackground data={data} />} cible={{ left: (1080 - BOARD) / 2, top: BOARD_TOP, size: BOARD }} />
+      </Sequence>
+      <Sequence from={d + TRANSITION} name="Leçon"><LessonBody data={data} musique={false} /></Sequence>
+      <Sequence from={d} durationInFrames={TRANSITION + FOU_LIEN} name="Le Fou fait le lien"><FouLien a={a} /></Sequence>
+      {a.lien && <Sequence from={d + 2} durationInFrames={Math.ceil(a.lien.dur * 30) + 10} layout="none"><Audio src={staticFile(a.lien.src)} /></Sequence>}
+      <Audio src={staticFile("music/loop.mp3")} loop volume={(f) => interpolate(f, [0, 20, total - 40, total], [0, 1, 1, 0], clamp) * 0.17} />
     </AbsoluteFill>
   );
 };
 
-const LessonBody: React.FC<{ data: LessonVideoData }> = ({ data }) => {
+const LessonBody: React.FC<{ data: LessonVideoData; musique?: boolean }> = ({ data, musique = true }) => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: C.bg, fontFamily, color: C.text }}>
@@ -56,11 +66,11 @@ const LessonBody: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       <Watermark />
 
       {/* Musique de fond (faite maison, libre de droits), discrète sous la voix */}
-      <Audio
+      {musique && <Audio
         src={staticFile("music/loop.mp3")}
         loop
         volume={(f) => interpolate(f, [0, 20, data.durationInFrames - 40, data.durationInFrames], [0, 1, 1, 0], clamp) * (data.short ? 0.17 : 0.08)}
-      />
+      />}
 
       {/* Voix off ElevenLabs */}
       {data.voices.map((v) => (

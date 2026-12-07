@@ -142,7 +142,8 @@ export const TitreBande: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const fin = v.introFin ?? 45;
   // si le Fou ouvre la vidéo, il a la bande du haut pour lui : le titre arrive juste après sa réplique
   const a0 = (v.reactions ?? []).find((r) => r.accroche);
-  const enter = spring({ frame: frame - (a0 ? a0.at + (a0.duree ?? FOU_DUREE) - 8 : 3), fps, config: { damping: 10, stiffness: 160 } });
+  // après une accroche de 6 s, le Fou fait le lien dans la bande du haut puis sort (≈ 1,6 s) : le titre arrive ensuite
+  const enter = spring({ frame: frame - (data.accroche ? 40 : a0 ? a0.at + (a0.duree ?? FOU_DUREE) - 8 : 3), fps, config: { damping: 10, stiffness: 160 } });
   const shrink = interpolate(frame, [fin, fin + 18], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const gros = (v.gros ?? []).some((g) => frame >= g.at - 4 && frame < g.fin + 6);
   const hide = interpolate(frame, [data.scenes.outroStart, data.scenes.outroStart + 12], [1, 0], clamp) * (gros ? 0 : 1)
