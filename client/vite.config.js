@@ -38,6 +38,7 @@ export default defineConfig({
     // En développement, socket.io est relayé vers le serveur Node (port 3001)
     proxy: {
       "/socket.io": { target: `http://localhost:${SERVER_PORT}`, ws: true },
+      "/api": { target: `http://localhost:${SERVER_PORT}` },
     },
   },
 })

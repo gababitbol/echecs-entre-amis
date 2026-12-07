@@ -269,6 +269,8 @@ export function offerRematch(room, token) {
   if (!room.rematch.w || !room.rematch.b) return { ok: true, started: false }
   room.seats = { w: room.seats.b, b: room.seats.w }
   room.away = { w: room.away.b, b: room.away.w }
+  // chaque accord suit son joueur, pas sa couleur (sinon l'accord de l'un passerait à l'autre)
+  for (const o of OPTIONS) room.options[o] = { w: room.options[o].b, b: room.options[o].w }
   room.gameNumber += 1
   freshGame(room)
   return { ok: true, started: true }

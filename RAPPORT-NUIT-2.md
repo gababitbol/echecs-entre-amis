@@ -99,5 +99,23 @@ https://fou-du-ank9urek7-namespark-baby.vercel.app (connexion Vercel demandée :
   - la vérification à la main de 10 cas par détecteur.
 - L'ancienne page ceintures (BeltsPage dans Tabs.jsx) n'est plus utilisée. Je la supprime si tu veux.
 
-## Relecture Codex
-(en attente : le quota Codex était épuisé à 22 h 44, relance programmée à 23 h 20)
+## Relecture Codex (gpt-6-astra, 7 déc. à 4 h 26)
+Codex avait dépassé son quota 3 fois, d'où la relecture à 4 h 26. **Verdict : REVISE, 18 points.** 16 sont corrigés, 1 est corrigé en partie, 1 est refusé :
+- **R01** : en Gratuit, le carnet s'arrête à 3 cartes, alors que la ceinture blanche demande 6 leçons. La réussite d'une leçon compte maintenant même sans carte.
+- **R02** : en revanche, l'accord jokers ou Fou d'un joueur passait à l'autre. Chaque accord suit maintenant son joueur (+ un test).
+- **R03** : `render-all.mjs` sans `--out` oubliait la leçon demandée et relançait le rendu de tout le catalogue. C'est corrigé.
+- **R04/R05** : /api/parties fait maintenant une seule récupération à la fois, avec 20 demandes en attente au maximum. Deux demandes pour le même joueur ne font qu'un appel. Il y a un délai de 20 s, et le cache garde 200 joueurs au maximum.
+- **R06** : l'examen vérifie l'accès au moment de commencer. Un examen fini dans un autre onglet annule celui-ci.
+- **R07** : l'examen n'utilise plus de positions de la ceinture suivante. La blanche a donc 9 positions, et il en faut 8 (80 %).
+- **R08** : appuyer deux fois sur le joker pendant que Stockfish calcule coûtait 2 jokers. C'est corrigé en salle et contre le robot.
+- **R09** : chaque analyse a son propre jeton, donc « Arrêter » coupe vraiment la récupération des parties.
+- **R10** : le cache des analyses tient compte de la couleur du joueur.
+- **R11** (en partie) : Stockfish calcule maintenant les notes que Lichess ne donne pas, et le meilleur coup dès l'imprécision.
+- **R13** : jouer un autre mat en 1 que celui du moteur n'est plus compté comme un « mat raté » (+ un test).
+- **R14** : pour une « partie gagnée qui s'envole », le coup qui fait chuter la note peut maintenant être le premier.
+- **R15/R16** : le programme d'exercices du jour est gardé. Le rouvrir ne donne plus 3 exercices gratuits de plus. En Gratuit, seule l'erreur n° 1 sert aux exercices. Les exercices ont leur propre banque : un nouveau rapport ne les efface plus.
+- **R17** : passer en 720p ne change plus la source de la vidéo en cours, seulement celle des suivantes.
+- **R18** : `npm run dev` transmet maintenant /api au serveur.
+- **Refusé, R12** : une note qui passe de +18 à +11 reste gagnante. La borne ±1000 est voulue, comme sur Lichess où la précision suit les chances de gain.
+
+**Après corrections : 36 tests sur 36.** Le build passe, et les contrôles de couleurs et d'espacements sont à 0 / 0 / 0. Les corrections n'ont pas été relues par Codex une 2e fois : la consigne prévoyait une seule relecture.

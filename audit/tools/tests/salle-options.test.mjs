@@ -37,3 +37,19 @@ test("S1 · options de salle : actives seulement si les deux joueurs sont d'acco
   await a.close()
   await b.close()
 })
+
+test("S2 · revanche : l'accord de chacun suit le joueur, pas la couleur", async () => {
+  const { createRoom, seatPlayer, colorOf, setOption, resign, offerRematch } = await import("../../../server/rooms.js")
+  const room = createRoom({ color: "w", jokers: true })
+  seatPlayer(room, "A"); seatPlayer(room, "B")
+  const a = colorOf(room, "A"), b = colorOf(room, "B")
+  setOption(room, "A", "jokers", true)
+  setOption(room, "B", "jokers", false)
+  resign(room, "A")
+  offerRematch(room, "A"); offerRematch(room, "B")
+  assert.equal(colorOf(room, "A"), b, "les couleurs sont inversées")
+  // A rejoue avec l'autre couleur : son accord le suit, B n'a toujours rien accepté
+  assert.equal(room.options.jokers[colorOf(room, "A")], true)
+  assert.equal(room.options.jokers[colorOf(room, "B")], false)
+  assert.equal(a !== b, true)
+})

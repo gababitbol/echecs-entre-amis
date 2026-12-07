@@ -51,3 +51,13 @@ test("A · notes Lichess : seulement les positions utiles passent par Stockfish"
   assert.ok(besoin.includes(5) && besoin.includes(6))
   assert.ok(besoin.length < 8)
 })
+
+test("F · un autre mat en 1 que celui du moteur n'est pas un « mat raté »", () => {
+  // 7k/3Q4/6K1 : Dd8# et Dg7# matent tous les deux ; le moteur préfère Dg7#
+  const fen = "7k/3Q4/6K1/8/8/8/8/8 w - - 0 1"
+  const c = { ply: 0, numero: 1, fen, san: "Qd8#", uci: "d7d8", piece: "q", best: "d7g7", cpAvant: 1000, cpApres: 1000, perte: 0, classe: "bon", precision: 100, mateAvant: 1, mateApres: 1, fenApres: "3Q3k/8/6K1/8/8/8/8/8 b - - 1 1" }
+  const mats = DETECTEURS.find((d) => d.id === "matsRates")
+  assert.equal(mats.occurrences({ id: "m1", couleur: "w", coups: [] }, [c]).length, 0)
+  // le même coup sans mat (Dd6) reste un mat raté
+  assert.equal(mats.occurrences({ id: "m1", couleur: "w", coups: [] }, [{ ...c, san: "Qd6", uci: "d7d6", mateApres: null, cpApres: 900, perte: 100 }]).length, 1)
+})

@@ -35,6 +35,7 @@ export default function RoomGame({ roomKey }) {
   const [endClosed, setEndClosed] = useState(false)
   const prev = useRef({ historyLen: null, game: null, status: null })
   const noticeTimer = useRef(null)
+  const jokerEnCours = useRef(null)
   const sheetRef = useRef(sheet)
   sheetRef.current = sheet
 
@@ -179,9 +180,12 @@ export default function RoomGame({ roomKey }) {
     if (!canMove) return
     const fenJ = state.fen
     if (joker?.fen === fenJ) { if (joker.niveau < 3) setJoker({ ...joker, niveau: joker.niveau + 1 }); return }
+    if (jokerEnCours.current === fenJ) return // 2e appui pendant que Stockfish cherche : pas de 2e joker
     if (!utiliserJoker()) { dire("jokers"); setSheet("jokers"); return }
+    jokerEnCours.current = fenJ
     const carte = chance?.fen === fenJ ? chance.carte : carteDuPiege(fenJ, me)
-    const uci = (chance?.fen === fenJ && chance.best) || (await bestMove(fenJ, { skill: 20, depth: 12 }))
+    let uci
+    try { uci = (chance?.fen === fenJ && chance.best) || (await bestMove(fenJ, { skill: 20, depth: 12 })) } finally { jokerEnCours.current = null }
     if (carte) marquerAide(carte.id)
     direTexte(carte ? `Psst… ça me rappelle ta carte « ${carte.nom} ».` : "Psst… il y a un coup à trouver ici. Regarde bien.")
     setJoker({ fen: fenJ, niveau: 1, from: uci.slice(0, 2), to: uci.slice(2, 4) })

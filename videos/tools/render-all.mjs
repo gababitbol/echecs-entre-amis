@@ -20,7 +20,8 @@ const force = args.includes("--force")
 const hq = args.includes("--hq")
 const oi = args.indexOf("--out")
 const outArg = oi >= 0 ? args[oi + 1] : null
-let ids = args.filter((a, i) => !a.startsWith("--") && i !== oi + 1)
+if (oi >= 0 && (!outArg || outArg.startsWith("--"))) { console.error("--out demande un dossier"); process.exit(1) }
+let ids = args.filter((a, i) => !a.startsWith("--") && (oi < 0 || i !== oi + 1))
 if (!ids.length) {
   ids = fs.readdirSync(path.join(ROOT, "src/data")).map((f) => f.replace(/\.json$/, ""))
   // --shorts : seulement les vidéos courtes ; sinon seulement les vidéos de leçon (normale + lente)

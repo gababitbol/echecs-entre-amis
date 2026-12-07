@@ -48,7 +48,7 @@ export async function analyserParties(parties, { profondeur = PROFONDEUR, onProg
   for (const [k, partie] of parties.entries()) {
     if (arret?.()) break
     const pos = positions(partie)
-    const cle = `${partie.site}:${partie.id}:${profondeur}`
+    const cle = `${partie.site}:${partie.id}:${partie.couleur}:${profondeur}` // la couleur choisit les coups enrichis
     let notes = await lire(cle)
     if (!notes) {
       const lichess = notesDepuisLichess(partie.evals, pos.length - 1)

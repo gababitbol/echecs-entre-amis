@@ -63,9 +63,10 @@ const read = () => { try { return JSON.parse(localStorage.getItem(CLE)) ?? {} } 
 const write = (v) => { try { localStorage.setItem(CLE, JSON.stringify(v)); dispatchEvent(new Event("ceintures:change")) } catch { /* plein */ } }
 export const etatCeintures = () => ({ obtenues: {}, tentatives: [], ...read() })
 
-// Une leçon est « terminée » quand elle est regardée et réussie une fois (carte gagnée)
+// Une leçon est « terminée » quand elle est regardée et réussie une fois. La réussite est notée par la
+// leçon elle-même (reussi) : en Gratuit le carnet s'arrête à 3 cartes, mais la ceinture blanche en demande 6.
 export function leconTerminee(id, progress = getProgress(), book = getBook()) {
-  return !!progress[id]?.vu && cardState(book[id]).earned
+  return !!progress[id]?.vu && (!!progress[id]?.reussi || cardState(book[id]).earned)
 }
 export function barrettes(c, progress = getProgress(), book = getBook()) {
   return c.modules.map((m) => ({ ...m, faites: m.lecons.filter((id) => leconTerminee(id, progress, book)).length, ok: m.lecons.every((id) => leconTerminee(id, progress, book)) }))

@@ -28,7 +28,9 @@ export default function AnalyseFou() {
   const [phrase, setPhrase] = useState("")
   const [rap, setRap] = useState(null)
   const [sheet, setSheet] = useState(null) // { type: "exemple", ex } | { type: "mur", f }
-  const stop = useRef(false)
+  // chaque lancement a son propre jeton : « Arrêter » ou un nouveau lancement rendent les anciens muets
+  const course = useRef(null)
+  const arreter = () => { if (course.current) { course.current.stop = true; course.current.ctrl.abort() } course.current = null }
   const enCours = read("analyseEnCours", null)
 
   // une phrase drôle du Fou toutes les 5 s pendant l'attente
@@ -38,7 +40,7 @@ export default function AnalyseFou() {
     const t = setInterval(() => setPhrase(replique("analyse")), 5000)
     return () => clearInterval(t)
   }, [etape])
-  useEffect(() => () => { stop.current = true }, [])
+  useEffect(() => () => arreter(), [])
 
   // dernier rapport gardé : on le réaffiche sans tout refaire
   useEffect(() => { lire("dernierRapport").then((r) => { if (r && etape === "form" && !enCours) { setRap(r); setEtape("rapport") } }) }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -50,18 +52,23 @@ export default function AnalyseFou() {
     write("analysePseudo", p)
     write("analyseEnCours", { site: s, pseudo: p })
     setEtape("charge")
-    stop.current = false
+    arreter()
+    const moi = { stop: false, ctrl: new AbortController() }
+    course.current = moi
+    const fini = () => moi.stop || course.current !== moi
     let data
     try {
-      const r = await fetch(`/api/parties?site=${s}&pseudo=${encodeURIComponent(p.trim())}`)
+      const r = await fetch(`/api/parties?site=${s}&pseudo=${encodeURIComponent(p.trim())}`, { signal: moi.ctrl.signal })
       data = await r.json()
       if (!r.ok) throw new Error(data.message ?? "Petit bug de mon côté. Réessaie dans 1 minute.")
     } catch (e) {
+      if (fini()) return
       write("analyseEnCours", null)
       setErreur(e.message.startsWith("Unexpected") || e.message.includes("fetch") ? "Je n'arrive pas à joindre le serveur. Réessaie dans 1 minute." : e.message)
       setEtape("form")
       return
     }
+    if (fini()) return
     const max = limite("partiesAnalysees") ?? 10
     const parties = data.parties.slice(0, max)
     if (!parties.length) { write("analyseEnCours", null); setErreur("Aucune partie classique trouvée pour ce pseudo."); setEtape("form"); return }
@@ -69,10 +76,11 @@ export default function AnalyseFou() {
     setProgres({ fait: 0, total: parties.length })
     setEtape("analyse")
     const t0 = performance.now()
-    const analyses = await analyserParties(parties, { onProgres: (fait, total) => setProgres({ fait, total }), arret: () => stop.current })
-    if (stop.current) return
+    const analyses = await analyserParties(parties, { onProgres: (fait, total) => setProgres({ fait, total }), arret: fini })
+    if (fini()) return
     const r = { ...faireRapport(analyses), site: s, pseudo: p.trim(), duree: Math.round((performance.now() - t0) / 1000), max, total: data.parties.length }
     await ecrire("dernierRapport", r)
+    if (fini()) return
     write("analyseEnCours", null)
     setRap(r)
     setEtape("rapport")
@@ -93,7 +101,7 @@ export default function AnalyseFou() {
         </div>
         {avert && <p className="game-hint center">{avert}</p>}
         <p className="game-hint center">Tu peux fermer la page : la prochaine fois, je reprends là où j'en étais.</p>
-        <button className="btn ghost wide" onClick={() => { stop.current = true; write("analyseEnCours", null); setEtape("form") }}>Arrêter</button>
+        <button className="btn ghost wide" onClick={() => { arreter(); write("analyseEnCours", null); setEtape("form") }}>Arrêter</button>
       </main>
     )
   }
@@ -255,13 +263,22 @@ function Exercices({ rap, onFin, onMur, sheet, setSheet }) {
   const complet = !!limite("rapportComplet")
   const [suivi, setSuivi] = useState(() => read("exosAnalyse", {}))
   const id = (x) => `${x.partieId}:${x.numero}`
-  // la liste du jour est fixée à l'ouverture (sinon elle bougerait à chaque réponse)
+  // La liste du jour est choisie une fois par jour et gardée : la rouvrir ne donne pas 3 exercices de plus.
+  // Les exercices vivent dans leur propre banque (exosAnalyse) : un nouveau rapport ne les efface pas.
+  // En Gratuit, seulement l'erreur que le rapport montre (la n° 1) : les autres restent cachées.
   const [dus] = useState(() => {
+    const garde = read("exosDuJour", null)
+    if (garde?.jour === jour()) return garde.liste.filter((x) => suivi[id(x)]?.fait !== jour())
+    const permis = complet ? rap.tousDetecteurs : rap.erreurs.slice(0, 1)
+    const duRapport = permis.flatMap((e) => e.exemples.filter((x) => x.bon).map((x) => ({ fen: x.fen, bon: x.bon, numero: x.numero, partieId: x.partieId, perte: x.perte, nom: e.nom })))
+    const deLaBanque = Object.values(suivi).map((v) => v.x).filter((x) => x && (complet || permis.some((e) => e.nom === x.nom)))
     const vus = new Set()
-    return rap.tousDetecteurs.flatMap((e) => e.exemples.filter((x) => x.bon).map((x) => ({ ...x, nom: e.nom })))
-      .sort((a, b) => b.perte - a.perte)
+    const liste = [...deLaBanque, ...duRapport]
       .filter((x) => !vus.has(id(x)) && vus.add(id(x)) && (suivi[id(x)]?.due ?? jour()) <= jour())
+      .sort((a, b) => b.perte - a.perte)
       .slice(0, complet ? 10 : 3)
+    write("exosDuJour", { jour: jour(), liste })
+    return liste
   })
   const [i, setI] = useState(0)
   const [verdict, setVerdict] = useState(null) // "ok" | "non"
@@ -269,7 +286,7 @@ function Exercices({ rap, onFin, onMur, sheet, setSheet }) {
   function noter(ok) {
     const s = suivi[id(x)] ?? { pas: 0 }
     const pas = ok ? s.pas + 1 : 0
-    const n = { ...suivi, [id(x)]: { pas, due: ok ? plus(pas >= 2 ? 7 : 3) : plus(1) } }
+    const n = { ...suivi, [id(x)]: { pas, due: ok ? plus(pas >= 2 ? 7 : 3) : plus(1), fait: jour(), x } }
     setSuivi(n)
     write("exosAnalyse", n)
     setVerdict(ok ? "ok" : "non")

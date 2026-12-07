@@ -121,6 +121,7 @@ function Game({ initial }) {
   const [endClosed, setEndClosed] = useState(false)
   const [toast, setToast] = useState(null)
   const movesRef = useRef(moves)
+  const jokerEnCours = useRef(null)
   movesRef.current = moves
 
   // Rejoue la liste des coups pour obtenir la position et les infos utiles
@@ -213,10 +214,12 @@ function Game({ initial }) {
       if (joker.niveau < 3) setJoker({ ...joker, niveau: joker.niveau + 1 })
       return
     }
+    if (jokerEnCours.current === fen) return // 2e appui pendant que Stockfish cherche : pas de 2e joker
     if (!utiliserJoker()) { dire("jokers"); setSheet("jokers"); return }
+    jokerEnCours.current = fen
     const carte = chance?.fen === fen ? chance.carte : carteDuPiege(fen, me)
     let uci = chance?.fen === fen ? chance.best : null
-    if (!uci) uci = await bestMove(fen, { skill: 20, depth: 12 })
+    try { if (!uci) uci = await bestMove(fen, { skill: 20, depth: 12 }) } finally { jokerEnCours.current = null }
     if (movesRef.current.length !== n) return
     if (carte) marquerAide(carte.id)
     direTexte(carte ? `Psst… ça me rappelle ta carte « ${carte.nom} ».` : "Psst… il y a un coup à trouver ici. Regarde bien.")

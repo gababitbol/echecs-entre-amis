@@ -40,7 +40,7 @@ export function positions(partie) {
 }
 
 // Positions à faire noter par Stockfish. Sans notes Lichess : toutes. Avec : seulement celles où il faut
-// le meilleur coup (après une perte, ou quand l'adversaire vient de laisser quelque chose).
+// le meilleur coup (après une perte, ou quand l'adversaire vient de laisser quelque chose), et les notes manquantes.
 export function positionsANoter(partie, pos, notesLichess) {
   const besoin = []
   const moi = partie.couleur
@@ -50,7 +50,8 @@ export function positionsANoter(partie, pos, notesLichess) {
     const av = pourMoi(enCentipions(notesLichess[i]), moi)
     const ap = pourMoi(enCentipions(notesLichess[i + 1]), moi)
     const avAdv = i > 0 ? pourMoi(enCentipions(notesLichess[i - 1]), moi) : null
-    if (av != null && ap != null && av - ap >= 100) besoin.push(i, i + 1)
+    if (av == null || ap == null) besoin.push(i, i + 1) // note manquante chez Lichess : Stockfish la calcule
+    else if (av - ap >= 50) besoin.push(i, i + 1) // dès l'imprécision : tout exemple montré a son bon coup
     else if (av != null && avAdv != null && av - avAdv >= 200) besoin.push(i)
     else if (notesLichess[i]?.mate != null) besoin.push(i)
   }
@@ -115,7 +116,7 @@ export const DETECTEURS = [
   },
   {
     id: "matsRates", nom: "Mats ratés",
-    occurrences: (partie, coups) => coups.filter((c) => c.mateAvant != null && c.mateAvant <= 3 && c.uci !== c.best && !(c.mateApres != null && c.mateApres < c.mateAvant)).map((c) => exemple(partie, c, { mat: c.mateAvant })),
+    occurrences: (partie, coups) => coups.filter((c) => c.mateAvant != null && c.mateAvant <= 3 && c.uci !== c.best && !c.san?.endsWith("#") && !(c.mateApres != null && c.mateApres < c.mateAvant)).map((c) => exemple(partie, c, { mat: c.mateAvant })),
   },
   {
     id: "dameTot", nom: "Dame sortie trop tôt",
@@ -153,7 +154,7 @@ export const DETECTEURS = [
       if (partie.resultat === "gagne") return []
       const haut = coups.find((c) => c.cpAvant >= 300)
       if (!haut) return []
-      const chute = coups.filter((c) => c.ply > haut.ply).reduce((a, b) => (!a || b.perte > a.perte ? b : a), null)
+      const chute = coups.filter((c) => c.ply >= haut.ply).reduce((a, b) => (!a || b.perte > a.perte ? b : a), null)
       return chute ? [exemple(partie, chute, { max: haut.cpAvant })] : []
     },
   },

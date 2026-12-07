@@ -15,11 +15,18 @@ export function passerEn720() { SMALL = true }
 // Vidéos dont la version 720p n'existe pas (encore) : on retombe sur la 1080p.
 const missing = new Set()
 
-export const videoUrl = (id) => (SMALL && !missing.has(id) ? `${BASE}/${id}-720.mp4` : `${BASE}/${id}.mp4`)
+// La qualité d'une vidéo est choisie une fois : passer en 720p ne touche que les vidéos suivantes
+// (changer la source d'une vidéo en cours la ferait repartir du début).
+const choix = new Map()
+export function videoUrl(id) {
+  if (missing.has(id)) return `${BASE}/${id}.mp4`
+  if (!choix.has(id)) choix.set(id, SMALL)
+  return choix.get(id) ? `${BASE}/${id}-720.mp4` : `${BASE}/${id}.mp4`
+}
 
 // À appeler quand une vidéo ne charge pas. Renvoie true s'il existe une autre version à essayer.
 export function videoFailed(id) {
-  if (!SMALL || missing.has(id)) return false
+  if (!choix.get(id) || missing.has(id)) return false
   missing.add(id)
   return true
 }

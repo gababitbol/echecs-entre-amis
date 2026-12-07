@@ -1,5 +1,5 @@
 // L'examen d'une ceinture : 3 épreuves d'affilée (PLAN-ceintures.md §3).
-//   1. Positions : 10 positions, 90 s chacune, il faut 8/10 (positions vérifiées par Stockfish, tirées au hasard).
+//   1. Positions : 10 positions (9 pour la blanche), 90 s chacune, il faut 80 % (positions vérifiées par Stockfish, tirées au hasard).
 //   2. Partie contre le Fou au niveau de la ceinture (blanche : mater roi + dame contre roi en moins de 50 coups).
 //   3. Question piège (à partir de la verte) : trouver le coup qui punit l'erreur adverse.
 // Pendant l'examen, le Fou ne se moque jamais (mode calme) et les jokers sont interdits.
@@ -10,7 +10,7 @@ import { Link, navigate } from "../router.jsx"
 import { bestMove } from "../engine.js"
 import { dire, direTexte, nouvellePartie } from "../fou/fou.js"
 import { lessons } from "../lessons/index.js"
-import { CEINTURES, examen, noterTentative } from "./programme.js"
+import { CEINTURES, etatCeintures, examen, noterTentative } from "./programme.js"
 import POSITIONS from "./positions.json"
 import Diplome from "./Diplome.jsx"
 
@@ -19,13 +19,14 @@ const melanger = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q
 // Le Fou adversaire, selon la ceinture (aléa = part de coups joués au hasard)
 const NIVEAU = { 2: { skill: 0, depth: 1, alea: 0.55 }, 3: { skill: 3, depth: 4, alea: 0.3 }, 4: { skill: 6, depth: 6, alea: 0.15 }, 5: { skill: 10, depth: 8, alea: 0.05 }, 6: { skill: 14, depth: 10, alea: 0 }, 7: { skill: 18, depth: 12, alea: 0 } }
 
-// 10 positions : celles de la ceinture et des précédentes (et de la suivante s'il en manque)
+// Jusqu'à 10 positions : d'abord celles de la ceinture, puis des ceintures d'avant (jamais de la suivante).
+// La blanche n'en a que 9 : son examen en compte 9. Il faut 80 % de bonnes réponses (8 sur 10).
+const nombrePositions = (n) => Math.min(10, POSITIONS.filter((p) => p.n <= n).length)
+const seuilPositions = (n) => Math.ceil(nombrePositions(n) * 0.8)
 function tirerPositions(n) {
-  let pool = POSITIONS.filter((p) => p.n <= n)
-  if (pool.length < 14) pool = POSITIONS.filter((p) => p.n <= n + 1)
-  const propres = melanger(pool.filter((p) => p.n === n))
-  const autres = melanger(pool.filter((p) => p.n !== n))
-  return [...propres.slice(0, 7), ...autres].slice(0, 10).sort(() => Math.random() - 0.5)
+  const propres = melanger(POSITIONS.filter((p) => p.n === n))
+  const avant = melanger(POSITIONS.filter((p) => p.n < n))
+  return [...propres.slice(0, 7), ...avant, ...propres.slice(7)].slice(0, nombrePositions(n)).sort(() => Math.random() - 0.5)
 }
 // Roi + dame contre roi, placés au hasard (position légale, pas d'échec au départ)
 function positionRoiDame() {
@@ -62,6 +63,9 @@ export default function Examen({ n }) {
   const [etape, setEtape] = useState("intro") // intro | positions | partie | piege | fin
   const [scores, setScores] = useState({})
   const [resultat, setResultat] = useState(null)
+  const [debut, setDebut] = useState(0) // heure de départ : un examen fini dans un autre onglet annule celui-ci
+  const [, maj] = useState(0)
+  useEffect(() => { const on = () => maj((x) => x + 1); addEventListener("ceintures:change", on); addEventListener("storage", on); return () => { removeEventListener("ceintures:change", on); removeEventListener("storage", on) } }, [])
   useEffect(() => { nouvellePartie({ calme: true }) }, [])
 
   if (!c) return <main className="page tab-page"><p>Ceinture inconnue.</p></main>
@@ -75,8 +79,13 @@ export default function Examen({ n }) {
     )
   }
 
+  function commencer() {
+    if (!examen(c, etatCeintures()).ouvert) return maj((x) => x + 1) // plus ouvert (raté dans un autre onglet…)
+    setDebut(Date.now()); dire("examen"); setEtape("positions")
+  }
   function finir(s) {
-    const ok = s.positions >= 8 && s.partie === true && (n < 4 || s.piege === true)
+    if (etatCeintures().tentatives.some((t) => t.n === n && t.t >= debut)) { setResultat({ doublon: true, scores: s }); setEtape("fin"); return }
+    const ok = s.positions >= seuilPositions(n) && s.partie === true && (n < 4 || s.piege === true)
     const diplome = noterTentative(n, s, ok)
     setResultat({ ok, scores: s, diplome })
     setEtape("fin")
@@ -86,7 +95,7 @@ export default function Examen({ n }) {
     const s = { ...scores, [cle]: v }
     setScores(s)
     // examen raté dès qu'une épreuve est ratée : inutile d'enchaîner
-    if (cle === "positions") { if (v < 8) return finir(s); return setEtape("partie") }
+    if (cle === "positions") { if (v < seuilPositions(n)) return finir(s); return setEtape("partie") }
     if (cle === "partie") { if (!v || n < 4) return finir(s); return setEtape("piege") }
     finir(s)
   }
@@ -96,12 +105,12 @@ export default function Examen({ n }) {
       <main className="page tab-page examen">
         <h1 className="page-title">Examen · ceinture {c.nom.toLowerCase()} {c.emoji}</h1>
         <ol className="examen-epreuves">
-          <li><b>Positions</b> : 10 positions, 90 secondes chacune. Il en faut 8.</li>
+          <li><b>Positions</b> : {nombrePositions(n)} positions, 90 secondes chacune. Il en faut {seuilPositions(n)}.</li>
           <li><b>Partie contre le Fou</b> : {n === 1 ? "mate avec roi + dame contre roi, en moins de 50 coups." : "gagne une partie au niveau de la ceinture."}</li>
           {n >= 4 && <li><b>Question piège</b> : trouve le coup qui punit l'erreur adverse.</li>}
         </ol>
         <p className="game-hint">Pas de joker pendant l'examen. Le Fou se tait (enfin, presque).</p>
-        <button className="btn primary wide" onClick={() => { dire("examen"); setEtape("positions") }}>Commencer l'examen</button>
+        <button className="btn primary wide" onClick={commencer}>Commencer l'examen</button>
         <Link to="/ceintures" className="btn ghost wide">Plus tard</Link>
       </main>
     )
@@ -220,9 +229,10 @@ function EpreuvePiege({ n, onFin }) {
 }
 
 function Resultat({ c, r }) {
+  if (r.doublon) return <main className="page tab-page examen"><h1 className="page-title">Examen déjà terminé</h1><p className="game-hint">Cet examen a été fini dans un autre onglet : celui-ci ne compte pas.</p><Link to="/ceintures" className="btn primary wide">Retour aux ceintures</Link></main>
   if (r.ok) return <Diplome n={c.n} diplome={r.diplome} nouveau />
-  const rate = r.scores.positions !== undefined && r.scores.positions < 8 ? "positions" : r.scores.partie === false ? "partie" : "piege"
-  const texte = { positions: `Les positions ont coincé : ${r.scores.positions}/10 (il en faut 8).`, partie: "La partie contre le Fou a coincé.", piege: "La question piège a coincé." }[rate]
+  const rate = r.scores.positions !== undefined && r.scores.positions < seuilPositions(c.n) ? "positions" : r.scores.partie === false ? "partie" : "piege"
+  const texte = { positions: `Les positions ont coincé : ${r.scores.positions}/${nombrePositions(c.n)} (il en faut ${seuilPositions(c.n)}).`, partie: "La partie contre le Fou a coincé.", piege: "La question piège a coincé." }[rate]
   // 3 exercices pour s'entraîner sur ce qui a coincé : les leçons de la ceinture
   const exos = c.modules.flatMap((m) => m.lecons).slice(0, 3).map((id) => lessons.find((l) => l.id === id)).filter(Boolean)
   return (

@@ -6,7 +6,20 @@ import { Chess } from "chess.js"
 const UA = "FouDuRoi/1.0 (+https://fou-du-roi.vercel.app)"
 const MAX = 50
 const JOUR = 24 * 3600 * 1000
-const cache = new Map() // "site:pseudo" → { t, data }
+const cache = new Map() // "site:pseudo" → { t, data } ; au plus CACHE_MAX entrées (les plus anciennes partent)
+const CACHE_MAX = 200
+const enCours = new Map() // "site:pseudo" → promesse : deux demandes pour le même joueur = un seul appel
+// Une seule récupération à la fois vers chess.com / Lichess (leurs règles) ; au-delà de 20 en attente, on refuse
+const ATTENTE_MAX = 20
+let file = Promise.resolve()
+let enAttente = 0
+function aTonTour(travail) {
+  if (enAttente >= ATTENTE_MAX) return Promise.reject(new ErreurFou("occupe", "Beaucoup de monde en ce moment. Réessaie dans 1 minute.", 503))
+  enAttente++
+  const r = file.then(travail).finally(() => { enAttente-- })
+  file = r.catch(() => {})
+  return r
+}
 
 export class ErreurFou extends Error {
   constructor(code, message, status = 400) { super(message); this.code = code; this.status = status }
@@ -23,7 +36,7 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms))
 async function demander(url, site, accept = "application/json", essais = 2) {
   let r
   try {
-    r = await fetch(url, { headers: { "User-Agent": UA, Accept: accept } })
+    r = await fetch(url, { headers: { "User-Agent": UA, Accept: accept }, signal: AbortSignal.timeout(20000) })
   } catch {
     throw new ErreurFou("indisponible", MESSAGES[site], 503)
   }
@@ -122,13 +135,23 @@ export async function recupererParties({ site, pseudo }) {
   const cle = `${site}:${pseudo}`
   const vu = cache.get(cle)
   if (vu && Date.now() - vu.t < JOUR) return vu.data
+  if (vu) cache.delete(cle)
+  if (enCours.has(cle)) return enCours.get(cle)
+  const p = aTonTour(() => chercher(site, pseudo)).then((data) => {
+    cache.set(cle, { t: Date.now(), data })
+    while (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value)
+    return data
+  }).finally(() => enCours.delete(cle))
+  enCours.set(cle, p)
+  return p
+}
+
+async function chercher(site, pseudo) {
   const parties = site === "chesscom" ? await chesscom(pseudo) : await lichess(pseudo)
-  const data = {
+  return {
     site, pseudo, parties,
     avertissement: parties.length < 10 ? `Seulement ${parties.length} partie${parties.length > 1 ? "s" : ""} trouvée${parties.length > 1 ? "s" : ""} : le rapport sera moins fiable.` : null,
   }
-  cache.set(cle, { t: Date.now(), data })
-  return data
 }
 
 // Pour une requête HTTP (Vercel ou Express) : réponse JSON + bon code
