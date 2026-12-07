@@ -41,7 +41,7 @@ Lis RELAIS.md et ETAT.md, puis continue.
 - Avant de t'arrêter (fin ou limite proche) : mets à jour ETAT.md, puis « Tâche en cours », « Reste à faire » et « Journal » dans RELAIS.md, puis commit.
 EOF
 
-python3 $RUNNER build --host claude --builder codex --model gpt-6-astra \
+/opt/homebrew/bin/python3.12 $RUNNER build --host claude --builder codex --model gpt-6-astra \
   --repo $WT --plan $LOGS/consigne-$STAMP.md --unreviewed-spec \
   --proof "npm --prefix client run build && node client/scripts/check-tokens.mjs" \
   --artifacts $LOGS/run-$STAMP > $LOGS/codex-$STAMP.log 2>&1
