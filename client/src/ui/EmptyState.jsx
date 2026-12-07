@@ -1,8 +1,9 @@
 // Écran vide : le Fou + une phrase + un bouton (remplace FouEmpty).
+import FouImg from "../fou/FouImg.jsx"
 export default function EmptyState({ title, text, action }) {
   return (
     <div className="fou-empty">
-      <img src="/brand/mark.svg" alt="" width="88" height="88" />
+      <FouImg humeur="endormi" size={88} />
       <strong>{title}</strong>
       {text && <p>{text}</p>}
       {action}

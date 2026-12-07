@@ -59,15 +59,24 @@
     "hookShort": "Le mat de Légal. Tu as les blancs, tu offres ta dame… et tu mates en deux coups !",
     "voixEdge": false,
     "reactions": {
+      "10": {
+        "texte": "Par mes grelots !",
+        "tete": "choque",
+        "cote": "g",
+        "voix": "par-mes-grelots"
+      },
       "11": {
-        "texte": "Coincé !",
+        "texte": "Le roi est coincé !",
         "tete": "moqueur",
-        "cote": "g"
+        "cote": "d",
+        "voix": "le-roi-est-coince",
+        "reseaux": false
       },
       "12": {
-        "texte": "Rideau !",
+        "texte": "Rideau ! Ha ha !",
         "tete": "mdr",
-        "cote": "d"
+        "cote": "g",
+        "voix": "et-rideau"
       }
     },
     "fin": "question",

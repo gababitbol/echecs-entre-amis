@@ -15,6 +15,7 @@ import { useSalleFou } from "../fou/useSalleFou.js"
 import { dire, direTexte } from "../fou/fou.js"
 import { jokersDuJour, utiliserJoker, carteDuPiege, marquerAide } from "../jokers.js"
 import { bestMove } from "../engine.js"
+import FouImg from "../fou/FouImg.jsx"
 
 // Partie en ligne, en plein écran (comme une appli d'échecs) :
 // coups en haut, ton ami, l'échiquier, toi, puis la barre Options / Tchat / ◀ / ▶.
@@ -448,7 +449,7 @@ function WaitingRoom({ state, me, connected }) {
       <button className="btn wide copy-code" onClick={copyCode}>{copied ? "✓ Code copié" : "Copier le code"}</button>
       <OptionsSalle state={state} me={me} />
       <div className="waiting-fou">
-        <img src="/brand/mark.svg" alt="" width="64" height="64" />
+        <FouImg humeur="endormi" size={64} />
         <span>En attente de ton ami<span className="dots"><i>.</i><i>.</i><i>.</i></span></span>
       </div>
       <p className="game-hint center">

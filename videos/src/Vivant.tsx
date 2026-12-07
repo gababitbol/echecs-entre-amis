@@ -4,7 +4,6 @@ import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentF
 import { T } from "./Board";
 import { C, LessonVideoData } from "./types";
 import FINS from "./fins.json";
-import { FouPerso } from "./FouPerso";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const GOLD = "#e0b15a";
@@ -168,32 +167,37 @@ export const GrosTexte: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   );
 };
 
-// Le Fou DÉBARQUE dans la bande vide en haut (au-dessus de l'échiquier) : il ne cache jamais le plateau
-// ni les sous-titres. Il saute depuis le côté, dit sa phrase dans une bulle, et repart.
+// Le Fou (code Pico) DÉBARQUE dans la bande vide en haut (au-dessus de l'échiquier) : il ne cache jamais le
+// plateau ni les sous-titres. Il saute depuis le bas de la bande (toute sa hauteur), dit sa réplique avec sa
+// voix dans une bulle, puis redescend. Dessins : public/fou/<expression>.svg (marque/lutins/gen.mjs).
 export const FOU_DUREE = 72;
 const ZONE = 256; // hauteur de la bande libre au-dessus du bandeau du joueur (qui commence à 264)
+const PICO = 332; // l'image fait 332 px : le personnage (chapeau → chaussures) occupe la bande, de 5 à 254 px
 export const FouDebarque: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const list = data.vivant!.reactions ?? [];
-  const k = list.findIndex((x) => frame >= x.at && frame < x.at + FOU_DUREE);
+  const k = list.findIndex((x) => frame >= x.at && frame < x.at + (x.duree ?? FOU_DUREE));
   if (k < 0) return null;
   const r = list[k];
+  const D = r.duree ?? FOU_DUREE;
   const f = frame - r.at;
   const gauche = (r.cote ?? (k % 2 ? "d" : "g")) === "g";
-  const inP = interpolate(f, [0, 11], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const outP = interpolate(f, [FOU_DUREE - 11, FOU_DUREE], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
-  const x = (1 - inP) * -300 + outP * -300;
-  const land = spring({ frame: f - 11, fps, config: { damping: 6, stiffness: 260 } });
-  const squash = f >= 11 && f < FOU_DUREE - 11 ? interpolate(land, [0, 1], [0.9, 1]) : 1;
-  const bulle = spring({ frame: f - 8, fps, config: { damping: 9, stiffness: 200 } }) * (1 - outP);
-  const side: React.CSSProperties = gauche ? { left: x } : { right: x };
+  // saut : il jaillit du bas de la bande, dépasse un peu, retombe (écrasé à l'atterrissage), repart en bas
+  const saut = spring({ frame: f, fps, config: { damping: 9, stiffness: 170, mass: 0.8 } });
+  const sortie = interpolate(f, [D - 12, D], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const y = (1 - saut) * 300 + sortie * 320;
+  const ecrase = interpolate(f, [9, 13, 17, 22], [1, 0.86, 1.06, 1], clamp);
+  const parle = r.voix && frame >= r.voix.start && frame < r.voix.start + r.voix.dur ? Math.sin((frame - r.voix.start) / 2.2) : 0;
+  const bulle = spring({ frame: f - 12, fps, config: { damping: 9, stiffness: 200 } }) * (1 - sortie);
+  const side: React.CSSProperties = gauche ? { left: 10 } : { right: 10 };
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: ZONE, overflow: "hidden", zIndex: 45 }}>
-      <div style={{ position: "absolute", top: 6, ...side, rotate: `${(gauche ? 1 : -1) * (1 - inP + outP) * 14}deg`, transformOrigin: "bottom center", scale: `1 ${squash}` }}>
-        <FouPerso tete={r.tete ?? "moqueur"} frame={frame} size={330} flip={!gauche} />
+      <div style={{ position: "absolute", top: -58, ...side, width: PICO, height: PICO, translate: `0px ${y}px`,
+        rotate: `${(gauche ? -1 : 1) * ((1 - saut) * 16 + parle * 3)}deg`, transformOrigin: "50% 92%", scale: `${gauche ? 1 : -1} ${ecrase}` }}>
+        <Img src={staticFile(`fou/${r.tete ?? "moqueur"}.svg`)} style={{ width: PICO, height: PICO }} />
       </div>
-      <div style={{ position: "absolute", top: 48, ...(gauche ? { left: 250 } : { right: 250 }), maxWidth: 560, background: "#fff", color: DARK, fontSize: 60, fontWeight: 800, lineHeight: 1.05,
+      <div style={{ position: "absolute", top: 50, ...(gauche ? { left: 312 } : { right: 312 }), maxWidth: 640, background: "#fff", color: DARK, fontSize: 60, fontWeight: 800, lineHeight: 1.05,
         padding: "20px 34px", borderRadius: 40, [gauche ? "borderBottomLeftRadius" : "borderBottomRightRadius"]: 6, border: `6px solid ${GOLD}`,
         scale: String(bulle), transformOrigin: gauche ? "left bottom" : "right bottom", boxShadow: "0 14px 36px rgba(0,0,0,0.5)" }}>
         {r.texte}
@@ -248,7 +252,7 @@ export const Fin: React.FC<{ data: LessonVideoData }> = ({ data }) => {
       </>
     ) : fin.mise === "fou" ? (
       <div style={{ display: "flex", alignItems: "flex-end", gap: 20, marginTop: 50, textAlign: "left" }}>
-        <Img src={staticFile("brand/mark.svg")} style={{ width: 170, height: 170, flex: "none", rotate: `${Math.sin(f / 8) * 10}deg` }} />
+        <Img src={staticFile("fou/fier.svg")} style={{ width: 200, height: 200, flex: "none", rotate: `${Math.sin(f / 8) * 6}deg` }} />
         <div style={{ background: "rgba(15,31,25,0.94)", border: `3px solid ${GOLD}`, borderRadius: 34, borderBottomLeftRadius: 6, padding: "30px 34px", fontSize: 48, fontWeight: 700, lineHeight: 1.3, opacity: b, scale: String(b), transformOrigin: "left bottom" }}>
           {data.meta.conclusion}
         </div>
@@ -281,7 +285,7 @@ export const GrosCoup: React.FC<{ data: LessonVideoData }> = ({ data }) => {
   for (const [i, p] of data.plies.entries()) if (frame >= p.start) idx = i;
   if (idx < 0 || frame >= data.scenes.outroStart) return null;
   const p = data.plies[idx];
-  const occupe = (data.vivant!.gros ?? []).some((g) => frame >= g.at - 4 && frame < g.fin + 6) || (data.vivant!.reactions ?? []).some((r) => frame >= r.at - 4 && frame < r.at + FOU_DUREE + 4);
+  const occupe = (data.vivant!.gros ?? []).some((g) => frame >= g.at - 4 && frame < g.fin + 6) || (data.vivant!.reactions ?? []).some((r) => frame >= r.at - 4 && frame < r.at + (r.duree ?? FOU_DUREE) + 4);
   const s = spring({ frame: frame - p.start, fps, config: { damping: 12, stiffness: 200 } });
   const out = interpolate(frame, [p.start + p.hold - 6, p.start + p.hold], [1, 0], clamp) * (occupe ? 0 : 1);
   const blanc = p.color === "w";

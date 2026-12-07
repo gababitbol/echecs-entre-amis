@@ -31,19 +31,22 @@ const grelot = (x, y, r = 15) => `<g>
 // ---------- visage : yeux, sourcils, bouche selon l'expression ----------
 function oeil(x, y, r, e, cote, peau) {
   const dx = cote * 0 // regard
-  if (e === "mdr") // yeux fermés de rire : arcs ^^
+  if (e === "fier" || e === "endormi") // yeux fermés, contents (fier) ou détendus (endormi)
+    return `<path d="M${x - r} ${y} Q${x} ${y + r * (e === "fier" ? 0.75 : 0.4)} ${x + r} ${y}" fill="none" stroke="${C.trait}" stroke-width="9" stroke-linecap="round"/>`
+  if (e === "mdr" || (e === "encourageant" && cote > 0)) // yeux fermés de rire : arcs ^^ (clin d'œil pour encourager)
     return `<path d="M${x - r} ${y + r * 0.25} Q${x} ${y - r * 1.1} ${x + r} ${y + r * 0.25}" fill="none" stroke="${C.trait}" stroke-width="9" stroke-linecap="round"/>`
   const R = e === "choque" ? r * 1.18 : r
   const ry = R * 1.15
   const pr = e === "choque" ? R * 0.34 : R * 0.6
-  const px = e === "moqueur" ? x + R * 0.32 : x + dx
-  const py = e === "moqueur" ? y + R * 0.18 : y + (e === "choque" ? 0 : R * 0.1)
+  const [ox, oy] = { moqueur: [0.32, 0.18], choque: [0, 0], decu: [0, 0.38], concentre: [-0.22, 0.28] }[e] ?? [0, 0.1]
+  const px = x + dx + R * ox, py = y + R * oy
   let s = `<ellipse cx="${x}" cy="${y}" rx="${R}" ry="${ry}" fill="${C.blanc}" ${T}/>
     <circle cx="${px}" cy="${py}" r="${pr}" fill="${C.trait}"/>
     <circle cx="${px - pr * 0.38}" cy="${py - pr * 0.42}" r="${pr * 0.34}" fill="${C.blanc}"/>
     <circle cx="${px + pr * 0.35}" cy="${py + pr * 0.4}" r="${pr * 0.14}" fill="${C.blanc}"/>`
-  if (e === "moqueur") { // paupière mi-close (air malin) ; l'œil du sourcil levé reste plus ouvert
-    const h = cote < 0 ? 0.25 : 0.5
+  const lid = { moqueur: cote < 0 ? 0.25 : 0.5, decu: 0.42, concentre: 0.46 }[e]
+  if (lid) { // paupière mi-close (malin, déçu, concentré)
+    const h = lid
     const yl = y - ry + ry * 2 * h
     s += `<path d="M${x - R - 4} ${y - ry - 6} H${x + R + 4} V${yl} Q${x} ${yl + 8} ${x - R - 4} ${yl} Z" fill="${peau}"/>
       <path d="M${x - R} ${yl} Q${x} ${yl + 8} ${x + R} ${yl}" fill="none" stroke="${C.trait}" stroke-width="7" stroke-linecap="round"/>`
@@ -55,6 +58,11 @@ function sourcil(x, y, r, e, cote) {
   let a, b, c // gauche, milieu, droite (y)
   if (e === "moqueur") [a, b, c] = cote < 0 ? [y - 22, y - 34, y - 26] : [y - 6, y - 2, y + 4]
   else if (e === "choque") [a, b, c] = [y - 36, y - 46, y - 36]
+  else if (e === "fier") [a, b, c] = [y - 24, y - 34, y - 24]
+  else if (e === "encourageant") [a, b, c] = [y - 30, y - 40, y - 30]
+  else if (e === "endormi") [a, b, c] = [y - 12, y - 14, y - 12]
+  else if (e === "decu") [a, b, c] = cote < 0 ? [y - 6, y - 14, y - 30] : [y - 30, y - 14, y - 6]
+  else if (e === "concentre") [a, b, c] = cote < 0 ? [y - 28, y - 18, y - 4] : [y - 4, y - 18, y - 28]
   else [a, b, c] = cote < 0 ? [y - 14, y - 30, y - 30] : [y - 30, y - 30, y - 14]
   if (e === "moqueur" && cote > 0) [a, c] = [c - 4, a + 6]
   return `<path d="M${x - w} ${a} Q${x} ${b - 6} ${x + w} ${c}" fill="none" stroke="${C.trait}" stroke-width="10" stroke-linecap="round"/>`
@@ -63,6 +71,19 @@ function bouche(x, y, w, e) {
   if (e === "moqueur") // sourire en coin + petite langue
     return `<path d="M${x - w * 0.55} ${y + 4} Q${x + w * 0.1} ${y + 20} ${x + w * 0.6} ${y - 14}" fill="none" stroke="${C.trait}" stroke-width="8" stroke-linecap="round"/>
       <path d="M${x + w * 0.2} ${y + 9} q12 20 26 2" fill="${C.langue}" ${T}/>`
+  if (e === "fier") // grand sourire fermé, sûr de lui
+    return `<path d="M${x - w * 0.5} ${y - 2} Q${x} ${y + w * 0.5} ${x + w * 0.5} ${y - 2}" fill="none" stroke="${C.trait}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M${x + w * 0.44} ${y - 10} l10 6" stroke="${C.trait}" stroke-width="6" stroke-linecap="round"/>`
+  if (e === "decu")
+    return `<path d="M${x - w * 0.34} ${y + 16} Q${x} ${y - 6} ${x + w * 0.34} ${y + 16}" fill="none" stroke="${C.trait}" stroke-width="8" stroke-linecap="round"/>`
+  if (e === "concentre") // bouche pincée sur le côté, bout de langue
+    return `<path d="M${x - w * 0.12} ${y + 8} L${x + w * 0.3} ${y + 2}" stroke="${C.trait}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M${x + w * 0.22} ${y + 4} q10 14 18 -2" fill="${C.langue}" ${T}/>`
+  if (e === "encourageant")
+    return `<path d="M${x - w * 0.46} ${y - 2} Q${x} ${y + w * 0.78} ${x + w * 0.46} ${y - 2} Q${x} ${y + 6} ${x - w * 0.46} ${y - 2}Z" fill="${C.bouche}" ${T}/>
+      <path d="M${x - w * 0.2} ${y + w * 0.4} Q${x} ${y + w * 0.2} ${x + w * 0.2} ${y + w * 0.4} Q${x} ${y + w * 0.52} ${x - w * 0.2} ${y + w * 0.4}Z" fill="${C.langue}"/>`
+  if (e === "endormi")
+    return `<ellipse cx="${x}" cy="${y + 8}" rx="${w * 0.1}" ry="${w * 0.13}" fill="${C.bouche}" ${T.replace('6"', '5"')}/>`
   if (e === "choque")
     return `<ellipse cx="${x}" cy="${y + 10}" rx="${w * 0.32}" ry="${w * 0.42}" fill="${C.bouche}" ${T}/>
       <ellipse cx="${x}" cy="${y + 10 + w * 0.2}" rx="${w * 0.2}" ry="${w * 0.14}" fill="${C.langue}"/>`
@@ -83,6 +104,11 @@ function visage(f, e, peau) {
   s += bouche(ex, my, mw, e)
   if (e === "mdr") s += `<path d="M${ex - gap - er * 1.4} ${ey + 4} q-18 10 -14 30 q14 -4 14 -30Z" fill="${C.larme}" ${T.replace('6"', '4"')}/>
     <path d="M${ex + gap + er * 1.4} ${ey + 4} q18 10 14 30 q-14 -4 -14 -30Z" fill="${C.larme}" ${T.replace('6"', '4"')}/>`
+  const etoile = (x, y, r) => `<path d="M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3}Z" fill="${C.or}" ${T.replace('6"', '4"')}/>`
+  if (e === "fier") s += etoile(ex + 130, ey - 150, 20) + etoile(ex - 140, ey - 130, 13)
+  if (e === "encourageant") s += etoile(ex + 135, ey - 150, 18) + etoile(ex + 160, ey - 105, 10)
+  if (e === "concentre") s += `<path d="M${ex - gap - er * 1.8} ${ey - er * 1.1} q-12 20 0 30 q12 -10 0 -30Z" fill="${C.larme}" ${T.replace('6"', '4"')}/>`
+  if (e === "endormi") s += `<g font-family="Arial Rounded MT Bold, Arial" font-weight="900" fill="${C.blanc}" stroke="${C.trait}" stroke-width="4" paint-order="stroke"><text x="${ex + 90}" y="${ey - 130}" font-size="52">Z</text><text x="${ex + 132}" y="${ey - 168}" font-size="40">z</text><text x="${ex + 164}" y="${ey - 198}" font-size="30">z</text></g>`
   if (e === "choque") s += `<path d="M${ex + gap + er * 1.7} ${ey - er * 1.3} q-12 20 0 30 q12 -10 0 -30Z" fill="${C.larme}" ${T.replace('6"', '4"')}/>`
   return s
 }
@@ -119,20 +145,22 @@ const PERSOS = {
   },
   // B — « Pico » : grosse tête, petit corps, longues oreilles d'elfe, chapeau à 2 pointes qui retombent
   B: {
-    nom: "Pico", peau: C.peau,
+    nom: "Pico", public: "le Fou", peau: C.peau,
     face: { ex: 200, ey: 200, er: 28, gap: 40, my: 250, mw: 56 },
     corps(e, id) {
-      const bras = e === "choque" ? -40 : e === "mdr" ? 10 : 0
+      const bras = { choque: -40, mdr: 10, encourageant: -44, concentre: 8 }[e] ?? 0
+      const bas = e === "decu" || e === "endormi" // bras qui pendent
       return `
       <path d="M170 360 v-30 h22 v30 Z M208 360 v-30 h22 v30Z" fill="${C.vertFonce}" ${T}/>
       <path d="M150 372 Q150 352 180 356 L198 362 Q178 382 150 372Z M250 372 Q250 352 220 356 L202 362 Q222 382 250 372Z" fill="${C.or}" ${T}/>
       <path d="M152 300 L248 300 L268 340 Q200 356 132 340 Z" fill="${C.vert}" ${T}/>
       <path d="M200 306 l14 18 l-14 18 l-14 -18Z" fill="${C.or}" ${T}/>
-      <path d="M138 ${312 + bras} Q120 ${300 + bras} 112 ${284 + bras}" fill="none" stroke="${C.trait}" stroke-width="20" stroke-linecap="round"/>
-      <path d="M138 ${312 + bras} Q120 ${300 + bras} 112 ${284 + bras}" fill="none" stroke="${C.vert}" stroke-width="10" stroke-linecap="round"/>
-      <path d="M262 ${312 + bras} Q280 ${300 + bras} 288 ${284 + bras}" fill="none" stroke="${C.trait}" stroke-width="20" stroke-linecap="round"/>
-      <path d="M262 ${312 + bras} Q280 ${300 + bras} 288 ${284 + bras}" fill="none" stroke="${C.vert}" stroke-width="10" stroke-linecap="round"/>
-      <circle cx="110" cy="${278 + bras}" r="15" fill="${C.peau}" ${T}/><circle cx="290" cy="${278 + bras}" r="15" fill="${C.peau}" ${T}/>
+      ${[[138, -1], [262, 1]].map(([sx, k]) => {
+        const hx = sx + k * (bas ? 14 : bras < -20 ? 62 : 26), hy = bas ? 352 : 284 + bras, qx = sx + k * (bas ? 16 : bras < -20 ? 44 : 18), qy = bas ? 332 : 300 + bras
+        return `<path d="M${sx} 312 Q${qx} ${qy} ${hx} ${hy}" fill="none" stroke="${C.trait}" stroke-width="20" stroke-linecap="round"/>
+      <path d="M${sx} 312 Q${qx} ${qy} ${hx} ${hy}" fill="none" stroke="${C.vert}" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="${hx - k * 2}" cy="${hy - (bas ? -6 : 6)}" r="15" fill="${C.peau}" ${T}/>`
+      }).join("")}
       <path d="M140 296 L156 312 L172 296 L188 312 L200 296 L212 312 L228 296 L244 312 L260 296 L246 284 H154Z" fill="${C.or}" ${T}/>
       <path d="M118 196 Q 60 170 22 ${e === "choque" ? 120 : 146} Q 66 226 124 226 Z" fill="${C.peau}" ${T}/>
       <path d="M282 196 Q 340 170 378 ${e === "choque" ? 120 : 146} Q 334 226 276 226 Z" fill="${C.peau}" ${T}/>
@@ -141,7 +169,7 @@ const PERSOS = {
       <g fill="#d98a5f">${[[146, 236], [156, 244], [140, 246], [254, 236], [244, 244], [260, 246]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>`
     },
     chapeau(e) {
-      const h = e === "choque" ? -50 : 0
+      const h = { choque: -50, decu: 26, endormi: 30, fier: -14 }[e] ?? 0
       return `
       <path d="M118 150 C 90 110 50 ${100 + h} 40 ${150 + h * 1.6} C 30 ${110 + h} 70 70 140 98 Z" fill="${C.vert}" ${T}/>
       <path d="M282 150 C 310 110 350 ${100 + h} 360 ${150 + h * 1.6} C 370 ${110 + h} 330 70 260 98 Z" fill="${C.or}" ${T}/>
@@ -245,8 +273,11 @@ function png(nom, contenu, w) {
 const img = (nom, x, y, w) => `<image href="data:image/png;base64,${readFileSync(join(OUT, `${nom}.png`)).toString("base64")}" x="${x}" y="${y}" width="${w}" height="${w}"/>`
 const txt = (s, x, y, size, anchor = "start") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="800" font-family="Avenir Next, Arial" fill="${C.trait}" text-anchor="${anchor}">${s}</text>`
 const EXPR = { moqueur: "Moqueur", choque: "Choqué", mdr: "Mort de rire" }
+const EXPR8 = { ...EXPR, fier: "Fier", decu: "Déçu", concentre: "Concentré", encourageant: "Encourageant", endormi: "Endormi" }
+const SEUL = process.argv[2] // « B » : ne refaire que le personnage choisi
 for (const k of Object.keys(PERSOS)) {
-  for (const e of Object.keys(EXPR)) png(`${k}-${e}`, svg(800, 800, perso(k, e), "-20 -40 440 440"), 800)
+  if (SEUL && k !== SEUL) continue
+  for (const e of Object.keys(k === "B" ? EXPR8 : EXPR)) png(`${k}-${e}`, svg(800, 800, perso(k, e), "-20 -40 440 440"), 800)
   png(`${k}-logo`, logo(k), 1024)
   png(`${k}-scene`, scene(k), 1080)
   const p = PERSOS[k]
@@ -256,5 +287,24 @@ for (const k of Object.keys(PERSOS)) {
   b += txt("Logo / icône (260, 96, 48 et 24 px)", 500, 610, 28)
   b += img(`${k}-logo`, 500, 640, 260) + img(`${k}-logo`, 790, 804, 96) + img(`${k}-logo`, 916, 852, 48) + img(`${k}-logo`, 994, 876, 24)
   png(`${k}-planche`, svg(1320, 1000, b), 1320)
+}
+// planche des 8 expressions du Fou (code Pico)
+{
+  let b = `<rect width="1680" height="980" fill="#f4f1e8"/>` + txt("Le Fou · les 8 expressions (code Pico)", 40, 66, 44)
+  Object.entries(EXPR8).forEach(([e, l], i) => {
+    const x = 20 + (i % 4) * 415, y = 90 + Math.floor(i / 4) * 445
+    b += img(`B-${e}`, x, y, 400) + txt(l, x + 200, y + 425, 30, "middle")
+  })
+  png("B-expressions", svg(1680, 980, b), 1680)
+}
+// export du Fou (code Pico) pour le site et les vidéos : SVG plein pied + tête seule (pour ≤ 56 px)
+if (!SEUL || SEUL === "B") {
+  const cibles = [join(ICI, "../../client/public/brand/fou"), join(ICI, "../../videos/public/fou")]
+  for (const d of cibles) mkdirSync(d, { recursive: true })
+  for (const e of Object.keys(EXPR8)) {
+    const plein = svg(420, 420, perso("B", e), "-10 -14 420 420")
+    const tete = svg(400, 330, `<defs><clipPath id="t"><rect x="-50" y="-50" width="500" height="352"/></clipPath></defs><g clip-path="url(#t)">${perso("B", e)}</g>`, "0 -26 400 330")
+    for (const d of cibles) { writeFileSync(join(d, `${e}.svg`), plein); writeFileSync(join(d, `tete-${e}.svg`), tete) }
+  }
 }
 console.log("ok", OUT)

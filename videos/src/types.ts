@@ -56,7 +56,7 @@ export type LessonVideoData = {
     // gros textes sur les moments forts (« PIÈGE ! »)
     gros?: { at: number; fin: number; texte: string }[];
     // le Fou débarque : expression, côté d'entrée
-    reactions?: { at: number; texte: string; tete?: "moqueur" | "choque" | "mdr"; cote?: "g" | "d" }[];
+    reactions?: { at: number; texte: string; tete?: string; cote?: "g" | "d"; voix?: { src: string; start: number; dur: number }; duree?: number }[];
     fin: string;
     etapes?: string[];
     question?: string;

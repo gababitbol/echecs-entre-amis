@@ -13,6 +13,7 @@ import { lessons } from "../lessons/index.js"
 import { CEINTURES, etatCeintures, examen, noterTentative } from "./programme.js"
 import POSITIONS from "./positions.json"
 import Diplome from "./Diplome.jsx"
+import FouImg from "../fou/FouImg.jsx"
 
 const SECONDES = 90
 const melanger = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1])
@@ -238,7 +239,7 @@ function Resultat({ c, r }) {
   return (
     <main className="page tab-page examen">
       <h1 className="page-title">Pas encore…</h1>
-      <div className="analyse-fou"><img src="/brand/mark.svg" alt="" width="56" height="56" /><p>{texte} Tu peux repasser l'examen dans 24 h. En attendant, 3 exercices pour être prêt :</p></div>
+      <div className="analyse-fou"><FouImg humeur="encourageant" size={56} /><p>{texte} Tu peux repasser l'examen dans 24 h. En attendant, 3 exercices pour être prêt :</p></div>
       <div className="examen-exos">
         {exos.map((l) => <Link key={l.id} to={`/ecole/${l.id}`} className="btn wide">{l.nom}</Link>)}
       </div>

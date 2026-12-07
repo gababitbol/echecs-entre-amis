@@ -5,6 +5,7 @@ import Paywall from "../components/Paywall.jsx"
 import Sheet from "../ui/Sheet.jsx"
 import { lessons } from "../lessons/index.js"
 import { CEINTURES, barrettes, ceintureActuelle, etatCeintures, examen, leconTerminee } from "./programme.js"
+import FouImg from "../fou/FouImg.jsx"
 
 const nomLecon = (id) => lessons.find((l) => l.id === id)?.nom ?? id
 
@@ -48,7 +49,7 @@ export default function CeinturesPage() {
               </li>
             ))}
           </ol>
-          {reste === 1 && !ex.conseillee && <div className="analyse-fou"><img src="/brand/mark.svg" alt="" width="48" height="48" /><p>Plus qu'un module et tu peux passer l'examen de la ceinture {next.nom.toLowerCase()} !</p></div>}
+          {reste === 1 && !ex.conseillee && <div className="analyse-fou"><FouImg humeur="encourageant" size={48} /><p>Plus qu'un module et tu peux passer l'examen de la ceinture {next.nom.toLowerCase()} !</p></div>}
           {!ex.offre ? (
             <button className="btn primary wide" onClick={() => setMur(next.n)}>Examen de la ceinture {next.nom.toLowerCase()} · Club</button>
           ) : ex.ouvert ? (

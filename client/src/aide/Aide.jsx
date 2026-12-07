@@ -4,6 +4,7 @@ import Icon from "../components/Icons.jsx"
 import { navigate } from "../router.jsx"
 import { AIDES, AVANTAGES, sujetDe } from "./textes.js"
 import { direTexte } from "../fou/fou.js"
+import FouImg from "../fou/FouImg.jsx"
 
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* plein */ } }
@@ -35,7 +36,7 @@ export function AideSheet({ sujet, onClose }) {
     <Sheet label={`Comment ça marche : ${a.titre}`} onClose={onClose}>
       <div className="sheet-body aide-sheet">
         <div className="aide-head">
-          <span className="aide-img" aria-hidden="true"><img src="/brand/mark.svg" alt="" width="44" height="44" /><Icon name={a.icone} size={26} /></span>
+          <span className="aide-img" aria-hidden="true"><FouImg humeur="encourageant" size={44} /><Icon name={a.icone} size={26} /></span>
           <p className="sheet-title">Comment ça marche : {a.titre.toLowerCase()}</p>
         </div>
         <ol className="aide-etapes">{a.etapes.map((e) => <li key={e}>{e}</li>)}</ol>

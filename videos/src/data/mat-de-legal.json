@@ -3,7 +3,7 @@
  "tempo": 1,
  "pas": true,
  "fps": 30,
- "durationInFrames": 2430,
+ "durationInFrames": 2536,
  "meta": {
   "nom": "Le mat de Légal",
   "accroche": "Sacrifier sa dame pour mater",
@@ -16,7 +16,7 @@
  },
  "scenes": {
   "boardStart": 0,
-  "outroStart": 2165
+  "outroStart": 2272
  },
  "pieces": [
   {
@@ -516,7 +516,7 @@
    ],
    "mark": "!",
    "start": 1648,
-   "hold": 148
+   "hold": 190
   },
   {
    "san": "Ke7",
@@ -541,8 +541,8 @@
    "king": null,
    "arrows": [],
    "mark": null,
-   "start": 1795,
-   "hold": 135
+   "start": 1838,
+   "hold": 174
   },
   {
    "san": "Nd5#",
@@ -576,8 +576,8 @@
     ]
    ],
    "mark": null,
-   "start": 1931,
-   "hold": 235
+   "start": 2012,
+   "hold": 260
   }
  ],
  "voices": [
@@ -1248,7 +1248,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-11.mp3",
-   "start": 1844,
+   "start": 1886,
    "dur": 66,
    "text": "Le roi n'a qu'une case : e7.",
    "words": [
@@ -1292,7 +1292,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-12.mp3",
-   "start": 1979,
+   "start": 2060,
    "dur": 133,
    "text": "Cavalier d5 : échec et mat ! Trois petites pièces battent toute une armée.",
    "words": [
@@ -1371,7 +1371,7 @@
   },
   {
    "src": "voices-hugo/mat-de-legal/pas-outro.mp3",
-   "start": 2180,
+   "start": 2287,
    "dur": 189,
    "text": "Et si c'est toi qui as les noirs ? On t'offre la dame : surtout, ne la prends pas ! Reprends le cavalier, tu ne perds qu'un pion.",
    "words": [
@@ -1533,12 +1533,12 @@
   },
   "gros": [
    {
-    "at": 1322,
+    "at": 1340,
     "fin": 1375,
     "texte": "PIÈGE !"
    },
    {
-    "at": 1518,
+    "at": 1536,
     "fin": 1571,
     "texte": "LA DAME EST EMPOISONNÉE"
    }
@@ -1547,16 +1547,40 @@
   "question": "Et si c'est toi qui as les noirs ? On t'offre la dame : tu la prends ?",
   "reactions": [
    {
-    "at": 1821,
-    "texte": "Coincé !",
-    "tete": "moqueur",
-    "cote": "g"
+    "at": 1759,
+    "texte": "Par mes grelots !",
+    "tete": "choque",
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/_common/par-mes-grelots.mp3",
+     "start": 1773,
+     "dur": 38
+    },
+    "duree": 72
    },
    {
-    "at": 1957,
-    "texte": "Rideau !",
+    "at": 1936,
+    "texte": "Le roi est coincé !",
+    "tete": "moqueur",
+    "cote": "d",
+    "voix": {
+     "src": "voices-fou/_common/le-roi-est-coince.mp3",
+     "start": 1950,
+     "dur": 34
+    },
+    "duree": 72
+   },
+   {
+    "at": 2183,
+    "texte": "Rideau ! Ha ha !",
     "tete": "mdr",
-    "cote": "d"
+    "cote": "g",
+    "voix": {
+     "src": "voices-fou/_common/et-rideau.mp3",
+     "start": 2197,
+     "dur": 48
+    },
+    "duree": 82
    }
   ]
  }

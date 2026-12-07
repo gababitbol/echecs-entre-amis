@@ -88,12 +88,23 @@ export const LessonVideo: React.FC<{ data: LessonVideoData }> = ({ data }) => {
         <Audio src={staticFile("sfx/whoosh.wav")} volume={0.45} />
       </Sequence>
       {data.vivant?.reactions?.map((r) => (
-        <Sequence key={`fou-${r.at}`} from={r.at} durationInFrames={fps} layout="none">
-          <Audio src={staticFile("sfx/whoosh.wav")} volume={0.5} playbackRate={1.4} />
-        </Sequence>
+        <React.Fragment key={`fou-${r.at}`}>
+          {/* entrée du Fou : saut (« boing ») puis ses grelots à l'atterrissage, puis sa réplique avec sa voix */}
+          <Sequence from={r.at} durationInFrames={fps} layout="none">
+            <Audio src={staticFile("sfx/boing.wav")} volume={0.55} />
+          </Sequence>
+          <Sequence from={r.at + 11} durationInFrames={fps} layout="none">
+            <Audio src={staticFile("sfx/grelots.wav")} volume={0.45} />
+          </Sequence>
+          {r.voix && (
+            <Sequence from={r.voix.start} durationInFrames={r.voix.dur + 10} layout="none">
+              <Audio src={staticFile(r.voix.src)} volume={1} />
+            </Sequence>
+          )}
+        </React.Fragment>
       ))}
       {data.vivant?.reactions?.map((r) => (
-        <Sequence key={`fou-sort-${r.at}`} from={r.at + FOU_DUREE - 11} durationInFrames={fps} layout="none">
+        <Sequence key={`fou-sort-${r.at}`} from={r.at + (r.duree ?? FOU_DUREE) - 11} durationInFrames={fps} layout="none">
           <Audio src={staticFile("sfx/whoosh.wav")} volume={0.3} playbackRate={1.7} />
         </Sequence>
       ))}

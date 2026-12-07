@@ -3,6 +3,7 @@ import { OFFRES, MURS, ESSAI_JOURS } from "../abonnements.config.js"
 import { offreQuiDebloque, prix } from "../abonnement.js"
 import { useState } from "react"
 import { replique } from "../fou/fou.js"
+import FouImg from "../fou/FouImg.jsx"
 
 // Mur payant commun : ce qu'on rate + l'offre LA MOINS CHÈRE qui débloque + toujours un bouton pour fermer.
 // fonctionnalite : une clé de DROITS (abonnements.config.js) ; contexte : comme pour peutAcceder().
@@ -14,7 +15,7 @@ export default function Paywall({ fonctionnalite = "videosParJour", contexte = {
   const later = laterLabel ?? (fonctionnalite === "videosParJour" ? "Revenir demain gratuitement" : "Pas maintenant")
   return (
     <div className={`paywall ${compact ? "compact" : ""}`} role="dialog" aria-label={mur.titre}>
-      <img src="/brand/mark.svg" alt="" width="64" height="64" />
+      <FouImg humeur="encourageant" size={64} />
       <strong>{mur.titre}</strong>
       <p>{mur.texte}</p>
       {fou && !compact && <p className="paywall-fou">« {fou} »</p>}

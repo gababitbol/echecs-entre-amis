@@ -12,6 +12,7 @@ import { rapport as faireRapport } from "../analyse/calcul.js"
 import { analyserParties, lire, ecrire } from "../analyse/moteur.js"
 import { lessons } from "../lessons/index.js"
 import { CEINTURES, ceintureConseillee, conseillerCeinture } from "../ceintures/programme.js"
+import FouImg from "../fou/FouImg.jsx"
 
 const fr = (x) => Number(x).toLocaleString("fr-FR")
 const SITES = [{ id: "chesscom", nom: "chess.com" }, { id: "lichess", nom: "Lichess" }]
@@ -96,7 +97,7 @@ export default function AnalyseFou() {
         </p>
         <div className="analyse-barre" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><span style={{ width: `${pct}%` }} /></div>
         <div className="analyse-fou">
-          <img src="/brand/mark.svg" alt="" width="64" height="64" />
+          <FouImg humeur="concentre" size={64} />
           <p aria-live="polite">{phrase}</p>
         </div>
         {avert && <p className="game-hint center">{avert}</p>}
@@ -140,7 +141,7 @@ function CeintureConseillee({ rap }) {
   const c = CEINTURES.find((x) => x.n === n)
   return (
     <div className="analyse-fou">
-      <img src="/brand/mark.svg" alt="" width="48" height="48" />
+      <FouImg humeur="fier" size={48} />
       <div>
         <p>Classement moyen {fr(rap.elo)} : avec ton niveau, tu peux enchaîner les examens jusqu'à la ceinture {c.nom.toLowerCase()} {c.emoji}, sans faire les leçons.</p>
         <Link to="/ceintures" className="btn small">Voir mes ceintures</Link>
@@ -163,7 +164,7 @@ function Rapport({ rap, onExos, onNouveau, sheet, setSheet }) {
       <p className="page-sub">{rap.pseudo} · {n} parties lues</p>
 
       <div className="analyse-resume">
-        <img src="/brand/mark.svg" alt="" width="56" height="56" />
+        <FouImg humeur="encourageant" size={56} />
         <p>{rap.resume}</p>
       </div>
 

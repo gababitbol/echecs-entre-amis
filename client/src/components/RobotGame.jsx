@@ -14,6 +14,9 @@ import { markActive } from "../progress.js"
 import { peutAcceder } from "../abonnement.js"
 import Paywall from "../ui/Paywall.jsx"
 import Modal from "../ui/Modal.jsx"
+import FouImg from "../fou/FouImg.jsx"
+// l'expression du Fou selon son niveau (Endormi, Distrait, Malin, Rusé, Diabolique)
+const HUMEUR_NIVEAU = { 1: "endormi", 2: "decu", 3: "moqueur", 4: "concentre", 5: "mdr" }
 
 // Jouer contre le Fou : 5 niveaux, du Fou endormi au Fou diabolique.
 // Les petits niveaux jouent parfois un coup au hasard, pour rester battables.
@@ -67,7 +70,7 @@ export function RobotSetup() {
         {LEVELS.map((l) => (
           <button key={l.id} role="radio" aria-checked={level === l.id} className={`level-row ${level === l.id ? "on" : ""} ${ouvert(l.id) ? "" : "locked"}`} onClick={() => (ouvert(l.id) ? setLevel(l.id) : setWall(l.id))}>
             <span className={`fou-face lv${l.id}`} aria-hidden="true">
-              <img src="/brand/mark.svg" alt="" width="40" height="40" />
+              <FouImg humeur={HUMEUR_NIVEAU[l.id]} size={40} />
               <i>{l.mood}</i>
             </span>
             <span className="level-text">
@@ -279,7 +282,7 @@ function Game({ initial }) {
       <MovesStrip history={moves} current={current} onPick={(i) => setView(i)} />
 
       <div className="player-row">
-        <span className={`fou-face small lv${level.id}`} aria-hidden="true"><img src="/brand/mark.svg" alt="" width="30" height="30" /><i>{level.mood}</i></span>
+        <span className={`fou-face small lv${level.id}`} aria-hidden="true"><FouImg humeur={HUMEUR_NIVEAU[level.id]} size={30} /><i>{level.mood}</i></span>
         <span className="player-info">
           <strong>Le Fou {level.name.toLowerCase()}</strong>
           <small className={thinking ? "your-turn" : ""}>{thinking ? <>réfléchit<span className="dots"><i>.</i><i>.</i><i>.</i></span></> : `joue les ${bot === "w" ? "blancs" : "noirs"}`}</small>

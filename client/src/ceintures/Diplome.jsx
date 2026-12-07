@@ -27,11 +27,11 @@ export async function dessiner(canvas, { nom, n, date, numero }) {
   x.textAlign = "center"
   x.fillStyle = tok("or"); x.font = "800 44px Fraunces, Georgia, serif"; x.fillText("FOU DU ROI · ÉCOLE D'ÉCHECS", W / 2, 170)
   x.fillStyle = tok("texte"); x.font = "800 120px Fraunces, Georgia, serif"; x.fillText("DIPLÔME", W / 2, 320)
-  // le Fou fait une révérence
+  // le Fou, fier de toi
   const img = new Image()
-  img.src = "/brand/mark.svg"
+  img.src = "/brand/fou/fier.svg"
   await new Promise((ok) => { img.onload = ok; img.onerror = ok })
-  x.save(); x.translate(W / 2, 520); x.rotate(-0.35); x.drawImage(img, -110, -110, 220, 220); x.restore()
+  x.save(); x.translate(W / 2, 520); x.rotate(-0.08); x.drawImage(img, -130, -130, 260, 260); x.restore()
   x.fillStyle = tok("texte-2"); x.font = "600 46px Inter, system-ui, sans-serif"; x.fillText("est décerné à", W / 2, 700)
   x.fillStyle = tok("texte"); x.font = "800 92px Fraunces, Georgia, serif"; x.fillText(nom || "Un champion", W / 2, 810, W - 200)
   x.fillStyle = tok("texte-2"); x.font = "600 46px Inter, system-ui, sans-serif"; x.fillText("pour l'obtention de la", W / 2, 900)
