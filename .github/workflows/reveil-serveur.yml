@@ -1,0 +1,12 @@
+# Garde le serveur des salles (Render gratuit) éveillé : il s'endort après 15 min sans visite.
+name: Réveil du serveur des salles
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 120 -o /dev/null https://echecs-entre-amis.onrender.com/healthz
